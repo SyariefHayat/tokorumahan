@@ -4,13 +4,13 @@
 
 _Aplikasi penjualan, persediaan, bon pelanggan, kas, dan laporan untuk tiga unit usaha_
 
-| Atribut       | Keterangan                                                      |
-| ------------- | --------------------------------------------------------------- |
-| Versi dokumen | 0.1 (Disetujui Pemilik)                                         |
-| Tanggal       | 8 Desember 2026                                                 |
-| Penyusun      | Syarief                                                         |
+| Atribut       | Keterangan                                                                            |
+| ------------- | ------------------------------------------------------------------------------------- |
+| Versi dokumen | 0.1 (Disetujui Pemilik)                                                               |
+| Tanggal       | 8 Desember 2026                                                                       |
+| Penyusun      | Syarief                                                                               |
 | Status        | Disetujui Pemilik pada 10 Desember 2026; keputusan terbuka tetap tercatat di bagian 9 |
-| Standar acuan | ISO/IEC/IEEE 29148 (disesuaikan untuk skala usaha Rumahan)      |
+| Standar acuan | ISO/IEC/IEEE 29148 (disesuaikan untuk skala usaha Rumahan)                            |
 
 ## Daftar Isi
 
@@ -60,19 +60,19 @@ _Aplikasi penjualan, persediaan, bon pelanggan, kas, dan laporan untuk tiga unit
 
 ### Riwayat Versi
 
-| Versi | Tanggal          | Penulis | Perubahan                                                                                |
-| ----- | ---------------- | ------- | ---------------------------------------------------------------------------------------- |
-| 0.1   | 8 Desember 2026  | Syarief | Draf awal berdasarkan hasil wawancara dan analisis kebutuhan toko Rumahan.               |
-| 0.1   | 10 Desember 2026 | Syarief | Penegasan sumber kanonis, hak akses, penyelarasan kebutuhan, dan persetujuan Pemilik.       |
+| Versi | Tanggal          | Penulis | Perubahan                                                                             |
+| ----- | ---------------- | ------- | ------------------------------------------------------------------------------------- |
+| 0.1   | 8 Desember 2026  | Syarief | Draf awal berdasarkan hasil wawancara dan analisis kebutuhan toko Rumahan.            |
+| 0.1   | 10 Desember 2026 | Syarief | Penegasan sumber kanonis, hak akses, penyelarasan kebutuhan, dan persetujuan Pemilik. |
 
 ### Persetujuan
 
 Isi SRS v0.1 disetujui Pemilik pada 10 Desember 2026. Persetujuan ini tidak menutup keputusan yang masih tercatat pada bagian 9.
 
-| Peran        | Nama                     | Tanda Tangan | Tanggal |
-| ------------ | ------------------------ | ------------ | ------- |
+| Peran        | Nama                     | Tanda Tangan | Tanggal          |
+| ------------ | ------------------------ | ------------ | ---------------- |
 | Pemilik Toko | Ibu Rini (pemilik usaha) |              | 10 Desember 2026 |
-| Pengembang   | Syarief                  |              |         |
+| Pengembang   | Syarief                  |              |                  |
 
 ---
 
@@ -162,35 +162,35 @@ Data penting yang harus dipertahankan meliputi data produk, transaksi penjualan,
 
 Sistem memiliki dua peran utama. Pemilik merupakan pengambil keputusan dan pengelola utama. Kasir merupakan anggota Rumahan yang melayani pembeli dan mencatat transaksi. Jumlah pengguna dapat bertambah sesuai kebutuhan Rumahan; setiap orang menggunakan identitas dan PIN masing-masing.
 
-| Peran           | Tanggung jawab                                                                                                                                                                                                                      |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pemilik (Owner) | Mengelola produk, harga, stok, kulakan, pengguna dan PIN; melihat dashboard dan seluruh laporan; mencatat atau mengawasi keuangan; melakukan pembukaan dan penutupan harian; melihat audit log.                                     |
+| Peran           | Tanggung jawab                                                                                                                                                                                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pemilik (Owner) | Mengelola produk, harga, stok, kulakan, pengguna dan PIN; melihat dashboard dan seluruh laporan; mencatat atau mengawasi keuangan; melakukan pembukaan dan penutupan harian; melihat audit log.                                                                |
 | Kasir           | Mencatat penjualan, pembayaran tunai dan bon, pembayaran piutang, pengeluaran operasional, serta koreksi transaksi dengan jejak perubahan; melihat harga dan stok; melihat transaksi sendiri. Penarikan rumah tangga dan transfer kas hanya dilakukan Pemilik. |
 
 #### Matriks hak akses
 
 Keterangan: ✓ = diizinkan; — = tidak diizinkan.
 
-| Izin                                            | Pemilik | Kasir |
-| ----------------------------------------------- | :-----: | :---: |
-| Melihat produk, harga, dan stok                 |    ✓    |   ✓   |
-| Menambah/mengubah/menonaktifkan produk          |    ✓    |   —   |
-| Mengubah harga jual dan harga modal             |    ✓    |   —   |
-| Mencatat pembelian/kulakan dan batch modal      |    ✓    |   —   |
-| Menyesuaikan stok dan mencatat barang rusak     |    ✓    |   —   |
-| Membuat transaksi penjualan                     |    ✓    |   ✓   |
-| Mencatat bon dan pembayaran bon                 |    ✓    |   ✓   |
-| Melihat transaksi sendiri                       |    ✓    |   ✓   |
-| Melihat seluruh transaksi                       |    ✓    |   —   |
-| Mengoreksi transaksi dengan jejak perubahan     |    ✓    |   ✓   |
-| Menghapus permanen transaksi                    |    —    |   —   |
-| Mencatat pengeluaran operasional                |    ✓    |   ✓   |
-| Mencatat penarikan rumah tangga                  |    ✓    |   —   |
-| Melihat laporan keuangan dan keuntungan         |    ✓    |   —   |
-| Melihat dashboard operasional terbatas          |    ✓    |   ✓   |
-| Membuat/mengatur PIN pengguna                   |    ✓    |   —   |
-| Menutup operasional harian                      |    ✓    |   —   |
-| Melihat log audit lengkap                       |    ✓    |   —   |
+| Izin                                        | Pemilik | Kasir |
+| ------------------------------------------- | :-----: | :---: |
+| Melihat produk, harga, dan stok             |    ✓    |   ✓   |
+| Menambah/mengubah/menonaktifkan produk      |    ✓    |   —   |
+| Mengubah harga jual dan harga modal         |    ✓    |   —   |
+| Mencatat pembelian/kulakan dan batch modal  |    ✓    |   —   |
+| Menyesuaikan stok dan mencatat barang rusak |    ✓    |   —   |
+| Membuat transaksi penjualan                 |    ✓    |   ✓   |
+| Mencatat bon dan pembayaran bon             |    ✓    |   ✓   |
+| Melihat transaksi sendiri                   |    ✓    |   ✓   |
+| Melihat seluruh transaksi                   |    ✓    |   —   |
+| Mengoreksi transaksi dengan jejak perubahan |    ✓    |   ✓   |
+| Menghapus permanen transaksi                |    —    |   —   |
+| Mencatat pengeluaran operasional            |    ✓    |   ✓   |
+| Mencatat penarikan rumah tangga             |    ✓    |   —   |
+| Melihat laporan keuangan dan keuntungan     |    ✓    |   —   |
+| Melihat dashboard operasional terbatas      |    ✓    |   ✓   |
+| Membuat/mengatur PIN pengguna               |    ✓    |   —   |
+| Menutup operasional harian                  |    ✓    |   —   |
+| Melihat log audit lengkap                   |    ✓    |   —   |
 
 ### 2.3 Lingkungan Operasional
 
@@ -320,7 +320,7 @@ Kebutuhan berikut diturunkan dari proses penjualan, bon, persediaan, keuangan, o
 | `REQ-F-FIN-003` | Sistem **HARUS** memperhitungkan saldo kas sebelumnya sebagai dana tersedia, sedangkan nilai saldo awal hari berjalan ditetapkan oleh Pemilik.         | Wajib     |
 | `REQ-F-FIN-004` | Sistem **HARUS** mencatat penerimaan uang tunai dari penjualan ke kas unit usaha yang sesuai.                                                          | Wajib     |
 | `REQ-F-FIN-005` | Sistem **HARUS** mencatat pembayaran bon sebagai penerimaan kas/piutang pada unit usaha asal bon.                                                      | Wajib     |
-| `REQ-F-FIN-006` | Sistem **HARUS** mengizinkan Pemilik dan Kasir mencatat pengeluaran operasional dengan jumlah, tanggal, unit usaha, dan alasan/keterangan bebas.                                  | Wajib     |
+| `REQ-F-FIN-006` | Sistem **HARUS** mengizinkan Pemilik dan Kasir mencatat pengeluaran operasional dengan jumlah, tanggal, unit usaha, dan alasan/keterangan bebas.       | Wajib     |
 | `REQ-F-FIN-007` | Sistem **HARUS** menyediakan pencatatan penarikan uang untuk kebutuhan rumah tangga dengan jumlah, tanggal, dan unit usaha asal.                       | Wajib     |
 | `REQ-F-FIN-008` | Sistem **HARUS** membedakan pengeluaran operasional, penarikan rumah tangga, dan pembelian persediaan agar laporan keuangan tidak mencampur ketiganya. | Wajib     |
 | `REQ-F-FIN-009` | Sistem **HARUS** menyediakan pencatatan transfer dana antarunit usaha dengan unit asal, unit tujuan, jumlah, tanggal, dan keterangan.                  | Wajib     |
@@ -664,20 +664,20 @@ Sistem dinyatakan siap digunakan setelah kriteria berikut dipenuhi dan hasilnya 
 
 ## 8. Daftar Periksa Validasi SRS
 
-| Pemeriksaan                                                                       | Status               |
-| --------------------------------------------------------------------------------- | -------------------- |
-| Setiap kebutuhan fungsional memiliki ID unik dan prioritas                        | Terpenuhi            |
-| Kebutuhan fungsional diturunkan dari hasil wawancara                              | Terpenuhi            |
-| Hak akses Pemilik dan Kasir telah dirumuskan                                      | Terpenuhi            |
-| Pemisahan tiga unit usaha telah dirumuskan                                        | Terpenuhi            |
-| Perlakuan penjualan bon dan pembayaran piutang telah dibedakan                    | Terpenuhi            |
-| Perhitungan harga pokok berdasarkan batch persediaan telah dirumuskan             | Terpenuhi            |
-| Target teknis non-fungsional yang belum diputuskan diberi label usulan            | Terpenuhi            |
-| Frekuensi pencadangan dan retensi cadangan telah disetujui Pemilik                | Belum                |
+| Pemeriksaan                                                                       | Status                      |
+| --------------------------------------------------------------------------------- | --------------------------- |
+| Setiap kebutuhan fungsional memiliki ID unik dan prioritas                        | Terpenuhi                   |
+| Kebutuhan fungsional diturunkan dari hasil wawancara                              | Terpenuhi                   |
+| Hak akses Pemilik dan Kasir telah dirumuskan                                      | Terpenuhi                   |
+| Pemisahan tiga unit usaha telah dirumuskan                                        | Terpenuhi                   |
+| Perlakuan penjualan bon dan pembayaran piutang telah dibedakan                    | Terpenuhi                   |
+| Perhitungan harga pokok berdasarkan batch persediaan telah dirumuskan             | Terpenuhi                   |
+| Target teknis non-fungsional yang belum diputuskan diberi label usulan            | Terpenuhi                   |
+| Frekuensi pencadangan dan retensi cadangan telah disetujui Pemilik                | Belum                       |
 | Kewenangan Kasir untuk koreksi transaksi dan pengeluaran telah dikonfirmasi       | Disepakati 10 Desember 2026 |
-| Kebijakan detail pembagian pembayaran bon ke transaksi piutang telah dikonfirmasi | Belum                |
-| RTM terisi lengkap dengan desain, kode, dan hasil uji                             | Belum                |
-| Seluruh kebutuhan berstatus Wajib telah diuji                                     | Belum                |
+| Kebijakan detail pembagian pembayaran bon ke transaksi piutang telah dikonfirmasi | Belum                       |
+| RTM terisi lengkap dengan desain, kode, dan hasil uji                             | Belum                       |
+| Seluruh kebutuhan berstatus Wajib telah diuji                                     | Belum                       |
 
 ---
 
@@ -685,16 +685,16 @@ Sistem dinyatakan siap digunakan setelah kriteria berikut dipenuhi dan hasilnya 
 
 Bagian ini mencatat keputusan yang masih menunggu kesepakatan Pemilik. Keputusan mengenai hak Kasir untuk mencatat pengeluaran operasional dan mengoreksi transaksi sudah ditetapkan untuk rancangan v0.1 dan dicantumkan di matriks hak akses. Daftar ini identik dengan SDD bagian 13.1.
 
-| #   | Topik                      | Keputusan yang perlu disepakati                                                                                                                                                                                                                                             | Disepakati |
-| --- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
+| #   | Topik                      | Keputusan yang perlu disepakati                                                                                                                                                                                                                                 | Disepakati |
+| --- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
 | 1   | Pembayaran bon             | Pembayaran dialokasikan lebih dahulu ke bon yang dipilih; kelebihannya dialokasikan ke bon pelanggan yang belum lunas paling lama, termasuk lintas unit. Dampak kas dicatat pada unit asal setiap bon. |     ☑      |
-| 2   | Pencadangan                | Berapa kali pencadangan dilakukan, berapa lama data cadangan disimpan, dan siapa yang menerima peringatan jika gagal? Usulan v0.1: harian, retensi 7 hari, peringatan ke Pemilik. Penyedia penyimpanan cadangan dan target RPO/RTO juga dibahas pada butir ini.              |     ☐      |
-| 3   | Batas penggunaan offline   | Berapa lama sistem diharapkan tetap beroperasi offline dan berapa banyak transaksi yang harus dapat ditampung pada perangkat?                                                                                                                                               |     ☐      |
-| 4   | Satuan dan konversi        | Daftar produk mana saja yang memerlukan konversi satuan selain beras 50 kg ke kilogram?                                                                                                                                                                                     |     ☐      |
-| 5   | Penentuan batch harga jual | Apakah harga jual baru selalu diterapkan hanya pada stok batch baru ketika harga modal berubah, untuk seluruh jenis produk?                                                                                                                                                 |     ☐      |
-| 6   | Penutupan harian           | Apakah penutupan dilakukan pada jam tertentu atau kapan saja setelah Pemilik selesai merekap operasional?                                                                                                                                                                   |     ☐      |
-| 7   | Notifikasi                 | Apakah notifikasi stok habis dan pengeluaran cukup tampil di aplikasi, atau juga perlu pemberitahuan di luar aplikasi?                                                                                                                                                      |     ☐      |
-| 8   | Target kinerja             | Target waktu respons dan kapasitas transaksi final perlu disesuaikan dengan perangkat dan biaya implementasi.                                                                                                                                                               |     ☐      |
-| 9   | Pembayaran kulakan         | Apakah pembayaran kulakan selalu langsung mengurangi kas unit usaha, atau dapat dicatat belum dibayar?                                                                                                                                                                      |     ☐      |
-| 10  | Hosting dan anggaran       | Ketentuan layanan hosting dan penyimpanan (batas paket, penggunaan komersial) serta anggaran bulanan infrastruktur perlu disetujui sebelum produksi.                                                                                                                        |     ☐      |
-| 11  | Unlock offline             | Sesi terkunci dibuka saat offline dengan verifier PIN lokal di perangkat (keputusan sementara pengembang). Berapa kali salah PIN diizinkan dan berapa lama verifier berlaku sejak login online terakhir? Usulan: 5 kali dan 7 hari.                                         |     ☐      |
+| 2   | Pencadangan                | Berapa kali pencadangan dilakukan, berapa lama data cadangan disimpan, dan siapa yang menerima peringatan jika gagal? Usulan v0.1: harian, retensi 7 hari, peringatan ke Pemilik. Penyedia penyimpanan cadangan dan target RPO/RTO juga dibahas pada butir ini. |     ☐      |
+| 3   | Batas penggunaan offline   | Berapa lama sistem diharapkan tetap beroperasi offline dan berapa banyak transaksi yang harus dapat ditampung pada perangkat?                                                                                                                                   |     ☐      |
+| 4   | Satuan dan konversi        | Daftar produk mana saja yang memerlukan konversi satuan selain beras 50 kg ke kilogram?                                                                                                                                                                         |     ☐      |
+| 5   | Penentuan batch harga jual | Apakah harga jual baru selalu diterapkan hanya pada stok batch baru ketika harga modal berubah, untuk seluruh jenis produk?                                                                                                                                     |     ☐      |
+| 6   | Penutupan harian           | Apakah penutupan dilakukan pada jam tertentu atau kapan saja setelah Pemilik selesai merekap operasional?                                                                                                                                                       |     ☐      |
+| 7   | Notifikasi                 | Apakah notifikasi stok habis dan pengeluaran cukup tampil di aplikasi, atau juga perlu pemberitahuan di luar aplikasi?                                                                                                                                          |     ☐      |
+| 8   | Target kinerja             | Target waktu respons dan kapasitas transaksi final perlu disesuaikan dengan perangkat dan biaya implementasi.                                                                                                                                                   |     ☐      |
+| 9   | Pembayaran kulakan         | Apakah pembayaran kulakan selalu langsung mengurangi kas unit usaha, atau dapat dicatat belum dibayar?                                                                                                                                                          |     ☐      |
+| 10  | Hosting dan anggaran       | Ketentuan layanan hosting dan penyimpanan (batas paket, penggunaan komersial) serta anggaran bulanan infrastruktur perlu disetujui sebelum produksi.                                                                                                            |     ☐      |
+| 11  | Unlock offline             | Sesi terkunci dibuka saat offline dengan verifier PIN lokal di perangkat (keputusan sementara pengembang). Berapa kali salah PIN diizinkan dan berapa lama verifier berlaku sejak login online terakhir? Usulan: 5 kali dan 7 hari.                             |     ☐      |
