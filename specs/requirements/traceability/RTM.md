@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix (RTM)
 
-RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, **Finance (FIN)**, **Operations (OPS)**, dan **Identity (AUTH/USR)**; modul lain belum tercatat.
+RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, **Finance (FIN)**, **Operations (OPS)**, **Identity (AUTH/USR)**, dan **Reporting (RPT)**; modul lain belum tercatat.
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
@@ -92,6 +92,32 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-NFR-SEC-05` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-002` | Belum diverifikasi |
 | `REQ-F-OFF-001`–`REQ-F-OFF-003` | modules/identity/requirements.md | Identity design — Unlock offline | `AC-ID-007` | Belum diverifikasi |
 | `REQ-F-OFF-009` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-009` | Belum diverifikasi |
+
+| `REQ-F-RPT-001` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-001` | Belum diverifikasi |
+| `REQ-F-RPT-002` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-002` | Belum diverifikasi |
+| `REQ-F-RPT-003` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-003` | Belum diverifikasi |
+| `REQ-F-RPT-004` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-004` | Belum diverifikasi |
+| `REQ-F-RPT-005` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-005` | Belum diverifikasi |
+| `REQ-F-RPT-006` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-005`, `AC-RPT-006` | Belum diverifikasi |
+| `REQ-F-RPT-007` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-007` | Belum diverifikasi |
+| `REQ-F-RPT-008` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-008` | Belum diverifikasi |
+| `REQ-F-RPT-009` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-009` | Belum diverifikasi |
+| `REQ-F-RPT-010` | modules/reporting/requirements.md | Reporting design — Endpoint dan edge cases | `AC-RPT-010` | Belum diverifikasi |
+| `REQ-F-RPT-011` | modules/reporting/requirements.md | Reporting design — Alur ekspor dan pencarian | `AC-RPT-002`, `AC-RPT-011` | Belum diverifikasi |
+| `REQ-F-RPT-012` | modules/reporting/requirements.md | Reporting design — Otorisasi dan keamanan hasil | `AC-RPT-012` | Belum diverifikasi |
+| `REQ-F-RPT-013` | modules/reporting/requirements.md | Reporting design — Otorisasi dan keamanan hasil | `AC-RPT-010`, `AC-RPT-013` | Belum diverifikasi |
+| `REQ-F-RPT-014` | modules/reporting/requirements.md | Reporting design — Alur ekspor dan pencarian | `AC-RPT-014` | Belum diverifikasi |
+| `REQ-F-RPT-015` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-015` | Belum diverifikasi |
+| `REQ-F-RPT-016` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-016` | Belum diverifikasi |
+| `REQ-NFR-PERF-03`, `REQ-NFR-PERF-04` | modules/reporting/requirements.md | Reporting design — Batas dan target kinerja | `AC-RPT-017` | Target diputuskan; implementasi belum diverifikasi |
+| `REQ-F-SAL-012`, `REQ-F-SAL-015`, `REQ-F-SAL-017`, `REQ-F-SAL-019`, `REQ-F-SAL-020` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-004`, `AC-RPT-015` | Belum diverifikasi |
+| `REQ-F-CRD-006`, `REQ-F-CRD-008`, `REQ-F-CRD-010`, `REQ-F-CRD-012` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-003`, `AC-RPT-007` | Belum diverifikasi |
+| `REQ-F-FIN-001`, `REQ-F-FIN-012`, `REQ-F-FIN-013` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-008` | Belum diverifikasi |
+| `REQ-F-INV-001`, `REQ-F-INV-009`, `REQ-F-INV-014` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-006`, `AC-RPT-009` | Belum diverifikasi |
+| `REQ-F-AUD-001`, `REQ-F-AUD-002` | modules/reporting/requirements.md | Reporting design — Otorisasi dan keamanan hasil | `AC-RPT-015` | Belum diverifikasi |
+| `REQ-F-USR-005`, `REQ-F-USR-010`, `REQ-NFR-SEC-02` | modules/reporting/requirements.md | Reporting design — Otorisasi dan keamanan hasil | `AC-RPT-012`, `AC-RPT-013`, `AC-RPT-015` | Belum diverifikasi |
+| `REQ-NFR-CON-01`, `REQ-NFR-CON-03`, `REQ-NFR-CON-04`, `REQ-NFR-CON-05`, `REQ-NFR-CON-06` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-001`, `AC-RPT-003`, `AC-RPT-005`, `AC-RPT-006`, `AC-RPT-008`, `AC-RPT-016` | Belum diverifikasi |
+| `REQ-NFR-USA-01`, `REQ-NFR-COMP-01` | modules/reporting/requirements.md | Reporting design — Otorisasi dan keamanan hasil | `AC-RPT-018` | Belum diverifikasi |
 
 | `REQ-F-OPS-001` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-001` | Belum diverifikasi |
 | `REQ-F-OPS-002` | modules/operations/requirements.md | Operations design — Data dan status | `AC-OPS-002` | Belum diverifikasi |

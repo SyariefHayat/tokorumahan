@@ -12,6 +12,7 @@ Daftar ini memuat keputusan lintas modul. Setelah Pemilik menjawab, pindahkan ke
 | 4 | Satuan dan konversi | Decided | — | PRD, INV | Hanya konversi beras 50 kg ke kilogram yang digunakan. Faktor konversi disimpan sebagai data satuan produk. Tidak ada produk lain yang memerlukan konversi saat ini. Disepakati 2026-12-10. |
 | 6 | Penutupan harian | Decided | — | OPS, FIN | Pemilik dapat menutup operasional kapan saja setelah rekap selesai dan ditinjau. Disepakati 2026-12-10. |
 | 7 | Notifikasi | Decided | — | NTF, FIN, INV | Notifikasi stok habis dan pengeluaran ditampilkan di dalam aplikasi saja; kanal eksternal tidak digunakan. Disepakati 2026-12-10. |
+| 8 | Target kinerja | Decided | — | RPT, API, SAL | Target resmi: pencarian produk maksimal 2 detik, penyimpanan transaksi online 3 detik, dashboard harian 5 detik, dan pembuatan PDF bulanan 15 detik. Perangkat/browser uji, volume data, dan metodologi ukur disepakati setelah prototipe tersedia. Disepakati 2026-12-10. |
 | 9 | Pembayaran kulakan | Decided | — | PUR, FIN, INV | Kulakan boleh dicatat sebelum dibayar. Stok bertambah ketika barang diterima; kas unit berkurang hanya ketika pembayaran benar-benar dicatat. Disepakati 2026-12-10. |
 | 11 | Unlock offline | Decided | — | AUTH, USR, SYNC | Verifier PIN offline berlaku 7 hari sejak autentikasi online terakhir. Unlock ditolak setelah 5 percobaan PIN salah berturut-turut; autentikasi online diperlukan untuk membuka kembali akses offline. Disepakati 2026-12-10. |
 | 12 | Koreksi operasional hari sebelumnya | Decided | — | OPS, AUTH/USR, AUD | Hanya Pemilik yang boleh mengoreksi data operasional hari sebelumnya. Koreksi menyimpan nilai lama dan baru, waktu, pelaku, alasan, serta referensi ke data asal; Kasir tidak diizinkan. Disepakati 2026-12-10. |
@@ -23,5 +24,4 @@ Daftar ini memuat keputusan lintas modul. Setelah Pemilik menjawab, pindahkan ke
 |---|---|---|---|---|---|
 | 2 | Pencadangan | Open | Backup harian, retensi 7 hari, dan peringatan kegagalan kepada Pemilik; simpan di lokasi terpisah. Tetapkan penyedia dan target RPO/RTO sebelum produksi. | SET, AUD, INFRA | - |
 | 5 | Penentuan batch harga jual | Open | Harga jual baru berlaku untuk batch baru; batch lama mempertahankan harga jual yang tersimpan. | PRD, INV, SAL | - |
-| 8 | Target kinerja | Open | Gunakan target awal: pencarian maksimal 2 detik, simpan transaksi online 3 detik, dashboard harian 5 detik, dan laporan PDF bulanan 15 detik; validasi setelah prototipe pada perangkat sasaran. | RPT, API | - |
 | 10 | Hosting dan anggaran | Open | Jangan aktifkan produksi berbayar sebelum batas penggunaan komersial, biaya bulanan, dan persetujuan Pemilik dikonfirmasi. | INFRA, SET | - |
