@@ -493,7 +493,7 @@ Aturan penting:
 - Satu pembayaran dapat dialokasikan ke satu atau lebih piutang melalui tabel alokasi.
 - Jumlah alokasi harus sama dengan jumlah pembayaran dan tidak boleh dialokasikan ke piutang pelanggan lain.
 - Sisa piutang tidak boleh menjadi negatif.
-- **Kebijakan pemilihan piutang yang dilunasi (dipilih manual atau otomatis FIFO) perlu dikonfirmasi sebelum perilaku UI dan API dikunci.** Struktur database mendukung alokasi eksplisit, tetapi tidak menetapkan pilihan operasional final.
+- Pembayaran dialokasikan terlebih dahulu ke piutang yang dipilih pelanggan/Kasir. Jika pembayaran melebihi sisa piutang tersebut, kelebihannya dialokasikan ke piutang pelanggan yang belum lunas paling lama, termasuk lintas unit usaha. Setiap alokasi dan penerimaan kas tetap dicatat pada unit usaha asal piutang yang menerimanya ([Decision Log #1](decision-log.md)).
 
 #### 4.2.9 FIN — Keuangan dan Kas
 
@@ -1160,11 +1160,11 @@ Target RPO/RTO final harus ditetapkan dalam SRS atau kesepakatan operasional. Ja
 
 ### 13.1 Keputusan yang Masih Perlu Dikonfirmasi
 
-Daftar ini memuat 11 keputusan yang belum disepakati dan sama persis dengan SRS bagian 9. Keputusan mengenai izin Kasir mencatat pengeluaran dan mengoreksi transaksi sudah diputuskan untuk rancangan v0.1 dan dicantumkan pada matriks hak akses.
+Daftar ini mengikuti topik pada SRS bagian 9; status keputusan final dicatat di Decision Log. Kebijakan alokasi pembayaran bon pada butir 1 telah disepakati dan dirinci pada modul CRD.
 
 | No. | Keputusan                                                                                                         | Mengapa perlu dipastikan                                              | Status sementara                                                                                     |
 | --- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 1   | Kebijakan alokasi pembayaran ketika pelanggan memiliki beberapa bon: pilih bon tertentu atau otomatis FIFO        | Menentukan perilaku UI dan proses alokasi pembayaran                  | Belum diputuskan                                                                                     |
+| 1   | Kebijakan alokasi pembayaran ketika pelanggan memiliki beberapa bon                                               | Menentukan perilaku UI dan proses alokasi pembayaran                  | Diputuskan: bon terpilih dahulu, kelebihan ke bon pelanggan tertua yang belum lunas, termasuk lintas unit; dampak kas per unit asal (Decision Log #1) |
 | 2   | Pencadangan: frekuensi, retensi, penerima peringatan jika gagal, penyedia object storage, dan target RPO/RTO      | Menentukan biaya, retensi, dan pemulihan                              | Usulan: harian, retensi 7 hari, peringatan ke Pemilik; penyedia dan RPO/RTO final belum ditetapkan   |
 | 3   | Batas penggunaan offline: lama operasi, jumlah transaksi, dan perangkat yang boleh bertransaksi offline bersamaan | Menentukan batas konflik stok dan kapasitas IndexedDB                 | Belum diputuskan                                                                                     |
 | 4   | Daftar produk selain beras 50 kg yang memerlukan konversi satuan                                                  | Menentukan data awal `product_units`                                  | Belum diputuskan                                                                                     |
