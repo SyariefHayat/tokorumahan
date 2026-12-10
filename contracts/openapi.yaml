@@ -143,29 +143,7 @@ paths:
   /backups:
     $ref: './paths/settings.yaml#/backups'
   /health:
-    get:
-      tags:
-      - Audit & Sistem
-      summary: Cek layanan
-      x-roles:
-      - publik
-      x-srs: REL-05
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  status:
-                    enum:
-                    - ok
-                  time:
-                    $ref: '#/components/schemas/Timestamp'
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-      security: []
+    $ref: './paths/system.yaml#/health'
 components:
   securitySchemes:
     bearerAuth:
