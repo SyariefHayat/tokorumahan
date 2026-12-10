@@ -1,0 +1,311 @@
+dashboard:
+  get:
+    tags:
+    - Laporan
+    summary: Dashboard ringkas tiga unit (Pemilik penuh, Kasir terbatas)
+    x-roles:
+    - owner
+    - cashier
+    x-srs: RPT-001, RPT-002, RPT-013
+    parameters:
+    - name: date
+      in: query
+      required: false
+      schema:
+        type: string
+        format: date
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/Dashboard
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+salesSummary:
+  get:
+    tags:
+    - Laporan
+    summary: Penjualan harian/bulanan; bedakan penjualan, tunai, bon, pembayaran piutang
+    x-roles:
+    - owner
+    x-srs: RPT-002, RPT-003, RPT-011
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - name: group_by
+      in: query
+      required: false
+      schema:
+        enum:
+        - day
+        - month
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/ReportTable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+salesByProduct:
+  get:
+    tags:
+    - Laporan
+    summary: Jumlah dan nilai terjual per produk
+    x-roles:
+    - owner
+    x-srs: RPT-004
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/ReportTable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+profit:
+  get:
+    tags:
+    - Laporan
+    summary: Laba kotor berdasar HPP batch
+    x-roles:
+    - owner
+    x-srs: RPT-005, RPT-006, RPT-012, RPT-016, NFR-CON-06
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - name: group_by
+      in: query
+      required: false
+      schema:
+        enum:
+        - product
+        - sale
+        - day
+        - month
+        - unit
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/ReportTable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+receivables:
+  get:
+    tags:
+    - Laporan
+    summary: Piutang dan riwayat pembayaran
+    x-roles:
+    - owner
+    x-srs: RPT-007
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/ReportTable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+cash:
+  get:
+    tags:
+    - Laporan
+    summary: Ringkasan kas per unit
+    x-roles:
+    - owner
+    x-srs: RPT-008
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/ReportTable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+stock:
+  get:
+    tags:
+    - Laporan
+    summary: Stok, stok rendah/habis, riwayat masuk-keluar
+    x-roles:
+    - owner
+    x-srs: RPT-009
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/ReportTable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+cashierActivity:
+  get:
+    tags:
+    - Laporan
+    summary: Aktivitas kasir
+    x-roles:
+    - owner
+    x-srs: RPT-015
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - name: user_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/reporting.yaml#/ReportTable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+exportPdf:
+  get:
+    tags:
+    - Laporan
+    summary: Ekspor laporan ke PDF
+    x-roles:
+    - owner
+    x-srs: RPT-014, NFR-PERF-04
+    description: Parameter sama dengan endpoint laporan terkait.
+    parameters:
+    - name: report
+      in: path
+      required: true
+      schema:
+        enum:
+        - sales-summary
+        - sales-by-product
+        - profit
+        - receivables
+        - cash
+        - stock
+        - cashier-activity
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - name: group_by
+      in: query
+      required: false
+      schema:
+        type: string
+    responses:
+      '200':
+        description: Berkas PDF
+        content:
+          application/pdf:
+            schema:
+              type: string
+              format: binary
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
