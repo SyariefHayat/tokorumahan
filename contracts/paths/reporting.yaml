@@ -27,11 +27,11 @@ dashboard:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 salesSummary:
   get:
     tags:
@@ -41,9 +41,9 @@ salesSummary:
     - owner
     x-srs: RPT-002, RPT-003, RPT-011
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     - name: group_by
       in: query
       required: false
@@ -64,11 +64,11 @@ salesSummary:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 salesByProduct:
   get:
     tags:
@@ -78,9 +78,9 @@ salesByProduct:
     - owner
     x-srs: RPT-004
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     responses:
       '200':
         description: Berhasil
@@ -94,11 +94,11 @@ salesByProduct:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 profit:
   get:
     tags:
@@ -108,9 +108,9 @@ profit:
     - owner
     x-srs: RPT-005, RPT-006, RPT-012, RPT-016, NFR-CON-06
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     - name: group_by
       in: query
       required: false
@@ -134,11 +134,11 @@ profit:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 receivables:
   get:
     tags:
@@ -148,9 +148,9 @@ receivables:
     - owner
     x-srs: RPT-007
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     responses:
       '200':
         description: Berhasil
@@ -164,11 +164,11 @@ receivables:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 cash:
   get:
     tags:
@@ -178,9 +178,9 @@ cash:
     - owner
     x-srs: RPT-008
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     responses:
       '200':
         description: Berhasil
@@ -194,11 +194,11 @@ cash:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 stock:
   get:
     tags:
@@ -208,9 +208,9 @@ stock:
     - owner
     x-srs: RPT-009
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     responses:
       '200':
         description: Berhasil
@@ -224,11 +224,11 @@ stock:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 cashierActivity:
   get:
     tags:
@@ -238,9 +238,9 @@ cashierActivity:
     - owner
     x-srs: RPT-015
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     - name: user_id
       in: query
       required: false
@@ -260,11 +260,11 @@ cashierActivity:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 exportPdf:
   get:
     tags:
@@ -287,9 +287,9 @@ exportPdf:
         - cash
         - stock
         - cashier-activity
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     - name: group_by
       in: query
       required: false
@@ -304,8 +304,8 @@ exportPdf:
               type: string
               format: binary
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

@@ -27,11 +27,11 @@ bootstrap:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 batch:
   post:
     tags:
@@ -65,13 +65,13 @@ batch:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 records:
   get:
     tags:
@@ -92,8 +92,8 @@ records:
         - failed
         - duplicate
         - needs_review
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -112,8 +112,8 @@ records:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

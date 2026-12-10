@@ -30,13 +30,13 @@ sales:
               required:
               - data
       '401':
-        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: '../openapi.yaml#/components/responses/Forbidden'
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: '../openapi.yaml#/components/responses/ValidationError'
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '200':
         description: 'Duplikat: transaksi yang sudah tersimpan dikembalikan'
         content:
@@ -47,7 +47,7 @@ sales:
                 data:
                   $ref: ../schemas/sales.yaml#/Sale
       '409':
-        $ref: '../openapi.yaml#/components/responses/Conflict'
+        $ref: ../schemas/common.yaml#/responses/Conflict
     x-idempotent-by: client_uuid
   get:
     tags:
@@ -59,9 +59,9 @@ sales:
     x-srs: RPT-010, RPT-013
     description: Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
     parameters:
-    - $ref: '../openapi.yaml#/components/parameters/BusinessUnitQuery'
-    - $ref: '../openapi.yaml#/components/parameters/From'
-    - $ref: '../openapi.yaml#/components/parameters/To'
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     - name: sale_number
       in: query
       required: false
@@ -93,8 +93,8 @@ sales:
         enum:
         - completed
         - cancelled
-    - $ref: '../openapi.yaml#/components/parameters/Page'
-    - $ref: '../openapi.yaml#/components/parameters/PerPage'
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -113,11 +113,11 @@ sales:
               - data
               - meta
       '401':
-        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: '../openapi.yaml#/components/responses/Forbidden'
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 saleById:
   get:
     tags:
@@ -128,7 +128,7 @@ saleById:
     - cashier
     x-srs: SAL-015, RPT-013
     parameters:
-    - $ref: '../openapi.yaml#/components/parameters/Id'
+    - $ref: ../schemas/common.yaml#/parameters/Id
     responses:
       '200':
         description: Berhasil
@@ -142,13 +142,13 @@ saleById:
               required:
               - data
       '401':
-        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: '../openapi.yaml#/components/responses/Forbidden'
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '404':
-        $ref: '../openapi.yaml#/components/responses/NotFound'
+        $ref: ../schemas/common.yaml#/responses/NotFound
 cancelSale:
   post:
     tags:
@@ -161,7 +161,7 @@ cancelSale:
     description: Stok dikembalikan ke batch asal, kas tunai dibalik (sale_refund), piutang ditandai cancelled.
       Riwayat tidak dihapus.
     parameters:
-    - $ref: '../openapi.yaml#/components/parameters/Id'
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -187,17 +187,17 @@ cancelSale:
               required:
               - data
       '401':
-        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: '../openapi.yaml#/components/responses/Forbidden'
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: '../openapi.yaml#/components/responses/ValidationError'
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '404':
-        $ref: '../openapi.yaml#/components/responses/NotFound'
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '409':
-        $ref: '../openapi.yaml#/components/responses/Conflict'
+        $ref: ../schemas/common.yaml#/responses/Conflict
 correctSale:
   post:
     tags:
@@ -210,7 +210,7 @@ correctSale:
     description: Server membalik dampak lama lalu menerapkan yang baru secara atomik. Wewenang Kasir bergantung
       keputusan Pemilik (SRS bagian 9).
     parameters:
-    - $ref: '../openapi.yaml#/components/parameters/Id'
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -242,14 +242,14 @@ correctSale:
               required:
               - data
       '401':
-        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: '../openapi.yaml#/components/responses/Forbidden'
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: '../openapi.yaml#/components/responses/ValidationError'
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '404':
-        $ref: '../openapi.yaml#/components/responses/NotFound'
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '409':
-        $ref: '../openapi.yaml#/components/responses/Conflict'
+        $ref: ../schemas/common.yaml#/responses/Conflict

@@ -8,8 +8,8 @@ cashBalances:
     x-srs: FIN-001, FIN-012, RPT-008
     description: Saldo tiap unit tidak pernah digabung (RPT-016).
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
     responses:
       '200':
         description: Berhasil
@@ -28,11 +28,11 @@ cashBalances:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 cashTransactions:
   get:
     tags:
@@ -42,16 +42,16 @@ cashTransactions:
     - owner
     x-srs: FIN-012, FIN-013
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: txn_type
       in: query
       required: false
       schema:
         type: string
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -70,11 +70,11 @@ cashTransactions:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 expenses:
   post:
     tags:
@@ -104,13 +104,13 @@ expenses:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '200':
         description: Duplikat
         content:
@@ -121,7 +121,7 @@ expenses:
                 data:
                   $ref: ../schemas/finance.yaml#/Expense
       '409':
-        $ref: ../openapi.yaml#/components/responses/DayClosed
+        $ref: ../schemas/common.yaml#/responses/DayClosed
     x-idempotent-by: client_uuid
   get:
     tags:
@@ -133,11 +133,11 @@ expenses:
     x-srs: FIN-006, RPT-015
     description: Kasir hanya melihat pengeluaran yang ia catat.
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -156,11 +156,11 @@ expenses:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 ownerWithdrawals:
   post:
     tags:
@@ -189,13 +189,13 @@ ownerWithdrawals:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '200':
         description: Duplikat
         content:
@@ -206,7 +206,7 @@ ownerWithdrawals:
                 data:
                   $ref: ../schemas/finance.yaml#/Withdrawal
       '409':
-        $ref: ../openapi.yaml#/components/responses/DayClosed
+        $ref: ../schemas/common.yaml#/responses/DayClosed
     x-idempotent-by: client_uuid
   get:
     tags:
@@ -216,11 +216,11 @@ ownerWithdrawals:
     - owner
     x-srs: FIN-007
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -239,11 +239,11 @@ ownerWithdrawals:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 cashTransfers:
   post:
     tags:
@@ -272,15 +272,15 @@ cashTransfers:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
-        $ref: ../openapi.yaml#/components/responses/Conflict
+        $ref: ../schemas/common.yaml#/responses/Conflict
   get:
     tags:
     - Keuangan
@@ -289,10 +289,10 @@ cashTransfers:
     - owner
     x-srs: FIN-009
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -311,8 +311,8 @@ cashTransfers:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

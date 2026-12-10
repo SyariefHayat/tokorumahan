@@ -42,14 +42,14 @@ login:
                   type: integer
                   example: 300
                 user:
-                  $ref: ../openapi.yaml#/components/schemas/User
+                  $ref: ../schemas/users.yaml#/User
               required:
               - token
               - user
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '429':
         description: Terlalu banyak PIN salah; akun dikunci sementara (users.locked_until)
     security: []
@@ -87,13 +87,13 @@ unlock:
               required:
               - token
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 logout:
   post:
     tags:
@@ -107,11 +107,11 @@ logout:
       '204':
         description: Sesi diakhiri
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 currentSession:
   get:
     tags:
@@ -130,12 +130,12 @@ currentSession:
               type: object
               properties:
                 data:
-                  $ref: ../openapi.yaml#/components/schemas/User
+                  $ref: ../schemas/users.yaml#/User
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

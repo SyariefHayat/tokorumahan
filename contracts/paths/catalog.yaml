@@ -25,11 +25,11 @@ businessUnits:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 businessUnitById:
   patch:
     tags:
@@ -39,7 +39,7 @@ businessUnitById:
     - owner
     x-srs: AUD-004
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -64,13 +64,13 @@ businessUnitById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 categories:
   get:
     tags:
@@ -81,7 +81,7 @@ categories:
     - cashier
     x-srs: SAL-002
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     responses:
       '200':
         description: Berhasil
@@ -100,11 +100,11 @@ categories:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
   post:
     tags:
     - Master
@@ -140,15 +140,15 @@ categories:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
-        $ref: ../openapi.yaml#/components/responses/Conflict
+        $ref: ../schemas/common.yaml#/responses/Conflict
 categoryById:
   patch:
     tags:
@@ -158,7 +158,7 @@ categoryById:
     - owner
     x-srs: PRD-002
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -183,13 +183,13 @@ categoryById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 products:
   get:
     tags:
@@ -200,7 +200,7 @@ products:
     - cashier
     x-srs: SAL-002, PRD-010, INV-001, RPT-013
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: q
       in: query
       required: false
@@ -231,8 +231,8 @@ products:
         - aman
         - rendah
         - habis
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Pemilik menerima Product (dengan harga modal); Kasir menerima ProductPublic (tanpa
@@ -251,11 +251,11 @@ products:
                 meta:
                   $ref: ../schemas/common.yaml#/PageMeta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
   post:
     tags:
     - Produk
@@ -282,15 +282,15 @@ products:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
-        $ref: ../openapi.yaml#/components/responses/Conflict
+        $ref: ../schemas/common.yaml#/responses/Conflict
 productById:
   get:
     tags:
@@ -301,7 +301,7 @@ productById:
     - cashier
     x-srs: PRD-010
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     responses:
       '200':
         description: Berhasil
@@ -317,13 +317,13 @@ productById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '404':
-        $ref: ../openapi.yaml#/components/responses/NotFound
+        $ref: ../schemas/common.yaml#/responses/NotFound
   patch:
     tags:
     - Produk
@@ -334,7 +334,7 @@ productById:
     description: Perubahan harga otomatis masuk product_price_history dan audit_logs. Harga baru tidak
       mengubah transaksi lama.
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -354,17 +354,17 @@ productById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '404':
-        $ref: ../openapi.yaml#/components/responses/NotFound
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '409':
-        $ref: ../openapi.yaml#/components/responses/Conflict
+        $ref: ../schemas/common.yaml#/responses/Conflict
 productUnits:
   put:
     tags:
@@ -374,7 +374,7 @@ productUnits:
     - owner
     x-srs: PRD-005, PRD-006
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -398,13 +398,13 @@ productUnits:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 productPriceHistory:
   get:
     tags:
@@ -414,9 +414,9 @@ productPriceHistory:
     - owner
     x-srs: PRD-004, INV-014
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -435,8 +435,8 @@ productPriceHistory:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

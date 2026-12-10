@@ -20,5 +20,5 @@ health:
                 time:
                   $ref: ../schemas/common.yaml#/Timestamp
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
     security: []

@@ -70,7 +70,7 @@ Receivable:
       - paid
       - cancelled
     created_at:
-      $ref: ../openapi.yaml#/components/schemas/Timestamp
+      $ref: ../schemas/common.yaml#/Timestamp
     payments:
       type: array
       items:
@@ -84,7 +84,7 @@ Receivable:
             minimum: 0
             description: Rupiah, tanpa desimal
           paid_at:
-            $ref: ../openapi.yaml#/components/schemas/Timestamp
+            $ref: ../schemas/common.yaml#/Timestamp
 CustomerReceivableSummary:
   type: object
   properties:
@@ -106,7 +106,7 @@ ReceivablePaymentCreate:
   type: object
   properties:
     client_uuid:
-      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+      $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
       type: integer
       format: int64
@@ -118,7 +118,7 @@ ReceivablePaymentCreate:
       minimum: 1
       description: Rupiah, tanpa desimal
     paid_at:
-      $ref: ../openapi.yaml#/components/schemas/Timestamp
+      $ref: ../schemas/common.yaml#/Timestamp
     allocations:
       type: array
       items:
@@ -158,7 +158,7 @@ ReceivablePayment:
       minimum: 0
       description: Rupiah, tanpa desimal
     paid_at:
-      $ref: ../openapi.yaml#/components/schemas/Timestamp
+      $ref: ../schemas/common.yaml#/Timestamp
     received_by:
       type: integer
       format: int64

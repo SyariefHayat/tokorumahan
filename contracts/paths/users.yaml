@@ -7,8 +7,8 @@ users:
     - owner
     x-srs: USR-001
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -27,11 +27,11 @@ users:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
   post:
     tags:
     - Pengguna
@@ -58,15 +58,15 @@ users:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
-        $ref: ../openapi.yaml#/components/responses/Conflict
+        $ref: ../schemas/common.yaml#/responses/Conflict
 userById:
   get:
     tags:
@@ -76,7 +76,7 @@ userById:
     - owner
     x-srs: USR-001
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     responses:
       '200':
         description: Berhasil
@@ -90,13 +90,13 @@ userById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '404':
-        $ref: ../openapi.yaml#/components/responses/NotFound
+        $ref: ../schemas/common.yaml#/responses/NotFound
   patch:
     tags:
     - Pengguna
@@ -105,7 +105,7 @@ userById:
     - owner
     x-srs: USR-001, AUD-001
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -134,15 +134,15 @@ userById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '404':
-        $ref: ../openapi.yaml#/components/responses/NotFound
+        $ref: ../schemas/common.yaml#/responses/NotFound
 resetPin:
   put:
     tags:
@@ -152,7 +152,7 @@ resetPin:
     - owner
     x-srs: USR-004, NFR-SEC-04
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -168,12 +168,12 @@ resetPin:
       '204':
         description: PIN diganti
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '404':
-        $ref: ../openapi.yaml#/components/responses/NotFound
+        $ref: ../schemas/common.yaml#/responses/NotFound

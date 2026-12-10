@@ -37,7 +37,7 @@ StockMovement:
     quantity_change:
       type: number
     occurred_at:
-      $ref: '../schemas/common.yaml#/Timestamp'
+      $ref: ../schemas/common.yaml#/Timestamp
     created_by:
       type: integer
       format: int64
@@ -102,7 +102,7 @@ StockAdjustment:
       type: integer
       format: int64
     adjusted_at:
-      $ref: '../schemas/common.yaml#/Timestamp'
+      $ref: ../schemas/common.yaml#/Timestamp
   required:
   - business_unit_id
   - product_id
@@ -158,12 +158,11 @@ StockReviewFlag:
       - open
       - resolved
     detected_at:
-      $ref: '../schemas/common.yaml#/Timestamp'
+      $ref: ../schemas/common.yaml#/Timestamp
     resolution_note:
       type:
       - string
       - 'null'
-
 Batch:
   type: object
   properties:

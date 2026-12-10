@@ -1,392 +1,94 @@
 openapi: 3.1.0
 info:
-  title: API Sistem Manajemen Toko Keluarga
-  version: 0.1.0
-  description: 'Turunan SRS v0.1. Konvensi: semua jalur diawali /api/v1; uang integer Rupiah; kuantitas desimal 3 digit; waktu
-    ISO-8601 (tampil WIB). Daftar memakai {data, meta}. Operasi tulis offline-capable (sales, receivable-payments, expenses,
-    owner-withdrawals) wajib membawa client_uuid dan idempoten: kiriman ulang mengembalikan hasil semula dengan 200, bukan
-    data ganda. Semua perubahan penting menulis audit_logs di server. Tidak ada endpoint DELETE untuk data transaksi (SRS:
-    tidak boleh hapus permanen). Ekstensi x-roles dan x-srs pada tiap operasi menunjukkan hak akses dan ID kebutuhan.'
+  title: "API Sistem Manajemen Toko Keluarga"
+  version: "0.1.0"
+  description: "Turunan SRS v0.1. Konvensi: semua jalur diawali /api/v1; uang integer Rupiah; kuantitas desimal 3 digit; waktu ISO-8601 (tampil WIB). Daftar memakai {data, meta}. Operasi tulis offline-capable (sales, receivable-payments, expenses, owner-withdrawals) wajib membawa client_uuid dan idempoten: kiriman ulang mengembalikan hasil semula dengan 200, bukan data ganda. Semua perubahan penting menulis audit_logs di server. Tidak ada endpoint DELETE untuk data transaksi (SRS: tidak boleh hapus permanen). Ekstensi x-roles dan x-srs pada tiap operasi menunjukkan hak akses dan ID kebutuhan."
 servers:
-- url: /api/v1
+- url: "/api/v1"
 security:
 - bearerAuth: []
 paths:
-  /auth/login:
-    $ref: './paths/auth.yaml#/login'
-  /auth/unlock:
-    $ref: './paths/auth.yaml#/unlock'
-  /auth/logout:
-    $ref: './paths/auth.yaml#/logout'
-  /auth/me:
-    $ref: './paths/auth.yaml#/currentSession'
-  /users:
-    $ref: './paths/users.yaml#/users'
-  /users/{id}:
-    $ref: './paths/users.yaml#/userById'
-  /users/{id}/pin:
-    $ref: './paths/users.yaml#/resetPin'
-  /business-units:
-    $ref: './paths/catalog.yaml#/businessUnits'
-  /business-units/{id}:
-    $ref: './paths/catalog.yaml#/businessUnitById'
-  /categories:
-    $ref: './paths/catalog.yaml#/categories'
-  /categories/{id}:
-    $ref: './paths/catalog.yaml#/categoryById'
-  /products:
-    $ref: './paths/catalog.yaml#/products'
-  /products/{id}:
-    $ref: './paths/catalog.yaml#/productById'
-  /products/{id}/units:
-    $ref: './paths/catalog.yaml#/productUnits'
-  /products/{id}/price-history:
-    $ref: './paths/catalog.yaml#/productPriceHistory'
-  /products/{id}/batches:
-    $ref: './paths/inventory.yaml#/productBatches'
-  /products/{id}/purchase-history:
-    $ref: './paths/purchasing.yaml#/productPurchaseHistory'
-  /customers:
-    $ref: './paths/credit.yaml#/customers'
-  /customers/{id}:
-    $ref: './paths/credit.yaml#/customerById'
-  /sales:
-    $ref: './paths/sales.yaml#/sales'
-  /sales/{id}:
-    $ref: './paths/sales.yaml#/saleById'
-  /sales/{id}/cancel:
-    $ref: './paths/sales.yaml#/cancelSale'
-  /sales/{id}/corrections:
-    $ref: './paths/sales.yaml#/correctSale'
-  /receivables:
-    $ref: './paths/credit.yaml#/receivables'
-  /receivables/summary:
-    $ref: './paths/credit.yaml#/receivableSummary'
-  /receivables/{id}:
-    $ref: './paths/credit.yaml#/receivableById'
-  /receivable-payments:
-    $ref: './paths/credit.yaml#/receivablePayments'
-  /inventory/stock:
-    $ref: './paths/inventory.yaml#/stock'
-  /inventory/low-stock:
-    $ref: './paths/inventory.yaml#/lowStock'
-  /inventory/movements:
-    $ref: './paths/inventory.yaml#/movements'
-  /stock-purchases:
-    $ref: './paths/purchasing.yaml#/stockPurchases'
-  /stock-purchases/{id}:
-    $ref: './paths/purchasing.yaml#/stockPurchaseById'
-  /stock-adjustments:
-    $ref: './paths/inventory.yaml#/adjustments'
-  /shopping-list:
-    $ref: './paths/inventory.yaml#/shoppingList'
-  /shopping-list/{id}:
-    $ref: './paths/inventory.yaml#/shoppingListItem'
-  /stock-review-flags:
-    $ref: './paths/inventory.yaml#/reviewFlags'
-  /stock-review-flags/{id}/resolve:
-    $ref: './paths/inventory.yaml#/resolveReviewFlag'
-  /cash/balances:
-    $ref: './paths/finance.yaml#/cashBalances'
-  /cash/transactions:
-    $ref: './paths/finance.yaml#/cashTransactions'
-  /expenses:
-    $ref: './paths/finance.yaml#/expenses'
-  /owner-withdrawals:
-    $ref: './paths/finance.yaml#/ownerWithdrawals'
-  /cash-transfers:
-    $ref: './paths/finance.yaml#/cashTransfers'
-  /daily-operations:
-    $ref: './paths/operations.yaml#/dailyOperations'
-  /daily-operations/open:
-    $ref: './paths/operations.yaml#/openDailyOperation'
-  /daily-operations/non-operational:
-    $ref: './paths/operations.yaml#/markNonOperational'
-  /daily-operations/{id}/closing-summary:
-    $ref: './paths/operations.yaml#/closingSummary'
-  /daily-operations/{id}/close:
-    $ref: './paths/operations.yaml#/closeDailyOperation'
-  /daily-operations/{id}/corrections:
-    $ref: './paths/operations.yaml#/correctDailyOperation'
-  /dashboard:
-    $ref: './paths/reporting.yaml#/dashboard'
-  /reports/sales-summary:
-    $ref: './paths/reporting.yaml#/salesSummary'
-  /reports/sales-by-product:
-    $ref: './paths/reporting.yaml#/salesByProduct'
-  /reports/profit:
-    $ref: './paths/reporting.yaml#/profit'
-  /reports/receivables:
-    $ref: './paths/reporting.yaml#/receivables'
-  /reports/cash:
-    $ref: './paths/reporting.yaml#/cash'
-  /reports/stock:
-    $ref: './paths/reporting.yaml#/stock'
-  /reports/cashier-activity:
-    $ref: './paths/reporting.yaml#/cashierActivity'
-  /reports/{report}/pdf:
-    $ref: './paths/reporting.yaml#/exportPdf'
-  /sync/bootstrap:
-    $ref: './paths/sync.yaml#/bootstrap'
-  /sync/batch:
-    $ref: './paths/sync.yaml#/batch'
-  /sync/records:
-    $ref: './paths/sync.yaml#/records'
-  /audit-logs:
-    $ref: './paths/audit.yaml#/auditLogs'
-  /notifications:
-    $ref: './paths/notifications.yaml#/notifications'
-  /notifications/{id}/read:
-    $ref: './paths/notifications.yaml#/markRead'
-  /settings:
-    $ref: './paths/settings.yaml#/settings'
-  /backups:
-    $ref: './paths/settings.yaml#/backups'
-  /health:
-    $ref: './paths/system.yaml#/health'
+  /auth/login: {$ref: "./paths/auth.yaml#/login"}
+  /auth/unlock: {$ref: "./paths/auth.yaml#/unlock"}
+  /auth/logout: {$ref: "./paths/auth.yaml#/logout"}
+  /auth/me: {$ref: "./paths/auth.yaml#/currentSession"}
+  /users: {$ref: "./paths/users.yaml#/users"}
+  /users/{id}: {$ref: "./paths/users.yaml#/userById"}
+  /users/{id}/pin: {$ref: "./paths/users.yaml#/resetPin"}
+  /business-units: {$ref: "./paths/catalog.yaml#/businessUnits"}
+  /business-units/{id}: {$ref: "./paths/catalog.yaml#/businessUnitById"}
+  /categories: {$ref: "./paths/catalog.yaml#/categories"}
+  /categories/{id}: {$ref: "./paths/catalog.yaml#/categoryById"}
+  /products: {$ref: "./paths/catalog.yaml#/products"}
+  /products/{id}: {$ref: "./paths/catalog.yaml#/productById"}
+  /products/{id}/units: {$ref: "./paths/catalog.yaml#/productUnits"}
+  /products/{id}/price-history: {$ref: "./paths/catalog.yaml#/productPriceHistory"}
+  /products/{id}/batches: {$ref: "./paths/inventory.yaml#/productBatches"}
+  /products/{id}/purchase-history: {$ref: "./paths/purchasing.yaml#/productPurchaseHistory"}
+  /customers: {$ref: "./paths/credit.yaml#/customers"}
+  /customers/{id}: {$ref: "./paths/credit.yaml#/customerById"}
+  /sales: {$ref: "./paths/sales.yaml#/sales"}
+  /sales/{id}: {$ref: "./paths/sales.yaml#/saleById"}
+  /sales/{id}/cancel: {$ref: "./paths/sales.yaml#/cancelSale"}
+  /sales/{id}/corrections: {$ref: "./paths/sales.yaml#/correctSale"}
+  /receivables: {$ref: "./paths/credit.yaml#/receivables"}
+  /receivables/summary: {$ref: "./paths/credit.yaml#/receivableSummary"}
+  /receivables/{id}: {$ref: "./paths/credit.yaml#/receivableById"}
+  /receivable-payments: {$ref: "./paths/credit.yaml#/receivablePayments"}
+  /inventory/stock: {$ref: "./paths/inventory.yaml#/stock"}
+  /inventory/low-stock: {$ref: "./paths/inventory.yaml#/lowStock"}
+  /inventory/movements: {$ref: "./paths/inventory.yaml#/movements"}
+  /stock-purchases: {$ref: "./paths/purchasing.yaml#/stockPurchases"}
+  /stock-purchases/{id}: {$ref: "./paths/purchasing.yaml#/stockPurchaseById"}
+  /stock-adjustments: {$ref: "./paths/inventory.yaml#/adjustments"}
+  /shopping-list: {$ref: "./paths/inventory.yaml#/shoppingList"}
+  /shopping-list/{id}: {$ref: "./paths/inventory.yaml#/shoppingListItem"}
+  /stock-review-flags: {$ref: "./paths/inventory.yaml#/reviewFlags"}
+  /stock-review-flags/{id}/resolve: {$ref: "./paths/inventory.yaml#/resolveReviewFlag"}
+  /cash/balances: {$ref: "./paths/finance.yaml#/cashBalances"}
+  /cash/transactions: {$ref: "./paths/finance.yaml#/cashTransactions"}
+  /expenses: {$ref: "./paths/finance.yaml#/expenses"}
+  /owner-withdrawals: {$ref: "./paths/finance.yaml#/ownerWithdrawals"}
+  /cash-transfers: {$ref: "./paths/finance.yaml#/cashTransfers"}
+  /daily-operations: {$ref: "./paths/operations.yaml#/dailyOperations"}
+  /daily-operations/open: {$ref: "./paths/operations.yaml#/openDailyOperation"}
+  /daily-operations/non-operational: {$ref: "./paths/operations.yaml#/markNonOperational"}
+  /daily-operations/{id}/closing-summary: {$ref: "./paths/operations.yaml#/closingSummary"}
+  /daily-operations/{id}/close: {$ref: "./paths/operations.yaml#/closeDailyOperation"}
+  /daily-operations/{id}/corrections: {$ref: "./paths/operations.yaml#/correctDailyOperation"}
+  /dashboard: {$ref: "./paths/reporting.yaml#/dashboard"}
+  /reports/sales-summary: {$ref: "./paths/reporting.yaml#/salesSummary"}
+  /reports/sales-by-product: {$ref: "./paths/reporting.yaml#/salesByProduct"}
+  /reports/profit: {$ref: "./paths/reporting.yaml#/profit"}
+  /reports/receivables: {$ref: "./paths/reporting.yaml#/receivables"}
+  /reports/cash: {$ref: "./paths/reporting.yaml#/cash"}
+  /reports/stock: {$ref: "./paths/reporting.yaml#/stock"}
+  /reports/cashier-activity: {$ref: "./paths/reporting.yaml#/cashierActivity"}
+  /reports/{report}/pdf: {$ref: "./paths/reporting.yaml#/exportPdf"}
+  /sync/bootstrap: {$ref: "./paths/sync.yaml#/bootstrap"}
+  /sync/batch: {$ref: "./paths/sync.yaml#/batch"}
+  /sync/records: {$ref: "./paths/sync.yaml#/records"}
+  /audit-logs: {$ref: "./paths/audit.yaml#/auditLogs"}
+  /notifications: {$ref: "./paths/notifications.yaml#/notifications"}
+  /notifications/{id}/read: {$ref: "./paths/notifications.yaml#/markRead"}
+  /settings: {$ref: "./paths/settings.yaml#/settings"}
+  /backups: {$ref: "./paths/settings.yaml#/backups"}
+  /health: {$ref: "./paths/system.yaml#/health"}
 components:
   securitySchemes:
     bearerAuth:
-      type: http
-      scheme: bearer
-  parameters:
-    Id:
-      name: id
-      in: path
-      required: true
-      schema:
-        type: integer
-        format: int64
-    BusinessUnitQuery:
-      name: business_unit_id
-      in: query
-      schema:
-        type: integer
-        format: int64
-      description: Kosong = semua unit (untuk laporan; data tetap dipisah per unit)
-    BusinessUnitRequired:
-      name: business_unit_id
-      in: query
-      required: true
-      schema:
-        type: integer
-        format: int64
-    From:
-      name: from
-      in: query
-      schema:
-        type: string
-        format: date
-      description: Tanggal awal (WIB)
-    To:
-      name: to
-      in: query
-      schema:
-        type: string
-        format: date
-      description: Tanggal akhir (WIB)
-    Page:
-      name: page
-      in: query
-      schema:
-        type: integer
-        minimum: 1
-        default: 1
-    PerPage:
-      name: per_page
-      in: query
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 25
-  responses:
-    Unauthenticated:
-      description: Belum masuk / token tidak valid
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: UNAUTHENTICATED
-              message: Silakan masuk dengan PIN Anda.
-    SessionLocked:
-      description: Sesi terkunci karena 5 menit tanpa aktivitas
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: SESSION_LOCKED
-              message: Sesi terkunci. Masukkan PIN untuk melanjutkan.
-    Forbidden:
-      description: Peran tidak diizinkan (dicek di server, bukan hanya menu)
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: FORBIDDEN
-              message: Fitur ini hanya untuk Pemilik.
-    NotFound:
-      description: Data tidak ditemukan
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: NOT_FOUND
-              message: Data tidak ditemukan.
-    ValidationError:
-      description: Input tidak valid
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: VALIDATION_ERROR
-              message: Uang tunai yang diterima kurang dari jumlah yang harus dibayar.
-    Conflict:
-      description: 'Bertentangan dengan aturan bisnis/data. Kode: INSUFFICIENT_STOCK, DUPLICATE_PRODUCT, PENDING_SYNC, ALREADY_OPEN,
-        DAY_CLOSED, CANNOT_CANCEL'
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: INSUFFICIENT_STOCK
-              message: Stok Beras tersedia 2 kg, diminta 3 kg.
-    OverPayment:
-      description: Pembayaran melebihi sisa piutang
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: OVER_PAYMENT
-              message: Pembayaran Rp50.000 melebihi sisa bon Rp12.000.
-    DayClosed:
-      description: Hari operasional sudah ditutup
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            error:
-              code: DAY_CLOSED
-              message: Hari ini sudah ditutup; hubungi Pemilik untuk koreksi.
-  schemas:
-    PageMeta:
-      $ref: './schemas/common.yaml#/PageMeta'
-    Error:
-      $ref: './schemas/common.yaml#/Error'
-    Timestamp:
-      $ref: './schemas/common.yaml#/Timestamp'
-    TimestampNullable:
-      $ref: './schemas/common.yaml#/TimestampNullable'
-    ClientUuid: &id016
-      type: string
-      format: uuid
-    User:
-      $ref: './schemas/users.yaml#/User'
-    UserCreate:
-      $ref: './schemas/users.yaml#/UserCreate'
-    BusinessUnit:
-      $ref: './schemas/catalog.yaml#/BusinessUnit'
-    Category:
-      $ref: './schemas/catalog.yaml#/Category'
-    ProductUnit:
-      $ref: './schemas/catalog.yaml#/ProductUnit'
-    Product:
-      $ref: './schemas/catalog.yaml#/Product'
-    ProductPublic:
-      $ref: './schemas/catalog.yaml#/ProductPublic'
-    ProductCreate:
-      $ref: './schemas/catalog.yaml#/ProductCreate'
-    ProductUpdate:
-      $ref: './schemas/catalog.yaml#/ProductUpdate'
-    PriceHistory:
-      $ref: './schemas/catalog.yaml#/PriceHistory'
-    Batch:
-      $ref: './schemas/inventory.yaml#/Batch'
-    Customer:
-      $ref: './schemas/credit.yaml#/Customer'
-    CartItem:
-      $ref: './schemas/sales.yaml#/CartItem'
-    SalePaymentInput:
-      $ref: './schemas/sales.yaml#/SalePaymentInput'
-    SaleCreate:
-      $ref: './schemas/sales.yaml#/SaleCreate'
-    SaleSummary:
-      $ref: './schemas/sales.yaml#/SaleSummary'
-    Sale:
-      $ref: './schemas/sales.yaml#/Sale'
-    Receivable:
-      $ref: './schemas/credit.yaml#/Receivable'
-    CustomerReceivableSummary:
-      $ref: './schemas/credit.yaml#/CustomerReceivableSummary'
-    ReceivablePaymentCreate:
-      $ref: './schemas/credit.yaml#/ReceivablePaymentCreate'
-    ReceivablePayment:
-      $ref: './schemas/credit.yaml#/ReceivablePayment'
-    StockLevel:
-      $ref: './schemas/inventory.yaml#/StockLevel'
-    StockMovement:
-      $ref: './schemas/inventory.yaml#/StockMovement'
-    StockPurchaseCreate:
-      $ref: './schemas/purchasing.yaml#/StockPurchaseCreate'
-    StockPurchase:
-      $ref: './schemas/purchasing.yaml#/StockPurchase'
-    StockPurchaseItemView:
-      $ref: './schemas/purchasing.yaml#/StockPurchaseItemView'
-    StockAdjustmentCreate:
-      $ref: './schemas/inventory.yaml#/StockAdjustmentCreate'
-    StockAdjustment:
-      $ref: './schemas/inventory.yaml#/StockAdjustment'
-    ShoppingItem:
-      $ref: './schemas/inventory.yaml#/ShoppingItem'
-    StockReviewFlag:
-      $ref: './schemas/inventory.yaml#/StockReviewFlag'
-    CashBalance:
-      $ref: './schemas/finance.yaml#/CashBalance'
-    CashTransaction:
-      $ref: './schemas/finance.yaml#/CashTransaction'
-    ExpenseCreate:
-      $ref: './schemas/finance.yaml#/ExpenseCreate'
-    Expense:
-      $ref: './schemas/finance.yaml#/Expense'
-    WithdrawalCreate:
-      $ref: './schemas/finance.yaml#/WithdrawalCreate'
-    Withdrawal:
-      $ref: './schemas/finance.yaml#/Withdrawal'
-    TransferCreate:
-      $ref: './schemas/finance.yaml#/TransferCreate'
-    Transfer:
-      $ref: './schemas/finance.yaml#/Transfer'
-    DailyOperation:
-      $ref: './schemas/operations.yaml#/DailyOperation'
-    ClosingSummary:
-      $ref: './schemas/operations.yaml#/ClosingSummary'
-    Dashboard:
-      $ref: './schemas/reporting.yaml#/Dashboard'
-    ReportTable:
-      $ref: './schemas/reporting.yaml#/ReportTable'
-    BootstrapData:
-      $ref: './schemas/sync.yaml#/BootstrapData'
-    SyncBatch:
-      $ref: './schemas/sync.yaml#/SyncBatch'
-    SyncResult:
-      $ref: './schemas/sync.yaml#/SyncResult'
-    AuditLog:
-      $ref: './schemas/audit.yaml#/AuditLog'
-    Notification:
-      $ref: './schemas/notifications.yaml#/Notification'
-    BackupLog:
-      $ref: './schemas/settings.yaml#/BackupLog'
+      $ref: './schemas/common.yaml#/securitySchemes/bearerAuth'
+tags:
+- name: Auth
+- name: Pengguna
+- name: Master
+- name: Produk
+- name: Pelanggan
+- name: Penjualan
+- name: Bon & Piutang
+- name: Persediaan
+- name: Keuangan
+- name: Operasional Harian
+- name: Laporan
+- name: Sinkronisasi
+- name: Audit & Sistem

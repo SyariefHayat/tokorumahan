@@ -8,7 +8,7 @@ stock:
     - cashier
     x-srs: INV-001, INV-017
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: stock_status
       in: query
       required: false
@@ -17,8 +17,8 @@ stock:
         - aman
         - rendah
         - habis
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -37,11 +37,11 @@ stock:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 lowStock:
   get:
     tags:
@@ -51,7 +51,7 @@ lowStock:
     - owner
     x-srs: INV-010, INV-011
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     responses:
       '200':
         description: Berhasil
@@ -70,11 +70,11 @@ lowStock:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 movements:
   get:
     tags:
@@ -84,7 +84,7 @@ movements:
     - owner
     x-srs: INV-009, RPT-009
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: product_id
       in: query
       required: false
@@ -103,10 +103,10 @@ movements:
         - adjustment
         - damaged
         - lost
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -125,11 +125,11 @@ movements:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 adjustments:
   post:
     tags:
@@ -157,15 +157,15 @@ adjustments:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
-        $ref: ../openapi.yaml#/components/responses/Conflict
+        $ref: ../schemas/common.yaml#/responses/Conflict
   get:
     tags:
     - Persediaan
@@ -174,17 +174,17 @@ adjustments:
     - owner
     x-srs: INV-009
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: product_id
       in: query
       required: false
       schema:
         type: integer
         format: int64
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -203,11 +203,11 @@ adjustments:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 shoppingList:
   get:
     tags:
@@ -217,7 +217,7 @@ shoppingList:
     - owner
     x-srs: INV-012
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: status
       in: query
       required: false
@@ -244,11 +244,11 @@ shoppingList:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
   post:
     tags:
     - Persediaan
@@ -294,13 +294,13 @@ shoppingList:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 shoppingListItem:
   patch:
     tags:
@@ -310,7 +310,7 @@ shoppingListItem:
     - owner
     x-srs: INV-012
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -344,13 +344,13 @@ shoppingListItem:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 reviewFlags:
   get:
     tags:
@@ -360,7 +360,7 @@ reviewFlags:
     - owner
     x-srs: OFF-008
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: status
       in: query
       required: false
@@ -386,11 +386,11 @@ reviewFlags:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 resolveReviewFlag:
   post:
     tags:
@@ -400,7 +400,7 @@ resolveReviewFlag:
     - owner
     x-srs: OFF-008
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -425,14 +425,13 @@ resolveReviewFlag:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
-
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 productBatches:
   get:
     tags:
@@ -442,7 +441,7 @@ productBatches:
     - owner
     x-srs: INV-004, INV-006
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     - name: only_remaining
       in: query
       required: false
@@ -466,8 +465,8 @@ productBatches:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

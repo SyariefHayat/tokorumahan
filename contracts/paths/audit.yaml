@@ -8,7 +8,7 @@ auditLogs:
     x-srs: AUD-001, AUD-002, AUD-003, USR-010
     description: Tidak ada endpoint tulis/ubah/hapus untuk audit log; log dibuat server.
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: user_id
       in: query
       required: false
@@ -31,10 +31,10 @@ auditLogs:
       schema:
         type: integer
         format: int64
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -53,8 +53,8 @@ auditLogs:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

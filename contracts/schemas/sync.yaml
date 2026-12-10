@@ -40,7 +40,7 @@ SyncBatch:
             - expense
             - owner_withdrawal
           client_uuid:
-            $ref: ../openapi.yaml#/components/schemas/ClientUuid
+            $ref: ../schemas/common.yaml#/ClientUuid
           client_created_at:
             $ref: ../schemas/common.yaml#/Timestamp
           payload:
@@ -62,7 +62,7 @@ SyncResult:
     type:
       type: string
     client_uuid:
-      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+      $ref: ../schemas/common.yaml#/ClientUuid
     status:
       enum:
       - received

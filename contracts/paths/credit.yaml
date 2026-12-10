@@ -13,8 +13,8 @@ customers:
       required: false
       schema:
         type: string
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -33,11 +33,11 @@ customers:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
   post:
     tags:
     - Pelanggan
@@ -76,13 +76,13 @@ customers:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 customerById:
   get:
     tags:
@@ -93,7 +93,7 @@ customerById:
     - cashier
     x-srs: CRD-003
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     responses:
       '200':
         description: Berhasil
@@ -107,13 +107,13 @@ customerById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '404':
-        $ref: ../openapi.yaml#/components/responses/NotFound
+        $ref: ../schemas/common.yaml#/responses/NotFound
   patch:
     tags:
     - Pelanggan
@@ -122,7 +122,7 @@ customerById:
     - owner
     x-srs: CRD-001
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
       required: true
       content:
@@ -153,13 +153,13 @@ customerById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
 receivables:
   get:
     tags:
@@ -170,7 +170,7 @@ receivables:
     - cashier
     x-srs: CRD-003, CRD-010
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: customer_id
       in: query
       required: false
@@ -186,8 +186,8 @@ receivables:
         - partial
         - paid
         - cancelled
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -206,11 +206,11 @@ receivables:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 receivableSummary:
   get:
     tags:
@@ -221,7 +221,7 @@ receivableSummary:
     - cashier
     x-srs: CRD-010, RPT-007
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     responses:
       '200':
         description: Berhasil
@@ -240,11 +240,11 @@ receivableSummary:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
 receivableById:
   get:
     tags:
@@ -255,7 +255,7 @@ receivableById:
     - cashier
     x-srs: CRD-012
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/Id
     responses:
       '200':
         description: Berhasil
@@ -269,13 +269,13 @@ receivableById:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '404':
-        $ref: ../openapi.yaml#/components/responses/NotFound
+        $ref: ../schemas/common.yaml#/responses/NotFound
 receivablePayments:
   post:
     tags:
@@ -306,13 +306,13 @@ receivablePayments:
               required:
               - data
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
-        $ref: ../openapi.yaml#/components/responses/ValidationError
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '200':
         description: 'Duplikat: pembayaran semula dikembalikan'
         content:
@@ -323,7 +323,7 @@ receivablePayments:
                 data:
                   $ref: ../schemas/credit.yaml#/ReceivablePayment
       '409':
-        $ref: ../openapi.yaml#/components/responses/OverPayment
+        $ref: ../schemas/common.yaml#/responses/OverPayment
     x-idempotent-by: client_uuid
   get:
     tags:
@@ -334,17 +334,17 @@ receivablePayments:
     - cashier
     x-srs: CRD-012, RPT-007
     parameters:
-    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - name: customer_id
       in: query
       required: false
       schema:
         type: integer
         format: int64
-    - $ref: ../openapi.yaml#/components/parameters/From
-    - $ref: ../openapi.yaml#/components/parameters/To
-    - $ref: ../openapi.yaml#/components/parameters/Page
-    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    - $ref: ../schemas/common.yaml#/parameters/From
+    - $ref: ../schemas/common.yaml#/parameters/To
+    - $ref: ../schemas/common.yaml#/parameters/Page
+    - $ref: ../schemas/common.yaml#/parameters/PerPage
     responses:
       '200':
         description: Berhasil
@@ -363,8 +363,8 @@ receivablePayments:
               - data
               - meta
       '401':
-        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
-        $ref: ../openapi.yaml#/components/responses/SessionLocked
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
-        $ref: ../openapi.yaml#/components/responses/Forbidden
+        $ref: ../schemas/common.yaml#/responses/Forbidden

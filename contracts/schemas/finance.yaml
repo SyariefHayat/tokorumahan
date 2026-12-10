@@ -64,7 +64,7 @@ ExpenseCreate:
   type: object
   properties:
     client_uuid:
-      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+      $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
       type: integer
       format: int64
@@ -88,7 +88,7 @@ Expense:
   type: object
   properties:
     client_uuid:
-      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+      $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
       type: integer
       format: int64
@@ -118,7 +118,7 @@ WithdrawalCreate:
   type: object
   properties:
     client_uuid:
-      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+      $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
       type: integer
       format: int64
@@ -140,7 +140,7 @@ Withdrawal:
   type: object
   properties:
     client_uuid:
-      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+      $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
       type: integer
       format: int64
