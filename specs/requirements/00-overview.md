@@ -34,4 +34,4 @@ Arsitektur backend adalah modular monolith. Batas modul, teknologi, dan prinsip 
 
 ## Status pemecahan
 
-Sales, Inventory, Sync, dan Audit telah dipecah. Inventory mencakup pembelian/kulakan dan stok dengan batas teknis `PUR` dan `INV`; Sync mengelola outbox offline, retry, status, dan konflik; Audit mengelola jejak aktivitas penting dan akses baca Pemilik. Pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan ke index dan RTM saat dokumennya tersedia. Baris yang belum memiliki pemetaan implementasi atau hasil uji tetap ditandai belum diverifikasi.
+Sales, Inventory, Sync, Audit, dan Finance telah dipecah. Inventory mencakup pembelian/kulakan dan stok dengan batas teknis `PUR` dan `INV`; Sync mengelola outbox offline, retry, status, dan konflik; Audit mengelola jejak aktivitas penting dan akses baca Pemilik; Finance mengelola ledger kas dan dampak keuangan per unit. Pembukaan/penutupan operasional tetap milik OPS dan pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan ke index dan RTM saat dokumennya tersedia. Baris yang belum memiliki pemetaan implementasi atau hasil uji tetap ditandai belum diverifikasi.

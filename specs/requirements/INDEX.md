@@ -16,5 +16,6 @@ Dokumen ini menavigasikan kebutuhan dan desain per modul. File modul menjadi acu
 | Inventory (INV/PUR) | [requirements.md](modules/inventory/requirements.md) | [design.md](modules/inventory/design.md) |
 | Sync                | [requirements.md](modules/sync/requirements.md) | [design.md](modules/sync/design.md) |
 | Audit (AUD)         | [requirements.md](modules/audit/requirements.md) | [design.md](modules/audit/design.md) |
+| Finance (FIN)       | [requirements.md](modules/finance/requirements.md) | [design.md](modules/finance/design.md) |
 
-Inventory menggabungkan kapabilitas persediaan dan kulakan; desain mempertahankan batas teknis PUR dan INV. Modul Audit mencakup jejak aktivitas penting; pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.
+Inventory menggabungkan kapabilitas persediaan dan kulakan; desain mempertahankan batas teknis PUR dan INV. Modul Audit mencakup jejak aktivitas penting; Finance mencatat ledger kas, sementara operasi harian tetap milik OPS. Pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.

@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix (RTM)
 
-RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, dan **Audit (AUD)**; modul lain belum tercatat.
+RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, dan **Finance (FIN)**; modul lain belum tercatat.
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
@@ -52,6 +52,28 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-USR-010` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-001`, `AC-AUD-003` | Belum diverifikasi |
 | `REQ-NFR-SEC-07` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-003`, `AC-AUD-004` | Belum diverifikasi |
 | `REQ-NFR-MNT-01` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-004` | Belum diverifikasi |
+
+| `REQ-F-FIN-001` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-001` | Belum diverifikasi |
+| `REQ-F-FIN-002` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-002` | Belum diverifikasi |
+| `REQ-F-FIN-003` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-003` | Belum diverifikasi |
+| `REQ-F-FIN-004` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-004` | Belum diverifikasi |
+| `REQ-F-FIN-005` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-005` | Belum diverifikasi |
+| `REQ-F-FIN-006` | modules/finance/requirements.md | Finance design — Hak akses dan notifikasi | `AC-FIN-006` | Belum diverifikasi |
+| `REQ-F-FIN-007` | modules/finance/requirements.md | Finance design — Hak akses dan notifikasi | `AC-FIN-007` | Belum diverifikasi |
+| `REQ-F-FIN-008` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-008` | Belum diverifikasi |
+| `REQ-F-FIN-009` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-009` | Belum diverifikasi |
+| `REQ-F-FIN-010` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-010` | Belum diverifikasi |
+| `REQ-F-FIN-011` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-011` | Belum diverifikasi |
+| `REQ-F-FIN-012` | modules/finance/requirements.md | Finance design — Hak akses dan ringkasan | `AC-FIN-012` | Belum diverifikasi |
+| `REQ-F-FIN-013` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-013` | Belum diverifikasi |
+| `REQ-F-FIN-014` | modules/finance/requirements.md | Finance design — Hak akses dan notifikasi | `AC-FIN-014` | Belum diverifikasi |
+| `REQ-F-FIN-015` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-015` | Belum diverifikasi |
+| `REQ-F-OPS-002`, `REQ-F-OPS-004`–`REQ-F-OPS-008` | modules/finance/requirements.md | Finance design — Integrasi dengan OPS | `AC-FIN-002`, `AC-FIN-012` | Belum diverifikasi |
+| `REQ-F-PRD-007` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-001` | Belum diverifikasi |
+| `REQ-F-RPT-008`, `REQ-F-RPT-012`, `REQ-F-RPT-013` | modules/finance/requirements.md | Finance design — Hak akses dan ringkasan | `AC-FIN-012` | Belum diverifikasi |
+| `REQ-NFR-CON-01` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-001` | Belum diverifikasi |
+| `REQ-NFR-CON-03` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-005` | Belum diverifikasi |
+| `REQ-NFR-CON-04` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-009`, `AC-FIN-010` | Belum diverifikasi |
 
 | `REQ-F-OFF-001` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-001` | Belum diverifikasi |
 | `REQ-F-OFF-002` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-002`, `AC-SYNC-004` | Belum diverifikasi |
