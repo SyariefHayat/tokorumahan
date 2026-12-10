@@ -618,7 +618,7 @@ Supabase digunakan sebagai layanan PostgreSQL terkelola. Supabase bukan DBMS yan
 | `product_price_history` | Riwayat perubahan harga modal dan harga jual          |
 | `customers`             | Direktori pelanggan bersama lintas unit usaha         |
 
-#### B. Pembelian dan Persediaan
+#### B. Pembelian (PUR) dan Persediaan (INV)
 
 | Tabel                  | Fungsi                                   |
 | ---------------------- | ---------------------------------------- |

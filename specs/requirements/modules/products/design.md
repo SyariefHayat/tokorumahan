@@ -38,7 +38,7 @@ Kode dan nama yang digunakan sebagai identifikasi harus unik dalam konteks unit 
 
 ## Satuan dan konversi
 
-Satuan dasar produk menjadi satuan pencatatan kuantitas persediaan. Satuan pembelian alternatif menyimpan faktor konversi ke satuan dasar. Untuk data awal yang diputuskan, satu karung beras bernilai 50 kg dan stok bertambah sesuai jumlah kilogram hasil konversi (Decision Log #4). Modul INV/PUR memakai faktor tersebut ketika menerima pembelian; PRD menyediakan definisi satuannya dan tidak menghitung saldo stok.
+Satuan dasar produk menjadi satuan pencatatan kuantitas persediaan. Satuan pembelian alternatif menyimpan faktor konversi ke satuan dasar. Untuk data awal yang diputuskan, satu karung beras bernilai 50 kg dan stok bertambah sesuai jumlah kilogram hasil konversi (Decision Log #4). PUR memakai faktor tersebut saat mencatat pembelian dan meminta INV menerima stok; PRD menyediakan definisi satuannya dan tidak menghitung saldo stok.
 
 Sistem tidak menggeneralisasi konversi antarsatuan yang belum disepakati. Penambahan produk lain yang memerlukan konversi menunggu keputusan bisnis dan data konfigurasi yang sesuai.
 

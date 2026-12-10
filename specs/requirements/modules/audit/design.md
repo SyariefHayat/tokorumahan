@@ -9,7 +9,7 @@ AUD menerima peristiwa aktivitas penting dari modul pemilik operasi, menyimpanny
 | Kolaborator                 | Tanggung jawab                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------ |
 | AUTH / USR                  | Menyediakan identitas aktor terautentikasi dan menegakkan peran Pemilik/Kasir.                         |
-| SAL, CRD, FIN, INV/PUR, OPS | Mengirim peristiwa untuk perubahan penting pada domain masing-masing, termasuk koreksi dan pembatalan. |
+| SAL, CRD, FIN, PUR, INV, OPS | Mengirim peristiwa untuk perubahan penting pada domain masing-masing, termasuk koreksi dan pembatalan. |
 | SYNC                        | Mengirim aktivitas sinkronisasi atau peninjauan konflik yang merupakan operasi penting.                |
 | SET                         | Mengirim perubahan pengaturan penting apabila perubahan tersebut perlu ditelusuri.                     |
 

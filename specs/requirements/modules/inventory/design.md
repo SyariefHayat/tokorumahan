@@ -1,32 +1,23 @@
-# Inventory — Design
+# Inventory (INV) — Design
 
-> Desain teknis untuk kapabilitas Inventory, mencakup pembelian/kulakan dan persediaan. Aturan wajib lintas modul mengikuti Constitution.
+> Desain teknis untuk stok, batch, pergerakan, dan penyesuaian persediaan. Pembelian/kulakan dimiliki PUR. Aturan wajib lintas modul mengikuti Constitution.
 
-## Batas teknis: PUR dan INV
+## Tanggung jawab dan batas modul
 
-Kapabilitas ini membagi tanggung jawab menjadi dua modul backend:
-
-| Modul | Tanggung jawab                                                                                                                                             |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PUR` | Mencatat pembelian/kulakan dan item pembelian, validasi satuan/konversi, membuat penerimaan stok melalui kontrak INV, menyediakan riwayat pembelian.       |
-| `INV` | Saldo stok per unit, batch, stock movements, penyesuaian, barang rusak/hilang, stok minimum, daftar stok rendah/habis, dan penanda konflik untuk ditinjau. |
-
-PUR menggunakan antarmuka publik INV untuk menerima barang; INV tidak bergantung pada PUR. Foreign key tidak berarti dependensi kode.
+INV memiliki saldo stok per unit, batch, stock movement, penyesuaian, barang rusak/hilang, stok minimum, daftar stok rendah/habis, dan penanda konflik untuk ditinjau. PUR memiliki pembelian dan item pembelian serta meminta INV menerima barang melalui kontrak publik. INV tidak bergantung pada PUR; foreign key bukan dependensi kode.
 
 ## Aktor dan hak akses
 
-- Pemilik: mengelola kulakan, produk/harga, batch, penyesuaian, barang rusak/hilang, batas minimum, dan daftar belanja.
+- Pemilik: mengelola penyesuaian, barang rusak/hilang, batas minimum, dan daftar belanja manual.
 - Pemilik dan Kasir: melihat produk dan stok sesuai unit yang diizinkan.
 - Semua operasi tulis memeriksa peran dan unit usaha di backend. Menyembunyikan tombol pada frontend bukan otorisasi.
 
-## Alur pembelian/penerimaan
+## Penerimaan barang dari PUR
 
-1. Pemilik memilih unit usaha dan memasukkan tanggal, item produk, kuantitas, satuan, harga modal, dan harga jual batch.
-2. PUR memvalidasi produk dan satuan; konversi yang digunakan saat ini hanya beras 50 kg ke kilogram. Faktor konversi disimpan pada data satuan produk.
-3. PUR mencatat pembelian dan meminta INV menerima barang.
-4. INV membuat batch persediaan dengan unit, produk, kuantitas, modal, harga jual, dan waktu penerimaan; INV mencatat stock movement masuk.
-5. Pembelian dan perubahan persediaan terkait dijalankan konsisten. Pembelian persediaan bukan beban HPP sampai barang terjual.
-6. Kulakan dapat berstatus belum dibayar. Penerimaan barang menambah stok; PUR/FIN mengurangi kas unit hanya saat pembayaran benar-benar dicatat.
+- PUR meminta INV menerima kuantitas dalam satuan dasar beserta produk, unit, harga modal, harga jual batch, waktu penerimaan, dan referensi pembelian.
+- INV memvalidasi produk dan unit, membuat batch, menambah saldo, serta mencatat stock movement masuk.
+- Penerimaan, batch, saldo, dan stock movement harus konsisten secara atomik (`CON-03`). PUR menyimpan catatan pembeliannya sendiri.
+- Pembayaran pembelian ditangani PUR/FIN dan tidak mengubah saldo stok; stok berubah ketika INV menerima barang.
 
 ## Alur stok dan penjualan
 
@@ -62,8 +53,6 @@ Entitas utama modul ini; skema final ditetapkan melalui migration Flyway:
 
 | Tabel                  | Tanggung jawab                                                                                     |
 | ---------------------- | -------------------------------------------------------------------------------------------------- |
-| `stock_purchases`      | Header pembelian/kulakan.                                                                          |
-| `stock_purchase_items` | Rincian produk, jumlah, satuan, dan nilai pembelian.                                               |
 | `inventory_batches`    | Kuantitas awal/sisa, modal per satuan, harga jual, waktu terima, dan unit.                         |
 | `stock_movements`      | Ledger perubahan stok dari pembelian, penjualan, pembatalan, penyesuaian, dan barang rusak/hilang. |
 | `stock_adjustments`    | Catatan koreksi kuantitas beserta alasan dan pelaku.                                               |
@@ -92,15 +81,12 @@ Sistem tidak menetapkan urutan pengeluaran batch berdasarkan tanggal penerimaan.
 
 ## API dan edge cases
 
-Ringkasan endpoint modul mencakup `GET /inventory/stock`, `GET /inventory/low-stock`, `GET /inventory/movements`, `GET/POST /stock-purchases`, `GET /stock-purchases/{id}`, `GET/POST /stock-adjustments`, `GET /stock-review-flags`, dan `POST /stock-review-flags/{id}/resolve`. Kontrak request/response, status, dan `x-roles` wajib mengikuti `contracts/openapi.yaml`; ringkasan endpoint bukan kontrak API rinci.
+Ringkasan endpoint INV mencakup `GET /inventory/stock`, `GET /inventory/low-stock`, `GET /inventory/movements`, `GET/POST /stock-adjustments`, `GET /stock-review-flags`, dan `POST /stock-review-flags/{id}/resolve`. Endpoint pembelian dimiliki PUR. Kontrak request/response, status, dan `x-roles` wajib mengikuti `contracts/openapi.yaml`; ringkasan endpoint bukan kontrak API rinci.
 
 | Kondisi                                             | Perilaku                                                                                                  |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Produk/satuan tidak valid atau beda unit            | Tolak pembelian/penerimaan; jangan mengubah batch atau stok.                                              |
-| Konversi produk/satuan                              | Hanya beras 50 kg ke kilogram yang dikonversi; satuan lain yang tidak memiliki konversi sah ditolak.      |
 | Penyesuaian tanpa alasan                            | Tolak operasi.                                                                                            |
 | Kasir mencoba operasi tulis                         | Backend menolak tanpa perubahan stok.                                                                     |
 | Stok habis                                          | Status habis dan notifikasi stok habis dibuat; item tetap ada di riwayat.                                 |
 | Konflik stok saat offline sync                      | Pertahankan transaksi hasil sinkronisasi dan tandai stok untuk tinjauan Pemilik.                          |
-| Kulakan belum dibayar                               | Simpan sebagai belum dibayar; stok masuk saat penerimaan dan kas tidak berubah sampai pembayaran dicatat. |
 | Penjualan lintas unit atau batch tidak cocok produk | Tolak alokasi dan jangan mengurangi batch dari unit/produk lain.                                          |
