@@ -101,7 +101,7 @@ Penjualan pada konflik stok tidak dibatalkan otomatis. Inventory menutup penanda
 - Saat perangkat kembali online, pengguna harus memiliki autentikasi server yang valid sebelum perintah diproses. Unlock offline tidak menghasilkan token server.
 - Server memeriksa ulang aktor, status akun, hak akses, unit usaha, serta validasi domain ketika menerima batch.
 - Offline tidak memiliki batas durasi tetap; antrean dibatasi ruang penyimpanan perangkat dan beberapa perangkat boleh offline bersamaan. Konflik ditandai untuk Pemilik. Sync antarperangkat tetap memerlukan backend; server lokal/LAN tidak didukung.
-- Unlock lokal dimiliki AUTH/USR: maksimal 5 percobaan salah berturut-turut, verifier berlaku 7 hari sejak autentikasi online terakhir. Unlock offline tidak menghasilkan token server.
+- Unlock lokal dimiliki AUTH: maksimal 5 percobaan salah berturut-turut, verifier berlaku 7 hari sejak autentikasi online terakhir. Unlock offline tidak menghasilkan token server. USR menyediakan status akun yang dipakai saat server memvalidasi antrean.
 
 ## API dan persistensi
 

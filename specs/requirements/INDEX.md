@@ -19,7 +19,8 @@ Dokumen ini menavigasikan kebutuhan dan desain per modul. File modul menjadi acu
 | Audit (AUD)         | [requirements.md](modules/audit/requirements.md) | [design.md](modules/audit/design.md) |
 | Finance (FIN)       | [requirements.md](modules/finance/requirements.md) | [design.md](modules/finance/design.md) |
 | Operations (OPS)    | [requirements.md](modules/operations/requirements.md) | [design.md](modules/operations/design.md) |
-| Identity (AUTH/USR) | [requirements.md](modules/identity/requirements.md) | [design.md](modules/identity/design.md) |
+| Authentication (AUTH) | [requirements.md](modules/auth/requirements.md) | [design.md](modules/auth/design.md) |
+| User (USR) | [requirements.md](modules/users/requirements.md) | [design.md](modules/users/design.md) |
 | Reporting (RPT)    | [requirements.md](modules/reporting/requirements.md) | [design.md](modules/reporting/design.md) |
 | Notifications (NTF) | [requirements.md](modules/notifications/requirements.md) | [design.md](modules/notifications/design.md) |
 | Settings (SET) | [requirements.md](modules/settings/requirements.md) | [design.md](modules/settings/design.md) |
@@ -27,4 +28,4 @@ Dokumen ini menavigasikan kebutuhan dan desain per modul. File modul menjadi acu
 | Product (PRD) | [requirements.md](modules/products/requirements.md) | [design.md](modules/products/design.md) |
 | Credit (CRD) | [requirements.md](modules/credit/requirements.md) | [design.md](modules/credit/design.md) |
 
-Inventory (INV) mengelola batch, saldo, pergerakan, dan penyesuaian stok; Purchasing (PUR) mencatat pembelian dan meminta penerimaan barang melalui antarmuka INV. Audit mencakup jejak aktivitas penting; Finance mencatat ledger kas; Operations mengelola pembukaan, penutupan, serta rekonsiliasi harian; Identity mencakup AUTH dan USR; Reporting mengagregasi data baca lintas modul; Notifications menyimpan notifikasi in-app; Settings mengelola identitas usaha serta backup dan pemulihan; Master menyediakan unit usaha dan kategori per unit; Product mengelola katalog produk, satuan, dan riwayat harga; Credit mengelola pelanggan, piutang per transaksi bon, pembayaran, dan alokasi. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.
+Inventory (INV) mengelola batch, saldo, pergerakan, dan penyesuaian stok; Purchasing (PUR) mencatat pembelian dan meminta penerimaan barang melalui antarmuka INV; Authentication (AUTH) mengelola login dan sesi; User (USR) mengelola akun, peran, status, dan PIN. Audit mencakup jejak aktivitas penting; Finance mencatat ledger kas; Operations mengelola pembukaan, penutupan, serta rekonsiliasi harian; Reporting mengagregasi data baca lintas modul; Notifications menyimpan notifikasi in-app; Settings mengelola identitas usaha serta backup dan pemulihan; Master menyediakan unit usaha dan kategori per unit; Product mengelola katalog produk, satuan, dan riwayat harga; Credit mengelola pelanggan, piutang per transaksi bon, pembayaran, dan alokasi. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.

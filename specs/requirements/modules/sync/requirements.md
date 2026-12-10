@@ -57,6 +57,6 @@ Kasir menjadi aktor utama pencatatan penjualan offline. Pemilik meninjau konflik
 ## Batas dan keputusan yang berlaku
 
 - Perangkat boleh beroperasi offline tanpa batas durasi tetap. Antrean dibatasi kapasitas penyimpanan lokal perangkat; beberapa perangkat boleh offline bersamaan. Konflik stok setelah sinkronisasi tetap ditandai untuk Pemilik.
-- Unlock offline dikelola AUTH/USR: maksimal 5 percobaan PIN salah berturut-turut dan verifier berlaku 7 hari sejak autentikasi online terakhir.
+- Unlock offline dikelola AUTH: maksimal 5 percobaan PIN salah berturut-turut dan verifier berlaku 7 hari sejak autentikasi online terakhir. USR menyediakan status akun dan kredensial.
 - Sinkronisasi antarperangkat memerlukan koneksi ke backend; tidak ada server lokal/LAN dalam cakupan.
 - Jika konflik stok terjadi, transaksi yang telah dibuat tetap dipertahankan. Pemilik menghitung stok fisik, membuat penyesuaian dengan alasan, lalu menutup penanda setelah rekonsiliasi tercatat.
