@@ -1,0 +1,39 @@
+User:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    username:
+      type: string
+    full_name:
+      type: string
+    role:
+      enum:
+      - owner
+      - cashier
+    is_active:
+      type: boolean
+  required:
+  - id
+  - username
+  - full_name
+  - role
+UserCreate:
+  type: object
+  properties:
+    username:
+      type: string
+    full_name:
+      type: string
+    role:
+      enum:
+      - owner
+      - cashier
+    initial_pin:
+      type: string
+  required:
+  - username
+  - full_name
+  - role
+  - initial_pin

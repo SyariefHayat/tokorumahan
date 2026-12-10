@@ -21,183 +21,11 @@ paths:
   /auth/me:
     $ref: './paths/auth.yaml#/currentSession'
   /users:
-    get:
-      tags:
-      - Pengguna
-      summary: Daftar pengguna
-      x-roles: &id003
-      - owner
-      x-srs: USR-001
-      parameters:
-      - &id008
-        $ref: '#/components/parameters/Page'
-      - &id009
-        $ref: '#/components/parameters/PerPage'
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/User'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-    post:
-      tags:
-      - Pengguna
-      summary: Buat pengguna dan PIN awal
-      x-roles: *id003
-      x-srs: USR-003
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserCreate'
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/User'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '409':
-          $ref: '#/components/responses/Conflict'
+    $ref: './paths/users.yaml#/users'
   /users/{id}:
-    get:
-      tags:
-      - Pengguna
-      summary: Detail pengguna
-      x-roles: *id003
-      x-srs: USR-001
-      parameters:
-      - &id004
-        $ref: '#/components/parameters/Id'
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/User'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
-    patch:
-      tags:
-      - Pengguna
-      summary: Ubah nama, peran, atau aktif/nonaktif
-      x-roles: *id003
-      x-srs: USR-001, AUD-001
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                full_name:
-                  type: string
-                role:
-                  enum:
-                  - owner
-                  - cashier
-                is_active: &id005
-                  type: boolean
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/User'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '404':
-          $ref: '#/components/responses/NotFound'
+    $ref: './paths/users.yaml#/userById'
   /users/{id}/pin:
-    put:
-      tags:
-      - Pengguna
-      summary: Atur ulang PIN
-      x-roles: *id003
-      x-srs: USR-004, NFR-SEC-04
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                new_pin:
-                  type: string
-              required:
-              - new_pin
-      responses:
-        '204':
-          description: PIN diganti
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '404':
-          $ref: '#/components/responses/NotFound'
+    $ref: './paths/users.yaml#/resetPin'
   /business-units:
     $ref: './paths/catalog.yaml#/businessUnits'
   /business-units/{id}:
@@ -219,14 +47,16 @@ paths:
       tags:
       - Produk
       summary: Batch persediaan beserta modal dan harga jual
-      x-roles: *id003
+      x-roles:
+      - owner
       x-srs: INV-004, INV-006
       parameters:
-      - *id004
+      - $ref: '#/components/parameters/Id'
       - name: only_remaining
         in: query
         required: false
-        schema: *id005
+        schema:
+          type: boolean
       responses:
         '200':
           description: Berhasil
@@ -349,7 +179,8 @@ paths:
       tags:
       - Audit & Sistem
       summary: Baca pengaturan usaha
-      x-roles: *id003
+      x-roles:
+      - owner
       x-srs: AUD-004
       responses:
         '200':
@@ -374,7 +205,8 @@ paths:
       tags:
       - Audit & Sistem
       summary: Ubah pengaturan (identitas usaha, kebijakan)
-      x-roles: *id003
+      x-roles:
+      - owner
       x-srs: AUD-004
       requestBody:
         required: true
@@ -409,11 +241,12 @@ paths:
       tags:
       - Audit & Sistem
       summary: Riwayat pencadangan
-      x-roles: *id003
+      x-roles:
+      - owner
       x-srs: REL-02, REL-07
       parameters:
-      - *id008
-      - *id009
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/PerPage'
       responses:
         '200':
           description: Berhasil
@@ -441,7 +274,8 @@ paths:
       tags:
       - Audit & Sistem
       summary: Jalankan cadangan manual
-      x-roles: *id003
+      x-roles:
+      - owner
       x-srs: MNT-02, REL-02
       responses:
         '202':
@@ -636,43 +470,9 @@ components:
       type: string
       format: uuid
     User:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        username:
-          type: string
-        full_name:
-          type: string
-        role:
-          enum:
-          - owner
-          - cashier
-        is_active: *id005
-      required:
-      - id
-      - username
-      - full_name
-      - role
+      $ref: './schemas/users.yaml#/User'
     UserCreate:
-      type: object
-      properties:
-        username:
-          type: string
-        full_name:
-          type: string
-        role:
-          enum:
-          - owner
-          - cashier
-        initial_pin:
-          type: string
-      required:
-      - username
-      - full_name
-      - role
-      - initial_pin
+      $ref: './schemas/users.yaml#/UserCreate'
     BusinessUnit:
       $ref: './schemas/catalog.yaml#/BusinessUnit'
     Category:
@@ -709,7 +509,8 @@ components:
           description: Rupiah, tanpa desimal
         source_type:
           type: string
-        is_deficit: *id005
+        is_deficit:
+          type: boolean
     Customer:
       $ref: './schemas/credit.yaml#/Customer'
     CartItem:

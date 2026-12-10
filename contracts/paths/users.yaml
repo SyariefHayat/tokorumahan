@@ -1,0 +1,179 @@
+users:
+  get:
+    tags:
+    - Pengguna
+    summary: Daftar pengguna
+    x-roles:
+    - owner
+    x-srs: USR-001
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/users.yaml#/User
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  post:
+    tags:
+    - Pengguna
+    summary: Buat pengguna dan PIN awal
+    x-roles:
+    - owner
+    x-srs: USR-003
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/users.yaml#/UserCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/users.yaml#/User
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '409':
+        $ref: ../openapi.yaml#/components/responses/Conflict
+userById:
+  get:
+    tags:
+    - Pengguna
+    summary: Detail pengguna
+    x-roles:
+    - owner
+    x-srs: USR-001
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/users.yaml#/User
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
+  patch:
+    tags:
+    - Pengguna
+    summary: Ubah nama, peran, atau aktif/nonaktif
+    x-roles:
+    - owner
+    x-srs: USR-001, AUD-001
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              full_name:
+                type: string
+              role:
+                enum:
+                - owner
+                - cashier
+              is_active:
+                type: boolean
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/users.yaml#/User
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
+resetPin:
+  put:
+    tags:
+    - Pengguna
+    summary: Atur ulang PIN
+    x-roles:
+    - owner
+    x-srs: USR-004, NFR-SEC-04
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              new_pin:
+                type: string
+            required:
+            - new_pin
+    responses:
+      '204':
+        description: PIN diganti
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
