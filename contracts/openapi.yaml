@@ -43,43 +43,7 @@ paths:
   /products/{id}/price-history:
     $ref: './paths/catalog.yaml#/productPriceHistory'
   /products/{id}/batches:
-    get:
-      tags:
-      - Produk
-      summary: Batch persediaan beserta modal dan harga jual
-      x-roles:
-      - owner
-      x-srs: INV-004, INV-006
-      parameters:
-      - $ref: '#/components/parameters/Id'
-      - name: only_remaining
-        in: query
-        required: false
-        schema:
-          type: boolean
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Batch'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/inventory.yaml#/productBatches'
   /products/{id}/purchase-history:
     $ref: './paths/purchasing.yaml#/productPurchaseHistory'
   /customers:
@@ -373,27 +337,7 @@ components:
     PriceHistory:
       $ref: './schemas/catalog.yaml#/PriceHistory'
     Batch:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        received_at:
-          $ref: '#/components/schemas/Timestamp'
-        initial_qty:
-          type: number
-        remaining_qty:
-          type: number
-        unit_cost:
-          type: number
-        selling_price:
-          type: integer
-          minimum: 0
-          description: Rupiah, tanpa desimal
-        source_type:
-          type: string
-        is_deficit:
-          type: boolean
+      $ref: './schemas/inventory.yaml#/Batch'
     Customer:
       $ref: './schemas/credit.yaml#/Customer'
     CartItem:

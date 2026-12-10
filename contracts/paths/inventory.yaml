@@ -432,3 +432,42 @@ resolveReviewFlag:
         $ref: ../openapi.yaml#/components/responses/Forbidden
       '422':
         $ref: ../openapi.yaml#/components/responses/ValidationError
+
+productBatches:
+  get:
+    tags:
+    - Produk
+    summary: Batch persediaan beserta modal dan harga jual
+    x-roles:
+    - owner
+    x-srs: INV-004, INV-006
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    - name: only_remaining
+      in: query
+      required: false
+      schema:
+        type: boolean
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/inventory.yaml#/Batch
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
