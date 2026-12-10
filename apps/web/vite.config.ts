@@ -1,3 +1,5 @@
+/// <reference types="vitest/config" />
+
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import babel from "@rolldown/plugin-babel";
@@ -13,8 +15,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
+  test: { environment: "jsdom", globals: true },
   server: { proxy: { "/api": "http://localhost:8080" } },
 });
