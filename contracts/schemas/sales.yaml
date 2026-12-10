@@ -1,0 +1,188 @@
+CartItem:
+  type: object
+  properties:
+    product_id:
+      type: integer
+      format: int64
+    quantity:
+      type: number
+      multipleOf: 0.001
+      exclusiveMinimum: 0
+  required:
+  - product_id
+  - quantity
+SalePaymentInput:
+  type: object
+  properties:
+    cash_amount:
+      type: integer
+      minimum: 0
+      description: Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.
+    cash_received:
+      type: integer
+      minimum: 0
+      description: Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).
+    customer_id:
+      type: integer
+      format: int64
+      description: Wajib bila cash_amount < total (bon).
+  required:
+  - cash_amount
+SaleCreate:
+  type: object
+  properties:
+    client_uuid:
+      type: string
+      format: uuid
+      description: Dibuat di perangkat; kunci idempotensi
+    business_unit_id:
+      type: integer
+      format: int64
+    sold_at:
+      type: string
+      format: date-time
+      description: Waktu di perangkat
+    device_id:
+      type: string
+    items:
+      type: array
+      items:
+        $ref: '#/CartItem'
+      minItems: 1
+    payment:
+      $ref: '#/SalePaymentInput'
+    note:
+      type: string
+  required:
+  - client_uuid
+  - business_unit_id
+  - items
+  - payment
+  description: 'Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server
+    dari batch.'
+SaleSummary:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    sale_number:
+      type: string
+    business_unit_id:
+      type: integer
+      format: int64
+    cashier_name:
+      type: string
+    customer_name:
+      type:
+      - string
+      - 'null'
+    sold_at:
+      type: string
+      format: date-time
+    total_amount:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    status:
+      enum:
+      - completed
+      - cancelled
+Sale:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    sale_number:
+      type: string
+    client_uuid:
+      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+    business_unit_id:
+      type: integer
+      format: int64
+    sold_at:
+      type: string
+      format: date-time
+    cashier:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+    customer:
+      oneOf:
+      - $ref: ../openapi.yaml#/components/schemas/Customer
+      - type: 'null'
+    total_amount:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    status:
+      enum:
+      - completed
+      - cancelled
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          product_id:
+            type: integer
+            format: int64
+          name:
+            type: string
+          quantity:
+            type: number
+          subtotal:
+            type: integer
+            minimum: 0
+            description: Rupiah, tanpa desimal
+          allocations:
+            type: array
+            items:
+              type: object
+              properties:
+                batch_id:
+                  type: integer
+                  format: int64
+                quantity:
+                  type: number
+                unit_price:
+                  type: integer
+                  minimum: 0
+                  description: Rupiah, tanpa desimal
+                line_total:
+                  type: integer
+                  minimum: 0
+                  description: Rupiah, tanpa desimal
+                unit_cost:
+                  type: number
+                  description: Hanya untuk Pemilik
+    payment:
+      type: object
+      properties:
+        cash_amount:
+          type: integer
+          minimum: 0
+          description: Rupiah, tanpa desimal
+        cash_received:
+          type: integer
+          minimum: 0
+          description: Rupiah, tanpa desimal
+        change_amount:
+          type: integer
+          minimum: 0
+          description: Rupiah, tanpa desimal
+        bon_amount:
+          type: integer
+          minimum: 0
+          description: Rupiah, tanpa desimal
+    receivable_id:
+      type:
+      - integer
+      - 'null'
+    stock_review_flagged:
+      type: boolean

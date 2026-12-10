@@ -1,0 +1,255 @@
+sales:
+  post:
+    tags:
+    - Penjualan
+    summary: Simpan transaksi penjualan (tunai, bon, atau campuran)
+    x-roles:
+    - owner
+    - cashier
+    x-srs: SAL-004..015, SAL-018, SAL-019, CRD-011, OFF-007
+    description: Server menghitung harga, FIFO batch, total, kembalian, sisa bon, kas, dan stok dalam
+      SATU transaksi database. Pengiriman ulang dengan client_uuid yang sama mengembalikan 200 dengan
+      transaksi semula (tidak menggandakan). Saat online, stok kurang ditolak (409). Lewat /sync/batch,
+      transaksi tetap diterima dan stok minus ditandai untuk ditinjau (OFF-008).
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/sales.yaml#/SaleCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/sales.yaml#/Sale
+              required:
+              - data
+      '401':
+        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+      '423':
+        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+      '403':
+        $ref: '../openapi.yaml#/components/responses/Forbidden'
+      '422':
+        $ref: '../openapi.yaml#/components/responses/ValidationError'
+      '200':
+        description: 'Duplikat: transaksi yang sudah tersimpan dikembalikan'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/sales.yaml#/Sale
+      '409':
+        $ref: '../openapi.yaml#/components/responses/Conflict'
+    x-idempotent-by: client_uuid
+  get:
+    tags:
+    - Penjualan
+    summary: Cari riwayat transaksi
+    x-roles:
+    - owner
+    - cashier
+    x-srs: RPT-010, RPT-013
+    description: Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
+    parameters:
+    - $ref: '../openapi.yaml#/components/parameters/BusinessUnitQuery'
+    - $ref: '../openapi.yaml#/components/parameters/From'
+    - $ref: '../openapi.yaml#/components/parameters/To'
+    - name: sale_number
+      in: query
+      required: false
+      schema:
+        type: string
+    - name: product_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - name: customer_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - name: cashier_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+      description: Diabaikan untuk Kasir
+    - name: status
+      in: query
+      required: false
+      schema:
+        enum:
+        - completed
+        - cancelled
+    - $ref: '../openapi.yaml#/components/parameters/Page'
+    - $ref: '../openapi.yaml#/components/parameters/PerPage'
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/sales.yaml#/SaleSummary
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+      '423':
+        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+      '403':
+        $ref: '../openapi.yaml#/components/responses/Forbidden'
+saleById:
+  get:
+    tags:
+    - Penjualan
+    summary: Detail dan ringkasan transaksi
+    x-roles:
+    - owner
+    - cashier
+    x-srs: SAL-015, RPT-013
+    parameters:
+    - $ref: '../openapi.yaml#/components/parameters/Id'
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/sales.yaml#/Sale
+              required:
+              - data
+      '401':
+        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+      '423':
+        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+      '403':
+        $ref: '../openapi.yaml#/components/responses/Forbidden'
+      '404':
+        $ref: '../openapi.yaml#/components/responses/NotFound'
+cancelSale:
+  post:
+    tags:
+    - Penjualan
+    summary: Batalkan transaksi dengan alasan
+    x-roles:
+    - owner
+    - cashier
+    x-srs: SAL-016, SAL-017, FIN-013
+    description: Stok dikembalikan ke batch asal, kas tunai dibalik (sale_refund), piutang ditandai cancelled.
+      Riwayat tidak dihapus.
+    parameters:
+    - $ref: '../openapi.yaml#/components/parameters/Id'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              reason:
+                type: string
+                minLength: 1
+            required:
+            - reason
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/sales.yaml#/Sale
+              required:
+              - data
+      '401':
+        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+      '423':
+        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+      '403':
+        $ref: '../openapi.yaml#/components/responses/Forbidden'
+      '422':
+        $ref: '../openapi.yaml#/components/responses/ValidationError'
+      '404':
+        $ref: '../openapi.yaml#/components/responses/NotFound'
+      '409':
+        $ref: '../openapi.yaml#/components/responses/Conflict'
+correctSale:
+  post:
+    tags:
+    - Penjualan
+    summary: Koreksi transaksi (nilai sebelum/sesudah tercatat)
+    x-roles:
+    - owner
+    - cashier
+    x-srs: SAL-020, OPS-011, AUD-002
+    description: Server membalik dampak lama lalu menerapkan yang baru secara atomik. Wewenang Kasir bergantung
+      keputusan Pemilik (SRS bagian 9).
+    parameters:
+    - $ref: '../openapi.yaml#/components/parameters/Id'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              reason:
+                type: string
+                minLength: 1
+              items:
+                type: array
+                items:
+                  $ref: ../schemas/sales.yaml#/CartItem
+              payment:
+                $ref: ../schemas/sales.yaml#/SalePaymentInput
+            required:
+            - reason
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/sales.yaml#/Sale
+              required:
+              - data
+      '401':
+        $ref: '../openapi.yaml#/components/responses/Unauthenticated'
+      '423':
+        $ref: '../openapi.yaml#/components/responses/SessionLocked'
+      '403':
+        $ref: '../openapi.yaml#/components/responses/Forbidden'
+      '422':
+        $ref: '../openapi.yaml#/components/responses/ValidationError'
+      '404':
+        $ref: '../openapi.yaml#/components/responses/NotFound'
+      '409':
+        $ref: '../openapi.yaml#/components/responses/Conflict'
