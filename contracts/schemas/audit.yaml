@@ -1,0 +1,36 @@
+AuditLog:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    occurred_at:
+      $ref: ../schemas/common.yaml#/Timestamp
+    user_id:
+      type:
+      - integer
+      - 'null'
+    device_id:
+      type:
+      - string
+      - 'null'
+    action:
+      type: string
+    entity_table:
+      type: string
+    entity_id:
+      type:
+      - integer
+      - 'null'
+    old_values:
+      type:
+      - object
+      - 'null'
+    new_values:
+      type:
+      - object
+      - 'null'
+    reason:
+      type:
+      - string
+      - 'null'

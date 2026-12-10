@@ -1,0 +1,60 @@
+auditLogs:
+  get:
+    tags:
+    - Audit & Sistem
+    summary: Log audit (hanya baca)
+    x-roles:
+    - owner
+    x-srs: AUD-001, AUD-002, AUD-003, USR-010
+    description: Tidak ada endpoint tulis/ubah/hapus untuk audit log; log dibuat server.
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: user_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - name: action
+      in: query
+      required: false
+      schema:
+        type: string
+    - name: entity_table
+      in: query
+      required: false
+      schema:
+        type: string
+    - name: entity_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/audit.yaml#/AuditLog
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden

@@ -461,62 +461,7 @@ paths:
   /sync/records:
     $ref: './paths/sync.yaml#/records'
   /audit-logs:
-    get:
-      tags:
-      - Audit & Sistem
-      summary: Log audit (hanya baca)
-      x-roles: *id003
-      x-srs: AUD-001, AUD-002, AUD-003, USR-010
-      description: Tidak ada endpoint tulis/ubah/hapus untuk audit log; log dibuat server.
-      parameters:
-      - $ref: '#/components/parameters/BusinessUnitQuery'
-      - name: user_id
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
-      - name: action
-        in: query
-        required: false
-        schema: *id001
-      - name: entity_table
-        in: query
-        required: false
-        schema: *id001
-      - name: entity_id
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
-      - $ref: '#/components/parameters/From'
-      - $ref: '#/components/parameters/To'
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/AuditLog'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/audit.yaml#/auditLogs'
   /notifications:
     get:
       tags:
@@ -1001,39 +946,7 @@ components:
     SyncResult:
       $ref: './schemas/sync.yaml#/SyncResult'
     AuditLog:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        occurred_at:
-          $ref: '#/components/schemas/Timestamp'
-        user_id:
-          type:
-          - integer
-          - 'null'
-        device_id:
-          type:
-          - string
-          - 'null'
-        action: *id001
-        entity_table: *id001
-        entity_id:
-          type:
-          - integer
-          - 'null'
-        old_values:
-          type:
-          - object
-          - 'null'
-        new_values:
-          type:
-          - object
-          - 'null'
-        reason:
-          type:
-          - string
-          - 'null'
+      $ref: './schemas/audit.yaml#/AuditLog'
     Notification:
       type: object
       properties:
