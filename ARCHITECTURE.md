@@ -48,6 +48,7 @@ flowchart TD
 
 - Frontend menyediakan antarmuka untuk Pemilik dan Kasir serta menyimpan data lokal yang diperlukan untuk penggunaan offline.
 - Frontend berkomunikasi dengan backend melalui REST API; frontend tidak mengakses database secara langsung.
+- Supabase digunakan hanya sebagai PostgreSQL terkelola. Frontend tidak memakai klien Supabase atau Data API; Data API dinonaktifkan sesuai ADR-0006.
 - Backend menjalankan autentikasi, otorisasi, aturan bisnis, sinkronisasi, dan akses database.
 - PostgreSQL menjadi sumber data utama bersama setelah transaksi diterima dan diproses oleh server.
 
@@ -96,13 +97,13 @@ flowchart TD
 
 **Key schemas/tables:** Pengguna dan role, unit usaha, produk dan kategori, pembelian dan batch stok, penjualan dan item, pembayaran, piutang dan alokasi pembayaran, transaksi kas, operasional harian, serta audit log. Nama tabel dan kolom final mengikuti skema SQL proyek.
 
-**Schema management:** Flyway mengelola perubahan skema melalui migration di `apps/api/src/main/resources/db/migration`.
+**Schema management:** Flyway adalah satu-satunya pemilik skema. Migration berada di `apps/api/src/main/resources/db/migration` dan dijalankan saat deployment backend sebelum versi baru menerima trafik. Hibernate hanya memvalidasi skema; perubahan skema lewat dashboard Supabase dilarang (ADR-0007, CON-14).
 
 ### 4.2. Local Storage
 
 **Name:** Browser IndexedDB  
 **Type:** Browser local database  
-**Purpose:** Menyimpan cache data yang diperlukan aplikasi, snapshot stok terakhir yang diketahui, antrean transaksi offline, serta status sinkronisasi. Data lokal bukan sumber kebenaran stok global.
+**Purpose:** Menyimpan cache data yang diperlukan aplikasi, snapshot stok terakhir yang diketahui, serta outbox transaksi offline dengan status tertunda, sedang dikirim, berhasil, atau gagal. Klien mempertahankan `client_uuid` yang sama saat retry dan tidak membersihkan item outbox sebelum server mengakui transaksi (ADR-0010, CON-08, CON-09). Data lokal bukan sumber kebenaran stok global.
 
 ### 4.3. Backup Storage
 
@@ -119,7 +120,7 @@ flowchart TD
 | Orval                       | Menghasilkan API client frontend            | Dari kontrak OpenAPI            |
 | Zod                         | Validasi data frontend                      | Skema validasi pada frontend    |
 
-API menggunakan base path `/api/v1`, HTTPS, Bearer token, dan JSON. Operasi tulis yang mendukung offline menggunakan `client_uuid` untuk mencegah transaksi ganda ketika permintaan dikirim ulang. Tidak ada penyedia pembayaran pihak ketiga yang ditetapkan.
+API menggunakan base path `/api/v1`, HTTPS, Bearer token, dan JSON. `contracts/openapi.yaml` menjadi sumber kebenaran kontrak (ADR-0008, CON-07); metadata `x-roles` mendokumentasikan peran endpoint, sedangkan backend menegakkan otorisasinya (CON-10). Respons daftar memakai `{data, meta}` dengan pagination `page`/`per_page`; error memakai `{error: {code, message, details?}}` sebagaimana ADR-0009. Operasi tulis yang mendukung offline menggunakan `client_uuid` untuk mencegah transaksi ganda ketika permintaan dikirim ulang. Tidak ada penyedia pembayaran pihak ketiga yang ditetapkan.
 
 ## 6. Deployment & Infrastructure
 
@@ -136,8 +137,9 @@ Rencana pipeline meliputi build dan pengujian, penerapan migration Flyway, deplo
 
 ## 7. Security Considerations
 
-- **Authentication:** Login menggunakan identitas pengguna dan PIN; PIN disimpan dalam bentuk hash. API terlindungi menggunakan Bearer token.
+- **Authentication:** Login identitas dan PIN ditangani backend Java pada modul `identity`; PIN disimpan dalam bentuk hash dan API terlindungi menggunakan Bearer token (ADR-0011, CON-11). Algoritma hash PIN dan penyimpanan token klien belum ditetapkan.
 - **Authorization:** Role-Based Access Control (RBAC) untuk Pemilik dan Kasir. Pemeriksaan hak akses wajib dilakukan di backend.
+- **Database access:** Hanya backend tepercaya yang terhubung langsung ke PostgreSQL Supabase dengan kredensial server. Data API dinonaktifkan; jika tidak dapat dinonaktifkan, akses role Data API dicabut dan RLS digunakan sesuai ADR-0006.
 - **Data encryption:** Komunikasi client-server menggunakan HTTPS/TLS. Kredensial dan secret disimpan sebagai environment variables, bukan di frontend atau repositori.
 - **Session protection:** Sesi terkunci otomatis setelah lima menit tidak aktif; percobaan PIN dibatasi.
 - **Data integrity:** Transaksi penting diproses secara atomik. Transaksi tidak dihapus permanen; pembatalan/koreksi menyimpan alasan dan jejak audit.
@@ -156,7 +158,7 @@ Rencana pipeline meliputi build dan pengujian, penerapan migration Flyway, deplo
 - Idempotency dan offline-sync test untuk retry, duplikasi, dan konflik.
 - Security, UI, regression, serta backup/restore test.
 
-Framework pengujian spesifik dan tool code quality belum ditetapkan. Alur kontrak API: spesifikasi fitur → OpenAPI → generate interface/client → implementasi → pengujian.
+Framework pengujian spesifik dan tool code quality belum ditetapkan. Alur kontrak API (ADR-0008): spesifikasi fitur → OpenAPI → generate interface/client → implementasi → pengujian.
 
 ## 9. Future Considerations / Roadmap
 
