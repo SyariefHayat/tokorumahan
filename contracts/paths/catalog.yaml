@@ -1,0 +1,442 @@
+businessUnits:
+  get:
+    tags:
+    - Master
+    summary: Daftar tiga unit usaha
+    x-roles:
+    - owner
+    - cashier
+    x-srs: SAL-001, RPT-001
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/catalog.yaml#/BusinessUnit
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+businessUnitById:
+  patch:
+    tags:
+    - Master
+    summary: Ubah nama unit usaha
+    x-roles:
+    - owner
+    x-srs: AUD-004
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              is_active:
+                type: boolean
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/catalog.yaml#/BusinessUnit
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+categories:
+  get:
+    tags:
+    - Master
+    summary: Daftar kategori
+    x-roles:
+    - owner
+    - cashier
+    x-srs: SAL-002
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/catalog.yaml#/Category
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  post:
+    tags:
+    - Master
+    summary: Tambah kategori
+    x-roles:
+    - owner
+    x-srs: PRD-001
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              business_unit_id:
+                type: integer
+                format: int64
+              name:
+                type: string
+            required:
+            - business_unit_id
+            - name
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/catalog.yaml#/Category
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '409':
+        $ref: ../openapi.yaml#/components/responses/Conflict
+categoryById:
+  patch:
+    tags:
+    - Master
+    summary: Ubah/nonaktifkan kategori
+    x-roles:
+    - owner
+    x-srs: PRD-002
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              is_active:
+                type: boolean
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/catalog.yaml#/Category
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+products:
+  get:
+    tags:
+    - Produk
+    summary: Cari produk (nama, kategori, barcode) dengan harga dan stok
+    x-roles:
+    - owner
+    - cashier
+    x-srs: SAL-002, PRD-010, INV-001, RPT-013
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: q
+      in: query
+      required: false
+      schema:
+        type: string
+      description: Cari nama/kode
+    - name: category_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - name: barcode
+      in: query
+      required: false
+      schema:
+        type: string
+    - name: is_active
+      in: query
+      required: false
+      schema:
+        type: boolean
+    - name: stock_status
+      in: query
+      required: false
+      schema:
+        enum:
+        - aman
+        - rendah
+        - habis
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Pemilik menerima Product (dengan harga modal); Kasir menerima ProductPublic (tanpa
+          harga modal).
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    oneOf:
+                    - $ref: ../schemas/catalog.yaml#/Product
+                    - $ref: ../schemas/catalog.yaml#/ProductPublic
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  post:
+    tags:
+    - Produk
+    summary: Tambah produk
+    x-roles:
+    - owner
+    x-srs: PRD-001, PRD-003, PRD-007, PRD-008
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/catalog.yaml#/ProductCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/catalog.yaml#/Product
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '409':
+        $ref: ../openapi.yaml#/components/responses/Conflict
+productById:
+  get:
+    tags:
+    - Produk
+    summary: Detail produk
+    x-roles:
+    - owner
+    - cashier
+    x-srs: PRD-010
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  oneOf:
+                  - $ref: ../schemas/catalog.yaml#/Product
+                  - $ref: ../schemas/catalog.yaml#/ProductPublic
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
+  patch:
+    tags:
+    - Produk
+    summary: Ubah produk, harga, atau nonaktifkan (tidak ada hapus permanen)
+    x-roles:
+    - owner
+    x-srs: PRD-002, PRD-003, PRD-004, PRD-009, AUD-005
+    description: Perubahan harga otomatis masuk product_price_history dan audit_logs. Harga baru tidak
+      mengubah transaksi lama.
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/catalog.yaml#/ProductUpdate
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/catalog.yaml#/Product
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
+      '409':
+        $ref: ../openapi.yaml#/components/responses/Conflict
+productUnits:
+  put:
+    tags:
+    - Produk
+    summary: Atur satuan pembelian dan faktor konversi
+    x-roles:
+    - owner
+    x-srs: PRD-005, PRD-006
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../schemas/catalog.yaml#/ProductUnit
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/catalog.yaml#/ProductUnit
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+productPriceHistory:
+  get:
+    tags:
+    - Produk
+    summary: Riwayat perubahan harga
+    x-roles:
+    - owner
+    x-srs: PRD-004, INV-014
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/catalog.yaml#/PriceHistory
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden

@@ -321,422 +321,21 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
   /business-units:
-    get:
-      tags:
-      - Master
-      summary: Daftar tiga unit usaha
-      x-roles: *id002
-      x-srs: SAL-001, RPT-001
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/BusinessUnit'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/catalog.yaml#/businessUnits'
   /business-units/{id}:
-    patch:
-      tags:
-      - Master
-      summary: Ubah nama unit usaha
-      x-roles: *id003
-      x-srs: AUD-004
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name: *id001
-                is_active: *id005
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/BusinessUnit'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/catalog.yaml#/businessUnitById'
   /categories:
-    get:
-      tags:
-      - Master
-      summary: Daftar kategori
-      x-roles: *id002
-      x-srs: SAL-002
-      parameters:
-      - &id006
-        $ref: '#/components/parameters/BusinessUnitQuery'
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Category'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-    post:
-      tags:
-      - Master
-      summary: Tambah kategori
-      x-roles: *id003
-      x-srs: PRD-001
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                business_unit_id: &id007
-                  type: integer
-                  format: int64
-                name: *id001
-              required:
-              - business_unit_id
-              - name
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Category'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '409':
-          $ref: '#/components/responses/Conflict'
+    $ref: './paths/catalog.yaml#/categories'
   /categories/{id}:
-    patch:
-      tags:
-      - Master
-      summary: Ubah/nonaktifkan kategori
-      x-roles: *id003
-      x-srs: PRD-002
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name: *id001
-                is_active: *id005
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Category'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/catalog.yaml#/categoryById'
   /products:
-    get:
-      tags:
-      - Produk
-      summary: Cari produk (nama, kategori, barcode) dengan harga dan stok
-      x-roles: *id002
-      x-srs: SAL-002, PRD-010, INV-001, RPT-013
-      parameters:
-      - *id006
-      - name: q
-        in: query
-        required: false
-        schema: *id001
-        description: Cari nama/kode
-      - name: category_id
-        in: query
-        required: false
-        schema: *id007
-      - name: barcode
-        in: query
-        required: false
-        schema: *id001
-      - name: is_active
-        in: query
-        required: false
-        schema: *id005
-      - name: stock_status
-        in: query
-        required: false
-        schema:
-          enum:
-          - aman
-          - rendah
-          - habis
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Pemilik menerima Product (dengan harga modal); Kasir menerima ProductPublic (tanpa harga modal).
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      oneOf:
-                      - $ref: '#/components/schemas/Product'
-                      - $ref: '#/components/schemas/ProductPublic'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-    post:
-      tags:
-      - Produk
-      summary: Tambah produk
-      x-roles: *id003
-      x-srs: PRD-001, PRD-003, PRD-007, PRD-008
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ProductCreate'
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Product'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '409':
-          $ref: '#/components/responses/Conflict'
+    $ref: './paths/catalog.yaml#/products'
   /products/{id}:
-    get:
-      tags:
-      - Produk
-      summary: Detail produk
-      x-roles: *id002
-      x-srs: PRD-010
-      parameters:
-      - *id004
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    oneOf:
-                    - $ref: '#/components/schemas/Product'
-                    - $ref: '#/components/schemas/ProductPublic'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
-    patch:
-      tags:
-      - Produk
-      summary: Ubah produk, harga, atau nonaktifkan (tidak ada hapus permanen)
-      x-roles: *id003
-      x-srs: PRD-002, PRD-003, PRD-004, PRD-009, AUD-005
-      description: Perubahan harga otomatis masuk product_price_history dan audit_logs. Harga baru tidak mengubah transaksi
-        lama.
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ProductUpdate'
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Product'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        '409':
-          $ref: '#/components/responses/Conflict'
+    $ref: './paths/catalog.yaml#/productById'
   /products/{id}/units:
-    put:
-      tags:
-      - Produk
-      summary: Atur satuan pembelian dan faktor konversi
-      x-roles: *id003
-      x-srs: PRD-005, PRD-006
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: array
-              items:
-                $ref: '#/components/schemas/ProductUnit'
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/ProductUnit'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/catalog.yaml#/productUnits'
   /products/{id}/price-history:
-    get:
-      tags:
-      - Produk
-      summary: Riwayat perubahan harga
-      x-roles: *id003
-      x-srs: PRD-004, INV-014
-      parameters:
-      - *id004
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/PriceHistory'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/catalog.yaml#/productPriceHistory'
   /products/{id}/batches:
     get:
       tags:
@@ -936,11 +535,13 @@ paths:
       x-roles: *id002
       x-srs: CRD-003, CRD-010
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - name: customer_id
         in: query
         required: false
-        schema: *id007
+        schema:
+          type: integer
+          format: int64
       - name: status
         in: query
         required: false
@@ -983,7 +584,7 @@ paths:
       x-roles: *id002
       x-srs: CRD-010, RPT-007
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       responses:
         '200':
           description: Berhasil
@@ -1090,11 +691,13 @@ paths:
       x-roles: *id002
       x-srs: CRD-012, RPT-007
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - name: customer_id
         in: query
         required: false
-        schema: *id007
+        schema:
+          type: integer
+          format: int64
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - *id008
@@ -1184,7 +787,7 @@ paths:
       x-roles: *id003
       x-srs: FIN-012, FIN-013
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - name: txn_type
         in: query
         required: false
@@ -1270,7 +873,7 @@ paths:
       x-srs: FIN-006, RPT-015
       description: Kasir hanya melihat pengeluaran yang ia catat.
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - *id008
@@ -1350,7 +953,7 @@ paths:
       x-roles: *id003
       x-srs: FIN-007
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - *id008
@@ -1456,7 +1059,7 @@ paths:
       x-roles: *id002
       x-srs: OPS-001, OPS-010
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - *id008
@@ -1498,7 +1101,9 @@ paths:
             schema:
               type: object
               properties:
-                business_unit_id: *id007
+                business_unit_id:
+                  type: integer
+                  format: int64
                 operation_date: &id013
                   type: string
                   format: date
@@ -1546,7 +1151,9 @@ paths:
             schema:
               type: object
               properties:
-                business_unit_id: *id007
+                business_unit_id:
+                  type: integer
+                  format: int64
                 operation_date: *id013
                 note: *id001
               required:
@@ -1732,7 +1339,7 @@ paths:
       x-roles: *id003
       x-srs: RPT-002, RPT-003, RPT-011
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - name: group_by
@@ -1768,7 +1375,7 @@ paths:
       x-roles: *id003
       x-srs: RPT-004
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       responses:
@@ -1797,7 +1404,7 @@ paths:
       x-roles: *id003
       x-srs: RPT-005, RPT-006, RPT-012, RPT-016, NFR-CON-06
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - name: group_by
@@ -1836,7 +1443,7 @@ paths:
       x-roles: *id003
       x-srs: RPT-007
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       responses:
@@ -1865,7 +1472,7 @@ paths:
       x-roles: *id003
       x-srs: RPT-008
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       responses:
@@ -1894,7 +1501,7 @@ paths:
       x-roles: *id003
       x-srs: RPT-009
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       responses:
@@ -1923,13 +1530,15 @@ paths:
       x-roles: *id003
       x-srs: RPT-015
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - name: user_id
         in: query
         required: false
-        schema: *id007
+        schema:
+          type: integer
+          format: int64
       responses:
         '200':
           description: Berhasil
@@ -1969,7 +1578,7 @@ paths:
           - cash
           - stock
           - cashier-activity
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - name: group_by
@@ -2113,11 +1722,13 @@ paths:
       x-srs: AUD-001, AUD-002, AUD-003, USR-010
       description: Tidak ada endpoint tulis/ubah/hapus untuk audit log; log dibuat server.
       parameters:
-      - *id006
+      - $ref: '#/components/parameters/BusinessUnitQuery'
       - name: user_id
         in: query
         required: false
-        schema: *id007
+        schema:
+          type: integer
+          format: int64
       - name: action
         in: query
         required: false
@@ -2129,7 +1740,9 @@ paths:
       - name: entity_id
         in: query
         required: false
-        schema: *id007
+        schema:
+          type: integer
+          format: int64
       - $ref: '#/components/parameters/From'
       - $ref: '#/components/parameters/To'
       - *id008
@@ -2362,17 +1975,23 @@ components:
       name: id
       in: path
       required: true
-      schema: *id007
+      schema:
+        type: integer
+        format: int64
     BusinessUnitQuery:
       name: business_unit_id
       in: query
-      schema: *id007
+      schema:
+        type: integer
+        format: int64
       description: Kosong = semua unit (untuk laporan; data tetap dipisah per unit)
     BusinessUnitRequired:
       name: business_unit_id
       in: query
       required: true
-      schema: *id007
+      schema:
+        type: integer
+        format: int64
     From:
       name: from
       in: query
@@ -2518,7 +2137,9 @@ components:
     User:
       type: object
       properties:
-        id: *id007
+        id:
+          type: integer
+          format: int64
         username: *id001
         full_name: *id001
         role:
@@ -2547,161 +2168,27 @@ components:
       - role
       - initial_pin
     BusinessUnit:
-      type: object
-      properties:
-        id: *id007
-        code:
-          enum:
-          - SEMBAKO
-          - GALON
-          - LPG
-        name: *id001
-        is_active: *id005
+      $ref: './schemas/catalog.yaml#/BusinessUnit'
     Category:
-      type: object
-      properties:
-        id: *id007
-        business_unit_id: *id007
-        name: *id001
-        is_active: *id005
+      $ref: './schemas/catalog.yaml#/Category'
     ProductUnit:
-      type: object
-      properties:
-        unit_name: *id001
-        factor_to_base:
-          type: number
-          exclusiveMinimum: 0
-      required:
-      - unit_name
-      - factor_to_base
+      $ref: './schemas/catalog.yaml#/ProductUnit'
     Product:
-      type: object
-      properties:
-        id: *id007
-        business_unit_id: *id007
-        category_id:
-          type:
-          - integer
-          - 'null'
-        code:
-          type:
-          - string
-          - 'null'
-        barcode:
-          type:
-          - string
-          - 'null'
-        name: *id001
-        base_unit: *id001
-        min_stock:
-          type: number
-        current_cost_price:
-          type: number
-        current_selling_price: *id014
-        is_active: *id005
-        units:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProductUnit'
-        stock_qty:
-          type: number
-        stock_status:
-          enum:
-          - aman
-          - rendah
-          - habis
+      $ref: './schemas/catalog.yaml#/Product'
     ProductPublic:
-      type: object
-      properties:
-        id: *id007
-        business_unit_id: *id007
-        category_id:
-          type:
-          - integer
-          - 'null'
-        code:
-          type:
-          - string
-          - 'null'
-        barcode:
-          type:
-          - string
-          - 'null'
-        name: *id001
-        base_unit: *id001
-        sale_price:
-          type: integer
-          minimum: 0
-          description: Harga jual batch FIFO terdepan
-        stock_qty:
-          type: number
-        stock_status:
-          enum:
-          - aman
-          - rendah
-          - habis
-        is_active: *id005
-      description: Tanpa harga modal (kasir tidak boleh melihat modal/laba).
+      $ref: './schemas/catalog.yaml#/ProductPublic'
     ProductCreate:
-      type: object
-      properties:
-        business_unit_id: *id007
-        category_id: *id007
-        code: *id001
-        barcode: *id001
-        name: *id001
-        base_unit: *id001
-        min_stock:
-          type: number
-          minimum: 0
-        cost_price:
-          type: number
-          minimum: 0
-        selling_price: *id014
-        units:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProductUnit'
-      required:
-      - business_unit_id
-      - name
-      - base_unit
-      - selling_price
+      $ref: './schemas/catalog.yaml#/ProductCreate'
     ProductUpdate:
-      type: object
-      properties:
-        category_id: *id007
-        code: *id001
-        barcode: *id001
-        name: *id001
-        min_stock:
-          type: number
-          minimum: 0
-        current_cost_price:
-          type: number
-          minimum: 0
-        current_selling_price: *id014
-        is_active: *id005
+      $ref: './schemas/catalog.yaml#/ProductUpdate'
     PriceHistory:
-      type: object
-      properties:
-        old_cost_price:
-          type:
-          - number
-          - 'null'
-        new_cost_price:
-          type: number
-        old_selling_price:
-          type:
-          - integer
-          - 'null'
-        new_selling_price: *id014
-        changed_by: *id007
-        changed_at: *id015
+      $ref: './schemas/catalog.yaml#/PriceHistory'
     Batch:
       type: object
       properties:
-        id: *id007
+        id:
+          type: integer
+          format: int64
         received_at: *id015
         initial_qty:
           type: number
@@ -2715,7 +2202,9 @@ components:
     Customer:
       type: object
       properties:
-        id: *id007
+        id:
+          type: integer
+          format: int64
         name: *id001
         phone:
           type:
@@ -2735,7 +2224,9 @@ components:
           items:
             type: object
             properties:
-              business_unit_id: *id007
+              business_unit_id:
+                type: integer
+                format: int64
               remaining: *id014
     CartItem:
       $ref: './schemas/sales.yaml#/CartItem'
@@ -2750,11 +2241,19 @@ components:
     Receivable:
       type: object
       properties:
-        id: *id007
-        business_unit_id: *id007
-        customer_id: *id007
+        id:
+          type: integer
+          format: int64
+        business_unit_id:
+          type: integer
+          format: int64
+        customer_id:
+          type: integer
+          format: int64
         customer_name: *id001
-        sale_id: *id007
+        sale_id:
+          type: integer
+          format: int64
         sale_number: *id001
         original_amount: *id014
         paid_amount: *id014
@@ -2771,14 +2270,20 @@ components:
           items:
             type: object
             properties:
-              payment_id: *id007
+              payment_id:
+                type: integer
+                format: int64
               amount: *id014
               paid_at: *id015
     CustomerReceivableSummary:
       type: object
       properties:
-        business_unit_id: *id007
-        customer_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
+        customer_id:
+          type: integer
+          format: int64
         customer_name: *id001
         open_receivables:
           type: integer
@@ -2787,8 +2292,12 @@ components:
       type: object
       properties:
         client_uuid: *id016
-        business_unit_id: *id007
-        customer_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
+        customer_id:
+          type: integer
+          format: int64
         amount:
           type: integer
           minimum: 1
@@ -2799,7 +2308,9 @@ components:
           items:
             type: object
             properties:
-              receivable_id: *id007
+              receivable_id:
+                type: integer
+                format: int64
               amount:
                 type: integer
                 minimum: 1
@@ -2816,18 +2327,28 @@ components:
     ReceivablePayment:
       type: object
       properties:
-        id: *id007
-        business_unit_id: *id007
-        customer_id: *id007
+        id:
+          type: integer
+          format: int64
+        business_unit_id:
+          type: integer
+          format: int64
+        customer_id:
+          type: integer
+          format: int64
         amount: *id014
         paid_at: *id015
-        received_by: *id007
+        received_by:
+          type: integer
+          format: int64
         allocations:
           type: array
           items:
             type: object
             properties:
-              receivable_id: *id007
+              receivable_id:
+                type: integer
+                format: int64
               amount: *id014
         remaining_customer_total: *id014
     StockLevel:
@@ -2851,7 +2372,9 @@ components:
     CashBalance:
       type: object
       properties:
-        business_unit_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
         balance:
           type: integer
         cash_sales: *id014
@@ -2866,21 +2389,29 @@ components:
     CashTransaction:
       type: object
       properties:
-        id: *id007
-        business_unit_id: *id007
+        id:
+          type: integer
+          format: int64
+        business_unit_id:
+          type: integer
+          format: int64
         txn_type: *id001
         amount:
           type: integer
           description: + masuk, - keluar
         operation_date: *id013
         occurred_at: *id015
-        created_by: *id007
+        created_by:
+          type: integer
+          format: int64
         note: *id001
     ExpenseCreate:
       type: object
       properties:
         client_uuid: *id016
-        business_unit_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
         amount: &id022
           type: integer
           minimum: 1
@@ -2899,18 +2430,26 @@ components:
       type: object
       properties:
         client_uuid: *id016
-        business_unit_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
         amount: *id022
         expense_date: *id013
         description: *id023
-        id: *id007
-        recorded_by: *id007
+        id:
+          type: integer
+          format: int64
+        recorded_by:
+          type: integer
+          format: int64
       required: *id024
     WithdrawalCreate:
       type: object
       properties:
         client_uuid: *id016
-        business_unit_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
         amount: &id025
           type: integer
           minimum: 1
@@ -2926,18 +2465,28 @@ components:
       type: object
       properties:
         client_uuid: *id016
-        business_unit_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
         amount: *id025
         withdrawal_date: *id013
         note: *id001
-        id: *id007
-        recorded_by: *id007
+        id:
+          type: integer
+          format: int64
+        recorded_by:
+          type: integer
+          format: int64
       required: *id026
     TransferCreate:
       type: object
       properties:
-        from_business_unit_id: *id007
-        to_business_unit_id: *id007
+        from_business_unit_id:
+          type: integer
+          format: int64
+        to_business_unit_id:
+          type: integer
+          format: int64
         amount: &id027
           type: integer
           minimum: 1
@@ -2952,19 +2501,31 @@ components:
     Transfer:
       type: object
       properties:
-        from_business_unit_id: *id007
-        to_business_unit_id: *id007
+        from_business_unit_id:
+          type: integer
+          format: int64
+        to_business_unit_id:
+          type: integer
+          format: int64
         amount: *id027
         transfer_date: *id013
         note: *id001
-        id: *id007
-        recorded_by: *id007
+        id:
+          type: integer
+          format: int64
+        recorded_by:
+          type: integer
+          format: int64
       required: *id028
     DailyOperation:
       type: object
       properties:
-        id: *id007
-        business_unit_id: *id007
+        id:
+          type: integer
+          format: int64
+        business_unit_id:
+          type: integer
+          format: int64
         operation_date: *id013
         status:
           enum:
@@ -2988,7 +2549,9 @@ components:
           type:
           - string
           - 'null'
-        opened_by: *id007
+        opened_by:
+          type: integer
+          format: int64
         closed_by:
           type:
           - integer
@@ -3001,7 +2564,9 @@ components:
     ClosingSummary:
       type: object
       properties:
-        business_unit_id: *id007
+        business_unit_id:
+          type: integer
+          format: int64
         operation_date: *id013
         opening_balance: *id014
         total_sales: *id014
@@ -3027,7 +2592,9 @@ components:
           items:
             type: object
             properties:
-              business_unit_id: *id007
+              business_unit_id:
+                type: integer
+                format: int64
               sales_today: *id014
               transactions_today:
                 type: integer
@@ -3151,7 +2718,9 @@ components:
     AuditLog:
       type: object
       properties:
-        id: *id007
+        id:
+          type: integer
+          format: int64
         occurred_at: *id015
         user_id:
           type:
@@ -3182,7 +2751,9 @@ components:
     Notification:
       type: object
       properties:
-        id: *id007
+        id:
+          type: integer
+          format: int64
         notif_type: *id001
         message: *id001
         created_at: *id015
@@ -3198,7 +2769,9 @@ components:
     BackupLog:
       type: object
       properties:
-        id: *id007
+        id:
+          type: integer
+          format: int64
         started_at: *id015
         finished_at:
           type:
