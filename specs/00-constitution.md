@@ -10,9 +10,9 @@
 
 ### CON-02 — Pemisahan Unit Usaha
 
-- Setiap data operasional yang dimiliki unit usaha wajib memiliki `business_unit_id` yang valid.
-- Data operasional tidak boleh tercampur antarunit usaha tanpa proses transfer yang tercatat.
-- Data referensi atau konfigurasi global boleh tidak memiliki `business_unit_id`, tetapi pengecualiannya harus dinyatakan secara eksplisit.
+- Data transaksi, persediaan/pergerakan stok, piutang/pembayaran, kas, dan data master yang khusus untuk satu unit usaha wajib memiliki `business_unit_id` yang valid.
+- Data tersebut tidak boleh tercampur antarunit usaha tanpa proses transfer yang tercatat dan sah.
+- Data bersama yang tidak dimiliki satu unit—seperti akun `users`, direktori `customers`, dan `app_settings`—boleh tidak memiliki `business_unit_id` jika cakupan globalnya dinyatakan pada desain skema. Relasi operasionalnya, seperti piutang dan pembayaran, tetap wajib terikat ke unit usaha asal.
 - Server wajib memvalidasi akses pengguna terhadap unit usaha terkait.
 
 ### CON-03 — Integritas Transaksi

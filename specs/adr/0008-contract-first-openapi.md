@@ -6,6 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
+- Keputusan ini mendasari SDD AD-05.
 - Frontend dan backend dikembangkan bersamaan; tanpa acuan tunggal, tipe dan perilaku API mudah menyimpang.
 - Kontrak API perlu mendokumentasikan operasi, skema request/response, dan peran yang diharapkan pada endpoint.
 - Otorisasi wajib diperiksa dan ditegakkan di backend; metadata kontrak tidak menggantikan pemeriksaan tersebut (CON-10).

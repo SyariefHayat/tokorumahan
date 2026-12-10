@@ -34,7 +34,7 @@ Dokumen ini merangkum struktur repository, komponen utama, alur data, penyimpana
 
 Backend menerapkan **Modular Monolith**. Modul dipisahkan berdasarkan kapabilitas bisnis, dengan Clean Architecture sebagai pola pemisahan layer: `domain`, `application`, `adapters`, dan `infrastructure`. Detail package dibuat sesuai kebutuhan modul, bukan diwajibkan seragam untuk seluruh modul.
 
-Kapabilitas backend mencakup identitas dan pengguna, master data, produk, pembelian/kulakan, inventaris, penjualan, piutang, keuangan, operasional harian, pelaporan, sinkronisasi, audit, dan notifikasi.
+Backend terdiri dari 15 modul sesuai SDD bagian 4.1. Tabel berikut memakai kode dan batas modul yang sama; setiap modul tetap berada dalam satu deployment modular monolith.
 
 ## 2. High-Level System Diagram
 
@@ -70,18 +70,23 @@ flowchart TD
 
 **Description:** Satu aplikasi backend yang menyediakan REST API dan menjalankan seluruh kapabilitas bisnis. Modul utama meliputi:
 
-| Modul/kapabilitas      | Tanggung jawab                                               |
-| ---------------------- | ------------------------------------------------------------ |
-| Identity & Users       | Login PIN, pengguna, sesi, dan hak akses                     |
-| Master & Catalog       | Unit usaha, kategori, produk, dan satuan                     |
-| Purchasing & Inventory | Kulakan, batch stok, FIFO, penyesuaian, dan pergerakan stok  |
-| Sales                  | Penjualan, pembayaran, pembatalan, dan koreksi               |
-| Credit                 | Pelanggan, bon/piutang, dan pembayaran piutang               |
-| Finance                | Kas, pengeluaran, penarikan pemilik, dan transfer antarunit  |
-| Operations             | Pembukaan dan penutupan operasional harian                   |
-| Reporting              | Dashboard dan laporan                                        |
-| Sync                   | Antrean dan sinkronisasi transaksi offline serta idempotensi |
-| Audit & Notifications  | Jejak tindakan penting dan notifikasi                        |
+| Modul | Tanggung jawab |
+| ----- | -------------- |
+| `AUTH` | Login, logout, unlock, dan sesi |
+| `USR` | Identitas pengguna, peran, PIN, dan status akun |
+| `MST` | Unit usaha dan kategori |
+| `PRD` | Produk, satuan, harga, dan riwayat harga |
+| `SAL` | Penjualan, pembayaran, pembatalan, dan koreksi |
+| `PUR` | Pembelian/kulakan dan rincian barang |
+| `INV` | Batch, FIFO, pergerakan dan penyesuaian stok |
+| `CRD` | Pelanggan, piutang, pembayaran, dan alokasi |
+| `FIN` | Kas, pengeluaran, penarikan, dan transfer |
+| `OPS` | Pembukaan, penutupan, dan rekonsiliasi harian |
+| `RPT` | Dashboard dan laporan |
+| `SYNC` | Bootstrap, antrean, idempotensi, dan status sinkronisasi |
+| `AUD` | Riwayat perubahan penting |
+| `NTF` | Notifikasi dan status baca |
+| `SET` | Pengaturan aplikasi dan pencatatan backup |
 
 **Technologies:** Java, Spring Boot, Spring Data JPA/Hibernate, JDBC, dan Flyway.
 

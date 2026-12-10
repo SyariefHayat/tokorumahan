@@ -7,7 +7,7 @@ Diterima — 2026-12-10
 ## Konteks
 
 - SDD menetapkan JSON sebagai format data API, pagination menggunakan `page` dan `per_page`, serta respons daftar menggunakan struktur `{ "data": [...], "meta": {...} }`.
-- Kontrak OpenAPI yang ditinjau (`openapi_toko_keluarga.yaml`) telah menetapkan bentuk respons sukses, error, dan pagination; kontrak API tetap mengikuti ADR-0008.
+- Kontrak OpenAPI yang ditinjau (`openapi_toko_Rumahan.yaml`) telah menetapkan bentuk respons sukses, error, dan pagination; kontrak API tetap mengikuti ADR-0008.
 - Klien perlu mengenali error secara stabil tanpa bergantung pada teks pesan.
 - UI membutuhkan pesan error yang jelas dalam Bahasa Indonesia. Detail error tidak boleh membocorkan informasi internal atau data sensitif.
 

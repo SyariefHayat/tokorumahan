@@ -6,6 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
+- Keputusan penggunaan Supabase sebagai penyedia PostgreSQL terkelola ini dirinci pada SDD AD-04.
 - Supabase menyediakan PostgreSQL terkelola serta Data API yang dapat mengekspos tabel melalui endpoint REST/GraphQL.
 - Aplikasi menetapkan backend sebagai satu-satunya jalur akses data; frontend tidak boleh mengakses database langsung.
 - Otorisasi wajib dilakukan di server dan Kasir tidak boleh memperoleh harga modal atau data keuangan terbatas, termasuk melalui pemanggilan API langsung (CON-10).

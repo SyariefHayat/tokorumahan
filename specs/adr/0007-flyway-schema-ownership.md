@@ -6,6 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
+- Keputusan ini dirinci pada SDD AD-09.
 - Skema harus berubah secara terkendali dan tersimpan di version control (CON-14).
 - Hibernate dan dashboard Supabase sama-sama dapat mengubah skema, sehingga skema bisa menyimpang tanpa jejak.
 

@@ -6,6 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
+- Keputusan ini dirinci pada SDD AD-03 (outbox IndexedDB) dan AD-06 (UUID klien/idempotensi).
 - Koneksi internet dapat terputus saat kasir bertransaksi; transaksi tidak boleh hilang maupun ganda saat dikirim ulang (CON-08, CON-09).
 - Server tetap menjadi sumber kebenaran. Sinkronisasi antarperangkat memerlukan backend, tanpa server lokal/LAN.
 

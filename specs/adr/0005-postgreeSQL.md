@@ -6,6 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
+- Keputusan pemilihan DBMS ini dirinci pada SDD AD-04.
 - Sistem membutuhkan database relasional yang mampu menjaga integritas dan konsistensi data pada proses penjualan, persediaan, dan piutang (CON-03, CON-05).
 - Sistem membutuhkan dukungan transaksi atomik, relasi antartabel, serta query kompleks untuk kebutuhan operasional dan pelaporan.
 

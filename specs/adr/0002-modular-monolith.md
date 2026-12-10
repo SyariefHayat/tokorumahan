@@ -6,7 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
-- Skala usaha keluarga cukup dilayani satu backend dan satu database; microservices tidak diperlukan (SDD AD-01).
+- Skala usaha Rumahan cukup dilayani satu backend dan satu database; microservices tidak diperlukan (SDD AD-01).
 - Penjualan, stok, dan piutang memiliki aturan bisnis kompleks yang harus konsisten dan mudah diuji (CON-03, CON-05).
 
 ## Keputusan

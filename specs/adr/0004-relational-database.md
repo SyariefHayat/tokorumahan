@@ -6,7 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
-Sistem memiliki hubungan data yang saling berkaitan, terutama pada proses penjualan, persediaan, dan piutang. Konsistensi data harus dijaga ketika beberapa perubahan terjadi dalam satu transaksi (CON-03, CON-05).
+Keputusan ini mendasari SDD AD-04. Sistem memiliki hubungan data yang saling berkaitan, terutama pada proses penjualan, persediaan, dan piutang. Konsistensi data harus dijaga ketika beberapa perubahan terjadi dalam satu transaksi (CON-03, CON-05).
 
 ## Keputusan
 

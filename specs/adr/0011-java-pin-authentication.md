@@ -6,6 +6,7 @@ Diterima — 2026-12-09
 
 ## Konteks
 
+- Keputusan ini dirinci pada desain autentikasi dan otorisasi SDD bagian 6.3 dan 7.1.
 - Pengguna hanya Pemilik dan Kasir, dengan login identitas dan PIN, kunci sesi otomatis lima menit, dan pembatasan percobaan PIN (CON-11).
 - Supabase hanya dipakai sebagai PostgreSQL terkelola (ADR-0006); alur PIN, unlock, dan sesi terkunci ditangani aplikasi.
 - Autentikasi dan otorisasi wajib ditegakkan di server (CON-10).
