@@ -14,7 +14,7 @@ Arsitektur backend adalah modular monolith. Batas modul, teknologi, dan prinsip 
 
 ## Aturan desain lintas modul
 
-- Uang disimpan dalam Rupiah utuh; waktu disimpan dalam UTC dan ditampilkan sebagai WIB.
+- Uang disimpan dalam Rupiah utuh dan ditampilkan dalam Rupiah; waktu disimpan dalam UTC dan ditampilkan sebagai WIB.
 - Transaksi mengikat data operasional ke unit usaha yang benar.
 - Perubahan historis dilakukan melalui koreksi/pembatalan yang dapat ditelusuri, bukan penghapusan permanen.
 - Operasi yang terkait harus atomik dan pengiriman ulang aman dari duplikasi.
@@ -34,4 +34,4 @@ Arsitektur backend adalah modular monolith. Batas modul, teknologi, dan prinsip 
 
 ## Status pemecahan
 
-Sales, Inventory, dan Sync telah dipecah. Inventory mencakup pembelian/kulakan dan stok dengan batas teknis `PUR` dan `INV`; Sync mengelola outbox offline, retry, status, dan konflik. Modul lain akan ditambahkan ke index dan RTM saat dokumennya tersedia. Baris yang belum memiliki pemetaan implementasi atau hasil uji tetap ditandai belum diverifikasi.
+Sales, Inventory, Sync, dan Audit telah dipecah. Inventory mencakup pembelian/kulakan dan stok dengan batas teknis `PUR` dan `INV`; Sync mengelola outbox offline, retry, status, dan konflik; Audit mengelola jejak aktivitas penting dan akses baca Pemilik. Pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan ke index dan RTM saat dokumennya tersedia. Baris yang belum memiliki pemetaan implementasi atau hasil uji tetap ditandai belum diverifikasi.

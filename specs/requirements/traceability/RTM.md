@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix (RTM)
 
-RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, dan **Sync**; modul lain belum tercatat.
+RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, dan **Audit (AUD)**; modul lain belum tercatat.
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
@@ -44,6 +44,14 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-INV-017` | modules/inventory/requirements.md | Inventory design — State persediaan | `AC-INV-017` | Belum diverifikasi |
 | `REQ-F-PRD-007` | modules/inventory/requirements.md | Inventory design — Data dan integritas | `AC-INV-001` | Belum diverifikasi |
 | `REQ-F-AUD-005` | modules/inventory/requirements.md | Inventory design — Daftar kulakan dan stok minimum | `AC-INV-010` | Belum diverifikasi |
+| `REQ-F-AUD-001` | modules/audit/requirements.md | Audit design — Data dan pencatatan | `AC-AUD-001`, `AC-AUD-002` | Belum diverifikasi |
+| `REQ-F-AUD-002` | modules/audit/requirements.md | Audit design — Data dan pencatatan | `AC-AUD-001` | Belum diverifikasi |
+| `REQ-F-AUD-003` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-003` | Belum diverifikasi |
+| `REQ-F-AUD-004` | Belum dipecah — modul Settings (SET) | Belum dirancang | — | Belum dipecah |
+| `REQ-F-AUD-006` | 00-overview.md — aturan lintas sistem | Lapisan presentasi | — | Belum diverifikasi |
+| `REQ-F-USR-010` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-001`, `AC-AUD-003` | Belum diverifikasi |
+| `REQ-NFR-SEC-07` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-003`, `AC-AUD-004` | Belum diverifikasi |
+| `REQ-NFR-MNT-01` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-004` | Belum diverifikasi |
 
 | `REQ-F-OFF-001` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-001` | Belum diverifikasi |
 | `REQ-F-OFF-002` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-002`, `AC-SYNC-004` | Belum diverifikasi |

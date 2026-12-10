@@ -15,5 +15,6 @@ Dokumen ini menavigasikan kebutuhan dan desain per modul. File modul menjadi acu
 | Sales (SAL)         | [requirements.md](modules/sales/requirements.md)     | [design.md](modules/sales/design.md)     |
 | Inventory (INV/PUR) | [requirements.md](modules/inventory/requirements.md) | [design.md](modules/inventory/design.md) |
 | Sync                | [requirements.md](modules/sync/requirements.md) | [design.md](modules/sync/design.md) |
+| Audit (AUD)         | [requirements.md](modules/audit/requirements.md) | [design.md](modules/audit/design.md) |
 
-Inventory menggabungkan kapabilitas persediaan dan kulakan; desain mempertahankan batas teknis PUR dan INV. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.
+Inventory menggabungkan kapabilitas persediaan dan kulakan; desain mempertahankan batas teknis PUR dan INV. Modul Audit mencakup jejak aktivitas penting; pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.
