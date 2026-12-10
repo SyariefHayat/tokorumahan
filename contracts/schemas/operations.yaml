@@ -1,0 +1,91 @@
+DailyOperation:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    operation_date:
+      type: string
+      format: date
+    status:
+      enum:
+      - open
+      - closed
+      - non_operational
+    opening_balance:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    expected_cash:
+      type:
+      - integer
+      - 'null'
+    physical_cash:
+      type:
+      - integer
+      - 'null'
+    cash_difference:
+      type:
+      - integer
+      - 'null'
+    difference_reason:
+      type:
+      - string
+      - 'null'
+    opened_by:
+      type: integer
+      format: int64
+    closed_by:
+      type:
+      - integer
+      - 'null'
+    closed_at:
+      $ref: ../schemas/common.yaml#/TimestampNullable
+ClosingSummary:
+  type: object
+  properties:
+    business_unit_id:
+      type: integer
+      format: int64
+    operation_date:
+      type: string
+      format: date
+    opening_balance:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    total_sales:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    cash_received:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    receivable_payments:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    bon_created:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    expenses:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    owner_withdrawals:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    transfers_net:
+      type: integer
+    expected_cash:
+      type: integer
+    low_or_empty_stock_count:
+      type: integer
+    pending_sync_count:
+      type: integer
