@@ -1,10 +1,10 @@
 # Requirements Traceability Matrix (RTM)
 
-RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, **Finance (FIN)**, **Operations (OPS)**, **Identity (AUTH/USR)**, **Reporting (RPT)**, dan **Notifications (NTF)**; modul lain belum tercatat.
+RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, **Finance (FIN)**, **Operations (OPS)**, **Identity (AUTH/USR)**, **Reporting (RPT)**, **Notifications (NTF)**, **Settings (SET)**, dan **Master (MST)**; modul lain belum tercatat.
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
-| `REQ-F-SAL-001` | modules/sales/requirements.md | Sales design — Alur teknis penjualan            | `AC-SAL-001`        | Belum diverifikasi                 |
+| `REQ-F-SAL-001` | modules/sales/requirements.md; modules/master/requirements.md | Sales design — Alur teknis penjualan; Master design — Alur unit usaha | `AC-SAL-001`, `AC-MST-002` | Belum diverifikasi |
 | `REQ-F-SAL-002` | modules/sales/requirements.md | Sales design — Alur teknis penjualan            | `AC-SAL-002`        | Belum diverifikasi                 |
 | `REQ-F-SAL-003` | modules/sales/requirements.md | Sales design — Alur teknis penjualan            | `AC-SAL-003`        | Belum diverifikasi                 |
 | `REQ-F-SAL-004` | modules/sales/requirements.md | Sales design — State transaksi                  | `AC-SAL-004`        | Belum diverifikasi                 |
@@ -42,7 +42,8 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-INV-015` | modules/inventory/requirements.md | Inventory design — Aktor dan hak akses | `AC-INV-015` | Belum diverifikasi |
 | `REQ-F-INV-016` | modules/inventory/requirements.md; modules/notifications/requirements.md | Inventory design — Daftar kulakan dan stok minimum; Notifications design — Alur peristiwa dan baca | `AC-INV-016`, `AC-NTF-001`, `AC-NTF-003`, `AC-NTF-005` | Belum diverifikasi |
 | `REQ-F-INV-017` | modules/inventory/requirements.md | Inventory design — State persediaan | `AC-INV-017` | Belum diverifikasi |
-| `REQ-F-PRD-007` | modules/inventory/requirements.md | Inventory design — Data dan integritas | `AC-INV-001` | Belum diverifikasi |
+| `REQ-F-PRD-001` | modules/master/requirements.md | Master design — Alur kategori | `AC-MST-003`, `AC-MST-004` | Aspek kategori terpetakan; aspek produk menunggu modul PRD |
+| `REQ-F-PRD-007` | modules/inventory/requirements.md; modules/master/requirements.md | Inventory design — Data dan integritas; Master design — Model data logis | `AC-INV-001`, `AC-MST-001`, `AC-MST-004` | Belum diverifikasi |
 | `REQ-F-AUD-005` | modules/inventory/requirements.md | Inventory design — Daftar kulakan dan stok minimum | `AC-INV-010` | Belum diverifikasi |
 | `REQ-F-AUD-001` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Data dan pencatatan; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-AUD-002`, `AC-ID-008` | Belum diverifikasi |
 | `REQ-F-AUD-002` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Data dan pencatatan; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-ID-008` | Belum diverifikasi |
@@ -69,9 +70,9 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-FIN-014` | modules/finance/requirements.md; modules/notifications/requirements.md | Finance design — Hak akses dan notifikasi; Notifications design — Alur peristiwa dan baca | `AC-FIN-014`, `AC-NTF-002`, `AC-NTF-003`, `AC-NTF-005` | Belum diverifikasi |
 | `REQ-F-FIN-015` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-015` | Belum diverifikasi |
 | `REQ-F-OPS-002`, `REQ-F-OPS-004`–`REQ-F-OPS-008` | modules/finance/requirements.md | Finance design — Integrasi dengan OPS | `AC-FIN-002`, `AC-FIN-012` | Belum diverifikasi |
-| `REQ-F-PRD-007` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-001` | Belum diverifikasi |
+| `REQ-F-PRD-007` | modules/finance/requirements.md; modules/master/requirements.md | Finance design — Model data dan ledger; Master design — Model data logis | `AC-FIN-001`, `AC-MST-001`, `AC-MST-004` | Belum diverifikasi |
 | `REQ-F-RPT-008`, `REQ-F-RPT-012`, `REQ-F-RPT-013` | modules/finance/requirements.md | Finance design — Hak akses dan ringkasan | `AC-FIN-012` | Belum diverifikasi |
-| `REQ-NFR-CON-01` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-001` | Belum diverifikasi |
+| `REQ-NFR-CON-01` | modules/finance/requirements.md; modules/master/requirements.md | Finance design — Model data dan ledger; Master design — Integrasi lintas modul | `AC-FIN-001`, `AC-MST-005` | Belum diverifikasi |
 | `REQ-NFR-CON-03` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-005` | Belum diverifikasi |
 | `REQ-NFR-CON-04` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-009`, `AC-FIN-010` | Belum diverifikasi |
 
