@@ -1,0 +1,168 @@
+StockLevel:
+  type: object
+  properties:
+    product_id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    name:
+      type: string
+    base_unit:
+      type: string
+    min_stock:
+      type: number
+    stock_qty:
+      type: number
+    stock_status:
+      enum:
+      - aman
+      - rendah
+      - habis
+StockMovement:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    product_id:
+      type: integer
+      format: int64
+    batch_id:
+      type: integer
+      format: int64
+    movement_type:
+      type: string
+    quantity_change:
+      type: number
+    occurred_at:
+      type: string
+      format: date-time
+    created_by:
+      type: integer
+      format: int64
+    note:
+      type: string
+StockAdjustmentCreate:
+  type: object
+  properties:
+    business_unit_id:
+      type: integer
+      format: int64
+    product_id:
+      type: integer
+      format: int64
+    adjustment_type:
+      enum:
+      - correction
+      - damaged
+      - lost
+    quantity_change:
+      type: number
+      description: Negatif mengurangi; positif hanya untuk correction
+    unit_cost:
+      type: number
+      description: Wajib bila correction menambah stok
+    reason:
+      type: string
+      minLength: 1
+  required:
+  - business_unit_id
+  - product_id
+  - adjustment_type
+  - quantity_change
+  - reason
+StockAdjustment:
+  type: object
+  properties:
+    business_unit_id:
+      type: integer
+      format: int64
+    product_id:
+      type: integer
+      format: int64
+    adjustment_type:
+      enum:
+      - correction
+      - damaged
+      - lost
+    quantity_change:
+      type: number
+      description: Negatif mengurangi; positif hanya untuk correction
+    unit_cost:
+      type: number
+      description: Wajib bila correction menambah stok
+    reason:
+      type: string
+      minLength: 1
+    id:
+      type: integer
+      format: int64
+    adjusted_by:
+      type: integer
+      format: int64
+    adjusted_at:
+      type: string
+      format: date-time
+  required:
+  - business_unit_id
+  - product_id
+  - adjustment_type
+  - quantity_change
+  - reason
+ShoppingItem:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    product_id:
+      type: integer
+      format: int64
+    product_name:
+      type: string
+    planned_qty:
+      type: number
+    unit_label:
+      type:
+      - string
+      - 'null'
+    note:
+      type:
+      - string
+      - 'null'
+    status:
+      type: string
+StockReviewFlag:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    product_id:
+      type: integer
+      format: int64
+    sale_id:
+      type:
+      - integer
+      - 'null'
+    stock_after:
+      type: number
+    status:
+      enum:
+      - open
+      - resolved
+    detected_at:
+      type: string
+      format: date-time
+    resolution_note:
+      type:
+      - string
+      - 'null'

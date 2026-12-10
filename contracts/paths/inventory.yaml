@@ -1,0 +1,434 @@
+stock:
+  get:
+    tags:
+    - Persediaan
+    summary: Stok semua produk per unit
+    x-roles:
+    - owner
+    - cashier
+    x-srs: INV-001, INV-017
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: stock_status
+      in: query
+      required: false
+      schema:
+        enum:
+        - aman
+        - rendah
+        - habis
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/inventory.yaml#/StockLevel
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+lowStock:
+  get:
+    tags:
+    - Persediaan
+    summary: Daftar stok rendah dan habis
+    x-roles:
+    - owner
+    x-srs: INV-010, INV-011
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/inventory.yaml#/StockLevel
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+movements:
+  get:
+    tags:
+    - Persediaan
+    summary: Riwayat pergerakan stok
+    x-roles:
+    - owner
+    x-srs: INV-009, RPT-009
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: product_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - name: movement_type
+      in: query
+      required: false
+      schema:
+        enum:
+        - opening
+        - purchase
+        - sale
+        - sale_cancel
+        - adjustment
+        - damaged
+        - lost
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/inventory.yaml#/StockMovement
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+adjustments:
+  post:
+    tags:
+    - Persediaan
+    summary: Penyesuaian stok / barang rusak / hilang
+    x-roles:
+    - owner
+    x-srs: INV-007, INV-008, AUD-001
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/inventory.yaml#/StockAdjustmentCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/inventory.yaml#/StockAdjustment
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '409':
+        $ref: ../openapi.yaml#/components/responses/Conflict
+  get:
+    tags:
+    - Persediaan
+    summary: Riwayat penyesuaian
+    x-roles:
+    - owner
+    x-srs: INV-009
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: product_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/inventory.yaml#/StockAdjustment
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+shoppingList:
+  get:
+    tags:
+    - Persediaan
+    summary: Daftar belanja kulakan manual
+    x-roles:
+    - owner
+    x-srs: INV-012
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: status
+      in: query
+      required: false
+      schema:
+        enum:
+        - pending
+        - purchased
+        - cancelled
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/inventory.yaml#/ShoppingItem
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  post:
+    tags:
+    - Persediaan
+    summary: Tambah item daftar belanja
+    x-roles:
+    - owner
+    x-srs: INV-012, INV-013
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              business_unit_id:
+                type: integer
+                format: int64
+              product_id:
+                type: integer
+                format: int64
+              planned_qty:
+                type: number
+                multipleOf: 0.001
+                exclusiveMinimum: 0
+              unit_label:
+                type: string
+              note:
+                type: string
+            required:
+            - business_unit_id
+            - product_id
+            - planned_qty
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/inventory.yaml#/ShoppingItem
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+shoppingListItem:
+  patch:
+    tags:
+    - Persediaan
+    summary: Ubah item atau tandai sudah dibeli/batal
+    x-roles:
+    - owner
+    x-srs: INV-012
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              planned_qty:
+                type: number
+                multipleOf: 0.001
+                exclusiveMinimum: 0
+              unit_label:
+                type: string
+              note:
+                type: string
+              status:
+                enum:
+                - pending
+                - purchased
+                - cancelled
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/inventory.yaml#/ShoppingItem
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+reviewFlags:
+  get:
+    tags:
+    - Persediaan
+    summary: Stok minus hasil sinkronisasi yang perlu ditinjau
+    x-roles:
+    - owner
+    x-srs: OFF-008
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: status
+      in: query
+      required: false
+      schema:
+        enum:
+        - open
+        - resolved
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/inventory.yaml#/StockReviewFlag
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+resolveReviewFlag:
+  post:
+    tags:
+    - Persediaan
+    summary: Tandai sudah ditinjau
+    x-roles:
+    - owner
+    x-srs: OFF-008
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              resolution_note:
+                type: string
+            required:
+            - resolution_note
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/inventory.yaml#/StockReviewFlag
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError

@@ -1155,131 +1155,11 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
   /inventory/stock:
-    get:
-      tags:
-      - Persediaan
-      summary: Stok semua produk per unit
-      x-roles: *id002
-      x-srs: INV-001, INV-017
-      parameters:
-      - *id006
-      - name: stock_status
-        in: query
-        required: false
-        schema:
-          enum:
-          - aman
-          - rendah
-          - habis
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/StockLevel'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/inventory.yaml#/stock'
   /inventory/low-stock:
-    get:
-      tags:
-      - Persediaan
-      summary: Daftar stok rendah dan habis
-      x-roles: *id003
-      x-srs: INV-010, INV-011
-      parameters:
-      - *id006
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/StockLevel'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/inventory.yaml#/lowStock'
   /inventory/movements:
-    get:
-      tags:
-      - Persediaan
-      summary: Riwayat pergerakan stok
-      x-roles: *id003
-      x-srs: INV-009, RPT-009
-      parameters:
-      - *id006
-      - name: product_id
-        in: query
-        required: false
-        schema: *id007
-      - name: movement_type
-        in: query
-        required: false
-        schema:
-          enum:
-          - opening
-          - purchase
-          - sale
-          - sale_cancel
-          - adjustment
-          - damaged
-          - lost
-      - $ref: '#/components/parameters/From'
-      - $ref: '#/components/parameters/To'
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/StockMovement'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/inventory.yaml#/movements'
   /stock-purchases:
     post:
       tags:
@@ -1380,286 +1260,15 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
   /stock-adjustments:
-    post:
-      tags:
-      - Persediaan
-      summary: Penyesuaian stok / barang rusak / hilang
-      x-roles: *id003
-      x-srs: INV-007, INV-008, AUD-001
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/StockAdjustmentCreate'
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/StockAdjustment'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '409':
-          $ref: '#/components/responses/Conflict'
-    get:
-      tags:
-      - Persediaan
-      summary: Riwayat penyesuaian
-      x-roles: *id003
-      x-srs: INV-009
-      parameters:
-      - *id006
-      - name: product_id
-        in: query
-        required: false
-        schema: *id007
-      - $ref: '#/components/parameters/From'
-      - $ref: '#/components/parameters/To'
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/StockAdjustment'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/inventory.yaml#/adjustments'
   /shopping-list:
-    get:
-      tags:
-      - Persediaan
-      summary: Daftar belanja kulakan manual
-      x-roles: *id003
-      x-srs: INV-012
-      parameters:
-      - *id006
-      - name: status
-        in: query
-        required: false
-        schema:
-          enum:
-          - pending
-          - purchased
-          - cancelled
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/ShoppingItem'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-    post:
-      tags:
-      - Persediaan
-      summary: Tambah item daftar belanja
-      x-roles: *id003
-      x-srs: INV-012, INV-013
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                business_unit_id: *id007
-                product_id: *id007
-                planned_qty: &id012
-                  type: number
-                  multipleOf: 0.001
-                  exclusiveMinimum: 0
-                unit_label: *id001
-                note: *id001
-              required:
-              - business_unit_id
-              - product_id
-              - planned_qty
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/ShoppingItem'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/inventory.yaml#/shoppingList'
   /shopping-list/{id}:
-    patch:
-      tags:
-      - Persediaan
-      summary: Ubah item atau tandai sudah dibeli/batal
-      x-roles: *id003
-      x-srs: INV-012
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                planned_qty: *id012
-                unit_label: *id001
-                note: *id001
-                status:
-                  enum:
-                  - pending
-                  - purchased
-                  - cancelled
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/ShoppingItem'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/inventory.yaml#/shoppingListItem'
   /stock-review-flags:
-    get:
-      tags:
-      - Persediaan
-      summary: Stok minus hasil sinkronisasi yang perlu ditinjau
-      x-roles: *id003
-      x-srs: OFF-008
-      parameters:
-      - *id006
-      - name: status
-        in: query
-        required: false
-        schema:
-          enum:
-          - open
-          - resolved
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/StockReviewFlag'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/inventory.yaml#/reviewFlags'
   /stock-review-flags/{id}/resolve:
-    post:
-      tags:
-      - Persediaan
-      summary: Tandai sudah ditinjau
-      x-roles: *id003
-      x-srs: OFF-008
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                resolution_note: *id001
-              required:
-              - resolution_note
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/StockReviewFlag'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/inventory.yaml#/resolveReviewFlag'
   /cash/balances:
     get:
       tags:
@@ -3349,33 +2958,9 @@ components:
               amount: *id014
         remaining_customer_total: *id014
     StockLevel:
-      type: object
-      properties:
-        product_id: *id007
-        business_unit_id: *id007
-        name: *id001
-        base_unit: *id001
-        min_stock:
-          type: number
-        stock_qty:
-          type: number
-        stock_status:
-          enum:
-          - aman
-          - rendah
-          - habis
+      $ref: './schemas/inventory.yaml#/StockLevel'
     StockMovement:
-      type: object
-      properties:
-        id: *id007
-        product_id: *id007
-        batch_id: *id007
-        movement_type: *id001
-        quantity_change:
-          type: number
-        occurred_at: *id015
-        created_by: *id007
-        note: *id001
+      $ref: './schemas/inventory.yaml#/StockMovement'
     StockPurchaseCreate:
       type: object
       properties:
@@ -3394,7 +2979,10 @@ components:
                 - integer
                 - 'null'
                 description: null = satuan dasar
-              quantity_purchased: *id012
+              quantity_purchased:
+                type: number
+                multipleOf: 0.001
+                exclusiveMinimum: 0
               line_cost: *id014
               selling_price:
                 type: integer
@@ -3440,82 +3028,13 @@ components:
         selling_price: *id014
         purchase_date: *id013
     StockAdjustmentCreate:
-      type: object
-      properties:
-        business_unit_id: *id007
-        product_id: *id007
-        adjustment_type: &id017
-          enum:
-          - correction
-          - damaged
-          - lost
-        quantity_change: &id018
-          type: number
-          description: Negatif mengurangi; positif hanya untuk correction
-        unit_cost: &id019
-          type: number
-          description: Wajib bila correction menambah stok
-        reason: &id020
-          type: string
-          minLength: 1
-      required: &id021
-      - business_unit_id
-      - product_id
-      - adjustment_type
-      - quantity_change
-      - reason
+      $ref: './schemas/inventory.yaml#/StockAdjustmentCreate'
     StockAdjustment:
-      type: object
-      properties:
-        business_unit_id: *id007
-        product_id: *id007
-        adjustment_type: *id017
-        quantity_change: *id018
-        unit_cost: *id019
-        reason: *id020
-        id: *id007
-        adjusted_by: *id007
-        adjusted_at: *id015
-      required: *id021
+      $ref: './schemas/inventory.yaml#/StockAdjustment'
     ShoppingItem:
-      type: object
-      properties:
-        id: *id007
-        business_unit_id: *id007
-        product_id: *id007
-        product_name: *id001
-        planned_qty:
-          type: number
-        unit_label:
-          type:
-          - string
-          - 'null'
-        note:
-          type:
-          - string
-          - 'null'
-        status: *id001
+      $ref: './schemas/inventory.yaml#/ShoppingItem'
     StockReviewFlag:
-      type: object
-      properties:
-        id: *id007
-        business_unit_id: *id007
-        product_id: *id007
-        sale_id:
-          type:
-          - integer
-          - 'null'
-        stock_after:
-          type: number
-        status:
-          enum:
-          - open
-          - resolved
-        detected_at: *id015
-        resolution_note:
-          type:
-          - string
-          - 'null'
+      $ref: './schemas/inventory.yaml#/StockReviewFlag'
     CashBalance:
       type: object
       properties:
