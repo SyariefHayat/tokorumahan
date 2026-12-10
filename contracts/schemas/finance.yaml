@@ -1,0 +1,218 @@
+CashBalance:
+  type: object
+  properties:
+    business_unit_id:
+      type: integer
+      format: int64
+    balance:
+      type: integer
+    cash_sales:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    receivable_payments:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    expenses:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    owner_withdrawals:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    transfers_in:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    transfers_out:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    stock_purchases:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    cash_difference:
+      type: integer
+CashTransaction:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    txn_type:
+      type: string
+    amount:
+      type: integer
+      description: + masuk, - keluar
+    operation_date:
+      type: string
+      format: date
+    occurred_at:
+      $ref: ../schemas/common.yaml#/Timestamp
+    created_by:
+      type: integer
+      format: int64
+    note:
+      type: string
+ExpenseCreate:
+  type: object
+  properties:
+    client_uuid:
+      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+    business_unit_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 1
+      description: Rupiah, tanpa desimal
+    expense_date:
+      type: string
+      format: date
+    description:
+      type: string
+      minLength: 1
+  required:
+  - client_uuid
+  - business_unit_id
+  - amount
+  - expense_date
+  - description
+Expense:
+  type: object
+  properties:
+    client_uuid:
+      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+    business_unit_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 1
+      description: Rupiah, tanpa desimal
+    expense_date:
+      type: string
+      format: date
+    description:
+      type: string
+      minLength: 1
+    id:
+      type: integer
+      format: int64
+    recorded_by:
+      type: integer
+      format: int64
+  required:
+  - client_uuid
+  - business_unit_id
+  - amount
+  - expense_date
+  - description
+WithdrawalCreate:
+  type: object
+  properties:
+    client_uuid:
+      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+    business_unit_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 1
+      description: Rupiah, tanpa desimal
+    withdrawal_date:
+      type: string
+      format: date
+    note:
+      type: string
+  required:
+  - client_uuid
+  - business_unit_id
+  - amount
+  - withdrawal_date
+Withdrawal:
+  type: object
+  properties:
+    client_uuid:
+      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+    business_unit_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 1
+      description: Rupiah, tanpa desimal
+    withdrawal_date:
+      type: string
+      format: date
+    note:
+      type: string
+    id:
+      type: integer
+      format: int64
+    recorded_by:
+      type: integer
+      format: int64
+  required:
+  - client_uuid
+  - business_unit_id
+  - amount
+  - withdrawal_date
+TransferCreate:
+  type: object
+  properties:
+    from_business_unit_id:
+      type: integer
+      format: int64
+    to_business_unit_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 1
+      description: Rupiah, tanpa desimal
+    transfer_date:
+      type: string
+      format: date
+    note:
+      type: string
+  required:
+  - from_business_unit_id
+  - to_business_unit_id
+  - amount
+  - transfer_date
+Transfer:
+  type: object
+  properties:
+    from_business_unit_id:
+      type: integer
+      format: int64
+    to_business_unit_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 1
+      description: Rupiah, tanpa desimal
+    transfer_date:
+      type: string
+      format: date
+    note:
+      type: string
+    id:
+      type: integer
+      format: int64
+    recorded_by:
+      type: integer
+      format: int64
+  required:
+  - from_business_unit_id
+  - to_business_unit_id
+  - amount
+  - transfer_date

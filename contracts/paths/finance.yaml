@@ -1,0 +1,318 @@
+cashBalances:
+  get:
+    tags:
+    - Keuangan
+    summary: Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
+    x-roles:
+    - owner
+    x-srs: FIN-001, FIN-012, RPT-008
+    description: Saldo tiap unit tidak pernah digabung (RPT-016).
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/finance.yaml#/CashBalance
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+cashTransactions:
+  get:
+    tags:
+    - Keuangan
+    summary: Buku kas
+    x-roles:
+    - owner
+    x-srs: FIN-012, FIN-013
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: txn_type
+      in: query
+      required: false
+      schema:
+        type: string
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/finance.yaml#/CashTransaction
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+expenses:
+  post:
+    tags:
+    - Keuangan
+    summary: Catat pengeluaran operasional
+    x-roles:
+    - owner
+    - cashier
+    x-srs: FIN-006, FIN-008, FIN-014
+    description: Memicu notifikasi ke Pemilik. Wewenang Kasir menunggu konfirmasi (SRS bagian 9).
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/finance.yaml#/ExpenseCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/finance.yaml#/Expense
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '200':
+        description: Duplikat
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/finance.yaml#/Expense
+      '409':
+        $ref: ../openapi.yaml#/components/responses/DayClosed
+    x-idempotent-by: client_uuid
+  get:
+    tags:
+    - Keuangan
+    summary: Daftar pengeluaran
+    x-roles:
+    - owner
+    - cashier
+    x-srs: FIN-006, RPT-015
+    description: Kasir hanya melihat pengeluaran yang ia catat.
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/finance.yaml#/Expense
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+ownerWithdrawals:
+  post:
+    tags:
+    - Keuangan
+    summary: Catat penarikan untuk kebutuhan rumah tangga
+    x-roles:
+    - owner
+    - cashier
+    x-srs: FIN-007, FIN-008
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/finance.yaml#/WithdrawalCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/finance.yaml#/Withdrawal
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '200':
+        description: Duplikat
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/finance.yaml#/Withdrawal
+      '409':
+        $ref: ../openapi.yaml#/components/responses/DayClosed
+    x-idempotent-by: client_uuid
+  get:
+    tags:
+    - Keuangan
+    summary: Daftar penarikan rumah tangga
+    x-roles:
+    - owner
+    x-srs: FIN-007
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/finance.yaml#/Withdrawal
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+cashTransfers:
+  post:
+    tags:
+    - Keuangan
+    summary: Transfer kas antarunit (bukan pendapatan/pengeluaran)
+    x-roles:
+    - owner
+    x-srs: FIN-009, FIN-010, NFR-CON-04
+    description: Membuat dua baris buku kas (keluar dan masuk) dalam satu transaksi database.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/finance.yaml#/TransferCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/finance.yaml#/Transfer
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '409':
+        $ref: ../openapi.yaml#/components/responses/Conflict
+  get:
+    tags:
+    - Keuangan
+    summary: Daftar transfer
+    x-roles:
+    - owner
+    x-srs: FIN-009
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/finance.yaml#/Transfer
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
