@@ -47,7 +47,7 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-AUD-001` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Data dan pencatatan; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-AUD-002`, `AC-ID-008` | Belum diverifikasi |
 | `REQ-F-AUD-002` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Data dan pencatatan; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-ID-008` | Belum diverifikasi |
 | `REQ-F-AUD-003` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Integritas dan akses; Identity design — Otorisasi dan audit | `AC-AUD-003`, `AC-ID-010` | Belum diverifikasi |
-| `REQ-F-AUD-004` | Belum dipecah — modul Settings (SET) | Belum dirancang | — | Belum dipecah |
+| `REQ-F-AUD-004` | modules/settings/requirements.md | Settings design — Perubahan identitas usaha | `AC-SET-001`, `AC-SET-002`, `AC-SET-003` | Belum diverifikasi |
 | `REQ-F-AUD-006` | 00-overview.md — aturan lintas sistem | Lapisan presentasi | — | Belum diverifikasi |
 | `REQ-F-USR-010` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Integritas dan akses; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-AUD-003`, `AC-ID-010` | Belum diverifikasi |
 | `REQ-NFR-SEC-07` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-003`, `AC-AUD-004` | Belum diverifikasi |
@@ -109,7 +109,11 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-RPT-014` | modules/reporting/requirements.md | Reporting design — Alur ekspor dan pencarian | `AC-RPT-014` | Belum diverifikasi |
 | `REQ-F-RPT-015` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-015` | Belum diverifikasi |
 | `REQ-F-RPT-016` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-016` | Belum diverifikasi |
-| `REQ-NFR-REL-07` | modules/notifications/requirements.md | Notifications design — API dan edge cases | `AC-NTF-006` | Kebijakan backup #2 dan notifikasi #14 ditetapkan; implementasi belum diverifikasi |
+| `REQ-NFR-REL-02` | modules/settings/requirements.md | Settings design — Alur backup | `AC-SET-004` | Kebijakan #2 ditetapkan; implementasi belum diverifikasi |
+| `REQ-NFR-REL-03` | modules/settings/requirements.md | Settings design — Alur backup | `AC-SET-005` | Kebijakan #2 ditetapkan; implementasi belum diverifikasi |
+| `REQ-NFR-REL-04` | modules/settings/requirements.md | Settings design — Prosedur pemulihan | `AC-SET-006` | Kebijakan #2 ditetapkan; prosedur dan uji implementasi belum diverifikasi |
+| `REQ-NFR-REL-07` | modules/settings/requirements.md; modules/notifications/requirements.md | Settings design — Alur backup; Notifications design — API dan edge cases | `AC-SET-007`, `AC-NTF-006` | Kebijakan #14 ditetapkan; implementasi belum diverifikasi |
+| `REQ-NFR-MNT-02` | modules/settings/requirements.md | Settings design — Prosedur pemulihan | `AC-SET-004`, `AC-SET-006`, `AC-SET-008` | Belum diverifikasi |
 | `REQ-NFR-PERF-03`, `REQ-NFR-PERF-04` | modules/reporting/requirements.md | Reporting design — Batas dan target kinerja | `AC-RPT-017` | Target diputuskan; implementasi belum diverifikasi |
 | `REQ-F-SAL-012`, `REQ-F-SAL-015`, `REQ-F-SAL-017`, `REQ-F-SAL-019`, `REQ-F-SAL-020` | modules/reporting/requirements.md | Reporting design — Model baca dan agregasi | `AC-RPT-004`, `AC-RPT-015` | Belum diverifikasi |
 | `REQ-F-CRD-006`, `REQ-F-CRD-008`, `REQ-F-CRD-010`, `REQ-F-CRD-012` | modules/reporting/requirements.md | Reporting design — Rumus dan semantik laporan | `AC-RPT-003`, `AC-RPT-007` | Belum diverifikasi |
