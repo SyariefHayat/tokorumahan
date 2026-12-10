@@ -1,0 +1,121 @@
+settings:
+  get:
+    tags:
+    - Audit & Sistem
+    summary: Baca pengaturan usaha
+    x-roles:
+    - owner
+    x-srs: AUD-004
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  additionalProperties: true
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  patch:
+    tags:
+    - Audit & Sistem
+    summary: Ubah pengaturan (identitas usaha, kebijakan)
+    x-roles:
+    - owner
+    x-srs: AUD-004
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: true
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  additionalProperties: true
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+backups:
+  get:
+    tags:
+    - Audit & Sistem
+    summary: Riwayat pencadangan
+    x-roles:
+    - owner
+    x-srs: REL-02, REL-07
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/settings.yaml#/BackupLog
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  post:
+    tags:
+    - Audit & Sistem
+    summary: Jalankan cadangan manual
+    x-roles:
+    - owner
+    x-srs: MNT-02, REL-02
+    responses:
+      '202':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/settings.yaml#/BackupLog
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden

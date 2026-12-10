@@ -1,0 +1,23 @@
+BackupLog:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    started_at:
+      $ref: ../schemas/common.yaml#/Timestamp
+    finished_at:
+      $ref: ../schemas/common.yaml#/TimestampNullable
+    status:
+      enum:
+      - running
+      - success
+      - failed
+    size_bytes:
+      type:
+      - integer
+      - 'null'
+    error_message:
+      type:
+      - string
+      - 'null'
