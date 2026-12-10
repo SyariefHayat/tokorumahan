@@ -203,5 +203,4 @@ PriceHistory:
       type: integer
       format: int64
     changed_at:
-      type: string
-      format: date-time
+      $ref: '../schemas/common.yaml#/Timestamp'

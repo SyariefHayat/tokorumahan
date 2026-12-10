@@ -1,0 +1,370 @@
+customers:
+  get:
+    tags:
+    - Pelanggan
+    summary: Cari pelanggan bon
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-002
+    parameters:
+    - name: q
+      in: query
+      required: false
+      schema:
+        type: string
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/credit.yaml#/Customer
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+  post:
+    tags:
+    - Pelanggan
+    summary: Tambah pelanggan bon
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-001
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              phone:
+                type: string
+              address:
+                type: string
+              note:
+                type: string
+            required:
+            - name
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/credit.yaml#/Customer
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+customerById:
+  get:
+    tags:
+    - Pelanggan
+    summary: Detail pelanggan dengan total piutang per unit
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-003
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/credit.yaml#/Customer
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
+  patch:
+    tags:
+    - Pelanggan
+    summary: Ubah data pelanggan
+    x-roles:
+    - owner
+    x-srs: CRD-001
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              phone:
+                type: string
+              address:
+                type: string
+              note:
+                type: string
+              is_active:
+                type: boolean
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/credit.yaml#/Customer
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+receivables:
+  get:
+    tags:
+    - Bon & Piutang
+    summary: Daftar piutang (semua atau per pelanggan)
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-003, CRD-010
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: customer_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - name: status
+      in: query
+      required: false
+      schema:
+        enum:
+        - open
+        - partial
+        - paid
+        - cancelled
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/credit.yaml#/Receivable
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+receivableSummary:
+  get:
+    tags:
+    - Bon & Piutang
+    summary: Total piutang per pelanggan
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-010, RPT-007
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/credit.yaml#/CustomerReceivableSummary
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+receivableById:
+  get:
+    tags:
+    - Bon & Piutang
+    summary: Detail piutang dan riwayat pembayarannya
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-012
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/credit.yaml#/Receivable
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
+receivablePayments:
+  post:
+    tags:
+    - Bon & Piutang
+    summary: Catat pembayaran bon (bukan penjualan baru)
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-006..009, CRD-011, FIN-005, NFR-CON-03
+    description: Jika allocations dikosongkan, server melunasi bon tertua lebih dulu. Kebijakan final
+      menunggu keputusan Pemilik (SRS bagian 9). Kelebihan bayar ditolak.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/credit.yaml#/ReceivablePaymentCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/credit.yaml#/ReceivablePayment
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '200':
+        description: 'Duplikat: pembayaran semula dikembalikan'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/credit.yaml#/ReceivablePayment
+      '409':
+        $ref: ../openapi.yaml#/components/responses/OverPayment
+    x-idempotent-by: client_uuid
+  get:
+    tags:
+    - Bon & Piutang
+    summary: Riwayat pembayaran bon
+    x-roles:
+    - owner
+    - cashier
+    x-srs: CRD-012, RPT-007
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - name: customer_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int64
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/credit.yaml#/ReceivablePayment
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden

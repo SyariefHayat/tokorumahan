@@ -60,7 +60,7 @@ stockPurchases:
                   items:
                     $ref: ../schemas/purchasing.yaml#/StockPurchase
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -125,7 +125,7 @@ productPurchaseHistory:
                   items:
                     $ref: ../schemas/purchasing.yaml#/StockPurchaseItemView
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta

@@ -375,150 +375,9 @@ paths:
   /products/{id}/purchase-history:
     $ref: './paths/purchasing.yaml#/productPurchaseHistory'
   /customers:
-    get:
-      tags:
-      - Pelanggan
-      summary: Cari pelanggan bon
-      x-roles: *id002
-      x-srs: CRD-002
-      parameters:
-      - name: q
-        in: query
-        required: false
-        schema: *id001
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Customer'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-    post:
-      tags:
-      - Pelanggan
-      summary: Tambah pelanggan bon
-      x-roles: *id002
-      x-srs: CRD-001
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name: *id001
-                phone: *id001
-                address: *id001
-                note: *id001
-              required:
-              - name
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Customer'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/credit.yaml#/customers'
   /customers/{id}:
-    get:
-      tags:
-      - Pelanggan
-      summary: Detail pelanggan dengan total piutang per unit
-      x-roles: *id002
-      x-srs: CRD-003
-      parameters:
-      - *id004
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Customer'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
-    patch:
-      tags:
-      - Pelanggan
-      summary: Ubah data pelanggan
-      x-roles: *id003
-      x-srs: CRD-001
-      parameters:
-      - *id004
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name: *id001
-                phone: *id001
-                address: *id001
-                note: *id001
-                is_active: *id005
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Customer'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/credit.yaml#/customerById'
   /sales:
     $ref: './paths/sales.yaml#/sales'
   /sales/{id}:
@@ -528,203 +387,13 @@ paths:
   /sales/{id}/corrections:
     $ref: './paths/sales.yaml#/correctSale'
   /receivables:
-    get:
-      tags:
-      - Bon & Piutang
-      summary: Daftar piutang (semua atau per pelanggan)
-      x-roles: *id002
-      x-srs: CRD-003, CRD-010
-      parameters:
-      - $ref: '#/components/parameters/BusinessUnitQuery'
-      - name: customer_id
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
-      - name: status
-        in: query
-        required: false
-        schema:
-          enum:
-          - open
-          - partial
-          - paid
-          - cancelled
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Receivable'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/credit.yaml#/receivables'
   /receivables/summary:
-    get:
-      tags:
-      - Bon & Piutang
-      summary: Total piutang per pelanggan
-      x-roles: *id002
-      x-srs: CRD-010, RPT-007
-      parameters:
-      - $ref: '#/components/parameters/BusinessUnitQuery'
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/CustomerReceivableSummary'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/credit.yaml#/receivableSummary'
   /receivables/{id}:
-    get:
-      tags:
-      - Bon & Piutang
-      summary: Detail piutang dan riwayat pembayarannya
-      x-roles: *id002
-      x-srs: CRD-012
-      parameters:
-      - *id004
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Receivable'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
+    $ref: './paths/credit.yaml#/receivableById'
   /receivable-payments:
-    post:
-      tags:
-      - Bon & Piutang
-      summary: Catat pembayaran bon (bukan penjualan baru)
-      x-roles: *id002
-      x-srs: CRD-006..009, CRD-011, FIN-005, NFR-CON-03
-      description: Jika allocations dikosongkan, server melunasi bon tertua lebih dulu. Kebijakan final menunggu keputusan
-        Pemilik (SRS bagian 9). Kelebihan bayar ditolak.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ReceivablePaymentCreate'
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/ReceivablePayment'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '200':
-          description: 'Duplikat: pembayaran semula dikembalikan'
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/ReceivablePayment'
-        '409':
-          $ref: '#/components/responses/OverPayment'
-      x-idempotent-by: client_uuid
-    get:
-      tags:
-      - Bon & Piutang
-      summary: Riwayat pembayaran bon
-      x-roles: *id002
-      x-srs: CRD-012, RPT-007
-      parameters:
-      - $ref: '#/components/parameters/BusinessUnitQuery'
-      - name: customer_id
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
-      - $ref: '#/components/parameters/From'
-      - $ref: '#/components/parameters/To'
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/ReceivablePayment'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/credit.yaml#/receivablePayments'
   /inventory/stock:
     $ref: './paths/inventory.yaml#/stock'
   /inventory/low-stock:
@@ -1610,9 +1279,8 @@ paths:
       - name: since
         in: query
         required: false
-        schema: &id015
-          type: string
-          format: date-time
+        schema:
+          $ref: '#/components/schemas/Timestamp'
         description: Hanya perubahan setelah waktu ini; kosong = penuh
       responses:
         '200':
@@ -1961,7 +1629,8 @@ paths:
                   status:
                     enum:
                     - ok
-                  time: *id015
+                  time:
+                    $ref: '#/components/schemas/Timestamp'
         '401':
           $ref: '#/components/responses/Unauthenticated'
       security: []
@@ -2101,36 +1770,13 @@ components:
               message: Hari ini sudah ditutup; hubungi Pemilik untuk koreksi.
   schemas:
     PageMeta:
-      type: object
-      properties:
-        page:
-          type: integer
-        per_page:
-          type: integer
-        total:
-          type: integer
-      required:
-      - page
-      - per_page
-      - total
+      $ref: './schemas/common.yaml#/PageMeta'
     Error:
-      type: object
-      properties:
-        error:
-          type: object
-          properties:
-            code: *id001
-            message:
-              type: string
-              description: Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05)
-            details:
-              type: object
-              additionalProperties: true
-          required:
-          - code
-          - message
-      required:
-      - error
+      $ref: './schemas/common.yaml#/Error'
+    Timestamp:
+      $ref: './schemas/common.yaml#/Timestamp'
+    TimestampNullable:
+      $ref: './schemas/common.yaml#/TimestampNullable'
     ClientUuid: &id016
       type: string
       format: uuid
@@ -2189,7 +1835,8 @@ components:
         id:
           type: integer
           format: int64
-        received_at: *id015
+        received_at:
+          $ref: '#/components/schemas/Timestamp'
         initial_qty:
           type: number
         remaining_qty:
@@ -2200,34 +1847,7 @@ components:
         source_type: *id001
         is_deficit: *id005
     Customer:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        name: *id001
-        phone:
-          type:
-          - string
-          - 'null'
-        address:
-          type:
-          - string
-          - 'null'
-        note:
-          type:
-          - string
-          - 'null'
-        is_active: *id005
-        total_receivable_by_unit:
-          type: array
-          items:
-            type: object
-            properties:
-              business_unit_id:
-                type: integer
-                format: int64
-              remaining: *id014
+      $ref: './schemas/credit.yaml#/Customer'
     CartItem:
       $ref: './schemas/sales.yaml#/CartItem'
     SalePaymentInput:
@@ -2239,118 +1859,13 @@ components:
     Sale:
       $ref: './schemas/sales.yaml#/Sale'
     Receivable:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        business_unit_id:
-          type: integer
-          format: int64
-        customer_id:
-          type: integer
-          format: int64
-        customer_name: *id001
-        sale_id:
-          type: integer
-          format: int64
-        sale_number: *id001
-        original_amount: *id014
-        paid_amount: *id014
-        remaining_amount: *id014
-        status:
-          enum:
-          - open
-          - partial
-          - paid
-          - cancelled
-        created_at: *id015
-        payments:
-          type: array
-          items:
-            type: object
-            properties:
-              payment_id:
-                type: integer
-                format: int64
-              amount: *id014
-              paid_at: *id015
+      $ref: './schemas/credit.yaml#/Receivable'
     CustomerReceivableSummary:
-      type: object
-      properties:
-        business_unit_id:
-          type: integer
-          format: int64
-        customer_id:
-          type: integer
-          format: int64
-        customer_name: *id001
-        open_receivables:
-          type: integer
-        total_remaining: *id014
+      $ref: './schemas/credit.yaml#/CustomerReceivableSummary'
     ReceivablePaymentCreate:
-      type: object
-      properties:
-        client_uuid: *id016
-        business_unit_id:
-          type: integer
-          format: int64
-        customer_id:
-          type: integer
-          format: int64
-        amount:
-          type: integer
-          minimum: 1
-          description: Rupiah, tanpa desimal
-        paid_at: *id015
-        allocations:
-          type: array
-          items:
-            type: object
-            properties:
-              receivable_id:
-                type: integer
-                format: int64
-              amount:
-                type: integer
-                minimum: 1
-                description: Rupiah, tanpa desimal
-            required:
-            - receivable_id
-            - amount
-        note: *id001
-      required:
-      - client_uuid
-      - business_unit_id
-      - customer_id
-      - amount
+      $ref: './schemas/credit.yaml#/ReceivablePaymentCreate'
     ReceivablePayment:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        business_unit_id:
-          type: integer
-          format: int64
-        customer_id:
-          type: integer
-          format: int64
-        amount: *id014
-        paid_at: *id015
-        received_by:
-          type: integer
-          format: int64
-        allocations:
-          type: array
-          items:
-            type: object
-            properties:
-              receivable_id:
-                type: integer
-                format: int64
-              amount: *id014
-        remaining_customer_total: *id014
+      $ref: './schemas/credit.yaml#/ReceivablePayment'
     StockLevel:
       $ref: './schemas/inventory.yaml#/StockLevel'
     StockMovement:
@@ -2400,7 +1915,8 @@ components:
           type: integer
           description: + masuk, - keluar
         operation_date: *id013
-        occurred_at: *id015
+        occurred_at:
+          $ref: '#/components/schemas/Timestamp'
         created_by:
           type: integer
           format: int64
@@ -2557,10 +2073,7 @@ components:
           - integer
           - 'null'
         closed_at:
-          type:
-          - string
-          - 'null'
-          format: date-time
+          $ref: '#/components/schemas/TimestampNullable'
     ClosingSummary:
       type: object
       properties:
@@ -2641,7 +2154,8 @@ components:
     BootstrapData:
       type: object
       properties:
-        server_time: *id015
+        server_time:
+          $ref: '#/components/schemas/Timestamp'
         products:
           type: array
           items:
@@ -2678,7 +2192,8 @@ components:
                 - expense
                 - owner_withdrawal
               client_uuid: *id016
-              client_created_at: *id015
+              client_created_at:
+                $ref: '#/components/schemas/Timestamp'
               payload:
                 oneOf:
                 - $ref: '#/components/schemas/SaleCreate'
@@ -2721,7 +2236,8 @@ components:
         id:
           type: integer
           format: int64
-        occurred_at: *id015
+        occurred_at:
+          $ref: '#/components/schemas/Timestamp'
         user_id:
           type:
           - integer
@@ -2756,7 +2272,8 @@ components:
           format: int64
         notif_type: *id001
         message: *id001
-        created_at: *id015
+        created_at:
+          $ref: '#/components/schemas/Timestamp'
         is_read: *id005
         related_table:
           type:
@@ -2772,12 +2289,10 @@ components:
         id:
           type: integer
           format: int64
-        started_at: *id015
+        started_at:
+          $ref: '#/components/schemas/Timestamp'
         finished_at:
-          type:
-          - string
-          - 'null'
-          format: date-time
+          $ref: '#/components/schemas/TimestampNullable'
         status:
           enum:
           - running

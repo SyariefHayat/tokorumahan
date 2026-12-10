@@ -108,7 +108,7 @@ sales:
                   items:
                     $ref: ../schemas/sales.yaml#/SaleSummary
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta

@@ -1,0 +1,40 @@
+PageMeta:
+  type: object
+  properties:
+    page:
+      type: integer
+    per_page:
+      type: integer
+    total:
+      type: integer
+  required:
+  - page
+  - per_page
+  - total
+Error:
+  type: object
+  properties:
+    error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+          description: Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05)
+        details:
+          type: object
+          additionalProperties: true
+      required:
+      - code
+      - message
+  required:
+  - error
+Timestamp:
+  type: string
+  format: date-time
+TimestampNullable:
+  type:
+  - string
+  - 'null'
+  format: date-time

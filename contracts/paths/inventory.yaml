@@ -32,7 +32,7 @@ stock:
                   items:
                     $ref: ../schemas/inventory.yaml#/StockLevel
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -65,7 +65,7 @@ lowStock:
                   items:
                     $ref: ../schemas/inventory.yaml#/StockLevel
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -120,7 +120,7 @@ movements:
                   items:
                     $ref: ../schemas/inventory.yaml#/StockMovement
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -198,7 +198,7 @@ adjustments:
                   items:
                     $ref: ../schemas/inventory.yaml#/StockAdjustment
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -239,7 +239,7 @@ shoppingList:
                   items:
                     $ref: ../schemas/inventory.yaml#/ShoppingItem
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -381,7 +381,7 @@ reviewFlags:
                   items:
                     $ref: ../schemas/inventory.yaml#/StockReviewFlag
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta

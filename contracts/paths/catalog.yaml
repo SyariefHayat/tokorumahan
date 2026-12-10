@@ -20,7 +20,7 @@ businessUnits:
                   items:
                     $ref: ../schemas/catalog.yaml#/BusinessUnit
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -95,7 +95,7 @@ categories:
                   items:
                     $ref: ../schemas/catalog.yaml#/Category
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta
@@ -249,7 +249,7 @@ products:
                     - $ref: ../schemas/catalog.yaml#/Product
                     - $ref: ../schemas/catalog.yaml#/ProductPublic
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
       '401':
         $ref: ../openapi.yaml#/components/responses/Unauthenticated
       '423':
@@ -430,7 +430,7 @@ productPriceHistory:
                   items:
                     $ref: ../schemas/catalog.yaml#/PriceHistory
                 meta:
-                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+                  $ref: ../schemas/common.yaml#/PageMeta
               required:
               - data
               - meta

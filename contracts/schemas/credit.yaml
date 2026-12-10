@@ -1,0 +1,180 @@
+Customer:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    name:
+      type: string
+    phone:
+      type:
+      - string
+      - 'null'
+    address:
+      type:
+      - string
+      - 'null'
+    note:
+      type:
+      - string
+      - 'null'
+    is_active:
+      type: boolean
+    total_receivable_by_unit:
+      type: array
+      items:
+        type: object
+        properties:
+          business_unit_id:
+            type: integer
+            format: int64
+          remaining:
+            type: integer
+            minimum: 0
+            description: Rupiah, tanpa desimal
+Receivable:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    customer_id:
+      type: integer
+      format: int64
+    customer_name:
+      type: string
+    sale_id:
+      type: integer
+      format: int64
+    sale_number:
+      type: string
+    original_amount:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    paid_amount:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    remaining_amount:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    status:
+      enum:
+      - open
+      - partial
+      - paid
+      - cancelled
+    created_at:
+      $ref: ../openapi.yaml#/components/schemas/Timestamp
+    payments:
+      type: array
+      items:
+        type: object
+        properties:
+          payment_id:
+            type: integer
+            format: int64
+          amount:
+            type: integer
+            minimum: 0
+            description: Rupiah, tanpa desimal
+          paid_at:
+            $ref: ../openapi.yaml#/components/schemas/Timestamp
+CustomerReceivableSummary:
+  type: object
+  properties:
+    business_unit_id:
+      type: integer
+      format: int64
+    customer_id:
+      type: integer
+      format: int64
+    customer_name:
+      type: string
+    open_receivables:
+      type: integer
+    total_remaining:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+ReceivablePaymentCreate:
+  type: object
+  properties:
+    client_uuid:
+      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+    business_unit_id:
+      type: integer
+      format: int64
+    customer_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 1
+      description: Rupiah, tanpa desimal
+    paid_at:
+      $ref: ../openapi.yaml#/components/schemas/Timestamp
+    allocations:
+      type: array
+      items:
+        type: object
+        properties:
+          receivable_id:
+            type: integer
+            format: int64
+          amount:
+            type: integer
+            minimum: 1
+            description: Rupiah, tanpa desimal
+        required:
+        - receivable_id
+        - amount
+    note:
+      type: string
+  required:
+  - client_uuid
+  - business_unit_id
+  - customer_id
+  - amount
+ReceivablePayment:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    customer_id:
+      type: integer
+      format: int64
+    amount:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    paid_at:
+      $ref: ../openapi.yaml#/components/schemas/Timestamp
+    received_by:
+      type: integer
+      format: int64
+    allocations:
+      type: array
+      items:
+        type: object
+        properties:
+          receivable_id:
+            type: integer
+            format: int64
+          amount:
+            type: integer
+            minimum: 0
+            description: Rupiah, tanpa desimal
+    remaining_customer_total:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
