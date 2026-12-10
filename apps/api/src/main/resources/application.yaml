@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/toko}
+    username: ${DB_USER:toko}
+    password: ${DB_PASSWORD:toko}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+server:
+  port: 8080
