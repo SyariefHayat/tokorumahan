@@ -463,60 +463,9 @@ paths:
   /audit-logs:
     $ref: './paths/audit.yaml#/auditLogs'
   /notifications:
-    get:
-      tags:
-      - Audit & Sistem
-      summary: Notifikasi dalam aplikasi
-      x-roles: *id002
-      x-srs: INV-016, FIN-014, OFF-010
-      parameters:
-      - name: unread
-        in: query
-        required: false
-        schema: *id005
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Notification'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/notifications.yaml#/notifications'
   /notifications/{id}/read:
-    post:
-      tags:
-      - Audit & Sistem
-      summary: Tandai dibaca
-      x-roles: *id002
-      x-srs: FIN-014
-      parameters:
-      - *id004
-      responses:
-        '204':
-          description: Ditandai
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/notifications.yaml#/markRead'
   /settings:
     get:
       tags:
@@ -948,24 +897,7 @@ components:
     AuditLog:
       $ref: './schemas/audit.yaml#/AuditLog'
     Notification:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        notif_type: *id001
-        message: *id001
-        created_at:
-          $ref: '#/components/schemas/Timestamp'
-        is_read: *id005
-        related_table:
-          type:
-          - string
-          - 'null'
-        related_id:
-          type:
-          - integer
-          - 'null'
+      $ref: './schemas/notifications.yaml#/Notification'
     BackupLog:
       type: object
       properties:

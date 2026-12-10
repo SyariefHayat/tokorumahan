@@ -1,0 +1,60 @@
+notifications:
+  get:
+    tags:
+    - Audit & Sistem
+    summary: Notifikasi dalam aplikasi
+    x-roles:
+    - owner
+    - cashier
+    x-srs: INV-016, FIN-014, OFF-010
+    parameters:
+    - name: unread
+      in: query
+      required: false
+      schema:
+        type: boolean
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/notifications.yaml#/Notification
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+markRead:
+  post:
+    tags:
+    - Audit & Sistem
+    summary: Tandai dibaca
+    x-roles:
+    - owner
+    - cashier
+    x-srs: FIN-014
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    responses:
+      '204':
+        description: Ditandai
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
