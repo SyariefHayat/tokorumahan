@@ -455,118 +455,11 @@ paths:
   /reports/{report}/pdf:
     $ref: './paths/reporting.yaml#/exportPdf'
   /sync/bootstrap:
-    get:
-      tags:
-      - Sinkronisasi
-      summary: Unduh katalog, harga, stok, pelanggan, dan status hari untuk mode offline
-      x-roles: *id002
-      x-srs: OFF-001, OFF-002, UC-OFF-001
-      parameters:
-      - name: since
-        in: query
-        required: false
-        schema:
-          $ref: '#/components/schemas/Timestamp'
-        description: Hanya perubahan setelah waktu ini; kosong = penuh
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/BootstrapData'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/sync.yaml#/bootstrap'
   /sync/batch:
-    post:
-      tags:
-      - Sinkronisasi
-      summary: Kirim transaksi offline (idempoten per client_uuid)
-      x-roles: *id002
-      x-srs: OFF-004, OFF-005, OFF-007, OFF-008, OFF-011
-      description: 'Tiap operasi diproses dalam transaksi database sendiri; satu kegagalan tidak membatalkan yang lain. Operasi
-        yang sudah pernah diterapkan dijawab status ''duplicate'' tanpa efek ganda. Stok kurang tidak menolak penjualan: status
-        ''needs_review'' dan stock_review_flags dibuat.'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SyncBatch'
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/SyncResult'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/sync.yaml#/batch'
   /sync/records:
-    get:
-      tags:
-      - Sinkronisasi
-      summary: Status sinkronisasi (gagal / perlu ditinjau)
-      x-roles: *id002
-      x-srs: OFF-006, OFF-010
-      parameters:
-      - name: status
-        in: query
-        required: false
-        schema:
-          enum:
-          - received
-          - applied
-          - failed
-          - duplicate
-          - needs_review
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/SyncResult'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/sync.yaml#/records'
   /audit-logs:
     get:
       tags:
@@ -1102,84 +995,11 @@ components:
     ReportTable:
       $ref: './schemas/reporting.yaml#/ReportTable'
     BootstrapData:
-      type: object
-      properties:
-        server_time:
-          $ref: '#/components/schemas/Timestamp'
-        products:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProductPublic'
-        customers:
-          type: array
-          items:
-            $ref: '#/components/schemas/Customer'
-        categories:
-          type: array
-          items:
-            $ref: '#/components/schemas/Category'
-        business_units:
-          type: array
-          items:
-            $ref: '#/components/schemas/BusinessUnit'
-        open_days:
-          type: array
-          items:
-            $ref: '#/components/schemas/DailyOperation'
+      $ref: './schemas/sync.yaml#/BootstrapData'
     SyncBatch:
-      type: object
-      properties:
-        device_id: *id001
-        operations:
-          type: array
-          items:
-            type: object
-            properties:
-              type:
-                enum:
-                - sale
-                - receivable_payment
-                - expense
-                - owner_withdrawal
-              client_uuid: *id016
-              client_created_at:
-                $ref: '#/components/schemas/Timestamp'
-              payload:
-                oneOf:
-                - $ref: '#/components/schemas/SaleCreate'
-                - $ref: '#/components/schemas/ReceivablePaymentCreate'
-                - $ref: '#/components/schemas/ExpenseCreate'
-                - $ref: '#/components/schemas/WithdrawalCreate'
-            required:
-            - type
-            - client_uuid
-            - payload
-      required:
-      - device_id
-      - operations
+      $ref: './schemas/sync.yaml#/SyncBatch'
     SyncResult:
-      type: object
-      properties:
-        type: *id001
-        client_uuid: *id016
-        status:
-          enum:
-          - received
-          - applied
-          - duplicate
-          - failed
-          - needs_review
-        entity_id:
-          type:
-          - integer
-          - 'null'
-        error:
-          type:
-          - string
-          - 'null'
-      required:
-      - client_uuid
-      - status
+      $ref: './schemas/sync.yaml#/SyncResult'
     AuditLog:
       type: object
       properties:

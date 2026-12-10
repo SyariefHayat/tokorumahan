@@ -1,0 +1,119 @@
+bootstrap:
+  get:
+    tags:
+    - Sinkronisasi
+    summary: Unduh katalog, harga, stok, pelanggan, dan status hari untuk mode offline
+    x-roles:
+    - owner
+    - cashier
+    x-srs: OFF-001, OFF-002, UC-OFF-001
+    parameters:
+    - name: since
+      in: query
+      required: false
+      schema:
+        $ref: ../schemas/common.yaml#/Timestamp
+      description: Hanya perubahan setelah waktu ini; kosong = penuh
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/sync.yaml#/BootstrapData
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+batch:
+  post:
+    tags:
+    - Sinkronisasi
+    summary: Kirim transaksi offline (idempoten per client_uuid)
+    x-roles:
+    - owner
+    - cashier
+    x-srs: OFF-004, OFF-005, OFF-007, OFF-008, OFF-011
+    description: 'Tiap operasi diproses dalam transaksi database sendiri; satu kegagalan tidak membatalkan
+      yang lain. Operasi yang sudah pernah diterapkan dijawab status ''duplicate'' tanpa efek ganda. Stok
+      kurang tidak menolak penjualan: status ''needs_review'' dan stock_review_flags dibuat.'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/sync.yaml#/SyncBatch
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/sync.yaml#/SyncResult
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+records:
+  get:
+    tags:
+    - Sinkronisasi
+    summary: Status sinkronisasi (gagal / perlu ditinjau)
+    x-roles:
+    - owner
+    - cashier
+    x-srs: OFF-006, OFF-010
+    parameters:
+    - name: status
+      in: query
+      required: false
+      schema:
+        enum:
+        - received
+        - applied
+        - failed
+        - duplicate
+        - needs_review
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/sync.yaml#/SyncResult
+                meta:
+                  $ref: ../schemas/common.yaml#/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden

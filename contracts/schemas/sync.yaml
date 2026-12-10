@@ -1,0 +1,83 @@
+BootstrapData:
+  type: object
+  properties:
+    server_time:
+      $ref: ../schemas/common.yaml#/Timestamp
+    products:
+      type: array
+      items:
+        $ref: ../schemas/catalog.yaml#/ProductPublic
+    customers:
+      type: array
+      items:
+        $ref: ../schemas/credit.yaml#/Customer
+    categories:
+      type: array
+      items:
+        $ref: ../schemas/catalog.yaml#/Category
+    business_units:
+      type: array
+      items:
+        $ref: ../schemas/catalog.yaml#/BusinessUnit
+    open_days:
+      type: array
+      items:
+        $ref: ../schemas/operations.yaml#/DailyOperation
+SyncBatch:
+  type: object
+  properties:
+    device_id:
+      type: string
+    operations:
+      type: array
+      items:
+        type: object
+        properties:
+          type:
+            enum:
+            - sale
+            - receivable_payment
+            - expense
+            - owner_withdrawal
+          client_uuid:
+            $ref: ../openapi.yaml#/components/schemas/ClientUuid
+          client_created_at:
+            $ref: ../schemas/common.yaml#/Timestamp
+          payload:
+            oneOf:
+            - $ref: ../schemas/sales.yaml#/SaleCreate
+            - $ref: ../schemas/credit.yaml#/ReceivablePaymentCreate
+            - $ref: ../schemas/finance.yaml#/ExpenseCreate
+            - $ref: ../schemas/finance.yaml#/WithdrawalCreate
+        required:
+        - type
+        - client_uuid
+        - payload
+  required:
+  - device_id
+  - operations
+SyncResult:
+  type: object
+  properties:
+    type:
+      type: string
+    client_uuid:
+      $ref: ../openapi.yaml#/components/schemas/ClientUuid
+    status:
+      enum:
+      - received
+      - applied
+      - duplicate
+      - failed
+      - needs_review
+    entity_id:
+      type:
+      - integer
+      - 'null'
+    error:
+      type:
+      - string
+      - 'null'
+  required:
+  - client_uuid
+  - status
