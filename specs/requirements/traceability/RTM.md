@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix (RTM)
 
-RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, **Finance (FIN)**, dan **Operations (OPS)**; modul lain belum tercatat.
+RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, **Finance (FIN)**, **Operations (OPS)**, dan **Identity (AUTH/USR)**; modul lain belum tercatat.
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
@@ -44,12 +44,12 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-INV-017` | modules/inventory/requirements.md | Inventory design — State persediaan | `AC-INV-017` | Belum diverifikasi |
 | `REQ-F-PRD-007` | modules/inventory/requirements.md | Inventory design — Data dan integritas | `AC-INV-001` | Belum diverifikasi |
 | `REQ-F-AUD-005` | modules/inventory/requirements.md | Inventory design — Daftar kulakan dan stok minimum | `AC-INV-010` | Belum diverifikasi |
-| `REQ-F-AUD-001` | modules/audit/requirements.md | Audit design — Data dan pencatatan | `AC-AUD-001`, `AC-AUD-002` | Belum diverifikasi |
-| `REQ-F-AUD-002` | modules/audit/requirements.md | Audit design — Data dan pencatatan | `AC-AUD-001` | Belum diverifikasi |
-| `REQ-F-AUD-003` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-003` | Belum diverifikasi |
+| `REQ-F-AUD-001` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Data dan pencatatan; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-AUD-002`, `AC-ID-008` | Belum diverifikasi |
+| `REQ-F-AUD-002` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Data dan pencatatan; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-ID-008` | Belum diverifikasi |
+| `REQ-F-AUD-003` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Integritas dan akses; Identity design — Otorisasi dan audit | `AC-AUD-003`, `AC-ID-010` | Belum diverifikasi |
 | `REQ-F-AUD-004` | Belum dipecah — modul Settings (SET) | Belum dirancang | — | Belum dipecah |
 | `REQ-F-AUD-006` | 00-overview.md — aturan lintas sistem | Lapisan presentasi | — | Belum diverifikasi |
-| `REQ-F-USR-010` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-001`, `AC-AUD-003` | Belum diverifikasi |
+| `REQ-F-USR-010` | modules/audit/requirements.md; modules/identity/requirements.md | Audit design — Integritas dan akses; Identity design — Otorisasi dan audit | `AC-AUD-001`, `AC-AUD-003`, `AC-ID-010` | Belum diverifikasi |
 | `REQ-NFR-SEC-07` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-003`, `AC-AUD-004` | Belum diverifikasi |
 | `REQ-NFR-MNT-01` | modules/audit/requirements.md | Audit design — Integritas dan akses | `AC-AUD-004` | Belum diverifikasi |
 
@@ -74,6 +74,24 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-NFR-CON-01` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-001` | Belum diverifikasi |
 | `REQ-NFR-CON-03` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-005` | Belum diverifikasi |
 | `REQ-NFR-CON-04` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-009`, `AC-FIN-010` | Belum diverifikasi |
+
+| `REQ-F-USR-001` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-001` | Belum diverifikasi |
+| `REQ-F-USR-002` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-002`, `AC-ID-007`, `AC-ID-013` | Belum diverifikasi |
+| `REQ-F-USR-003` | modules/identity/requirements.md | Identity design — Otorisasi dan audit | `AC-ID-003` | Belum diverifikasi |
+| `REQ-F-USR-004` | modules/identity/requirements.md | Identity design — Otorisasi dan audit | `AC-ID-004` | Belum diverifikasi |
+| `REQ-F-USR-005` | modules/identity/requirements.md | Identity design — Otorisasi dan audit | `AC-ID-005`, `AC-ID-012` | Belum diverifikasi |
+| `REQ-F-USR-006` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-006` | Belum diverifikasi |
+| `REQ-F-USR-007` | modules/identity/requirements.md | Identity design — Alur login, lock, dan unlock | `AC-ID-007` | Belum diverifikasi |
+| `REQ-F-USR-008` | modules/identity/requirements.md | Identity design — Otorisasi dan audit | `AC-ID-008` | Belum diverifikasi |
+| `REQ-F-USR-009` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-009` | Belum diverifikasi |
+| `REQ-F-USR-011` | modules/identity/requirements.md | Identity design — Otorisasi dan audit | `AC-ID-011` | Belum diverifikasi |
+| `REQ-NFR-SEC-01` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-002`, `AC-ID-003`, `AC-ID-004` | Belum diverifikasi |
+| `REQ-NFR-SEC-02` | modules/identity/requirements.md | Identity design — Otorisasi dan audit | `AC-ID-005`, `AC-ID-011`, `AC-ID-012`, `AC-ID-013` | Belum diverifikasi |
+| `REQ-NFR-SEC-03` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-006`, `AC-ID-007` | Belum diverifikasi |
+| `REQ-NFR-SEC-04` | modules/identity/requirements.md | Identity design — Otorisasi dan audit | `AC-ID-004` | Belum diverifikasi |
+| `REQ-NFR-SEC-05` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-002` | Belum diverifikasi |
+| `REQ-F-OFF-001`–`REQ-F-OFF-003` | modules/identity/requirements.md | Identity design — Unlock offline | `AC-ID-007` | Belum diverifikasi |
+| `REQ-F-OFF-009` | modules/identity/requirements.md | Identity design — Akun, kredensial, dan sesi | `AC-ID-009` | Belum diverifikasi |
 
 | `REQ-F-OPS-001` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-001` | Belum diverifikasi |
 | `REQ-F-OPS-002` | modules/operations/requirements.md | Operations design — Data dan status | `AC-OPS-002` | Belum diverifikasi |

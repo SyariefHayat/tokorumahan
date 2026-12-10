@@ -18,5 +18,6 @@ Dokumen ini menavigasikan kebutuhan dan desain per modul. File modul menjadi acu
 | Audit (AUD)         | [requirements.md](modules/audit/requirements.md) | [design.md](modules/audit/design.md) |
 | Finance (FIN)       | [requirements.md](modules/finance/requirements.md) | [design.md](modules/finance/design.md) |
 | Operations (OPS)    | [requirements.md](modules/operations/requirements.md) | [design.md](modules/operations/design.md) |
+| Identity (AUTH/USR) | [requirements.md](modules/identity/requirements.md) | [design.md](modules/identity/design.md) |
 
-Inventory menggabungkan kapabilitas persediaan dan kulakan; desain mempertahankan batas teknis PUR dan INV. Modul Audit mencakup jejak aktivitas penting; Finance mencatat ledger kas; Operations mengelola pembukaan, penutupan, serta rekonsiliasi harian. Pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.
+Inventory menggabungkan kapabilitas persediaan dan kulakan; desain mempertahankan batas teknis PUR dan INV. Modul Audit mencakup jejak aktivitas penting; Finance mencatat ledger kas; Operations mengelola pembukaan, penutupan, serta rekonsiliasi harian; Identity mencakup AUTH dan USR untuk sesi, akun, serta otorisasi. Pengaturan aplikasi tetap menjadi cakupan SET. Modul lain akan ditambahkan pada peta ini saat dokumennya tersedia.
