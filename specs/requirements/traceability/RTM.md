@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix (RTM)
 
-RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, dan **Finance (FIN)**; modul lain belum tercatat.
+RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, **Sync**, **Audit (AUD)**, **Finance (FIN)**, dan **Operations (OPS)**; modul lain belum tercatat.
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
@@ -74,6 +74,25 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-NFR-CON-01` | modules/finance/requirements.md | Finance design — Model data dan ledger | `AC-FIN-001` | Belum diverifikasi |
 | `REQ-NFR-CON-03` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-005` | Belum diverifikasi |
 | `REQ-NFR-CON-04` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-009`, `AC-FIN-010` | Belum diverifikasi |
+
+| `REQ-F-OPS-001` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-001` | Belum diverifikasi |
+| `REQ-F-OPS-002` | modules/operations/requirements.md | Operations design — Data dan status | `AC-OPS-002` | Belum diverifikasi |
+| `REQ-F-OPS-003` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-003` | Belum diverifikasi |
+| `REQ-F-OPS-004` | modules/operations/requirements.md | Operations design — Rekonsiliasi dan koreksi | `AC-OPS-004` | Belum diverifikasi |
+| `REQ-F-OPS-005` | modules/operations/requirements.md | Operations design — Rekonsiliasi dan koreksi | `AC-OPS-005` | Belum diverifikasi |
+| `REQ-F-OPS-006` | modules/operations/requirements.md | Operations design — Rekonsiliasi dan koreksi | `AC-OPS-006` | Belum diverifikasi |
+| `REQ-F-OPS-007` | modules/operations/requirements.md | Operations design — Rekonsiliasi dan koreksi | `AC-OPS-007` | Belum diverifikasi |
+| `REQ-F-OPS-008` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-008` | Belum diverifikasi |
+| `REQ-F-OPS-009` | modules/operations/requirements.md | Operations design — Data dan status | `AC-OPS-009` | Belum diverifikasi |
+| `REQ-F-OPS-010` | modules/operations/requirements.md | Operations design — Data dan status | `AC-OPS-010` | Belum diverifikasi |
+| `REQ-F-OPS-011` | modules/operations/requirements.md | Operations design — Rekonsiliasi dan koreksi | `AC-OPS-011` | Belum diverifikasi |
+| `REQ-F-OPS-012` | modules/operations/requirements.md | Operations design — Data dan status | `AC-OPS-012` | Belum diverifikasi |
+| `REQ-F-FIN-001`–`REQ-F-FIN-013`, `REQ-F-FIN-015` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-002`, `AC-OPS-005`, `AC-OPS-008` | Belum diverifikasi |
+| `REQ-F-INV-001`, `REQ-F-INV-009` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-008` | Belum diverifikasi |
+| `REQ-F-SAL-009`, `REQ-F-SAL-012`, `REQ-F-SAL-015` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-008` | Belum diverifikasi |
+| `REQ-F-AUD-001`–`REQ-F-AUD-003` | modules/operations/requirements.md | Operations design — Rekonsiliasi dan koreksi | `AC-OPS-002`, `AC-OPS-010`, `AC-OPS-011` | Belum diverifikasi |
+| `REQ-F-OFF-006`, `REQ-F-OFF-010` | modules/operations/requirements.md | Operations design — Pembukaan, rekap, dan penutupan | `AC-OPS-013` | Belum diverifikasi |
+| `REQ-NFR-CON-01` | modules/operations/requirements.md | Operations design — Data dan status | `AC-OPS-001`, `AC-OPS-004` | Belum diverifikasi |
 
 | `REQ-F-OFF-001` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-001` | Belum diverifikasi |
 | `REQ-F-OFF-002` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-002`, `AC-SYNC-004` | Belum diverifikasi |

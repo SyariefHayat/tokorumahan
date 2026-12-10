@@ -14,6 +14,7 @@ Daftar ini memuat keputusan lintas modul. Setelah Pemilik menjawab, pindahkan ke
 | 7 | Notifikasi | Decided | — | NTF, FIN, INV | Notifikasi stok habis dan pengeluaran ditampilkan di dalam aplikasi saja; kanal eksternal tidak digunakan. Disepakati 2026-12-10. |
 | 9 | Pembayaran kulakan | Decided | — | PUR, FIN, INV | Kulakan boleh dicatat sebelum dibayar. Stok bertambah ketika barang diterima; kas unit berkurang hanya ketika pembayaran benar-benar dicatat. Disepakati 2026-12-10. |
 | 11 | Unlock offline | Decided | — | AUTH, USR, SYNC | Verifier PIN offline berlaku 7 hari sejak autentikasi online terakhir. Unlock ditolak setelah 5 percobaan PIN salah berturut-turut; autentikasi online diperlukan untuk membuka kembali akses offline. Disepakati 2026-12-10. |
+| 12 | Koreksi operasional hari sebelumnya | Decided | — | OPS, AUTH/USR, AUD | Hanya Pemilik yang boleh mengoreksi data operasional hari sebelumnya. Koreksi menyimpan nilai lama dan baru, waktu, pelaku, alasan, serta referensi ke data asal; Kasir tidak diizinkan. Disepakati 2026-12-10. |
 
 ## Keputusan yang Masih Terbuka
 
