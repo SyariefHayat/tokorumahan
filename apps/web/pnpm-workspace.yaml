@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - "@types/babel__generator@7.27.1"
+  - "@types/node@26.6.12"
+  - electron-to-chromium@1.5.505
+  - node-releases@2.0.68
