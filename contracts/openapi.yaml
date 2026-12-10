@@ -13,137 +13,13 @@ security:
 - bearerAuth: []
 paths:
   /auth/login:
-    post:
-      tags:
-      - Auth
-      summary: Masuk dengan username dan PIN
-      x-roles:
-      - publik
-      x-srs: USR-002, USR-009
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                username: &id001
-                  type: string
-                pin:
-                  type: string
-                  pattern: ^[0-9]{4,8}$
-                device_id: *id001
-                device_label: *id001
-              required:
-              - username
-              - pin
-              - device_id
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  token: *id001
-                  expires_in:
-                    type: integer
-                  idle_lock_seconds:
-                    type: integer
-                    example: 300
-                  user:
-                    $ref: '#/components/schemas/User'
-                required:
-                - token
-                - user
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '429':
-          description: Terlalu banyak PIN salah; akun dikunci sementara (users.locked_until)
-      security: []
+    $ref: './paths/auth.yaml#/login'
   /auth/unlock:
-    post:
-      tags:
-      - Auth
-      summary: Autentikasi ulang setelah sesi terkunci 5 menit
-      x-roles: &id002
-      - owner
-      - cashier
-      x-srs: USR-006, USR-007, NFR-SEC-03
-      description: Hanya endpoint ini dan /auth/logout yang boleh dipanggil saat sesi berstatus terkunci.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                pin: *id001
-              required:
-              - pin
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  token: *id001
-                required:
-                - token
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
+    $ref: './paths/auth.yaml#/unlock'
   /auth/logout:
-    post:
-      tags:
-      - Auth
-      summary: Keluar
-      x-roles: *id002
-      x-srs: USR-001
-      responses:
-        '204':
-          description: Sesi diakhiri
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/auth.yaml#/logout'
   /auth/me:
-    get:
-      tags:
-      - Auth
-      summary: Profil pengguna dan hak akses
-      x-roles: *id002
-      x-srs: USR-005
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/User'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/auth.yaml#/currentSession'
   /users:
     get:
       tags:
@@ -259,7 +135,8 @@ paths:
             schema:
               type: object
               properties:
-                full_name: *id001
+                full_name:
+                  type: string
                 role:
                   enum:
                   - owner
@@ -304,7 +181,8 @@ paths:
             schema:
               type: object
               properties:
-                new_pin: *id001
+                new_pin:
+                  type: string
               required:
               - new_pin
       responses:
@@ -763,8 +641,10 @@ components:
         id:
           type: integer
           format: int64
-        username: *id001
-        full_name: *id001
+        username:
+          type: string
+        full_name:
+          type: string
         role:
           enum:
           - owner
@@ -778,13 +658,16 @@ components:
     UserCreate:
       type: object
       properties:
-        username: *id001
-        full_name: *id001
+        username:
+          type: string
+        full_name:
+          type: string
         role:
           enum:
           - owner
           - cashier
-        initial_pin: *id001
+        initial_pin:
+          type: string
       required:
       - username
       - full_name
@@ -824,7 +707,8 @@ components:
           type: integer
           minimum: 0
           description: Rupiah, tanpa desimal
-        source_type: *id001
+        source_type:
+          type: string
         is_deficit: *id005
     Customer:
       $ref: './schemas/credit.yaml#/Customer'

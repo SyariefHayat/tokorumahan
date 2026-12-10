@@ -1,0 +1,141 @@
+login:
+  post:
+    tags:
+    - Auth
+    summary: Masuk dengan username dan PIN
+    x-roles:
+    - publik
+    x-srs: USR-002, USR-009
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              username:
+                type: string
+              pin:
+                type: string
+                pattern: ^[0-9]{4,8}$
+              device_id:
+                type: string
+              device_label:
+                type: string
+            required:
+            - username
+            - pin
+            - device_id
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                expires_in:
+                  type: integer
+                idle_lock_seconds:
+                  type: integer
+                  example: 300
+                user:
+                  $ref: ../openapi.yaml#/components/schemas/User
+              required:
+              - token
+              - user
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '429':
+        description: Terlalu banyak PIN salah; akun dikunci sementara (users.locked_until)
+    security: []
+unlock:
+  post:
+    tags:
+    - Auth
+    summary: Autentikasi ulang setelah sesi terkunci 5 menit
+    x-roles:
+    - owner
+    - cashier
+    x-srs: USR-006, USR-007, NFR-SEC-03
+    description: Hanya endpoint ini dan /auth/logout yang boleh dipanggil saat sesi berstatus terkunci.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              pin:
+                type: string
+            required:
+            - pin
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+              required:
+              - token
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+logout:
+  post:
+    tags:
+    - Auth
+    summary: Keluar
+    x-roles:
+    - owner
+    - cashier
+    x-srs: USR-001
+    responses:
+      '204':
+        description: Sesi diakhiri
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+currentSession:
+  get:
+    tags:
+    - Auth
+    summary: Profil pengguna dan hak akses
+    x-roles:
+    - owner
+    - cashier
+    x-srs: USR-005
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../openapi.yaml#/components/schemas/User
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
