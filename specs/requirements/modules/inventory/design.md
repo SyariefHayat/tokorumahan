@@ -34,7 +34,7 @@ PUR menggunakan antarmuka publik INV untuk menerima barang; INV tidak bergantung
 - SAL memberi tahu INV tentang kuantitas yang benar-benar dikeluarkan; INV mencatat alokasi batch dan stock movement.
 - Penjualan, alokasi stok, pembayaran/piutang, dan catatan kas terkait harus atomik di backend sesuai CON-03.
 - Pembatalan penjualan mencatat pergerakan pembalik dan mengembalikan dampak stok sesuai alokasi asal; riwayat awal tetap ada.
-- Bila transaksi offline menyebabkan stok tidak cukup setelah sinkronisasi, sistem mempertahankan transaksi dan membuat penanda stok untuk ditinjau Pemilik; jangan menyembunyikan konflik sebagai sukses stok.
+- Bila transaksi offline menyebabkan stok tidak cukup setelah sinkronisasi, sistem tetap mencatat dan mengakui transaksi serta membuat penanda stok untuk ditinjau. Pemilik menghitung stok fisik dan membuat penyesuaian beralasan; penanda ditutup setelah rekonsiliasi dicatat. Transaksi asal tetap ada.
 
 ## State persediaan
 
@@ -49,12 +49,12 @@ stateDiagram-v2
     Available --> Review: konflik sinkronisasi / deficit
     Low --> Review: konflik sinkronisasi / deficit
     Depleted --> Review: konflik sinkronisasi / deficit
-    Review --> Available: Pemilik menyelesaikan tinjauan
-    Review --> Low: tinjauan selesai, stok <= batas minimum
-    Review --> Depleted: tinjauan selesai, stok = 0
+    Review --> Available: stok fisik > minimum; penyesuaian dicatat
+    Review --> Low: 0 < stok fisik <= minimum; penyesuaian dicatat
+    Review --> Depleted: stok fisik = 0; penyesuaian dicatat
 ```
 
-Status stok rendah/habis diturunkan dari kuantitas dan batas minimum. Penanda `Review` merepresentasikan konflik atau deficit yang perlu tindak lanjut; rincian penyelesaian harus mengikuti aturan sinkronisasi dan keputusan yang disetujui.
+Status stok rendah/habis diturunkan dari kuantitas dan batas minimum. Penanda `Review` ditutup hanya setelah Pemilik menghitung kondisi fisik dan mencatat penyesuaian beralasan; transaksi sumber tidak dihapus.
 
 ## Data dan integritas
 

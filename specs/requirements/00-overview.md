@@ -34,4 +34,4 @@ Arsitektur backend adalah modular monolith. Batas modul, teknologi, dan prinsip 
 
 ## Status pemecahan
 
-Sales dan Inventory telah dipecah. Inventory mencakup kebutuhan pembelian/kulakan dan stok, dengan batas implementasi `PUR` dan `INV`. Modul lain akan ditambahkan ke index dan RTM saat dokumennya tersedia. Baris yang belum memiliki pemetaan implementasi atau hasil uji tetap ditandai belum diverifikasi.
+Sales, Inventory, dan Sync telah dipecah. Inventory mencakup pembelian/kulakan dan stok dengan batas teknis `PUR` dan `INV`; Sync mengelola outbox offline, retry, status, dan konflik. Modul lain akan ditambahkan ke index dan RTM saat dokumennya tersedia. Baris yang belum memiliki pemetaan implementasi atau hasil uji tetap ditandai belum diverifikasi.

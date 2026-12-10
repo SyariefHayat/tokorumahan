@@ -68,6 +68,7 @@ Kebutuhan berikut tetap dimiliki modul sumbernya, tetapi memengaruhi Inventory:
 ## Aturan yang telah diputuskan
 
 - Pemilihan batch mengikuti kondisi fisik dan keputusan operasional; sistem tidak memaksakan urutan berdasarkan umur batch (`CON-05`). Setiap batch yang benar-benar dikeluarkan tetap dicatat agar harga modal dan HPP dapat ditelusuri.
+- Pemilik menutup penanda konflik offline setelah menghitung stok fisik dan mencatat penyesuaian dengan alasan. Transaksi dan riwayat asal tidak dibatalkan atau dihapus.
 - Notifikasi stok habis dan pengeluaran hanya ditampilkan di dalam aplikasi.
 - Hanya beras 50 kg ke kilogram yang menggunakan konversi satuan saat ini. Faktor konversi disimpan sebagai data satuan produk; produk lain tidak memerlukan konversi.
 - Kulakan boleh dicatat belum dibayar. Stok bertambah saat barang diterima; kas unit berkurang saat pembayaran benar-benar dicatat.

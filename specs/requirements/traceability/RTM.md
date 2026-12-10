@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix (RTM)
 
-RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)** dan **Inventory (INV/PUR)**; modul lain belum tercatat.
+RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV/PUR)**, dan **Sync**; modul lain belum tercatat.
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
@@ -17,7 +17,7 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)** dan **Inventory (
 | `REQ-F-SAL-011` | modules/sales/requirements.md | Sales design — Edge cases dan kegagalan         | `AC-SAL-011`        | Belum diverifikasi                 |
 | `REQ-F-SAL-012` | modules/sales/requirements.md | Sales design — Aturan transaksi dan data        | `AC-SAL-012`        | Belum diverifikasi                 |
 | `REQ-F-SAL-013` | modules/sales/requirements.md | Sales design — Aturan transaksi dan data        | `AC-SAL-013`        | Belum diverifikasi                 |
-| `REQ-F-SAL-014` | modules/sales/requirements.md | Sales design — Aturan transaksi dan data        | `AC-SAL-014`        | Belum diverifikasi                 |
+| `REQ-F-SAL-014` | modules/sales/requirements.md; modules/sync/requirements.md | Sales design — Idempotensi; Sync design — Aturan idempotensi dan batch | `AC-SAL-014`, `AC-SYNC-005`, `AC-SYNC-007`, `AC-SYNC-011` | Belum diverifikasi |
 | `REQ-F-SAL-015` | modules/sales/requirements.md | Sales design — State transaksi dan sinkronisasi | `AC-SAL-015`        | Belum diverifikasi                 |
 | `REQ-F-SAL-016` | modules/sales/requirements.md | Sales design — Aturan transaksi dan data        | `AC-SAL-016`        | Belum diverifikasi                 |
 | `REQ-F-SAL-017` | modules/sales/requirements.md | Sales design — Aturan transaksi dan data        | `AC-SAL-017`        | Belum diverifikasi                 |
@@ -43,4 +43,20 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)** dan **Inventory (
 | `REQ-F-INV-016` | modules/inventory/requirements.md | Inventory design — Daftar kulakan dan stok minimum | `AC-INV-016` | Belum diverifikasi |
 | `REQ-F-INV-017` | modules/inventory/requirements.md | Inventory design — State persediaan | `AC-INV-017` | Belum diverifikasi |
 | `REQ-F-PRD-007` | modules/inventory/requirements.md | Inventory design — Data dan integritas | `AC-INV-001` | Belum diverifikasi |
-| `REQ-F-AUD-005` | modules/sales/requirements.md0 | Inventory design — Daftar kulakan dan stok minimum | `AC-INV-010` | Belum diverifikasi |
+| `REQ-F-AUD-005` | modules/inventory/requirements.md | Inventory design — Daftar kulakan dan stok minimum | `AC-INV-010` | Belum diverifikasi |
+
+| `REQ-F-OFF-001` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-001` | Belum diverifikasi |
+| `REQ-F-OFF-002` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-002`, `AC-SYNC-004` | Belum diverifikasi |
+| `REQ-F-OFF-003` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-002` | Belum diverifikasi |
+| `REQ-F-OFF-004` | modules/sync/requirements.md | Sync design — Alur sinkronisasi | `AC-SYNC-003` | Belum diverifikasi |
+| `REQ-F-OFF-005` | modules/sync/requirements.md | Sync design — Aturan idempotensi dan batch | `AC-SYNC-005`, `AC-SYNC-011` | Belum diverifikasi |
+| `REQ-F-OFF-006` | modules/sync/requirements.md | Sync design — State sinkronisasi | `AC-SYNC-006` | Belum diverifikasi |
+| `REQ-F-OFF-007` | modules/sync/requirements.md | Sync design — Aturan idempotensi dan batch | `AC-SYNC-004`, `AC-SYNC-007`, `AC-SYNC-012` | Belum diverifikasi |
+| `REQ-F-OFF-008` | modules/sync/requirements.md; modules/inventory/requirements.md | Sync design — Konflik, retry, dan kegagalan; Inventory design — konflik stok | `AC-SYNC-008`, `AC-INV-018` | Belum diverifikasi |
+| `REQ-F-OFF-009` | modules/sync/requirements.md | Sync design — Alur sinkronisasi | `AC-SYNC-009` | Belum diverifikasi |
+| `REQ-F-OFF-010` | modules/sync/requirements.md | Sync design — State sinkronisasi | `AC-SYNC-010` | Belum diverifikasi |
+| `REQ-F-OFF-011` | modules/sync/requirements.md | Sync design — Aturan idempotensi dan batch | `AC-SYNC-005`, `AC-SYNC-011` | Belum diverifikasi |
+| `REQ-NFR-REL-05` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-001` | Belum diverifikasi |
+| `REQ-NFR-REL-06` | modules/sync/requirements.md | Sync design — Konflik, retry, dan kegagalan | `AC-SYNC-010`, `AC-SYNC-013` | Belum diverifikasi |
+| `REQ-NFR-SEC-06` | modules/sync/requirements.md | Sync design — Keamanan, privasi, dan batas offline | `AC-SYNC-002` | Belum diverifikasi |
+| `REQ-NFR-COMP-02` | modules/sync/requirements.md | Sync design — Penyimpanan lokal dan outbox | `AC-SYNC-001`, `AC-SYNC-002` | Belum diverifikasi |
