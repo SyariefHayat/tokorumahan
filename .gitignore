@@ -45,6 +45,9 @@ HELP.md
 # Database dumps
 *.dump
 
+# Archived requirement documents
+/specs/archive/
+
 # OS & IDE
 .DS_Store
 Thumbs.db
