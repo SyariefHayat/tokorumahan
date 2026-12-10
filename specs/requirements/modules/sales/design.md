@@ -1,6 +1,6 @@
 # Sales (SAL) — Design
 
-> Pecahan turunan dari [SDD v0.1 bagian 1.5, 2.1–2.2, 3.2, 4.1–4.2.5, 5, 6, 7, dan 9](../../SDD.md). Kebutuhan sumber berada di [SRS bagian 3.1 dan UC-SAL-001](../../SRS.md). Dokumen sumber kanonis tetap berlaku jika ada perbedaan.
+> Desain teknis modul Sales (SAL). Aturan lintas modul mengikuti Constitution dan keputusan pada Decision Log.
 
 ## Tanggung jawab dan batas modul
 
@@ -16,7 +16,7 @@ SAL mengorkestrasi pembuatan, pembacaan, pembatalan, dan koreksi penjualan. SAL 
 | AUD         | Jejak pembatalan dan koreksi yang dapat ditelusuri.                        |
 | SYNC        | Penyimpanan lokal, `client_uuid`, retry, dan status sinkronisasi.          |
 
-Arah komunikasi mengikuti graf dependensi SDD bagian 4.1; perubahan yang menyebabkan siklus harus ditolak.
+Arah komunikasi mengikuti batas dependensi modular; perubahan yang menyebabkan siklus harus ditolak.
 
 ## Alur teknis penjualan
 
@@ -46,7 +46,7 @@ stateDiagram-v2
     Recorded --> Recorded: koreksi berizin dicatat sebagai perubahan tertaut
 ```
 
-`Recorded`, `Cancelled`, dan `Corrected` adalah hasil bisnis; `PendingSync` dan `Review` menjelaskan keadaan antrean/perlu tindak lanjut. Kriteria status lokal rinci mengikuti SDD bagian 9 dan CON-09.
+`Recorded`, `Cancelled`, dan `Corrected` adalah hasil bisnis; `PendingSync` dan `Review` menjelaskan keadaan antrean/perlu tindak lanjut. Kriteria status lokal rinci mengikuti CON-09 dan desain modul Sync.
 
 ## Aturan transaksi dan data
 
@@ -55,13 +55,13 @@ stateDiagram-v2
 - Total baris dan total transaksi harus konsisten dengan rincian pembayaran; porsi bon harus sama dengan nilai piutang yang dibuat.
 - Harga pada penjualan adalah snapshot dan perubahan harga berikutnya tidak mengubah transaksi historis.
 - Setiap transaksi membawa nomor transaksi unik dan `client_uuid` idempoten untuk operasi offline/retry. UUID sama dengan payload berbeda menghasilkan konflik sesuai CON-08.
-- Pembatalan mempertahankan transaksi asal, menyimpan alasan/pelaku, dan menghasilkan dampak balik stok/keuangan yang ditautkan; hanya Pemilik berwenang membatalkan menurut SDD bagian 1.5.
+- Pembatalan mempertahankan transaksi asal, menyimpan alasan/pelaku, dan menghasilkan dampak balik stok/keuangan yang ditautkan; hanya Pemilik berwenang membatalkan.
 - Koreksi dilakukan Pemilik atau Kasir dan mencatat nilai sebelum/sesudah, waktu, pelaku, alasan, serta referensi transaksi asal. Backend memeriksa peran setiap permintaan.
 - Tidak ada diskon pada alur penjualan versi ini.
 
-## Batch dan konflik sumber
+## Batch dan harga penjualan
 
-SRS `REQ-F-SAL-008` mensyaratkan harga jual batch yang benar-benar dikeluarkan menjadi harga transaksi. SDD bagian 4.2.5 menyebut alokasi batch FIFO, sedangkan Constitution `CON-05` menyatakan sistem tidak mewajibkan FIFO dan pengambilan mengikuti kondisi fisik/keputusan operasional. Untuk pecahan ini, aturan Constitution dipakai: catat batch yang benar-benar dikeluarkan dan harganya; jangan mengasumsikan batch harus FIFO. SDD kanonis perlu diselaraskan melalui perubahan dokumen yang disetujui sebelum implementasi mengunci kebijakan FIFO.
+Harga penjualan mengikuti harga pada batch yang benar-benar dikeluarkan. Pemilihan stok mengikuti kondisi fisik dan keputusan operasional toko (`CON-05`); sistem tidak menetapkan urutan pengeluaran berdasarkan umur batch. Backend mencatat batch serta kuantitas aktual untuk menjaga penelusuran harga, HPP, dan riwayat transaksi.
 
 ## Edge cases dan kegagalan
 
@@ -81,12 +81,12 @@ SRS `REQ-F-SAL-008` mensyaratkan harga jual batch yang benar-benar dikeluarkan m
 
 ## API dan persistensi
 
-Ringkasan endpoint pada SDD mencantumkan `GET/POST /sales`, `GET /sales/{id}`, `POST /sales/{id}/cancel`, dan `POST /sales/{id}/corrections`. Bentuk request/response, autentikasi, peran, status HTTP, dan skema rinci harus mengikuti `contracts/openapi.yaml` sesuai ADR-0008. Kontrak final belum tersedia pada artefak proyek saat pecahan ini dibuat; jangan menganggap ringkasan SDD sebagai kontrak lengkap.
+Ringkasan endpoint modul mencakup `GET/POST /sales`, `GET /sales/{id}`, `POST /sales/{id}/cancel`, dan `POST /sales/{id}/corrections`. Bentuk request/response, autentikasi, peran, status HTTP, dan skema rinci harus mengikuti `contracts/openapi.yaml` sesuai ADR-0008. Kontrak final belum tersedia pada artefak proyek saat pecahan ini dibuat; jangan menganggap ringkasan ini sebagai kontrak lengkap.
 
-SDD menyebut entitas utama `sales`, `sale_items`, `sale_payments`, dan `sale_cancellations`. Skema akhir, tabel koreksi, constraint, dan relasi sumber ditetapkan melalui migration Flyway; dokumen ini tidak menetapkan DDL baru.
+Entitas utama yang digunakan modul ini adalah `sales`, `sale_items`, `sale_payments`, dan `sale_cancellations`. Skema akhir, tabel koreksi, constraint, dan relasi sumber ditetapkan melalui migration Flyway; dokumen ini tidak menetapkan DDL baru.
 
 ## Keputusan terkait
 
 - Kewenangan Kasir untuk koreksi telah disepakati: Kasir diizinkan mengoreksi dengan jejak perubahan. Lihat [Decision Log D-00](../../decision-log.md).
 - Detail pembagian pembayaran ke beberapa bon tetap terbuka pada [Decision Log #1](../../decision-log.md); Sales hanya mensyaratkan pelanggan untuk bagian bon dan menyerahkan alokasi piutang ke CRD.
-- Status keputusan alokasi batch harus diselaraskan antara SDD 4.2.5 dan CON-05 sebelum implementasi.
+- Pemilihan batch mengikuti kondisi fisik dan keputusan operasional toko sebagaimana `CON-05`.

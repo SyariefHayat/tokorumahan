@@ -1,6 +1,6 @@
 # Sales (SAL) — Requirements
 
-> Dokumen turunan dari [SRS v0.1 bagian 3.1 dan 3.11](../../SRS.md), diselaraskan dengan hak akses yang telah disetujui. Jika isi berbeda, SRS kanonis yang berlaku.
+> Requirements untuk modul Sales (SAL). Hak akses mengikuti keputusan yang telah disetujui dan aturan wajib proyek.
 
 ## Cakupan dan aktor
 
@@ -54,7 +54,7 @@ Kriteria berikut diturunkan dari kebutuhan SAL, use case `UC-SAL-001`, dan atura
 | `AC-SAL-013` | **Given** penjualan dikonfirmasi, **when** transaksi berhasil dicatat, **then** stok berkurang untuk seluruh item termasuk item yang dibayar dengan bon; penjualan dan dampak stok/piutang/kas terkait berhasil seluruhnya atau tidak meninggalkan perubahan parsial. (`REQ-F-SAL-013`, `REQ-NFR-CON-02`) |
 | `AC-SAL-014` | **Given** permintaan transaksi dikirim dua kali dengan `client_uuid` dan isi sama, **when** server memproses retry, **then** hanya satu transaksi tersimpan dan hasil transaksi terdahulu dikenali; UUID sama dengan isi berbeda ditolak atau dikembalikan sebagai konflik. (`REQ-F-SAL-014`, `CON-08`)   |
 | `AC-SAL-015` | **Given** server telah mengakui transaksi, **when** hasil ditampilkan, **then** ringkasan memuat total, item, uang tunai diterima, sisa bon, dan kembalian bila ada. Transaksi offline tetap berstatus belum tersinkron sampai server mengakui. (`REQ-F-SAL-015`, `CON-09`)                               |
-| `AC-SAL-016` | **Given** transaksi tersimpan dan Pemilik meminta pembatalan, **when** alasan pembatalan diberikan dan pembatalan berhasil, **then** sistem mencatat alasan, mengembalikan dampak stok sesuai item, dan tidak menyediakan operasi pembatalan bagi Kasir. (`REQ-F-SAL-016`, hak akses SDD 1.5)             |
+| `AC-SAL-016` | **Given** transaksi tersimpan dan Pemilik meminta pembatalan, **when** alasan pembatalan diberikan dan pembatalan berhasil, **then** sistem mencatat alasan, mengembalikan dampak stok sesuai item, dan tidak menyediakan operasi pembatalan bagi Kasir. (`REQ-F-SAL-016`, aturan hak akses Sales)        |
 | `AC-SAL-017` | **Given** transaksi dibatalkan, **when** riwayat transaksi ditampilkan, **then** transaksi asal tetap ada dan terhubung ke catatan pembatalan beserta pelaku serta alasan. (`REQ-F-SAL-017`, `CON-04`)                                                                                                    |
 | `AC-SAL-018` | **Given** transaksi baru dibuat atau dikoreksi, **when** harga dan total dihitung, **then** tidak ada diskon yang diterapkan atau mengurangi harga tetap. (`REQ-F-SAL-018`)                                                                                                                               |
 | `AC-SAL-019` | **Given** Kasir masuk pada perangkat yang dipakai bersama, **when** transaksi disimpan, **then** aktor yang tercatat adalah akun Kasir yang sedang terautentikasi, bukan pemilik perangkat. (`REQ-F-SAL-019`, `CON-10`)                                                                                   |
