@@ -1,0 +1,137 @@
+stockPurchases:
+  post:
+    tags:
+    - Persediaan
+    summary: Catat kulakan (membuat batch dan stok masuk)
+    x-roles:
+    - owner
+    x-srs: INV-002..004, INV-006, INV-015
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/purchasing.yaml#/StockPurchaseCreate
+    responses:
+      '201':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/purchasing.yaml#/StockPurchase
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '422':
+        $ref: ../openapi.yaml#/components/responses/ValidationError
+      '409':
+        $ref: ../openapi.yaml#/components/responses/Conflict
+  get:
+    tags:
+    - Persediaan
+    summary: Riwayat kulakan
+    x-roles:
+    - owner
+    x-srs: INV-014, RPT-009
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/BusinessUnitQuery
+    - $ref: ../openapi.yaml#/components/parameters/From
+    - $ref: ../openapi.yaml#/components/parameters/To
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/purchasing.yaml#/StockPurchase
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+stockPurchaseById:
+  get:
+    tags:
+    - Persediaan
+    summary: Detail kulakan
+    x-roles:
+    - owner
+    x-srs: INV-014
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/purchasing.yaml#/StockPurchase
+              required:
+              - data
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden
+      '404':
+        $ref: ../openapi.yaml#/components/responses/NotFound
+productPurchaseHistory:
+  get:
+    tags:
+    - Produk
+    summary: Riwayat kulakan produk
+    x-roles:
+    - owner
+    x-srs: INV-014
+    parameters:
+    - $ref: ../openapi.yaml#/components/parameters/Id
+    - $ref: ../openapi.yaml#/components/parameters/Page
+    - $ref: ../openapi.yaml#/components/parameters/PerPage
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../schemas/purchasing.yaml#/StockPurchaseItemView
+                meta:
+                  $ref: ../openapi.yaml#/components/schemas/PageMeta
+              required:
+              - data
+              - meta
+      '401':
+        $ref: ../openapi.yaml#/components/responses/Unauthenticated
+      '423':
+        $ref: ../openapi.yaml#/components/responses/SessionLocked
+      '403':
+        $ref: ../openapi.yaml#/components/responses/Forbidden

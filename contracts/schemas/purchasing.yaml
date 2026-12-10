@@ -1,0 +1,102 @@
+StockPurchaseCreate:
+  type: object
+  properties:
+    business_unit_id:
+      type: integer
+      format: int64
+    purchase_date:
+      type: string
+      format: date
+    paid_from_cash:
+      type: boolean
+    note:
+      type: string
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          product_id:
+            type: integer
+            format: int64
+          product_unit_id:
+            type:
+            - integer
+            - 'null'
+            description: null = satuan dasar
+          quantity_purchased:
+            type: number
+            multipleOf: 0.001
+            exclusiveMinimum: 0
+          line_cost:
+            type: integer
+            minimum: 0
+            description: Rupiah, tanpa desimal
+          selling_price:
+            type: integer
+            minimum: 0
+            description: Harga jual untuk batch ini
+        required:
+        - product_id
+        - quantity_purchased
+        - line_cost
+        - selling_price
+      minItems: 1
+  required:
+  - business_unit_id
+  - purchase_date
+  - items
+  description: Server mengonversi satuan, membuat batch, pergerakan stok, dan (bila paid_from_cash) baris
+    kas.
+StockPurchase:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    business_unit_id:
+      type: integer
+      format: int64
+    purchase_date:
+      type: string
+      format: date
+    total_cost:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    paid_from_cash:
+      type: boolean
+    items:
+      type: array
+      items:
+        $ref: '#/StockPurchaseItemView'
+    created_by:
+      type: integer
+      format: int64
+StockPurchaseItemView:
+  type: object
+  properties:
+    product_id:
+      type: integer
+      format: int64
+    product_name:
+      type: string
+    quantity_purchased:
+      type: number
+    unit_name:
+      type: string
+    quantity_base:
+      type: number
+    line_cost:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    unit_cost:
+      type: number
+    selling_price:
+      type: integer
+      minimum: 0
+      description: Rupiah, tanpa desimal
+    purchase_date:
+      type: string
+      format: date

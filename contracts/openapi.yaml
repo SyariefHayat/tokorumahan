@@ -774,39 +774,7 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
   /products/{id}/purchase-history:
-    get:
-      tags:
-      - Produk
-      summary: Riwayat kulakan produk
-      x-roles: *id003
-      x-srs: INV-014
-      parameters:
-      - *id004
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/StockPurchaseItemView'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/purchasing.yaml#/productPurchaseHistory'
   /customers:
     get:
       tags:
@@ -1161,104 +1129,9 @@ paths:
   /inventory/movements:
     $ref: './paths/inventory.yaml#/movements'
   /stock-purchases:
-    post:
-      tags:
-      - Persediaan
-      summary: Catat kulakan (membuat batch dan stok masuk)
-      x-roles: *id003
-      x-srs: INV-002..004, INV-006, INV-015
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/StockPurchaseCreate'
-      responses:
-        '201':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/StockPurchase'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '422':
-          $ref: '#/components/responses/ValidationError'
-        '409':
-          $ref: '#/components/responses/Conflict'
-    get:
-      tags:
-      - Persediaan
-      summary: Riwayat kulakan
-      x-roles: *id003
-      x-srs: INV-014, RPT-009
-      parameters:
-      - *id006
-      - $ref: '#/components/parameters/From'
-      - $ref: '#/components/parameters/To'
-      - *id008
-      - *id009
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/StockPurchase'
-                  meta:
-                    $ref: '#/components/schemas/PageMeta'
-                required:
-                - data
-                - meta
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+    $ref: './paths/purchasing.yaml#/stockPurchases'
   /stock-purchases/{id}:
-    get:
-      tags:
-      - Persediaan
-      summary: Detail kulakan
-      x-roles: *id003
-      x-srs: INV-014
-      parameters:
-      - *id004
-      responses:
-        '200':
-          description: Berhasil
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/StockPurchase'
-                required:
-                - data
-        '401':
-          $ref: '#/components/responses/Unauthenticated'
-        '423':
-          $ref: '#/components/responses/SessionLocked'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          $ref: '#/components/responses/NotFound'
+    $ref: './paths/purchasing.yaml#/stockPurchaseById'
   /stock-adjustments:
     $ref: './paths/inventory.yaml#/adjustments'
   /shopping-list:
@@ -2962,71 +2835,11 @@ components:
     StockMovement:
       $ref: './schemas/inventory.yaml#/StockMovement'
     StockPurchaseCreate:
-      type: object
-      properties:
-        business_unit_id: *id007
-        purchase_date: *id013
-        paid_from_cash: *id005
-        note: *id001
-        items:
-          type: array
-          items:
-            type: object
-            properties:
-              product_id: *id007
-              product_unit_id:
-                type:
-                - integer
-                - 'null'
-                description: null = satuan dasar
-              quantity_purchased:
-                type: number
-                multipleOf: 0.001
-                exclusiveMinimum: 0
-              line_cost: *id014
-              selling_price:
-                type: integer
-                minimum: 0
-                description: Harga jual untuk batch ini
-            required:
-            - product_id
-            - quantity_purchased
-            - line_cost
-            - selling_price
-          minItems: 1
-      required:
-      - business_unit_id
-      - purchase_date
-      - items
-      description: Server mengonversi satuan, membuat batch, pergerakan stok, dan (bila paid_from_cash) baris kas.
+      $ref: './schemas/purchasing.yaml#/StockPurchaseCreate'
     StockPurchase:
-      type: object
-      properties:
-        id: *id007
-        business_unit_id: *id007
-        purchase_date: *id013
-        total_cost: *id014
-        paid_from_cash: *id005
-        items:
-          type: array
-          items:
-            $ref: '#/components/schemas/StockPurchaseItemView'
-        created_by: *id007
+      $ref: './schemas/purchasing.yaml#/StockPurchase'
     StockPurchaseItemView:
-      type: object
-      properties:
-        product_id: *id007
-        product_name: *id001
-        quantity_purchased:
-          type: number
-        unit_name: *id001
-        quantity_base:
-          type: number
-        line_cost: *id014
-        unit_cost:
-          type: number
-        selling_price: *id014
-        purchase_date: *id013
+      $ref: './schemas/purchasing.yaml#/StockPurchaseItemView'
     StockAdjustmentCreate:
       $ref: './schemas/inventory.yaml#/StockAdjustmentCreate'
     StockAdjustment:
