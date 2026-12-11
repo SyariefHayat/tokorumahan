@@ -89,7 +89,7 @@ fix(api): handle duplicate client uuid
 docs(repo): clarify local Docker setup
 ```
 
-Local Husky hooks run `lint-staged` before a commit, Commitlint for commit messages, and frontend/backend checks before a push.
+Local Husky hooks run `lint-staged` before a commit and Commitlint for commit messages. Before a push, the hook runs Oxlint, TypeScript typecheck, and a backend compile without tests. GitHub Actions runs the full frontend tests and build plus backend verification.
 
 ## Pull Requests
 
