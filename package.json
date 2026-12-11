@@ -1,0 +1,33 @@
+{
+  "name": "toko-rumahan",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "apps/web/src/**/*.{ts,tsx}": "pnpm --dir apps/web exec oxlint --fix",
+    "contracts/openapi.yaml": "pnpm exec spectral lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@stoplight/spectral-cli": "^6.17.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0"
+  }
+}

@@ -1,0 +1,2 @@
+(cd apps/web && pnpm typecheck && pnpm test && pnpm build) || exit 1
+(cd apps/api && ./mvnw -B -q verify) || exit 1

@@ -1,0 +1,5 @@
+overrides:
+  "@rollup/plugin-commonjs": ^29.0.3
+
+allowBuilds:
+  "@scarf/scarf": false
