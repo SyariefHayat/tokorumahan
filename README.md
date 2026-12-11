@@ -63,19 +63,21 @@ This project aims to provide a POS and operations system for family-owned stores
 
 ### Tech Stack
 
-| Area | Technology |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, Oxlint, Vitest |
-| API | Java 21, Spring Boot, Spring Modulith |
-| Database and migrations | PostgreSQL, Spring Data JPA, Flyway |
+| Area                             | Technology                                 |
+| -------------------------------- | ------------------------------------------ |
+| Frontend                         | React, TypeScript, Vite, Oxlint, Vitest    |
+| API                              | Java 21, Spring Boot, Spring Modulith      |
+| Database and migrations          | PostgreSQL, Spring Data JPA, Flyway        |
 | API contract and code generation | OpenAPI 3.1, OpenAPI Generator, Orval, Zod |
-| Local development | Docker Compose, pnpm |
+| Local development                | Docker Compose, pnpm                       |
 
 ### Architecture
 
 The backend is a modular monolith. The OpenAPI contract is the source of truth for API shapes; generated code is consumed by the frontend and backend. Flyway owns database schema changes. The local Docker stack runs PostgreSQL, the API, and Vite on one Compose network.
 
-The offline-first behavior and production hosting are part of the design direction and remain under development. The Compose stack here is for local development only.
+The offline-first behavior and production hosting are part of the design direction and remain under development. The `development` profile runs the local stack; `production` is a Docker deployment template.
+
+`docker-compose.yml` supports two profiles: `development` runs local PostgreSQL, the API, and Vite; `production` runs the API and Caddy. Caddy serves the built SPA, proxies `/api/v1/*` to the API, and provides HTTPS for a public domain. The project is not production-ready yet; complete application authentication and production security configuration before exposing a deployment.
 
 ### Project Structure
 
@@ -84,9 +86,9 @@ The offline-first behavior and production hosting are part of the design directi
     contracts/openapi.yaml OpenAPI entry point
     contracts/paths/      Endpoint definitions by area
     contracts/schemas/    Shared and domain schemas
-    infra/                Infrastructure configuration, including Nginx
+    infra/                Infrastructure configuration, including Caddy
     specs/                Constitution, requirements, traceability, and ADRs
-    docker-compose.yml    Local PostgreSQL + API + web stack
+    docker-compose.yml    Development and production Docker profiles
 
 Generated API files live under apps/api/target/generated-sources and apps/web/src/shared/api/generated. Regenerate them from the contract; do not edit them by hand.
 
@@ -96,27 +98,27 @@ Generated API files live under apps/api/target/generated-sources and apps/web/sr
 
 From the repository root:
 
-    cp .env.docker.example .env
-    docker compose up --build -d
-    docker compose ps
+    cp .env.example .env
+    docker compose --profile development up --build -d
+    docker compose --profile development ps
 
 Local services:
 
-| Service | Address |
-| --- | --- |
+| Service         | Address               |
+| --------------- | --------------------- |
 | Web application | http://localhost:5174 |
-| API | http://localhost:8080 |
-| PostgreSQL | localhost:5433 |
+| API             | http://localhost:8080 |
+| PostgreSQL      | localhost:5433        |
 
 Ports 5174 and 5433 are the defaults so this stack can run alongside District 13. Change WEB_PORT or POSTGRES_PORT in .env if needed.
 
 Useful commands:
 
-    docker compose logs -f api
-    docker compose logs -f web
-    docker compose down
+    docker compose --profile development logs -f api
+    docker compose --profile development logs -f web
+    docker compose --profile development down
 
-docker compose down stops containers and keeps database data. To delete the local database volume and its data, run docker compose down -v.
+The command above stops development containers and keeps database data. To delete the local database volume and its data, run `docker compose --profile development down -v`.
 
 Run frontend checks on the host:
 
@@ -134,25 +136,33 @@ Run backend verification from the API directory. Docker must be running for Test
 
 ### Configuration
 
-.env.docker.example documents local Compose settings. Copy it to .env and change values as needed.
+.env.example contains local development defaults and placeholders for the production profile. Local development defaults must not be reused in staging or production.
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| POSTGRES_DB | toko | Local database name |
-| POSTGRES_USER | toko | Local database user |
-| POSTGRES_PASSWORD | toko_local_dev | Local database password |
-| POSTGRES_PORT | 5433 | PostgreSQL port published on the host |
-| API_PORT | 8080 | API port published on the host |
-| WEB_PORT | 5174 | Vite port published on the host |
+| Variable          | Default        | Purpose                               |
+| ----------------- | -------------- | ------------------------------------- |
+| POSTGRES_DB       | toko           | Local database name                   |
+| POSTGRES_USER     | toko           | Local database user                   |
+| POSTGRES_PASSWORD | toko_local_dev | Local database password               |
+| POSTGRES_PORT     | 5433           | PostgreSQL port published on the host |
+| API_PORT          | 8080           | API port published on the host        |
+| WEB_PORT          | 5174           | Vite port published on the host       |
 
-.env.example documents database variables for staging/production (DB_URL, DB_USER, and DB_PASSWORD). It contains placeholders, not deployable credentials.
+.env.example also lists the production variables DB_URL, DB_USER, DB_PASSWORD, and SITE_ADDRESS. They are placeholders, not deployable credentials.
+
+To start the Docker production profile, copy `.env.example` to `.env.production`, set the database connection and `SITE_ADDRESS`, and point that public domain to the Docker host. Ensure inbound ports 80 and 443 are available, then run:
+
+    docker compose --env-file .env.production --profile production up --build -d
+
+Stop it with:
+
+    docker compose --env-file .env.production --profile production down
 
 ### Security
 
 - Compose credentials are for local development only. Do not reuse them in staging or production.
 - Do not commit .env files, credentials, PINs, access tokens, or private keys.
 - Do not write PINs or authentication tokens to logs.
-- Do not expose this development stack as a production service. Production authentication, secrets, hosting, and deployment configuration must follow the project Constitution and finalized architecture decisions.
+- Do not expose the development stack or optional Docker deployment template publicly until application authentication and production security configuration are complete. Never commit real secrets.
 
 ### How to Contribute
 
@@ -201,19 +211,21 @@ Proyek ini bertujuan menyediakan sistem POS dan operasional untuk toko keluarga.
 
 ### Teknologi
 
-| Area | Teknologi |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, Oxlint, Vitest |
-| API | Java 21, Spring Boot, Spring Modulith |
-| Database dan migration | PostgreSQL, Spring Data JPA, Flyway |
+| Area                            | Teknologi                                  |
+| ------------------------------- | ------------------------------------------ |
+| Frontend                        | React, TypeScript, Vite, Oxlint, Vitest    |
+| API                             | Java 21, Spring Boot, Spring Modulith      |
+| Database dan migration          | PostgreSQL, Spring Data JPA, Flyway        |
 | Kontrak API dan code generation | OpenAPI 3.1, OpenAPI Generator, Orval, Zod |
-| Development lokal | Docker Compose, pnpm |
+| Development lokal               | Docker Compose, pnpm                       |
 
 ### Arsitektur
 
 Backend menggunakan modular monolith. Kontrak OpenAPI menjadi acuan bentuk API; kode hasil generate digunakan oleh frontend dan backend. Flyway mengelola perubahan skema database. Stack Docker lokal menjalankan PostgreSQL, API, dan Vite dalam satu jaringan Compose.
 
-Perilaku offline-first dan hosting produksi merupakan arah desain yang masih dikembangkan. Stack Compose di sini hanya ditujukan untuk development lokal.
+Perilaku offline-first dan hosting produksi merupakan arah desain yang masih dikembangkan. Profile `development` menjalankan stack lokal; `production` merupakan template deployment Docker.
+
+`docker-compose.yml` menyediakan dua profile: `development` menjalankan PostgreSQL lokal, API, dan Vite; `production` menjalankan API dan Caddy. Caddy menyajikan SPA hasil build, meneruskan `/api/v1/*` ke API, dan menyediakan HTTPS untuk domain publik. Proyek belum siap untuk produksi; selesaikan autentikasi aplikasi dan konfigurasi keamanan produksi sebelum membuka deployment ke publik.
 
 ### Struktur Proyek
 
@@ -222,9 +234,9 @@ Perilaku offline-first dan hosting produksi merupakan arah desain yang masih dik
     contracts/openapi.yaml Entry point OpenAPI
     contracts/paths/       Definisi endpoint per area
     contracts/schemas/     Skema bersama dan domain
-    infra/                 Konfigurasi infrastruktur, termasuk Nginx
+    infra/                 Konfigurasi infrastruktur, termasuk Caddy
     specs/                 Constitution, kebutuhan, traceability, dan ADR
-    docker-compose.yml     Stack PostgreSQL + API + web lokal
+    docker-compose.yml     Profile Docker development dan production
 
 File API hasil generate berada di apps/api/target/generated-sources dan apps/web/src/shared/api/generated. Hasilkan ulang dari kontrak; jangan mengeditnya secara manual.
 
@@ -234,27 +246,27 @@ File API hasil generate berada di apps/api/target/generated-sources dan apps/web
 
 Dari root repositori:
 
-    cp .env.docker.example .env
-    docker compose up --build -d
-    docker compose ps
+    cp .env.example .env
+    docker compose --profile development up --build -d
+    docker compose --profile development ps
 
 Layanan lokal:
 
-| Layanan | Alamat |
-| --- | --- |
+| Layanan      | Alamat                |
+| ------------ | --------------------- |
 | Aplikasi web | http://localhost:5174 |
-| API | http://localhost:8080 |
-| PostgreSQL | localhost:5433 |
+| API          | http://localhost:8080 |
+| PostgreSQL   | localhost:5433        |
 
 Port default 5174 dan 5433 dipilih agar stack dapat berjalan bersamaan dengan District 13. Ubah WEB_PORT atau POSTGRES_PORT di .env jika perlu.
 
 Perintah yang berguna:
 
-    docker compose logs -f api
-    docker compose logs -f web
-    docker compose down
+    docker compose --profile development logs -f api
+    docker compose --profile development logs -f web
+    docker compose --profile development down
 
-docker compose down menghentikan container dan mempertahankan data database. Untuk menghapus volume database lokal beserta datanya, jalankan docker compose down -v.
+Perintah di atas menghentikan container development dan mempertahankan data database. Untuk menghapus volume database lokal beserta datanya, jalankan `docker compose --profile development down -v`.
 
 Pemeriksaan frontend di host:
 
@@ -272,25 +284,33 @@ Jalankan verifikasi backend dari direktori API. Docker harus berjalan untuk tes 
 
 ### Konfigurasi
 
-.env.docker.example mendokumentasikan pengaturan Compose lokal. Salin ke .env lalu ubah nilainya bila perlu.
+.env.example berisi nilai default development lokal dan placeholder untuk profile production. Nilai default lokal tidak boleh digunakan ulang di staging atau produksi.
 
-| Variabel | Default | Kegunaan |
-| --- | --- | --- |
-| POSTGRES_DB | toko | Nama database lokal |
-| POSTGRES_USER | toko | Pengguna database lokal |
-| POSTGRES_PASSWORD | toko_local_dev | Password database lokal |
-| POSTGRES_PORT | 5433 | Port PostgreSQL pada host |
-| API_PORT | 8080 | Port API pada host |
-| WEB_PORT | 5174 | Port Vite pada host |
+| Variabel          | Default        | Kegunaan                  |
+| ----------------- | -------------- | ------------------------- |
+| POSTGRES_DB       | toko           | Nama database lokal       |
+| POSTGRES_USER     | toko           | Pengguna database lokal   |
+| POSTGRES_PASSWORD | toko_local_dev | Password database lokal   |
+| POSTGRES_PORT     | 5433           | Port PostgreSQL pada host |
+| API_PORT          | 8080           | Port API pada host        |
+| WEB_PORT          | 5174           | Port Vite pada host       |
 
-.env.example mendokumentasikan variabel database staging/produksi (DB_URL, DB_USER, dan DB_PASSWORD). File ini berisi placeholder, bukan kredensial siap pakai.
+.env.example juga mencantumkan variabel production DB_URL, DB_USER, DB_PASSWORD, dan SITE_ADDRESS. Nilainya berupa placeholder, bukan kredensial siap pakai.
+
+Untuk menjalankan profile Docker production, salin `.env.example` menjadi `.env.production`, isi koneksi database dan `SITE_ADDRESS`, lalu arahkan domain publik tersebut ke host Docker. Pastikan port masuk 80 dan 443 tersedia, kemudian jalankan:
+
+    docker compose --env-file .env.production --profile production up --build -d
+
+Untuk menghentikannya:
+
+    docker compose --env-file .env.production --profile production down
 
 ### Keamanan
 
 - Kredensial Compose hanya untuk development lokal. Jangan gunakan ulang di staging atau produksi.
 - Jangan commit file .env, kredensial, PIN, access token, atau private key.
 - Jangan menulis PIN atau token autentikasi ke log.
-- Jangan mengekspos stack development ini sebagai layanan produksi. Autentikasi, secret, hosting, dan konfigurasi deployment produksi harus mengikuti Constitution dan keputusan arsitektur final.
+- Jangan membuka stack development atau template deployment Docker opsional ke publik sebelum autentikasi aplikasi dan konfigurasi keamanan produksi selesai. Jangan pernah commit secret yang sebenarnya.
 
 ### Cara Berkontribusi
 

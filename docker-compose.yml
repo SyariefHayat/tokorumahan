@@ -1,5 +1,6 @@
 services:
   db:
+    profiles: [development]
     image: postgres:17-alpine
     container_name: toko-rumahan-db
     restart: unless-stopped
@@ -19,9 +20,10 @@ services:
       timeout: 5s
       retries: 10
     networks:
-      - toko-rumahan
+      - development
 
   api:
+    profiles: [development]
     build:
       context: .
       dockerfile: apps/api/Dockerfile
@@ -41,9 +43,10 @@ services:
       - ./apps/api/src:/workspace/apps/api/src
       - ./contracts:/workspace/contracts:ro
     networks:
-      - toko-rumahan
+      - development
 
   web:
+    profiles: [development]
     build:
       context: .
       dockerfile: apps/web/Dockerfile
@@ -61,12 +64,56 @@ services:
       - ./contracts:/workspace/contracts:ro
       - web_node_modules:/workspace/apps/web/node_modules
     networks:
-      - toko-rumahan
+      - development
+
+  api-production:
+    profiles: [production]
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: production
+    restart: unless-stopped
+    environment:
+      DB_URL: ${DB_URL:-}
+      DB_USER: ${DB_USER:-}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+    expose:
+      - "8080"
+    networks:
+      - production
+
+  caddy:
+    profiles: [production]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: production
+    container_name: toko-rumahan-caddy
+    restart: unless-stopped
+    depends_on:
+      - api-production
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - production
 
 volumes:
   pgdata:
   web_node_modules:
+  caddy_data:
+  caddy_config:
 
 networks:
-  toko-rumahan:
+  development:
+    name: toko-rumahan-development
+    driver: bridge
+  production:
+    name: toko-rumahan-production
     driver: bridge

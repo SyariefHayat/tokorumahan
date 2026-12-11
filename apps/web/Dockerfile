@@ -16,7 +16,7 @@ CMD ["pnpm", "dev", "--host", "0.0.0.0"]
 FROM development AS build
 RUN pnpm build
 
-FROM nginx:alpine AS production
-COPY --from=build /workspace/apps/web/dist/ /usr/share/nginx/html/
-COPY infra/nginx/default.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
+FROM caddy:2.11.9-alpine AS production
+COPY --from=build /workspace/apps/web/dist/ /srv/
+COPY infra/caddy/Caddyfile /etc/caddy/Caddyfile
+EXPOSE 80 443 443/udp

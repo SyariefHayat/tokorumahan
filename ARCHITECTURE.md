@@ -132,7 +132,7 @@ API menggunakan base path `/api/v1`, HTTPS, Bearer token, dan JSON. `contracts/o
 - **Frontend:** Vercel (rencana).
 - **Backend:** Railway (rencana), satu aplikasi Java + Spring Boot.
 - **Database:** Supabase Managed PostgreSQL.
-- **Reverse proxy:** Caddy untuk deployment Docker (ADR-0012).
+- **Reverse proxy:** Caddy untuk deployment Docker; menyajikan SPA dan meneruskan `/api/v1/*` ke backend (ADR-0012).
 - **Source control:** GitHub.
 - **CI/CD dan backup job:** GitHub Actions direncanakan.
 - **Backup:** Object storage terpisah; penyedia belum ditentukan.
