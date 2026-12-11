@@ -19,5 +19,10 @@ export default defineConfig({
     },
   },
   test: { environment: "jsdom", globals: true },
-  server: { proxy: { "/api": "http://localhost:8080" } },
+  server: {
+    host: "0.0.0.0",
+    proxy: {
+      "/api": process.env.API_PROXY_TARGET ?? "http://localhost:8080",
+    },
+  },
 });

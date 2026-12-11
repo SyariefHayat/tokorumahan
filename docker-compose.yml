@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: toko-rumahan-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-toko}
+      POSTGRES_USER: ${POSTGRES_USER:-toko}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-toko_local_dev}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - toko-rumahan
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: development
+    container_name: toko-rumahan-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-toko}
+      DB_USER: ${POSTGRES_USER:-toko}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-toko_local_dev}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      - ./apps/api/src:/workspace/apps/api/src
+      - ./contracts:/workspace/contracts:ro
+    networks:
+      - toko-rumahan
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: development
+    container_name: toko-rumahan-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      API_PROXY_TARGET: http://api:8080
+    ports:
+      - "${WEB_PORT:-5174}:5173"
+    volumes:
+      - ./apps/web:/workspace/apps/web
+      - ./contracts:/workspace/contracts:ro
+      - web_node_modules:/workspace/apps/web/node_modules
+    networks:
+      - toko-rumahan
+
+volumes:
+  pgdata:
+  web_node_modules:
+
+networks:
+  toko-rumahan:
+    driver: bridge
