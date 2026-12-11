@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "gen:api": "orval --config ./orval.config.ts",
     "test": "vitest run",
     "typecheck": "tsc -b",
     "lint": "oxlint",
@@ -44,6 +45,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "jsdom": "^31.0.1",
+    "orval": "^8.52.0",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
