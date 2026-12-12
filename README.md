@@ -115,7 +115,7 @@ Local services:
 | API             | <http://localhost:8080> |
 | PostgreSQL      | `localhost:5433`        |
 
-Ports 5174 and 5433 are the defaults so this stack can run alongside District 13. Change `WEB_PORT` or `POSTGRES_PORT` in `.env` if needed.
+Ports 5174 and 5433 are the defaults. Change `WEB_PORT` or `POSTGRES_PORT` in `.env` if needed.
 
 Useful commands:
 
