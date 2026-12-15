@@ -1,3 +1,59 @@
+bootstrapStatus:
+  get:
+    operationId: getOwnerBootstrapStatus
+    tags:
+    - Pengguna
+    summary: Cek apakah setup awal akun Pemilik masih diperlukan
+    description: Endpoint publik yang hanya mengembalikan indikator apakah sistem masih memerlukan pembuatan akun Pemilik pertama tanpa membuka data akun atau informasi sensitif.
+    x-roles:
+    - publik
+    x-srs: USR-001, USR-003
+    responses:
+      '200':
+        description: Berhasil
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/users.yaml#/BootstrapStatus
+              required:
+              - data
+    security: []
+bootstrap:
+  post:
+    operationId: bootstrapOwner
+    tags:
+    - Pengguna
+    summary: Buat akun Pemilik pertama satu kali
+    description: "Operasi bootstrap sekali jalan milik modul USR (Decision Log #15). Role ditetapkan secara otomatis sebagai owner oleh server dan dinonaktifkan permanen setelah berhasil."
+    x-roles:
+    - publik
+    x-srs: USR-001, USR-003, NFR-SEC-01, NFR-SEC-04
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/users.yaml#/OwnerBootstrapRequest
+    responses:
+      '201':
+        description: Akun Pemilik pertama berhasil dibuat
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/users.yaml#/User
+              required:
+              - data
+      '409':
+        $ref: ../schemas/common.yaml#/responses/Conflict
+      '422':
+        $ref: ../schemas/common.yaml#/responses/ValidationError
+    security: []
 users:
   get:
     tags:

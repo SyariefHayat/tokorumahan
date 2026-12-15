@@ -25,6 +25,11 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  BootstrapOwner201,
+  BootstrapOwner409,
+  BootstrapOwner422,
+  BootstrapOwnerBody,
+  GetOwnerBootstrapStatus200,
   GetUsers200,
   GetUsers401,
   GetUsers403,
@@ -96,7 +101,245 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getUsersResponse200 = {
+export type getOwnerBootstrapStatusResponse200 = {
+  data: GetOwnerBootstrapStatus200
+  status: 200
+}
+
+export type getOwnerBootstrapStatusResponseSuccess = (getOwnerBootstrapStatusResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getOwnerBootstrapStatusResponse = (getOwnerBootstrapStatusResponseSuccess)
+
+export const getGetOwnerBootstrapStatusUrl = () => {
+
+
+
+
+  return `/api/v1/users/bootstrap/status`
+}
+
+/**
+ * Endpoint publik yang hanya mengembalikan indikator apakah sistem masih memerlukan pembuatan akun Pemilik pertama tanpa membuka data akun atau informasi sensitif.
+ * @summary Cek apakah setup awal akun Pemilik masih diperlukan
+ */
+export const getOwnerBootstrapStatus = async ( options?: RequestInit): Promise<getOwnerBootstrapStatusResponse> => {
+
+  const res = await fetch(getGetOwnerBootstrapStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getOwnerBootstrapStatusResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getOwnerBootstrapStatusResponse
+}
+
+
+
+
+
+export const getGetOwnerBootstrapStatusQueryKey = () => {
+    return [
+    `/api/v1/users/bootstrap/status`
+    ] as const;
+    }
+
+
+export const getGetOwnerBootstrapStatusQueryOptions = <TData = Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetOwnerBootstrapStatusQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>> = ({ signal }) => getOwnerBootstrapStatus({ signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetOwnerBootstrapStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>>
+export type GetOwnerBootstrapStatusQueryError = unknown
+
+
+/**
+ * Endpoint publik yang hanya mengembalikan indikator apakah sistem masih memerlukan pembuatan akun Pemilik pertama tanpa membuka data akun atau informasi sensitif.
+ * @summary Cek apakah setup awal akun Pemilik masih diperlukan
+ */
+export function useGetOwnerBootstrapStatus<TData = Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOwnerBootstrapStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getOwnerBootstrapStatus>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Endpoint publik yang hanya mengembalikan indikator apakah sistem masih memerlukan pembuatan akun Pemilik pertama tanpa membuka data akun atau informasi sensitif.
+ * @summary Cek apakah setup awal akun Pemilik masih diperlukan
+ */
+export function useGetOwnerBootstrapStatus<TData = Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOwnerBootstrapStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getOwnerBootstrapStatus>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Endpoint publik yang hanya mengembalikan indikator apakah sistem masih memerlukan pembuatan akun Pemilik pertama tanpa membuka data akun atau informasi sensitif.
+ * @summary Cek apakah setup awal akun Pemilik masih diperlukan
+ */
+export function useGetOwnerBootstrapStatus<TData = Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Endpoint publik yang hanya mengembalikan indikator apakah sistem masih memerlukan pembuatan akun Pemilik pertama tanpa membuka data akun atau informasi sensitif.
+ * @summary Cek apakah setup awal akun Pemilik masih diperlukan
+ */
+export function useGetOwnerBootstrapStatus<TData = Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerBootstrapStatus>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetOwnerBootstrapStatusQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type bootstrapOwnerResponse201 = {
+  data: BootstrapOwner201
+  status: 201
+}
+
+export type bootstrapOwnerResponse409 = {
+  data: BootstrapOwner409
+  status: 409
+}
+
+export type bootstrapOwnerResponse422 = {
+  data: BootstrapOwner422
+  status: 422
+}
+
+export type bootstrapOwnerResponseSuccess = (bootstrapOwnerResponse201) & {
+  headers: Headers;
+};
+export type bootstrapOwnerResponseError = (bootstrapOwnerResponse409 | bootstrapOwnerResponse422) & {
+  headers: Headers;
+};
+
+export type bootstrapOwnerResponse = (bootstrapOwnerResponseSuccess | bootstrapOwnerResponseError)
+
+export const getBootstrapOwnerUrl = () => {
+
+
+
+
+  return `/api/v1/users/bootstrap`
+}
+
+/**
+ * Operasi bootstrap sekali jalan milik modul USR (Decision Log #15). Role ditetapkan secara otomatis sebagai owner oleh server dan dinonaktifkan permanen setelah berhasil.
+ * @summary Buat akun Pemilik pertama satu kali
+ */
+export const bootstrapOwner = async (bootstrapOwnerBody: BootstrapOwnerBody, options?: RequestInit): Promise<bootstrapOwnerResponse> => {
+
+  const res = await fetch(getBootstrapOwnerUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(bootstrapOwnerBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: bootstrapOwnerResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as bootstrapOwnerResponse
+}
+
+
+
+
+
+export const getBootstrapOwnerMutationKey = () => ['bootstrapOwner'] as const;
+
+export const getBootstrapOwnerMutationOptions = <TError = BootstrapOwner409 | BootstrapOwner422,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bootstrapOwner>>, TError,BootstrapOwnerMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof bootstrapOwner>>, TError,BootstrapOwnerMutationVariables, TContext> => {
+
+const mutationKey = getBootstrapOwnerMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bootstrapOwner>>, BootstrapOwnerMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  bootstrapOwner(data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BootstrapOwnerMutationResult = NonNullable<Awaited<ReturnType<typeof bootstrapOwner>>>
+    export type BootstrapOwnerMutationBody = BootstrapOwnerBody
+    export type BootstrapOwnerMutationError = BootstrapOwner409 | BootstrapOwner422
+    export type BootstrapOwnerMutationVariables = {data: BootstrapOwnerBody}
+
+    /**
+ * Operasi bootstrap sekali jalan milik modul USR (Decision Log #15). Role ditetapkan secara otomatis sebagai owner oleh server dan dinonaktifkan permanen setelah berhasil.
+ * @summary Buat akun Pemilik pertama satu kali
+ */
+export const useBootstrapOwner = <TError = BootstrapOwner409 | BootstrapOwner422,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bootstrapOwner>>, TError,BootstrapOwnerMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof bootstrapOwner>>,
+        TError,
+        BootstrapOwnerMutationVariables,
+        TContext
+      > => {
+      return useMutation(getBootstrapOwnerMutationOptions(options), queryClient);
+    }
+    export type getUsersResponse200 = {
   data: GetUsers200
   status: 200
 }
@@ -137,7 +380,7 @@ export const getGetUsersUrl = (params?: GetUsersParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/users?${stringifiedParams}` : `/users`
+  return stringifiedParams.length > 0 ? `/api/v1/users?${stringifiedParams}` : `/api/v1/users`
 }
 
 /**
@@ -167,7 +410,7 @@ export const getUsers = async (params?: GetUsersParams, options?: RequestInit): 
 
 export const getGetUsersQueryKey = (params?: GetUsersParams,) => {
     return [
-    `/users`, ...(params ? [params] : [])
+    `/api/v1/users`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -283,7 +526,7 @@ export const getPostUsersUrl = () => {
 
 
 
-  return `/users`
+  return `/api/v1/users`
 }
 
 /**
@@ -395,7 +638,7 @@ export const getGetUsersIdUrl = (id: number,) => {
 
 
 
-  return `/users/${id}`
+  return `/api/v1/users/${id}`
 }
 
 /**
@@ -425,7 +668,7 @@ export const getUsersId = async (id: number, options?: RequestInit): Promise<get
 
 export const getGetUsersIdQueryKey = (id: number,) => {
     return [
-    `/users/${id}`
+    `/api/v1/users/${id}`
     ] as const;
     }
 
@@ -541,7 +784,7 @@ export const getPatchUsersIdUrl = (id: number,) => {
 
 
 
-  return `/users/${id}`
+  return `/api/v1/users/${id}`
 }
 
 /**
@@ -659,7 +902,7 @@ export const getPutUsersIdPinUrl = (id: number,) => {
 
 
 
-  return `/users/${id}/pin`
+  return `/api/v1/users/${id}/pin`
 }
 
 /**

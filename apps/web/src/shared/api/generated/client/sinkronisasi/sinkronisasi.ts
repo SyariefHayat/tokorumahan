@@ -123,7 +123,7 @@ export const getGetSyncBootstrapUrl = (params?: GetSyncBootstrapParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/sync/bootstrap?${stringifiedParams}` : `/sync/bootstrap`
+  return stringifiedParams.length > 0 ? `/api/v1/sync/bootstrap?${stringifiedParams}` : `/api/v1/sync/bootstrap`
 }
 
 /**
@@ -153,7 +153,7 @@ export const getSyncBootstrap = async (params?: GetSyncBootstrapParams, options?
 
 export const getGetSyncBootstrapQueryKey = (params?: GetSyncBootstrapParams,) => {
     return [
-    `/sync/bootstrap`, ...(params ? [params] : [])
+    `/api/v1/sync/bootstrap`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -264,7 +264,7 @@ export const getPostSyncBatchUrl = () => {
 
 
 
-  return `/sync/batch`
+  return `/api/v1/sync/batch`
 }
 
 /**
@@ -382,7 +382,7 @@ export const getGetSyncRecordsUrl = (params?: GetSyncRecordsParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/sync/records?${stringifiedParams}` : `/sync/records`
+  return stringifiedParams.length > 0 ? `/api/v1/sync/records?${stringifiedParams}` : `/api/v1/sync/records`
 }
 
 /**
@@ -412,7 +412,7 @@ export const getSyncRecords = async (params?: GetSyncRecordsParams, options?: Re
 
 export const getGetSyncRecordsQueryKey = (params?: GetSyncRecordsParams,) => {
     return [
-    `/sync/records`, ...(params ? [params] : [])
+    `/api/v1/sync/records`, ...(params ? [params] : [])
     ] as const;
     }
 

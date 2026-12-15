@@ -117,7 +117,7 @@ export const getPostAuthLoginUrl = () => {
 
 
 
-  return `/auth/login`
+  return `/api/v1/auth/login`
 }
 
 /**
@@ -229,7 +229,7 @@ export const getPostAuthUnlockUrl = () => {
 
 
 
-  return `/auth/unlock`
+  return `/api/v1/auth/unlock`
 }
 
 /**
@@ -340,7 +340,7 @@ export const getPostAuthLogoutUrl = () => {
 
 
 
-  return `/auth/logout`
+  return `/api/v1/auth/logout`
 }
 
 /**
@@ -447,7 +447,7 @@ export const getGetAuthMeUrl = () => {
 
 
 
-  return `/auth/me`
+  return `/api/v1/auth/me`
 }
 
 /**
@@ -477,7 +477,7 @@ export const getAuthMe = async ( options?: RequestInit): Promise<getAuthMeRespon
 
 export const getGetAuthMeQueryKey = () => {
     return [
-    `/auth/me`
+    `/api/v1/auth/me`
     ] as const;
     }
 

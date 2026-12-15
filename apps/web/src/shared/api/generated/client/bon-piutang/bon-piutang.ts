@@ -135,7 +135,7 @@ export const getGetReceivablesUrl = (params?: GetReceivablesParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/receivables?${stringifiedParams}` : `/receivables`
+  return stringifiedParams.length > 0 ? `/api/v1/receivables?${stringifiedParams}` : `/api/v1/receivables`
 }
 
 /**
@@ -165,7 +165,7 @@ export const getReceivables = async (params?: GetReceivablesParams, options?: Re
 
 export const getGetReceivablesQueryKey = (params?: GetReceivablesParams,) => {
     return [
-    `/receivables`, ...(params ? [params] : [])
+    `/api/v1/receivables`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -278,7 +278,7 @@ export const getGetReceivablesSummaryUrl = (params?: GetReceivablesSummaryParams
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/receivables/summary?${stringifiedParams}` : `/receivables/summary`
+  return stringifiedParams.length > 0 ? `/api/v1/receivables/summary?${stringifiedParams}` : `/api/v1/receivables/summary`
 }
 
 /**
@@ -308,7 +308,7 @@ export const getReceivablesSummary = async (params?: GetReceivablesSummaryParams
 
 export const getGetReceivablesSummaryQueryKey = (params?: GetReceivablesSummaryParams,) => {
     return [
-    `/receivables/summary`, ...(params ? [params] : [])
+    `/api/v1/receivables/summary`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -419,7 +419,7 @@ export const getGetReceivablesIdUrl = (id: number,) => {
 
 
 
-  return `/receivables/${id}`
+  return `/api/v1/receivables/${id}`
 }
 
 /**
@@ -449,7 +449,7 @@ export const getReceivablesId = async (id: number, options?: RequestInit): Promi
 
 export const getGetReceivablesIdQueryKey = (id: number,) => {
     return [
-    `/receivables/${id}`
+    `/api/v1/receivables/${id}`
     ] as const;
     }
 
@@ -570,7 +570,7 @@ export const getPostReceivablePaymentsUrl = () => {
 
 
 
-  return `/receivable-payments`
+  return `/api/v1/receivable-payments`
 }
 
 /**
@@ -688,7 +688,7 @@ export const getGetReceivablePaymentsUrl = (params?: GetReceivablePaymentsParams
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/receivable-payments?${stringifiedParams}` : `/receivable-payments`
+  return stringifiedParams.length > 0 ? `/api/v1/receivable-payments?${stringifiedParams}` : `/api/v1/receivable-payments`
 }
 
 /**
@@ -718,7 +718,7 @@ export const getReceivablePayments = async (params?: GetReceivablePaymentsParams
 
 export const getGetReceivablePaymentsQueryKey = (params?: GetReceivablePaymentsParams,) => {
     return [
-    `/receivable-payments`, ...(params ? [params] : [])
+    `/api/v1/receivable-payments`, ...(params ? [params] : [])
     ] as const;
     }
 

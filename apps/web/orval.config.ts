@@ -46,6 +46,7 @@ export default defineConfig({
       mode: "tags-split",
       target: "src/shared/api/generated/client",
       client: "react-query",
+      baseUrl: "/api/v1",
     },
   },
   zod: {

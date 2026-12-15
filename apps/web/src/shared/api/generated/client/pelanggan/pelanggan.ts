@@ -129,7 +129,7 @@ export const getGetCustomersUrl = (params?: GetCustomersParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/customers?${stringifiedParams}` : `/customers`
+  return stringifiedParams.length > 0 ? `/api/v1/customers?${stringifiedParams}` : `/api/v1/customers`
 }
 
 /**
@@ -159,7 +159,7 @@ export const getCustomers = async (params?: GetCustomersParams, options?: Reques
 
 export const getGetCustomersQueryKey = (params?: GetCustomersParams,) => {
     return [
-    `/customers`, ...(params ? [params] : [])
+    `/api/v1/customers`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -270,7 +270,7 @@ export const getPostCustomersUrl = () => {
 
 
 
-  return `/customers`
+  return `/api/v1/customers`
 }
 
 /**
@@ -382,7 +382,7 @@ export const getGetCustomersIdUrl = (id: number,) => {
 
 
 
-  return `/customers/${id}`
+  return `/api/v1/customers/${id}`
 }
 
 /**
@@ -412,7 +412,7 @@ export const getCustomersId = async (id: number, options?: RequestInit): Promise
 
 export const getGetCustomersIdQueryKey = (id: number,) => {
     return [
-    `/customers/${id}`
+    `/api/v1/customers/${id}`
     ] as const;
     }
 
@@ -523,7 +523,7 @@ export const getPatchCustomersIdUrl = (id: number,) => {
 
 
 
-  return `/customers/${id}`
+  return `/api/v1/customers/${id}`
 }
 
 /**

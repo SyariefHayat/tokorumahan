@@ -97,9 +97,9 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-NFR-CON-03` | modules/finance/requirements.md; modules/credit/requirements.md | Finance design — Alur dan integritas; Credit design — Alur pembayaran dan alokasi | `AC-FIN-005`, `AC-CRD-008`, `AC-CRD-011` | Belum diverifikasi |
 | `REQ-NFR-CON-04` | modules/finance/requirements.md | Finance design — Alur dan integritas | `AC-FIN-009`, `AC-FIN-010` | Belum diverifikasi |
 
-| `REQ-F-USR-001` | modules/users/requirements.md | User design — Model data logis | `AC-USR-001` | Belum diverifikasi |
+| `REQ-F-USR-001` | modules/users/requirements.md | User design — Model data logis; Bootstrap akun Pemilik pertama | `AC-USR-001`, `AC-USR-B01`–`AC-USR-B04` | Parsial: bootstrap akun Pemilik pertama diimplementasikan & diuji (`OwnerBootstrapServiceTest`, `OwnerBootstrapIT`, `OwnerBootstrapPage.test.tsx`); administrasi akun pasca-setup belum diverifikasi |
 | `REQ-F-USR-002` | modules/auth/requirements.md | Authentication design — Siklus sesi | `AC-AUTH-001`, `AC-AUTH-004` | Belum diverifikasi |
-| `REQ-F-USR-003` | modules/users/requirements.md | User design — Pembuatan dan perubahan akun | `AC-USR-002` | Belum diverifikasi |
+| `REQ-F-USR-003` | modules/users/requirements.md | User design — Pembuatan dan perubahan akun; Bootstrap akun Pemilik pertama | `AC-USR-002`, `AC-USR-B02`–`AC-USR-B05` | Parsial: bootstrap akun Pemilik pertama diimplementasikan & diuji (`OwnerBootstrapServiceTest`, `OwnerBootstrapIT`, `OwnerBootstrapPage.test.tsx`); pembuatan akun Kasir pasca-setup belum diverifikasi |
 | `REQ-F-USR-004` | modules/users/requirements.md | User design — Pembuatan dan perubahan akun | `AC-USR-003` | Belum diverifikasi |
 | `REQ-F-USR-005` | modules/users/requirements.md; modules/notifications/requirements.md | User design — Peran dan otorisasi; Notifications design — Hak akses dan privasi | `AC-USR-004`, `AC-USR-008`, `AC-NTF-004` | Belum diverifikasi |
 | `REQ-F-USR-006` | modules/auth/requirements.md | Authentication design — Siklus sesi | `AC-AUTH-002` | Belum diverifikasi |
@@ -108,10 +108,10 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-USR-009` | modules/users/requirements.md; modules/auth/requirements.md | User design — Integrasi audit dan sesi; Authentication design — Siklus sesi | `AC-USR-006` | Belum diverifikasi |
 | `REQ-F-USR-010` | modules/users/requirements.md | User design — Integrasi audit dan sesi | `AC-USR-007` | Belum diverifikasi |
 | `REQ-F-USR-011` | modules/users/requirements.md | User design — Peran dan otorisasi | `AC-USR-008` | Belum diverifikasi |
-| `REQ-NFR-SEC-01` | modules/auth/requirements.md; modules/users/requirements.md | Authentication design — Model data dan kredensial; User design — Model data logis | `AC-AUTH-001`, `AC-USR-002`, `AC-USR-003` | Belum diverifikasi |
+| `REQ-NFR-SEC-01` | modules/auth/requirements.md; modules/users/requirements.md | Authentication design — Model data dan kredensial; User design — Model data logis | `AC-AUTH-001`, `AC-USR-002`, `AC-USR-003`, `AC-USR-B06` | Parsial: hashing Argon2id PIN bootstrap Pemilik diimplementasikan & diuji (`OwnerBootstrapServiceTest`, `OwnerBootstrapIT`); verifikasi AUTH & reset PIN belum diverifikasi |
 | `REQ-NFR-SEC-02` | modules/users/requirements.md; modules/notifications/requirements.md | User design — Peran dan otorisasi; Notifications design — Hak akses dan privasi | `AC-USR-004`, `AC-USR-008`, `AC-NTF-004` | Belum diverifikasi |
 | `REQ-NFR-SEC-03` | modules/auth/requirements.md | Authentication design — Siklus sesi; Unlock offline | `AC-AUTH-002`, `AC-AUTH-003`, `AC-AUTH-004` | Belum diverifikasi |
-| `REQ-NFR-SEC-04` | modules/users/requirements.md | User design — Pembuatan dan perubahan akun | `AC-USR-003` | Belum diverifikasi |
+| `REQ-NFR-SEC-04` | modules/users/requirements.md | User design — Pembuatan dan perubahan akun; Bootstrap akun Pemilik pertama | `AC-USR-003`, `AC-USR-B02`, `AC-USR-B07` | Parsial: bootstrap awal memaksa role `owner` & ditutup permanen (`OwnerBootstrapServiceTest`, `OwnerBootstrapIT`, `OwnerBootstrapPage.test.tsx`); reset PIN pasca-setup belum diverifikasi |
 | `REQ-NFR-SEC-05` | modules/auth/requirements.md | Authentication design — Siklus sesi | `AC-AUTH-001` | Belum diverifikasi |
 | `REQ-F-OFF-001`–`REQ-F-OFF-003` | modules/auth/requirements.md | Authentication design — Unlock offline | `AC-AUTH-004`, `AC-AUTH-005` | Belum diverifikasi |
 | `REQ-F-OFF-009` | modules/users/requirements.md | User design — Peran dan otorisasi | `AC-USR-006` | Belum diverifikasi |
