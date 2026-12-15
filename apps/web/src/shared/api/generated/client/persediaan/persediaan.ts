@@ -179,7 +179,7 @@ export const getGetInventoryStockUrl = (params?: GetInventoryStockParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/inventory/stock?${stringifiedParams}` : `/inventory/stock`
+  return stringifiedParams.length > 0 ? `/api/v1/inventory/stock?${stringifiedParams}` : `/api/v1/inventory/stock`
 }
 
 /**
@@ -209,7 +209,7 @@ export const getInventoryStock = async (params?: GetInventoryStockParams, option
 
 export const getGetInventoryStockQueryKey = (params?: GetInventoryStockParams,) => {
     return [
-    `/inventory/stock`, ...(params ? [params] : [])
+    `/api/v1/inventory/stock`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -322,7 +322,7 @@ export const getGetInventoryLowStockUrl = (params?: GetInventoryLowStockParams,)
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/inventory/low-stock?${stringifiedParams}` : `/inventory/low-stock`
+  return stringifiedParams.length > 0 ? `/api/v1/inventory/low-stock?${stringifiedParams}` : `/api/v1/inventory/low-stock`
 }
 
 /**
@@ -352,7 +352,7 @@ export const getInventoryLowStock = async (params?: GetInventoryLowStockParams, 
 
 export const getGetInventoryLowStockQueryKey = (params?: GetInventoryLowStockParams,) => {
     return [
-    `/inventory/low-stock`, ...(params ? [params] : [])
+    `/api/v1/inventory/low-stock`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -465,7 +465,7 @@ export const getGetInventoryMovementsUrl = (params?: GetInventoryMovementsParams
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/inventory/movements?${stringifiedParams}` : `/inventory/movements`
+  return stringifiedParams.length > 0 ? `/api/v1/inventory/movements?${stringifiedParams}` : `/api/v1/inventory/movements`
 }
 
 /**
@@ -495,7 +495,7 @@ export const getInventoryMovements = async (params?: GetInventoryMovementsParams
 
 export const getGetInventoryMovementsQueryKey = (params?: GetInventoryMovementsParams,) => {
     return [
-    `/inventory/movements`, ...(params ? [params] : [])
+    `/api/v1/inventory/movements`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -611,7 +611,7 @@ export const getPostStockPurchasesUrl = () => {
 
 
 
-  return `/stock-purchases`
+  return `/api/v1/stock-purchases`
 }
 
 /**
@@ -725,7 +725,7 @@ export const getGetStockPurchasesUrl = (params?: GetStockPurchasesParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/stock-purchases?${stringifiedParams}` : `/stock-purchases`
+  return stringifiedParams.length > 0 ? `/api/v1/stock-purchases?${stringifiedParams}` : `/api/v1/stock-purchases`
 }
 
 /**
@@ -755,7 +755,7 @@ export const getStockPurchases = async (params?: GetStockPurchasesParams, option
 
 export const getGetStockPurchasesQueryKey = (params?: GetStockPurchasesParams,) => {
     return [
-    `/stock-purchases`, ...(params ? [params] : [])
+    `/api/v1/stock-purchases`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -866,7 +866,7 @@ export const getGetStockPurchasesIdUrl = (id: number,) => {
 
 
 
-  return `/stock-purchases/${id}`
+  return `/api/v1/stock-purchases/${id}`
 }
 
 /**
@@ -896,7 +896,7 @@ export const getStockPurchasesId = async (id: number, options?: RequestInit): Pr
 
 export const getGetStockPurchasesIdQueryKey = (id: number,) => {
     return [
-    `/stock-purchases/${id}`
+    `/api/v1/stock-purchases/${id}`
     ] as const;
     }
 
@@ -1012,7 +1012,7 @@ export const getPostStockAdjustmentsUrl = () => {
 
 
 
-  return `/stock-adjustments`
+  return `/api/v1/stock-adjustments`
 }
 
 /**
@@ -1126,7 +1126,7 @@ export const getGetStockAdjustmentsUrl = (params?: GetStockAdjustmentsParams,) =
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/stock-adjustments?${stringifiedParams}` : `/stock-adjustments`
+  return stringifiedParams.length > 0 ? `/api/v1/stock-adjustments?${stringifiedParams}` : `/api/v1/stock-adjustments`
 }
 
 /**
@@ -1156,7 +1156,7 @@ export const getStockAdjustments = async (params?: GetStockAdjustmentsParams, op
 
 export const getGetStockAdjustmentsQueryKey = (params?: GetStockAdjustmentsParams,) => {
     return [
-    `/stock-adjustments`, ...(params ? [params] : [])
+    `/api/v1/stock-adjustments`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -1269,7 +1269,7 @@ export const getGetShoppingListUrl = (params?: GetShoppingListParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/shopping-list?${stringifiedParams}` : `/shopping-list`
+  return stringifiedParams.length > 0 ? `/api/v1/shopping-list?${stringifiedParams}` : `/api/v1/shopping-list`
 }
 
 /**
@@ -1299,7 +1299,7 @@ export const getShoppingList = async (params?: GetShoppingListParams, options?: 
 
 export const getGetShoppingListQueryKey = (params?: GetShoppingListParams,) => {
     return [
-    `/shopping-list`, ...(params ? [params] : [])
+    `/api/v1/shopping-list`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -1410,7 +1410,7 @@ export const getPostShoppingListUrl = () => {
 
 
 
-  return `/shopping-list`
+  return `/api/v1/shopping-list`
 }
 
 /**
@@ -1522,7 +1522,7 @@ export const getPatchShoppingListIdUrl = (id: number,) => {
 
 
 
-  return `/shopping-list/${id}`
+  return `/api/v1/shopping-list/${id}`
 }
 
 /**
@@ -1637,7 +1637,7 @@ export const getGetStockReviewFlagsUrl = (params?: GetStockReviewFlagsParams,) =
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/stock-review-flags?${stringifiedParams}` : `/stock-review-flags`
+  return stringifiedParams.length > 0 ? `/api/v1/stock-review-flags?${stringifiedParams}` : `/api/v1/stock-review-flags`
 }
 
 /**
@@ -1667,7 +1667,7 @@ export const getStockReviewFlags = async (params?: GetStockReviewFlagsParams, op
 
 export const getGetStockReviewFlagsQueryKey = (params?: GetStockReviewFlagsParams,) => {
     return [
-    `/stock-review-flags`, ...(params ? [params] : [])
+    `/api/v1/stock-review-flags`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -1778,7 +1778,7 @@ export const getPostStockReviewFlagsIdResolveUrl = (id: number,) => {
 
 
 
-  return `/stock-review-flags/${id}/resolve`
+  return `/api/v1/stock-review-flags/${id}/resolve`
 }
 
 /**

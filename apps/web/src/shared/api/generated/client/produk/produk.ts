@@ -153,7 +153,7 @@ export const getGetProductsUrl = (params?: GetProductsParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/products?${stringifiedParams}` : `/products`
+  return stringifiedParams.length > 0 ? `/api/v1/products?${stringifiedParams}` : `/api/v1/products`
 }
 
 /**
@@ -183,7 +183,7 @@ export const getProducts = async (params?: GetProductsParams, options?: RequestI
 
 export const getGetProductsQueryKey = (params?: GetProductsParams,) => {
     return [
-    `/products`, ...(params ? [params] : [])
+    `/api/v1/products`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -299,7 +299,7 @@ export const getPostProductsUrl = () => {
 
 
 
-  return `/products`
+  return `/api/v1/products`
 }
 
 /**
@@ -411,7 +411,7 @@ export const getGetProductsIdUrl = (id: number,) => {
 
 
 
-  return `/products/${id}`
+  return `/api/v1/products/${id}`
 }
 
 /**
@@ -441,7 +441,7 @@ export const getProductsId = async (id: number, options?: RequestInit): Promise<
 
 export const getGetProductsIdQueryKey = (id: number,) => {
     return [
-    `/products/${id}`
+    `/api/v1/products/${id}`
     ] as const;
     }
 
@@ -562,7 +562,7 @@ export const getPatchProductsIdUrl = (id: number,) => {
 
 
 
-  return `/products/${id}`
+  return `/api/v1/products/${id}`
 }
 
 /**
@@ -679,7 +679,7 @@ export const getPutProductsIdUnitsUrl = (id: number,) => {
 
 
 
-  return `/products/${id}/units`
+  return `/api/v1/products/${id}/units`
 }
 
 /**
@@ -795,7 +795,7 @@ export const getGetProductsIdPriceHistoryUrl = (id: number,
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/products/${id}/price-history?${stringifiedParams}` : `/products/${id}/price-history`
+  return stringifiedParams.length > 0 ? `/api/v1/products/${id}/price-history?${stringifiedParams}` : `/api/v1/products/${id}/price-history`
 }
 
 /**
@@ -827,7 +827,7 @@ export const getProductsIdPriceHistory = async (id: number,
 export const getGetProductsIdPriceHistoryQueryKey = (id: number,
     params?: GetProductsIdPriceHistoryParams,) => {
     return [
-    `/products/${id}/price-history`, ...(params ? [params] : [])
+    `/api/v1/products/${id}/price-history`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -946,7 +946,7 @@ export const getGetProductsIdBatchesUrl = (id: number,
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/products/${id}/batches?${stringifiedParams}` : `/products/${id}/batches`
+  return stringifiedParams.length > 0 ? `/api/v1/products/${id}/batches?${stringifiedParams}` : `/api/v1/products/${id}/batches`
 }
 
 /**
@@ -978,7 +978,7 @@ export const getProductsIdBatches = async (id: number,
 export const getGetProductsIdBatchesQueryKey = (id: number,
     params?: GetProductsIdBatchesParams,) => {
     return [
-    `/products/${id}/batches`, ...(params ? [params] : [])
+    `/api/v1/products/${id}/batches`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -1097,7 +1097,7 @@ export const getGetProductsIdPurchaseHistoryUrl = (id: number,
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/products/${id}/purchase-history?${stringifiedParams}` : `/products/${id}/purchase-history`
+  return stringifiedParams.length > 0 ? `/api/v1/products/${id}/purchase-history?${stringifiedParams}` : `/api/v1/products/${id}/purchase-history`
 }
 
 /**
@@ -1129,7 +1129,7 @@ export const getProductsIdPurchaseHistory = async (id: number,
 export const getGetProductsIdPurchaseHistoryQueryKey = (id: number,
     params?: GetProductsIdPurchaseHistoryParams,) => {
     return [
-    `/products/${id}/purchase-history`, ...(params ? [params] : [])
+    `/api/v1/products/${id}/purchase-history`, ...(params ? [params] : [])
     ] as const;
     }
 

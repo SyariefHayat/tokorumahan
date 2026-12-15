@@ -149,7 +149,7 @@ export const getPostSalesUrl = () => {
 
 
 
-  return `/sales`
+  return `/api/v1/sales`
 }
 
 /**
@@ -267,7 +267,7 @@ export const getGetSalesUrl = (params?: GetSalesParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/sales?${stringifiedParams}` : `/sales`
+  return stringifiedParams.length > 0 ? `/api/v1/sales?${stringifiedParams}` : `/api/v1/sales`
 }
 
 /**
@@ -298,7 +298,7 @@ export const getSales = async (params?: GetSalesParams, options?: RequestInit): 
 
 export const getGetSalesQueryKey = (params?: GetSalesParams,) => {
     return [
-    `/sales`, ...(params ? [params] : [])
+    `/api/v1/sales`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -421,7 +421,7 @@ export const getGetSalesIdUrl = (id: number,) => {
 
 
 
-  return `/sales/${id}`
+  return `/api/v1/sales/${id}`
 }
 
 /**
@@ -451,7 +451,7 @@ export const getSalesId = async (id: number, options?: RequestInit): Promise<get
 
 export const getGetSalesIdQueryKey = (id: number,) => {
     return [
-    `/sales/${id}`
+    `/api/v1/sales/${id}`
     ] as const;
     }
 
@@ -572,7 +572,7 @@ export const getPostSalesIdCancelUrl = (id: number,) => {
 
 
 
-  return `/sales/${id}/cancel`
+  return `/api/v1/sales/${id}/cancel`
 }
 
 /**
@@ -699,7 +699,7 @@ export const getPostSalesIdCorrectionsUrl = (id: number,) => {
 
 
 
-  return `/sales/${id}/corrections`
+  return `/api/v1/sales/${id}/corrections`
 }
 
 /**

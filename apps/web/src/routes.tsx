@@ -1,13 +1,17 @@
 import { createBrowserRouter } from "react-router";
+import { LoginEntryPage } from "@/features/auth/components/LoginEntryPage";
+import { BootstrapGate } from "@/features/users/components/BootstrapGate";
+import { OwnerBootstrapPage } from "@/features/users/components/OwnerBootstrapPage";
 
 const page = (name: string) => <div>{name}</div>;
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: page("Dashboard"),
+    element: <BootstrapGate>{page("Dashboard")}</BootstrapGate>,
   },
-  { path: "/login", element: page("Authentication") },
+  { path: "/setup", element: <OwnerBootstrapPage /> },
+  { path: "/login", element: <LoginEntryPage /> },
   { path: "/unlock", element: page("Unlock sesi") },
   { path: "/users", element: page("User") },
   { path: "/master", element: page("Master") },

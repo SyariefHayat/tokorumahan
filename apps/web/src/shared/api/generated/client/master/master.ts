@@ -128,7 +128,7 @@ export const getGetBusinessUnitsUrl = () => {
 
 
 
-  return `/business-units`
+  return `/api/v1/business-units`
 }
 
 /**
@@ -158,7 +158,7 @@ export const getBusinessUnits = async ( options?: RequestInit): Promise<getBusin
 
 export const getGetBusinessUnitsQueryKey = () => {
     return [
-    `/business-units`
+    `/api/v1/business-units`
     ] as const;
     }
 
@@ -269,7 +269,7 @@ export const getPatchBusinessUnitsIdUrl = (id: number,) => {
 
 
 
-  return `/business-units/${id}`
+  return `/api/v1/business-units/${id}`
 }
 
 /**
@@ -384,7 +384,7 @@ export const getGetCategoriesUrl = (params?: GetCategoriesParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/categories?${stringifiedParams}` : `/categories`
+  return stringifiedParams.length > 0 ? `/api/v1/categories?${stringifiedParams}` : `/api/v1/categories`
 }
 
 /**
@@ -414,7 +414,7 @@ export const getCategories = async (params?: GetCategoriesParams, options?: Requ
 
 export const getGetCategoriesQueryKey = (params?: GetCategoriesParams,) => {
     return [
-    `/categories`, ...(params ? [params] : [])
+    `/api/v1/categories`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -530,7 +530,7 @@ export const getPostCategoriesUrl = () => {
 
 
 
-  return `/categories`
+  return `/api/v1/categories`
 }
 
 /**
@@ -642,7 +642,7 @@ export const getPatchCategoriesIdUrl = (id: number,) => {
 
 
 
-  return `/categories/${id}`
+  return `/api/v1/categories/${id}`
 }
 
 /**

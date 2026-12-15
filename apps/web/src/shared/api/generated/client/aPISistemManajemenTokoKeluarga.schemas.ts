@@ -220,6 +220,77 @@ export type GetAuthMe423 = {
   error: GetAuthMe423Error;
 };
 
+export type GetOwnerBootstrapStatus200Data = {
+  /** Bernilai true jika akun Pemilik pertama belum dibuat. */
+  bootstrap_required: boolean;
+};
+
+export type GetOwnerBootstrapStatus200 = {
+  data: GetOwnerBootstrapStatus200Data;
+};
+
+export type BootstrapOwnerBody = {
+  /**
+     * @minLength 3
+     * @maxLength 50
+     * @pattern ^[a-zA-Z0-9._-]+$
+     */
+  username: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  full_name: string;
+  /** @pattern ^[0-9]{4,8}$ */
+  initial_pin: string;
+};
+
+export type BootstrapOwner201DataRole = typeof BootstrapOwner201DataRole[keyof typeof BootstrapOwner201DataRole];
+
+
+export const BootstrapOwner201DataRole = {
+  owner: 'owner',
+  cashier: 'cashier',
+} as const;
+
+export type BootstrapOwner201Data = {
+  id: number;
+  username: string;
+  full_name: string;
+  role: BootstrapOwner201DataRole;
+  is_active?: boolean;
+};
+
+export type BootstrapOwner201 = {
+  data: BootstrapOwner201Data;
+};
+
+export type BootstrapOwner409ErrorDetails = { [key: string]: unknown };
+
+export type BootstrapOwner409Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: BootstrapOwner409ErrorDetails;
+};
+
+export type BootstrapOwner409 = {
+  error: BootstrapOwner409Error;
+};
+
+export type BootstrapOwner422ErrorDetails = { [key: string]: unknown };
+
+export type BootstrapOwner422Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: BootstrapOwner422ErrorDetails;
+};
+
+export type BootstrapOwner422 = {
+  error: BootstrapOwner422Error;
+};
+
 export type GetUsersParams = {
   /** @minimum 1 */
   page?: number;

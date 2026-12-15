@@ -141,7 +141,7 @@ export const getGetAuditLogsUrl = (params?: GetAuditLogsParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/audit-logs?${stringifiedParams}` : `/audit-logs`
+  return stringifiedParams.length > 0 ? `/api/v1/audit-logs?${stringifiedParams}` : `/api/v1/audit-logs`
 }
 
 /**
@@ -172,7 +172,7 @@ export const getAuditLogs = async (params?: GetAuditLogsParams, options?: Reques
 
 export const getGetAuditLogsQueryKey = (params?: GetAuditLogsParams,) => {
     return [
-    `/audit-logs`, ...(params ? [params] : [])
+    `/api/v1/audit-logs`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -297,7 +297,7 @@ export const getGetNotificationsUrl = (params?: GetNotificationsParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/notifications?${stringifiedParams}` : `/notifications`
+  return stringifiedParams.length > 0 ? `/api/v1/notifications?${stringifiedParams}` : `/api/v1/notifications`
 }
 
 /**
@@ -327,7 +327,7 @@ export const getNotifications = async (params?: GetNotificationsParams, options?
 
 export const getGetNotificationsQueryKey = (params?: GetNotificationsParams,) => {
     return [
-    `/notifications`, ...(params ? [params] : [])
+    `/api/v1/notifications`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -433,7 +433,7 @@ export const getPostNotificationsIdReadUrl = (id: number,) => {
 
 
 
-  return `/notifications/${id}/read`
+  return `/api/v1/notifications/${id}/read`
 }
 
 /**
@@ -540,7 +540,7 @@ export const getGetSettingsUrl = () => {
 
 
 
-  return `/settings`
+  return `/api/v1/settings`
 }
 
 /**
@@ -570,7 +570,7 @@ export const getSettings = async ( options?: RequestInit): Promise<getSettingsRe
 
 export const getGetSettingsQueryKey = () => {
     return [
-    `/settings`
+    `/api/v1/settings`
     ] as const;
     }
 
@@ -681,7 +681,7 @@ export const getPatchSettingsUrl = () => {
 
 
 
-  return `/settings`
+  return `/api/v1/settings`
 }
 
 /**
@@ -795,7 +795,7 @@ export const getGetBackupsUrl = (params?: GetBackupsParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/backups?${stringifiedParams}` : `/backups`
+  return stringifiedParams.length > 0 ? `/api/v1/backups?${stringifiedParams}` : `/api/v1/backups`
 }
 
 /**
@@ -825,7 +825,7 @@ export const getBackups = async (params?: GetBackupsParams, options?: RequestIni
 
 export const getGetBackupsQueryKey = (params?: GetBackupsParams,) => {
     return [
-    `/backups`, ...(params ? [params] : [])
+    `/api/v1/backups`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -931,7 +931,7 @@ export const getPostBackupsUrl = () => {
 
 
 
-  return `/backups`
+  return `/api/v1/backups`
 }
 
 /**
@@ -1028,7 +1028,7 @@ export const getGetHealthUrl = () => {
 
 
 
-  return `/health`
+  return `/api/v1/health`
 }
 
 /**
@@ -1058,7 +1058,7 @@ export const getHealth = async ( options?: RequestInit): Promise<getHealthRespon
 
 export const getGetHealthQueryKey = () => {
     return [
-    `/health`
+    `/api/v1/health`
     ] as const;
     }
 
