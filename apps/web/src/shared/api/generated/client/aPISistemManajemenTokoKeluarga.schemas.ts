@@ -62,7 +62,21 @@ export type PostAuthLogin422 = {
   error: PostAuthLogin422Error;
 };
 
+export type PostAuthLogin429ErrorDetails = { [key: string]: unknown };
+
+export type PostAuthLogin429Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: PostAuthLogin429ErrorDetails;
+};
+
+export type PostAuthLogin429 = {
+  error: PostAuthLogin429Error;
+};
+
 export type PostAuthUnlockBody = {
+  /** @pattern ^[0-9]{4,8}$ */
   pin: string;
 };
 
@@ -120,6 +134,19 @@ export type PostAuthUnlock423Error = {
 
 export type PostAuthUnlock423 = {
   error: PostAuthUnlock423Error;
+};
+
+export type PostAuthUnlock429ErrorDetails = { [key: string]: unknown };
+
+export type PostAuthUnlock429Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: PostAuthUnlock429ErrorDetails;
+};
+
+export type PostAuthUnlock429 = {
+  error: PostAuthUnlock429Error;
 };
 
 export type PostAuthLogout401ErrorDetails = { [key: string]: unknown };

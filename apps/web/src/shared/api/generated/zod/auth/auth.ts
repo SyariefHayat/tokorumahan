@@ -38,8 +38,11 @@ export const PostAuthLoginResponse = zod.object({
  * Hanya endpoint ini dan /auth/logout yang boleh dipanggil saat sesi berstatus terkunci.
  * @summary Autentikasi ulang setelah sesi terkunci 5 menit
  */
+export const postAuthUnlockBodyPinRegExp = new RegExp('^[0-9]{4,8}$');
+
+
 export const PostAuthUnlockBody = zod.object({
-  "pin": zod.string()
+  "pin": zod.string().regex(postAuthUnlockBodyPinRegExp)
 })
 
 export const PostAuthUnlockResponse = zod.object({
