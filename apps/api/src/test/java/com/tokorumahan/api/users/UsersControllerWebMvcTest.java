@@ -9,13 +9,13 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.tokorumahan.api.auth.infrastructure.SecurityConfiguration;
 import com.tokorumahan.api.users.adapters.UsersController;
 import com.tokorumahan.api.users.adapters.UsersExceptionHandler;
 import com.tokorumahan.api.users.application.OwnerBootstrapService;
 import com.tokorumahan.api.users.domain.BootstrapAlreadyCompletedException;
 import com.tokorumahan.api.users.domain.UserAccount;
 import com.tokorumahan.api.users.domain.UserRole;
-import com.tokorumahan.api.users.infrastructure.SecurityConfiguration;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -102,4 +102,22 @@ public class UserEntity {
     public Instant getUpdatedAt() {
         return updatedAt;
     }
+
+    public void recordFailedLogin(Instant now, int maxFailures, java.time.Duration lockDuration) {
+        if (this.lockedUntil != null && !this.lockedUntil.isAfter(now)) {
+            this.failedLoginCount = 0;
+            this.lockedUntil = null;
+        }
+        this.failedLoginCount += 1;
+        if (this.failedLoginCount >= maxFailures) {
+            this.lockedUntil = now.plus(lockDuration);
+        }
+        this.updatedAt = now;
+    }
+
+    public void resetLoginFailures(Instant now) {
+        this.failedLoginCount = 0;
+        this.lockedUntil = null;
+        this.updatedAt = now;
+    }
 }
