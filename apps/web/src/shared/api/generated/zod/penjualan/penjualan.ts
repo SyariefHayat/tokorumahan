@@ -123,7 +123,7 @@ export const getSalesQueryPerPageMax = 100;
 
 
 export const GetSalesQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "sale_number": zod.string().optional(),

@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { LoginEntryPage } from "@/features/auth/components/LoginEntryPage";
 import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { UnlockSessionPage } from "@/features/auth/components/UnlockSessionPage";
+import { MasterPage } from "@/features/master/components/MasterPage";
 import { OwnerBootstrapPage } from "@/features/users/components/OwnerBootstrapPage";
 
 const page = (name: string) => <div>{name}</div>;
@@ -15,7 +16,14 @@ export const router = createBrowserRouter([
   { path: "/login", element: <LoginEntryPage /> },
   { path: "/unlock", element: <UnlockSessionPage /> },
   { path: "/users", element: page("User") },
-  { path: "/master", element: page("Master") },
+  {
+    path: "/master",
+    element: (
+      <RequireAuth>
+        <MasterPage />
+      </RequireAuth>
+    ),
+  },
   { path: "/products", element: page("Product") },
   { path: "/sales", element: page("Sales") },
   { path: "/purchasing", element: page("Purchasing") },

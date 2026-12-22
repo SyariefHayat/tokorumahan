@@ -21,7 +21,7 @@ export const getProductsQueryPerPageMax = 100;
 
 
 export const GetProductsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "q": zod.string().optional().describe('Cari nama/kode'),
   "category_id": zod.int().optional(),
   "barcode": zod.string().optional(),
@@ -42,7 +42,7 @@ export const getProductsResponseDataItemTwoSalePriceMin = 0;
 export const GetProductsResponse = zod.object({
   "data": zod.array(zod.union([zod.object({
   "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
+  "business_unit_id": zod.uuid().optional(),
   "category_id": zod.int().nullish(),
   "code": zod.string().nullish(),
   "barcode": zod.string().nullish(),
@@ -60,7 +60,7 @@ export const GetProductsResponse = zod.object({
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional()
 }),zod.object({
   "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
+  "business_unit_id": zod.uuid().optional(),
   "category_id": zod.int().nullish(),
   "code": zod.string().nullish(),
   "barcode": zod.string().nullish(),
@@ -92,7 +92,7 @@ export const postProductsBodyUnitsItemFactorToBaseExclusiveMin = 0;
 
 
 export const PostProductsBody = zod.object({
-  "business_unit_id": zod.int(),
+  "business_unit_id": zod.uuid(),
   "category_id": zod.int().optional(),
   "code": zod.string().optional(),
   "barcode": zod.string().optional(),
@@ -116,7 +116,7 @@ export const postProductsResponseDataUnitsItemFactorToBaseExclusiveMin = 0;
 export const PostProductsResponse = zod.object({
   "data": zod.object({
   "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
+  "business_unit_id": zod.uuid().optional(),
   "category_id": zod.int().nullish(),
   "code": zod.string().nullish(),
   "barcode": zod.string().nullish(),
@@ -153,7 +153,7 @@ export const getProductsIdResponseDataTwoSalePriceMin = 0;
 export const GetProductsIdResponse = zod.object({
   "data": zod.union([zod.object({
   "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
+  "business_unit_id": zod.uuid().optional(),
   "category_id": zod.int().nullish(),
   "code": zod.string().nullish(),
   "barcode": zod.string().nullish(),
@@ -171,7 +171,7 @@ export const GetProductsIdResponse = zod.object({
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional()
 }),zod.object({
   "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
+  "business_unit_id": zod.uuid().optional(),
   "category_id": zod.int().nullish(),
   "code": zod.string().nullish(),
   "barcode": zod.string().nullish(),
@@ -220,7 +220,7 @@ export const patchProductsIdResponseDataUnitsItemFactorToBaseExclusiveMin = 0;
 export const PatchProductsIdResponse = zod.object({
   "data": zod.object({
   "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
+  "business_unit_id": zod.uuid().optional(),
   "category_id": zod.int().nullish(),
   "code": zod.string().nullish(),
   "barcode": zod.string().nullish(),
