@@ -51,6 +51,16 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/api/v1/products/*/price-history").hasRole("OWNER")
                         .requestMatchers(HttpMethod.GET, "/api/v1/products/*/batches").hasRole("OWNER")
                         .requestMatchers(HttpMethod.GET, "/api/v1/products/*/purchase-history").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/inventory/low-stock").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/inventory/movements").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/stock-adjustments").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/stock-adjustments").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/shopping-list").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/shopping-list").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/shopping-list/**").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/stock-review-flags").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/stock-review-flags/**").hasRole("OWNER")
+                        .requestMatchers("/api/v1/stock-purchases", "/api/v1/stock-purchases/**").hasRole("OWNER")
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {
