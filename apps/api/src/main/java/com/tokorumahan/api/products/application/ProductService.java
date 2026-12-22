@@ -68,6 +68,28 @@ public class ProductService implements ProductApi {
 
     @Override
     @Transactional(readOnly = true)
+    public ProductSummary requireProduct(long productId) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ProductNotFoundException(productId));
+        return toSummary(product);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductSummary> listProductsByBusinessUnit(UUID businessUnitId) {
+        if (businessUnitId != null) {
+            masterApi.requireBusinessUnit(businessUnitId);
+        }
+        return productRepository.search(new ProductSearchFilter(
+                        businessUnitId, null, null, null, null, 1, 1000))
+                .items()
+                .stream()
+                .map(ProductService::toSummary)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public BigDecimal convertToBaseUnit(long productId, String unitName, BigDecimal quantity) {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
