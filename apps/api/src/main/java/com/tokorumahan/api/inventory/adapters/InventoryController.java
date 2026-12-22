@@ -28,9 +28,6 @@ import com.tokorumahan.contract.model.ListStockReviewFlags200Response;
 import com.tokorumahan.contract.model.ListStockReviewFlags200ResponseDataInner;
 import com.tokorumahan.contract.model.ResolveStockReviewFlag200Response;
 import com.tokorumahan.contract.model.ResolveStockReviewFlagRequest;
-import com.tokorumahan.contract.model.StockPurchasesGet200Response;
-import com.tokorumahan.contract.model.StockPurchasesPost201Response;
-import com.tokorumahan.contract.model.StockPurchasesPostRequest;
 import com.tokorumahan.contract.model.UpdateShoppingListItemRequest;
 import com.tokorumahan.contract.model.UsersGet200ResponseMeta;
 import java.math.BigDecimal;
@@ -45,7 +42,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -226,28 +222,6 @@ public class InventoryController implements PersediaanApi {
         StockReviewFlag resolved = inventoryService.resolveReviewFlag(
                 currentSession(), id, request.getResolutionNote());
         return ResponseEntity.ok(new ResolveStockReviewFlag200Response(toReviewFlagDto(resolved)));
-    }
-
-    @Override
-    public ResponseEntity<StockPurchasesGet200Response> stockPurchasesGet(
-            UUID businessUnitId, LocalDate from, LocalDate to, Integer page, Integer perPage) {
-        throw new ResponseStatusException(
-                HttpStatus.NOT_IMPLEMENTED,
-                "Endpoint riwayat kulakan akan diimplementasikan pada modul Pembelian (PUR).");
-    }
-
-    @Override
-    public ResponseEntity<StockPurchasesPost201Response> stockPurchasesIdGet(Long id) {
-        throw new ResponseStatusException(
-                HttpStatus.NOT_IMPLEMENTED,
-                "Endpoint detail kulakan akan diimplementasikan pada modul Pembelian (PUR).");
-    }
-
-    @Override
-    public ResponseEntity<StockPurchasesPost201Response> stockPurchasesPost(StockPurchasesPostRequest request) {
-        throw new ResponseStatusException(
-                HttpStatus.NOT_IMPLEMENTED,
-                "Endpoint catat kulakan akan diimplementasikan pada modul Pembelian (PUR).");
     }
 
     private static AuthenticatedSession currentSession() {

@@ -18,7 +18,6 @@ import com.tokorumahan.contract.model.ListProducts200ResponseDataInner;
 import com.tokorumahan.contract.model.ListProducts200ResponseDataInnerOneOf;
 import com.tokorumahan.contract.model.ListProducts200ResponseDataInnerOneOf1;
 import com.tokorumahan.contract.model.ListProducts200ResponseDataInnerOneOfUnitsInner;
-import com.tokorumahan.contract.model.ProductsIdPurchaseHistoryGet200Response;
 import com.tokorumahan.contract.model.ReplaceProductUnits200Response;
 import com.tokorumahan.contract.model.UpdateProductRequest;
 import com.tokorumahan.contract.model.UsersGet200ResponseMeta;
@@ -34,7 +33,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -191,16 +189,6 @@ public class ProductsController implements ProdukApi {
                 result.perPage(),
                 Math.toIntExact(result.total()));
         return ResponseEntity.ok(new ListProductPriceHistory200Response(items, meta));
-    }
-
-    @Override
-    public ResponseEntity<ProductsIdPurchaseHistoryGet200Response> productsIdPurchaseHistoryGet(
-            Long id,
-            Integer page,
-            Integer perPage) {
-        throw new ResponseStatusException(
-                HttpStatus.NOT_IMPLEMENTED,
-                "Endpoint riwayat kulakan akan diimplementasikan pada modul Pembelian (PUR).");
     }
 
     private static AuthenticatedSession currentSession() {
