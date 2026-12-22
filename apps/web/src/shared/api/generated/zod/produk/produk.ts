@@ -9,37 +9,40 @@ import * as zod from 'zod';
 
 
 /**
+ * Mengembalikan katalog produk per unit usaha. Pemilik menerima Product dengan harga modal; Kasir menerima ProductPublic tanpa harga modal.
  * @summary Cari produk (nama, kategori, barcode) dengan harga dan stok
  */
-export const getProductsQueryPageDefault = 1;
-export const getProductsQueryPageMin = 1;
+export const listProductsQueryPageDefault = 1;
+export const listProductsQueryPageMin = 1;
 
-export const getProductsQueryPerPageDefault = 25;
-export const getProductsQueryPerPageMin = 1;
-export const getProductsQueryPerPageMax = 100;
+export const listProductsQueryPerPageDefault = 25;
+export const listProductsQueryPerPageMin = 1;
+export const listProductsQueryPerPageMax = 100;
 
 
 
-export const GetProductsQueryParams = zod.object({
+export const ListProductsQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "q": zod.string().optional().describe('Cari nama/kode'),
   "category_id": zod.int().optional(),
   "barcode": zod.string().optional(),
   "is_active": zod.boolean().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional(),
-  "page": zod.int().min(getProductsQueryPageMin).default(getProductsQueryPageDefault),
-  "per_page": zod.int().min(getProductsQueryPerPageMin).max(getProductsQueryPerPageMax).default(getProductsQueryPerPageDefault)
+  "page": zod.int().min(listProductsQueryPageMin).default(listProductsQueryPageDefault),
+  "per_page": zod.int().min(listProductsQueryPerPageMin).max(listProductsQueryPerPageMax).default(listProductsQueryPerPageDefault)
 })
 
-export const getProductsResponseDataItemOneCurrentSellingPriceMin = 0;
+export const listProductsResponseDataItemOneCurrentCostPriceMin = 0;
 
-export const getProductsResponseDataItemOneUnitsItemFactorToBaseExclusiveMin = 0;
+export const listProductsResponseDataItemOneCurrentSellingPriceMin = 0;
 
-export const getProductsResponseDataItemTwoSalePriceMin = 0;
+export const listProductsResponseDataItemOneUnitsItemFactorToBaseExclusiveMin = 0;
+
+export const listProductsResponseDataItemTwoSalePriceMin = 0;
 
 
 
-export const GetProductsResponse = zod.object({
+export const ListProductsResponse = zod.object({
   "data": zod.array(zod.union([zod.object({
   "id": zod.int().optional(),
   "business_unit_id": zod.uuid().optional(),
@@ -49,12 +52,12 @@ export const GetProductsResponse = zod.object({
   "name": zod.string().optional(),
   "base_unit": zod.string().optional(),
   "min_stock": zod.number().optional(),
-  "current_cost_price": zod.number().optional(),
-  "current_selling_price": zod.int().min(getProductsResponseDataItemOneCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
+  "current_cost_price": zod.int().min(listProductsResponseDataItemOneCurrentCostPriceMin).optional().describe('Rupiah, tanpa desimal (CON-01)'),
+  "current_selling_price": zod.int().min(listProductsResponseDataItemOneCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
   "is_active": zod.boolean().optional(),
   "units": zod.array(zod.object({
   "unit_name": zod.string(),
-  "factor_to_base": zod.number().gt(getProductsResponseDataItemOneUnitsItemFactorToBaseExclusiveMin)
+  "factor_to_base": zod.number().gt(listProductsResponseDataItemOneUnitsItemFactorToBaseExclusiveMin)
 })).optional(),
   "stock_qty": zod.number().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional()
@@ -66,7 +69,7 @@ export const GetProductsResponse = zod.object({
   "barcode": zod.string().nullish(),
   "name": zod.string().optional(),
   "base_unit": zod.string().optional(),
-  "sale_price": zod.int().min(getProductsResponseDataItemTwoSalePriceMin).optional().describe('Harga jual batch FIFO terdepan'),
+  "sale_price": zod.int().min(listProductsResponseDataItemTwoSalePriceMin).optional().describe('Harga jual batch FIFO terdepan atau harga katalog saat ini'),
   "stock_qty": zod.number().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional(),
   "is_active": zod.boolean().optional()
@@ -79,41 +82,54 @@ export const GetProductsResponse = zod.object({
 })
 
 /**
+ * Menambahkan produk baru ke katalog pada unit usaha dan kategori aktif yang valid (khusus Pemilik).
  * @summary Tambah produk
  */
-export const postProductsBodyMinStockMin = 0;
+export const createProductBodyCodeMax = 50;
 
-export const postProductsBodyCostPriceMin = 0;
+export const createProductBodyBarcodeMax = 64;
 
-export const postProductsBodySellingPriceMin = 0;
+export const createProductBodyNameMin = 1;
+export const createProductBodyNameMax = 150;
 
-export const postProductsBodyUnitsItemFactorToBaseExclusiveMin = 0;
+export const createProductBodyBaseUnitMin = 1;
+export const createProductBodyBaseUnitMax = 50;
+
+export const createProductBodyMinStockMin = 0;
+
+export const createProductBodyCostPriceMin = 0;
+
+export const createProductBodySellingPriceMin = 0;
+
+export const createProductBodyUnitsItemFactorToBaseExclusiveMin = 0;
 
 
 
-export const PostProductsBody = zod.object({
+export const CreateProductBody = zod.object({
   "business_unit_id": zod.uuid(),
   "category_id": zod.int().optional(),
-  "code": zod.string().optional(),
-  "barcode": zod.string().optional(),
-  "name": zod.string(),
-  "base_unit": zod.string(),
-  "min_stock": zod.number().min(postProductsBodyMinStockMin).optional(),
-  "cost_price": zod.number().min(postProductsBodyCostPriceMin).optional(),
-  "selling_price": zod.int().min(postProductsBodySellingPriceMin).describe('Rupiah, tanpa desimal'),
+  "code": zod.string().max(createProductBodyCodeMax).optional(),
+  "barcode": zod.string().max(createProductBodyBarcodeMax).optional(),
+  "name": zod.string().min(createProductBodyNameMin).max(createProductBodyNameMax),
+  "base_unit": zod.string().min(createProductBodyBaseUnitMin).max(createProductBodyBaseUnitMax),
+  "min_stock": zod.number().min(createProductBodyMinStockMin).optional(),
+  "cost_price": zod.int().min(createProductBodyCostPriceMin).optional().describe('Rupiah, tanpa desimal (CON-01)'),
+  "selling_price": zod.int().min(createProductBodySellingPriceMin).describe('Rupiah, tanpa desimal'),
   "units": zod.array(zod.object({
   "unit_name": zod.string(),
-  "factor_to_base": zod.number().gt(postProductsBodyUnitsItemFactorToBaseExclusiveMin)
+  "factor_to_base": zod.number().gt(createProductBodyUnitsItemFactorToBaseExclusiveMin)
 })).optional()
 })
 
-export const postProductsResponseDataCurrentSellingPriceMin = 0;
+export const createProductResponseDataCurrentCostPriceMin = 0;
 
-export const postProductsResponseDataUnitsItemFactorToBaseExclusiveMin = 0;
+export const createProductResponseDataCurrentSellingPriceMin = 0;
+
+export const createProductResponseDataUnitsItemFactorToBaseExclusiveMin = 0;
 
 
 
-export const PostProductsResponse = zod.object({
+export const CreateProductResponse = zod.object({
   "data": zod.object({
   "id": zod.int().optional(),
   "business_unit_id": zod.uuid().optional(),
@@ -123,12 +139,12 @@ export const PostProductsResponse = zod.object({
   "name": zod.string().optional(),
   "base_unit": zod.string().optional(),
   "min_stock": zod.number().optional(),
-  "current_cost_price": zod.number().optional(),
-  "current_selling_price": zod.int().min(postProductsResponseDataCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
+  "current_cost_price": zod.int().min(createProductResponseDataCurrentCostPriceMin).optional().describe('Rupiah, tanpa desimal (CON-01)'),
+  "current_selling_price": zod.int().min(createProductResponseDataCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
   "is_active": zod.boolean().optional(),
   "units": zod.array(zod.object({
   "unit_name": zod.string(),
-  "factor_to_base": zod.number().gt(postProductsResponseDataUnitsItemFactorToBaseExclusiveMin)
+  "factor_to_base": zod.number().gt(createProductResponseDataUnitsItemFactorToBaseExclusiveMin)
 })).optional(),
   "stock_qty": zod.number().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional()
@@ -136,21 +152,24 @@ export const PostProductsResponse = zod.object({
 })
 
 /**
+ * Mengembalikan detail satu produk sesuai peran (Product untuk Pemilik, ProductPublic tanpa harga modal untuk Kasir).
  * @summary Detail produk
  */
-export const GetProductsIdParams = zod.object({
+export const GetProductByIdParams = zod.object({
   "id": zod.int()
 })
 
-export const getProductsIdResponseDataOneCurrentSellingPriceMin = 0;
+export const getProductByIdResponseDataOneCurrentCostPriceMin = 0;
 
-export const getProductsIdResponseDataOneUnitsItemFactorToBaseExclusiveMin = 0;
+export const getProductByIdResponseDataOneCurrentSellingPriceMin = 0;
 
-export const getProductsIdResponseDataTwoSalePriceMin = 0;
+export const getProductByIdResponseDataOneUnitsItemFactorToBaseExclusiveMin = 0;
+
+export const getProductByIdResponseDataTwoSalePriceMin = 0;
 
 
 
-export const GetProductsIdResponse = zod.object({
+export const GetProductByIdResponse = zod.object({
   "data": zod.union([zod.object({
   "id": zod.int().optional(),
   "business_unit_id": zod.uuid().optional(),
@@ -160,12 +179,12 @@ export const GetProductsIdResponse = zod.object({
   "name": zod.string().optional(),
   "base_unit": zod.string().optional(),
   "min_stock": zod.number().optional(),
-  "current_cost_price": zod.number().optional(),
-  "current_selling_price": zod.int().min(getProductsIdResponseDataOneCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
+  "current_cost_price": zod.int().min(getProductByIdResponseDataOneCurrentCostPriceMin).optional().describe('Rupiah, tanpa desimal (CON-01)'),
+  "current_selling_price": zod.int().min(getProductByIdResponseDataOneCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
   "is_active": zod.boolean().optional(),
   "units": zod.array(zod.object({
   "unit_name": zod.string(),
-  "factor_to_base": zod.number().gt(getProductsIdResponseDataOneUnitsItemFactorToBaseExclusiveMin)
+  "factor_to_base": zod.number().gt(getProductByIdResponseDataOneUnitsItemFactorToBaseExclusiveMin)
 })).optional(),
   "stock_qty": zod.number().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional()
@@ -177,7 +196,7 @@ export const GetProductsIdResponse = zod.object({
   "barcode": zod.string().nullish(),
   "name": zod.string().optional(),
   "base_unit": zod.string().optional(),
-  "sale_price": zod.int().min(getProductsIdResponseDataTwoSalePriceMin).optional().describe('Harga jual batch FIFO terdepan'),
+  "sale_price": zod.int().min(getProductByIdResponseDataTwoSalePriceMin).optional().describe('Harga jual batch FIFO terdepan atau harga katalog saat ini'),
   "stock_qty": zod.number().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional(),
   "is_active": zod.boolean().optional()
@@ -188,36 +207,45 @@ export const GetProductsIdResponse = zod.object({
  * Perubahan harga otomatis masuk product_price_history dan audit_logs. Harga baru tidak mengubah transaksi lama.
  * @summary Ubah produk, harga, atau nonaktifkan (tidak ada hapus permanen)
  */
-export const PatchProductsIdParams = zod.object({
+export const UpdateProductParams = zod.object({
   "id": zod.int()
 })
 
-export const patchProductsIdBodyMinStockMin = 0;
+export const updateProductBodyCodeMax = 50;
 
-export const patchProductsIdBodyCurrentCostPriceMin = 0;
+export const updateProductBodyBarcodeMax = 64;
 
-export const patchProductsIdBodyCurrentSellingPriceMin = 0;
+export const updateProductBodyNameMin = 1;
+export const updateProductBodyNameMax = 150;
+
+export const updateProductBodyMinStockMin = 0;
+
+export const updateProductBodyCurrentCostPriceMin = 0;
+
+export const updateProductBodyCurrentSellingPriceMin = 0;
 
 
 
-export const PatchProductsIdBody = zod.object({
-  "category_id": zod.int().optional(),
-  "code": zod.string().optional(),
-  "barcode": zod.string().optional(),
-  "name": zod.string().optional(),
-  "min_stock": zod.number().min(patchProductsIdBodyMinStockMin).optional(),
-  "current_cost_price": zod.number().min(patchProductsIdBodyCurrentCostPriceMin).optional(),
-  "current_selling_price": zod.int().min(patchProductsIdBodyCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
+export const UpdateProductBody = zod.object({
+  "category_id": zod.int().nullish(),
+  "code": zod.string().max(updateProductBodyCodeMax).nullish(),
+  "barcode": zod.string().max(updateProductBodyBarcodeMax).nullish(),
+  "name": zod.string().min(updateProductBodyNameMin).max(updateProductBodyNameMax).optional(),
+  "min_stock": zod.number().min(updateProductBodyMinStockMin).optional(),
+  "current_cost_price": zod.int().min(updateProductBodyCurrentCostPriceMin).optional().describe('Rupiah, tanpa desimal (CON-01)'),
+  "current_selling_price": zod.int().min(updateProductBodyCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
   "is_active": zod.boolean().optional()
 })
 
-export const patchProductsIdResponseDataCurrentSellingPriceMin = 0;
+export const updateProductResponseDataCurrentCostPriceMin = 0;
 
-export const patchProductsIdResponseDataUnitsItemFactorToBaseExclusiveMin = 0;
+export const updateProductResponseDataCurrentSellingPriceMin = 0;
+
+export const updateProductResponseDataUnitsItemFactorToBaseExclusiveMin = 0;
 
 
 
-export const PatchProductsIdResponse = zod.object({
+export const UpdateProductResponse = zod.object({
   "data": zod.object({
   "id": zod.int().optional(),
   "business_unit_id": zod.uuid().optional(),
@@ -227,12 +255,12 @@ export const PatchProductsIdResponse = zod.object({
   "name": zod.string().optional(),
   "base_unit": zod.string().optional(),
   "min_stock": zod.number().optional(),
-  "current_cost_price": zod.number().optional(),
-  "current_selling_price": zod.int().min(patchProductsIdResponseDataCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
+  "current_cost_price": zod.int().min(updateProductResponseDataCurrentCostPriceMin).optional().describe('Rupiah, tanpa desimal (CON-01)'),
+  "current_selling_price": zod.int().min(updateProductResponseDataCurrentSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
   "is_active": zod.boolean().optional(),
   "units": zod.array(zod.object({
   "unit_name": zod.string(),
-  "factor_to_base": zod.number().gt(patchProductsIdResponseDataUnitsItemFactorToBaseExclusiveMin)
+  "factor_to_base": zod.number().gt(updateProductResponseDataUnitsItemFactorToBaseExclusiveMin)
 })).optional(),
   "stock_qty": zod.number().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional()
@@ -240,64 +268,68 @@ export const PatchProductsIdResponse = zod.object({
 })
 
 /**
+ * Mengatur daftar satuan pembelian alternatif dan faktor konversi positif ke satuan dasar produk (khusus Pemilik).
  * @summary Atur satuan pembelian dan faktor konversi
  */
-export const PutProductsIdUnitsParams = zod.object({
+export const ReplaceProductUnitsParams = zod.object({
   "id": zod.int()
 })
 
-export const putProductsIdUnitsBodyFactorToBaseExclusiveMin = 0;
+export const replaceProductUnitsBodyFactorToBaseExclusiveMin = 0;
 
 
 
-export const PutProductsIdUnitsBodyItem = zod.object({
+export const ReplaceProductUnitsBodyItem = zod.object({
   "unit_name": zod.string(),
-  "factor_to_base": zod.number().gt(putProductsIdUnitsBodyFactorToBaseExclusiveMin)
+  "factor_to_base": zod.number().gt(replaceProductUnitsBodyFactorToBaseExclusiveMin)
 })
-export const PutProductsIdUnitsBody = zod.array(PutProductsIdUnitsBodyItem)
+export const ReplaceProductUnitsBody = zod.array(ReplaceProductUnitsBodyItem)
 
-export const putProductsIdUnitsResponseDataItemFactorToBaseExclusiveMin = 0;
+export const replaceProductUnitsResponseDataItemFactorToBaseExclusiveMin = 0;
 
 
 
-export const PutProductsIdUnitsResponse = zod.object({
+export const ReplaceProductUnitsResponse = zod.object({
   "data": zod.array(zod.object({
   "unit_name": zod.string(),
-  "factor_to_base": zod.number().gt(putProductsIdUnitsResponseDataItemFactorToBaseExclusiveMin)
+  "factor_to_base": zod.number().gt(replaceProductUnitsResponseDataItemFactorToBaseExclusiveMin)
 }))
 })
 
 /**
+ * Mengembalikan riwayat perubahan harga modal dan harga jual produk secara append-only (khusus Pemilik).
  * @summary Riwayat perubahan harga
  */
-export const GetProductsIdPriceHistoryParams = zod.object({
+export const ListProductPriceHistoryParams = zod.object({
   "id": zod.int()
 })
 
-export const getProductsIdPriceHistoryQueryPageDefault = 1;
-export const getProductsIdPriceHistoryQueryPageMin = 1;
+export const listProductPriceHistoryQueryPageDefault = 1;
+export const listProductPriceHistoryQueryPageMin = 1;
 
-export const getProductsIdPriceHistoryQueryPerPageDefault = 25;
-export const getProductsIdPriceHistoryQueryPerPageMin = 1;
-export const getProductsIdPriceHistoryQueryPerPageMax = 100;
+export const listProductPriceHistoryQueryPerPageDefault = 25;
+export const listProductPriceHistoryQueryPerPageMin = 1;
+export const listProductPriceHistoryQueryPerPageMax = 100;
 
 
 
-export const GetProductsIdPriceHistoryQueryParams = zod.object({
-  "page": zod.int().min(getProductsIdPriceHistoryQueryPageMin).default(getProductsIdPriceHistoryQueryPageDefault),
-  "per_page": zod.int().min(getProductsIdPriceHistoryQueryPerPageMin).max(getProductsIdPriceHistoryQueryPerPageMax).default(getProductsIdPriceHistoryQueryPerPageDefault)
+export const ListProductPriceHistoryQueryParams = zod.object({
+  "page": zod.int().min(listProductPriceHistoryQueryPageMin).default(listProductPriceHistoryQueryPageDefault),
+  "per_page": zod.int().min(listProductPriceHistoryQueryPerPageMin).max(listProductPriceHistoryQueryPerPageMax).default(listProductPriceHistoryQueryPerPageDefault)
 })
 
-export const getProductsIdPriceHistoryResponseDataItemNewSellingPriceMin = 0;
+export const listProductPriceHistoryResponseDataItemNewCostPriceMin = 0;
+
+export const listProductPriceHistoryResponseDataItemNewSellingPriceMin = 0;
 
 
 
-export const GetProductsIdPriceHistoryResponse = zod.object({
+export const ListProductPriceHistoryResponse = zod.object({
   "data": zod.array(zod.object({
-  "old_cost_price": zod.number().nullish(),
-  "new_cost_price": zod.number().optional(),
+  "old_cost_price": zod.int().nullish(),
+  "new_cost_price": zod.int().min(listProductPriceHistoryResponseDataItemNewCostPriceMin).optional(),
   "old_selling_price": zod.int().nullish(),
-  "new_selling_price": zod.int().min(getProductsIdPriceHistoryResponseDataItemNewSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
+  "new_selling_price": zod.int().min(listProductPriceHistoryResponseDataItemNewSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
   "changed_by": zod.int().optional(),
   "changed_at": zod.iso.datetime({"offset":true}).optional()
 })),
