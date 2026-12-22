@@ -42,6 +42,9 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/bootstrap").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/health", "/actuator/health").permitAll()
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/business-units/**").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/categories").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/categories/**").hasRole("OWNER")
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {
