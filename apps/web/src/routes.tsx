@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { LoginEntryPage } from "@/features/auth/components/LoginEntryPage";
 import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { UnlockSessionPage } from "@/features/auth/components/UnlockSessionPage";
+import { InventoryPage } from "@/features/inventory/components/InventoryPage";
 import { MasterPage } from "@/features/master/components/MasterPage";
 import { ProductsPage } from "@/features/products/components/ProductsPage";
 import { OwnerBootstrapPage } from "@/features/users/components/OwnerBootstrapPage";
@@ -35,7 +36,14 @@ export const router = createBrowserRouter([
   },
   { path: "/sales", element: page("Sales") },
   { path: "/purchasing", element: page("Purchasing") },
-  { path: "/inventory", element: page("Inventory") },
+  {
+    path: "/inventory",
+    element: (
+      <RequireAuth>
+        <InventoryPage />
+      </RequireAuth>
+    ),
+  },
   { path: "/credit", element: page("Credit") },
   { path: "/finance", element: page("Finance") },
   { path: "/operations", element: page("Operations") },
