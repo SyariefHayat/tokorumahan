@@ -5,6 +5,7 @@ import { UnlockSessionPage } from "@/features/auth/components/UnlockSessionPage"
 import { InventoryPage } from "@/features/inventory/components/InventoryPage";
 import { MasterPage } from "@/features/master/components/MasterPage";
 import { ProductsPage } from "@/features/products/components/ProductsPage";
+import { PurchasingPage } from "@/features/purchasing/components/PurchasingPage";
 import { OwnerBootstrapPage } from "@/features/users/components/OwnerBootstrapPage";
 
 const page = (name: string) => <div>{name}</div>;
@@ -35,7 +36,14 @@ export const router = createBrowserRouter([
     ),
   },
   { path: "/sales", element: page("Sales") },
-  { path: "/purchasing", element: page("Purchasing") },
+  {
+    path: "/purchasing",
+    element: (
+      <RequireAuth>
+        <PurchasingPage />
+      </RequireAuth>
+    ),
+  },
   {
     path: "/inventory",
     element: (

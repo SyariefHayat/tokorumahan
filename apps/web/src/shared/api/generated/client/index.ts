@@ -6,6 +6,7 @@ export * from './laporan/laporan';
 export * from './master/master';
 export * from './operasional-harian/operasional-harian';
 export * from './pelanggan/pelanggan';
+export * from './pembelian/pembelian';
 export * from './pengguna/pengguna';
 export * from './penjualan/penjualan';
 export * from './persediaan/persediaan';
