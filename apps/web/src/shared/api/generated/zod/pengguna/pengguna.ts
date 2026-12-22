@@ -9,6 +9,47 @@ import * as zod from 'zod';
 
 
 /**
+ * Endpoint publik yang hanya mengembalikan indikator apakah sistem masih memerlukan pembuatan akun Pemilik pertama tanpa membuka data akun atau informasi sensitif.
+ * @summary Cek apakah setup awal akun Pemilik masih diperlukan
+ */
+export const GetOwnerBootstrapStatusResponse = zod.object({
+  "data": zod.object({
+  "bootstrap_required": zod.boolean().describe('Bernilai true jika akun Pemilik pertama belum dibuat.')
+})
+})
+
+/**
+ * Operasi bootstrap sekali jalan milik modul USR (Decision Log #15). Role ditetapkan secara otomatis sebagai owner oleh server dan dinonaktifkan permanen setelah berhasil.
+ * @summary Buat akun Pemilik pertama satu kali
+ */
+export const bootstrapOwnerBodyUsernameMin = 3;
+export const bootstrapOwnerBodyUsernameMax = 50;
+
+
+export const bootstrapOwnerBodyUsernameRegExp = new RegExp('^[a-zA-Z0-9._-]+$');
+export const bootstrapOwnerBodyFullNameMin = 1;
+export const bootstrapOwnerBodyFullNameMax = 100;
+
+export const bootstrapOwnerBodyInitialPinRegExp = new RegExp('^[0-9]{4,8}$');
+
+
+export const BootstrapOwnerBody = zod.object({
+  "username": zod.string().min(bootstrapOwnerBodyUsernameMin).max(bootstrapOwnerBodyUsernameMax).regex(bootstrapOwnerBodyUsernameRegExp),
+  "full_name": zod.string().min(bootstrapOwnerBodyFullNameMin).max(bootstrapOwnerBodyFullNameMax),
+  "initial_pin": zod.string().regex(bootstrapOwnerBodyInitialPinRegExp)
+})
+
+export const BootstrapOwnerResponse = zod.object({
+  "data": zod.object({
+  "id": zod.int(),
+  "username": zod.string(),
+  "full_name": zod.string(),
+  "role": zod.enum(['owner', 'cashier']),
+  "is_active": zod.boolean().optional()
+})
+})
+
+/**
  * @summary Daftar pengguna
  */
 export const getUsersQueryPageDefault = 1;

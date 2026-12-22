@@ -52,6 +52,14 @@ login:
         $ref: ../schemas/common.yaml#/responses/ValidationError
       '429':
         description: Terlalu banyak PIN salah; akun dikunci sementara (users.locked_until)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/common.yaml#/Error
+            example:
+              error:
+                code: TOO_MANY_ATTEMPTS
+                message: Terlalu banyak percobaan PIN salah. Silakan coba lagi setelah 15 menit.
     security: []
 unlock:
   post:
@@ -72,6 +80,7 @@ unlock:
             properties:
               pin:
                 type: string
+                pattern: ^[0-9]{4,8}$
             required:
             - pin
     responses:
@@ -94,6 +103,16 @@ unlock:
         $ref: ../schemas/common.yaml#/responses/Forbidden
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
+      '429':
+        description: Terlalu banyak PIN salah; akun dikunci sementara (users.locked_until)
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/common.yaml#/Error
+            example:
+              error:
+                code: TOO_MANY_ATTEMPTS
+                message: Terlalu banyak percobaan PIN salah. Silakan coba lagi setelah 15 menit.
 logout:
   post:
     tags:

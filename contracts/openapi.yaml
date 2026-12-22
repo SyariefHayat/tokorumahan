@@ -12,6 +12,8 @@ paths:
   /auth/unlock: {$ref: "./paths/auth.yaml#/unlock"}
   /auth/logout: {$ref: "./paths/auth.yaml#/logout"}
   /auth/me: {$ref: "./paths/auth.yaml#/currentSession"}
+  /users/bootstrap/status: {$ref: "./paths/users.yaml#/bootstrapStatus"}
+  /users/bootstrap: {$ref: "./paths/users.yaml#/bootstrap"}
   /users: {$ref: "./paths/users.yaml#/users"}
   /users/{id}: {$ref: "./paths/users.yaml#/userById"}
   /users/{id}/pin: {$ref: "./paths/users.yaml#/resetPin"}

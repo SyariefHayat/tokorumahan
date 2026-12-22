@@ -127,7 +127,7 @@ export const getGetDashboardUrl = (params?: GetDashboardParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/dashboard?${stringifiedParams}` : `/dashboard`
+  return stringifiedParams.length > 0 ? `/api/v1/dashboard?${stringifiedParams}` : `/api/v1/dashboard`
 }
 
 /**
@@ -157,7 +157,7 @@ export const getDashboard = async (params?: GetDashboardParams, options?: Reques
 
 export const getGetDashboardQueryKey = (params?: GetDashboardParams,) => {
     return [
-    `/dashboard`, ...(params ? [params] : [])
+    `/api/v1/dashboard`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -270,7 +270,7 @@ export const getGetReportsSalesSummaryUrl = (params?: GetReportsSalesSummaryPara
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/sales-summary?${stringifiedParams}` : `/reports/sales-summary`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/sales-summary?${stringifiedParams}` : `/api/v1/reports/sales-summary`
 }
 
 /**
@@ -300,7 +300,7 @@ export const getReportsSalesSummary = async (params?: GetReportsSalesSummaryPara
 
 export const getGetReportsSalesSummaryQueryKey = (params?: GetReportsSalesSummaryParams,) => {
     return [
-    `/reports/sales-summary`, ...(params ? [params] : [])
+    `/api/v1/reports/sales-summary`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -413,7 +413,7 @@ export const getGetReportsSalesByProductUrl = (params?: GetReportsSalesByProduct
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/sales-by-product?${stringifiedParams}` : `/reports/sales-by-product`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/sales-by-product?${stringifiedParams}` : `/api/v1/reports/sales-by-product`
 }
 
 /**
@@ -443,7 +443,7 @@ export const getReportsSalesByProduct = async (params?: GetReportsSalesByProduct
 
 export const getGetReportsSalesByProductQueryKey = (params?: GetReportsSalesByProductParams,) => {
     return [
-    `/reports/sales-by-product`, ...(params ? [params] : [])
+    `/api/v1/reports/sales-by-product`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -556,7 +556,7 @@ export const getGetReportsProfitUrl = (params?: GetReportsProfitParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/profit?${stringifiedParams}` : `/reports/profit`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/profit?${stringifiedParams}` : `/api/v1/reports/profit`
 }
 
 /**
@@ -586,7 +586,7 @@ export const getReportsProfit = async (params?: GetReportsProfitParams, options?
 
 export const getGetReportsProfitQueryKey = (params?: GetReportsProfitParams,) => {
     return [
-    `/reports/profit`, ...(params ? [params] : [])
+    `/api/v1/reports/profit`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -699,7 +699,7 @@ export const getGetReportsReceivablesUrl = (params?: GetReportsReceivablesParams
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/receivables?${stringifiedParams}` : `/reports/receivables`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/receivables?${stringifiedParams}` : `/api/v1/reports/receivables`
 }
 
 /**
@@ -729,7 +729,7 @@ export const getReportsReceivables = async (params?: GetReportsReceivablesParams
 
 export const getGetReportsReceivablesQueryKey = (params?: GetReportsReceivablesParams,) => {
     return [
-    `/reports/receivables`, ...(params ? [params] : [])
+    `/api/v1/reports/receivables`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -842,7 +842,7 @@ export const getGetReportsCashUrl = (params?: GetReportsCashParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/cash?${stringifiedParams}` : `/reports/cash`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/cash?${stringifiedParams}` : `/api/v1/reports/cash`
 }
 
 /**
@@ -872,7 +872,7 @@ export const getReportsCash = async (params?: GetReportsCashParams, options?: Re
 
 export const getGetReportsCashQueryKey = (params?: GetReportsCashParams,) => {
     return [
-    `/reports/cash`, ...(params ? [params] : [])
+    `/api/v1/reports/cash`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -985,7 +985,7 @@ export const getGetReportsStockUrl = (params?: GetReportsStockParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/stock?${stringifiedParams}` : `/reports/stock`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/stock?${stringifiedParams}` : `/api/v1/reports/stock`
 }
 
 /**
@@ -1015,7 +1015,7 @@ export const getReportsStock = async (params?: GetReportsStockParams, options?: 
 
 export const getGetReportsStockQueryKey = (params?: GetReportsStockParams,) => {
     return [
-    `/reports/stock`, ...(params ? [params] : [])
+    `/api/v1/reports/stock`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -1128,7 +1128,7 @@ export const getGetReportsCashierActivityUrl = (params?: GetReportsCashierActivi
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/cashier-activity?${stringifiedParams}` : `/reports/cashier-activity`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/cashier-activity?${stringifiedParams}` : `/api/v1/reports/cashier-activity`
 }
 
 /**
@@ -1158,7 +1158,7 @@ export const getReportsCashierActivity = async (params?: GetReportsCashierActivi
 
 export const getGetReportsCashierActivityQueryKey = (params?: GetReportsCashierActivityParams,) => {
     return [
-    `/reports/cashier-activity`, ...(params ? [params] : [])
+    `/api/v1/reports/cashier-activity`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -1272,7 +1272,7 @@ export const getGetReportsReportPdfUrl = (report: 'sales-summary' | 'sales-by-pr
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/reports/${report}/pdf?${stringifiedParams}` : `/reports/${report}/pdf`
+  return stringifiedParams.length > 0 ? `/api/v1/reports/${report}/pdf?${stringifiedParams}` : `/api/v1/reports/${report}/pdf`
 }
 
 /**
@@ -1304,7 +1304,7 @@ export const getReportsReportPdf = async (report: 'sales-summary' | 'sales-by-pr
 export const getGetReportsReportPdfQueryKey = (report: 'sales-summary' | 'sales-by-product' | 'profit' | 'receivables' | 'cash' | 'stock' | 'cashier-activity',
     params?: GetReportsReportPdfParams,) => {
     return [
-    `/reports/${report}/pdf`, ...(params ? [params] : [])
+    `/api/v1/reports/${report}/pdf`, ...(params ? [params] : [])
     ] as const;
     }
 

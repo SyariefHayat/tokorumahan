@@ -155,7 +155,7 @@ export const getGetCashBalancesUrl = (params?: GetCashBalancesParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/cash/balances?${stringifiedParams}` : `/cash/balances`
+  return stringifiedParams.length > 0 ? `/api/v1/cash/balances?${stringifiedParams}` : `/api/v1/cash/balances`
 }
 
 /**
@@ -186,7 +186,7 @@ export const getCashBalances = async (params?: GetCashBalancesParams, options?: 
 
 export const getGetCashBalancesQueryKey = (params?: GetCashBalancesParams,) => {
     return [
-    `/cash/balances`, ...(params ? [params] : [])
+    `/api/v1/cash/balances`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -311,7 +311,7 @@ export const getGetCashTransactionsUrl = (params?: GetCashTransactionsParams,) =
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/cash/transactions?${stringifiedParams}` : `/cash/transactions`
+  return stringifiedParams.length > 0 ? `/api/v1/cash/transactions?${stringifiedParams}` : `/api/v1/cash/transactions`
 }
 
 /**
@@ -341,7 +341,7 @@ export const getCashTransactions = async (params?: GetCashTransactionsParams, op
 
 export const getGetCashTransactionsQueryKey = (params?: GetCashTransactionsParams,) => {
     return [
-    `/cash/transactions`, ...(params ? [params] : [])
+    `/api/v1/cash/transactions`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -462,7 +462,7 @@ export const getPostExpensesUrl = () => {
 
 
 
-  return `/expenses`
+  return `/api/v1/expenses`
 }
 
 /**
@@ -580,7 +580,7 @@ export const getGetExpensesUrl = (params?: GetExpensesParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/expenses?${stringifiedParams}` : `/expenses`
+  return stringifiedParams.length > 0 ? `/api/v1/expenses?${stringifiedParams}` : `/api/v1/expenses`
 }
 
 /**
@@ -611,7 +611,7 @@ export const getExpenses = async (params?: GetExpensesParams, options?: RequestI
 
 export const getGetExpensesQueryKey = (params?: GetExpensesParams,) => {
     return [
-    `/expenses`, ...(params ? [params] : [])
+    `/api/v1/expenses`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -744,7 +744,7 @@ export const getPostOwnerWithdrawalsUrl = () => {
 
 
 
-  return `/owner-withdrawals`
+  return `/api/v1/owner-withdrawals`
 }
 
 /**
@@ -858,7 +858,7 @@ export const getGetOwnerWithdrawalsUrl = (params?: GetOwnerWithdrawalsParams,) =
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/owner-withdrawals?${stringifiedParams}` : `/owner-withdrawals`
+  return stringifiedParams.length > 0 ? `/api/v1/owner-withdrawals?${stringifiedParams}` : `/api/v1/owner-withdrawals`
 }
 
 /**
@@ -888,7 +888,7 @@ export const getOwnerWithdrawals = async (params?: GetOwnerWithdrawalsParams, op
 
 export const getGetOwnerWithdrawalsQueryKey = (params?: GetOwnerWithdrawalsParams,) => {
     return [
-    `/owner-withdrawals`, ...(params ? [params] : [])
+    `/api/v1/owner-withdrawals`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -1004,7 +1004,7 @@ export const getPostCashTransfersUrl = () => {
 
 
 
-  return `/cash-transfers`
+  return `/api/v1/cash-transfers`
 }
 
 /**
@@ -1122,7 +1122,7 @@ export const getGetCashTransfersUrl = (params?: GetCashTransfersParams,) => {
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/cash-transfers?${stringifiedParams}` : `/cash-transfers`
+  return stringifiedParams.length > 0 ? `/api/v1/cash-transfers?${stringifiedParams}` : `/api/v1/cash-transfers`
 }
 
 /**
@@ -1152,7 +1152,7 @@ export const getCashTransfers = async (params?: GetCashTransfersParams, options?
 
 export const getGetCashTransfersQueryKey = (params?: GetCashTransfersParams,) => {
     return [
-    `/cash-transfers`, ...(params ? [params] : [])
+    `/api/v1/cash-transfers`, ...(params ? [params] : [])
     ] as const;
     }
 

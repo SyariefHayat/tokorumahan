@@ -145,7 +145,7 @@ export const getGetDailyOperationsUrl = (params?: GetDailyOperationsParams,) => 
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/daily-operations?${stringifiedParams}` : `/daily-operations`
+  return stringifiedParams.length > 0 ? `/api/v1/daily-operations?${stringifiedParams}` : `/api/v1/daily-operations`
 }
 
 /**
@@ -175,7 +175,7 @@ export const getDailyOperations = async (params?: GetDailyOperationsParams, opti
 
 export const getGetDailyOperationsQueryKey = (params?: GetDailyOperationsParams,) => {
     return [
-    `/daily-operations`, ...(params ? [params] : [])
+    `/api/v1/daily-operations`, ...(params ? [params] : [])
     ] as const;
     }
 
@@ -291,7 +291,7 @@ export const getPostDailyOperationsOpenUrl = () => {
 
 
 
-  return `/daily-operations/open`
+  return `/api/v1/daily-operations/open`
 }
 
 /**
@@ -408,7 +408,7 @@ export const getPostDailyOperationsNonOperationalUrl = () => {
 
 
 
-  return `/daily-operations/non-operational`
+  return `/api/v1/daily-operations/non-operational`
 }
 
 /**
@@ -520,7 +520,7 @@ export const getGetDailyOperationsIdClosingSummaryUrl = (id: number,) => {
 
 
 
-  return `/daily-operations/${id}/closing-summary`
+  return `/api/v1/daily-operations/${id}/closing-summary`
 }
 
 /**
@@ -550,7 +550,7 @@ export const getDailyOperationsIdClosingSummary = async (id: number, options?: R
 
 export const getGetDailyOperationsIdClosingSummaryQueryKey = (id: number,) => {
     return [
-    `/daily-operations/${id}/closing-summary`
+    `/api/v1/daily-operations/${id}/closing-summary`
     ] as const;
     }
 
@@ -671,7 +671,7 @@ export const getPostDailyOperationsIdCloseUrl = (id: number,) => {
 
 
 
-  return `/daily-operations/${id}/close`
+  return `/api/v1/daily-operations/${id}/close`
 }
 
 /**
@@ -788,7 +788,7 @@ export const getPostDailyOperationsIdCorrectionsUrl = (id: number,) => {
 
 
 
-  return `/daily-operations/${id}/corrections`
+  return `/api/v1/daily-operations/${id}/corrections`
 }
 
 /**

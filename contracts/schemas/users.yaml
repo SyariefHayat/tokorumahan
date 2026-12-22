@@ -1,3 +1,31 @@
+BootstrapStatus:
+  type: object
+  properties:
+    bootstrap_required:
+      type: boolean
+      description: Bernilai true jika akun Pemilik pertama belum dibuat.
+  required:
+  - bootstrap_required
+OwnerBootstrapRequest:
+  type: object
+  additionalProperties: false
+  properties:
+    username:
+      type: string
+      minLength: 3
+      maxLength: 50
+      pattern: '^[a-zA-Z0-9._-]+$'
+    full_name:
+      type: string
+      minLength: 1
+      maxLength: 100
+    initial_pin:
+      type: string
+      pattern: '^[0-9]{4,8}$'
+  required:
+  - username
+  - full_name
+  - initial_pin
 User:
   type: object
   properties:
