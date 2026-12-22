@@ -1,8 +1,10 @@
 stock:
   get:
+    operationId: listInventoryStock
     tags:
     - Persediaan
     summary: Stok semua produk per unit
+    description: Menampilkan saldo stok dan status stok (aman, rendah, habis) setiap produk per unit usaha secara terpisah.
     x-roles:
     - owner
     - cashier
@@ -44,9 +46,11 @@ stock:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 lowStock:
   get:
+    operationId: listLowStock
     tags:
     - Persediaan
     summary: Daftar stok rendah dan habis
+    description: Mengembalikan daftar produk berstatus stok rendah atau habis per unit usaha untuk membantu Pemilik menyusun kulakan manual.
     x-roles:
     - owner
     x-srs: INV-010, INV-011
@@ -77,9 +81,11 @@ lowStock:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 movements:
   get:
+    operationId: listStockMovements
     tags:
     - Persediaan
     summary: Riwayat pergerakan stok
+    description: Mengembalikan ledger pergerakan stok append-only (pembelian, penjualan, pembatalan, penyesuaian, barang rusak/hilang) khusus Pemilik.
     x-roles:
     - owner
     x-srs: INV-009, RPT-009
@@ -132,9 +138,11 @@ movements:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 adjustments:
   post:
+    operationId: createStockAdjustment
     tags:
     - Persediaan
     summary: Penyesuaian stok / barang rusak / hilang
+    description: Mencatat penyesuaian stok atau barang rusak/hilang dengan alasan wajib, memperbarui batch, dan menulis stock_movements serta audit_logs secara atomik (khusus Pemilik).
     x-roles:
     - owner
     x-srs: INV-007, INV-008, AUD-001
@@ -162,14 +170,18 @@ adjustments:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
         $ref: ../schemas/common.yaml#/responses/Conflict
   get:
+    operationId: listStockAdjustments
     tags:
     - Persediaan
     summary: Riwayat penyesuaian
+    description: Mengembalikan riwayat penyesuaian stok dan pencatatan barang rusak/hilang khusus Pemilik.
     x-roles:
     - owner
     x-srs: INV-009
@@ -210,9 +222,11 @@ adjustments:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 shoppingList:
   get:
+    operationId: listShoppingList
     tags:
     - Persediaan
     summary: Daftar belanja kulakan manual
+    description: Mengembalikan daftar belanja kulakan manual per unit usaha tanpa prediksi otomatis (khusus Pemilik).
     x-roles:
     - owner
     x-srs: INV-012
@@ -250,9 +264,11 @@ shoppingList:
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
   post:
+    operationId: createShoppingListItem
     tags:
     - Persediaan
     summary: Tambah item daftar belanja
+    description: Menambahkan item baru ke daftar belanja kulakan manual tanpa membuat pembelian atau menambah stok secara otomatis (khusus Pemilik).
     x-roles:
     - owner
     x-srs: INV-012, INV-013
@@ -264,8 +280,8 @@ shoppingList:
             type: object
             properties:
               business_unit_id:
-                type: integer
-                format: int64
+                type: string
+                format: uuid
               product_id:
                 type: integer
                 format: int64
@@ -275,8 +291,10 @@ shoppingList:
                 exclusiveMinimum: 0
               unit_label:
                 type: string
+                maxLength: 50
               note:
                 type: string
+                maxLength: 500
             required:
             - business_unit_id
             - product_id
@@ -299,13 +317,17 @@ shoppingList:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
 shoppingListItem:
   patch:
+    operationId: updateShoppingListItem
     tags:
     - Persediaan
     summary: Ubah item atau tandai sudah dibeli/batal
+    description: Memperbarui jumlah rencana, satuan, catatan, atau status item daftar belanja manual (khusus Pemilik).
     x-roles:
     - owner
     x-srs: INV-012
@@ -323,9 +345,15 @@ shoppingListItem:
                 multipleOf: 0.001
                 exclusiveMinimum: 0
               unit_label:
-                type: string
+                type:
+                - string
+                - 'null'
+                maxLength: 50
               note:
-                type: string
+                type:
+                - string
+                - 'null'
+                maxLength: 500
               status:
                 enum:
                 - pending
@@ -349,13 +377,17 @@ shoppingListItem:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
 reviewFlags:
   get:
+    operationId: listStockReviewFlags
     tags:
     - Persediaan
     summary: Stok minus hasil sinkronisasi yang perlu ditinjau
+    description: Mengembalikan daftar penanda konflik atau defisit stok hasil sinkronisasi offline untuk ditinjau Pemilik.
     x-roles:
     - owner
     x-srs: OFF-008
@@ -393,9 +425,11 @@ reviewFlags:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 resolveReviewFlag:
   post:
+    operationId: resolveStockReviewFlag
     tags:
     - Persediaan
     summary: Tandai sudah ditinjau
+    description: Menutup penanda konflik stok setelah Pemilik meninjau stok fisik dengan catatan resolusi wajib (transaksi asal tidak dihapus).
     x-roles:
     - owner
     x-srs: OFF-008
@@ -410,6 +444,8 @@ resolveReviewFlag:
             properties:
               resolution_note:
                 type: string
+                minLength: 1
+                maxLength: 500
             required:
             - resolution_note
     responses:
@@ -430,13 +466,17 @@ resolveReviewFlag:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
 productBatches:
   get:
+    operationId: listProductBatches
     tags:
-    - Produk
+    - Persediaan
     summary: Batch persediaan beserta modal dan harga jual
+    description: Mengembalikan daftar batch persediaan produk lengkap dengan sisa kuantitas, modal per satuan, dan harga jual per batch (khusus Pemilik).
     x-roles:
     - owner
     x-srs: INV-004, INV-006
@@ -470,3 +510,5 @@ productBatches:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
