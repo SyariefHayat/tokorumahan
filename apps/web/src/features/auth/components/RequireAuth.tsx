@@ -50,6 +50,11 @@ export function RequireAuth({ children }: { children: ReactNode }) {
               <Link to="/inventory" className="text-muted-foreground hover:text-foreground">
                 Persediaan
               </Link>
+              {user?.role === "owner" && (
+                <Link to="/purchasing" className="text-muted-foreground hover:text-foreground">
+                  Kulakan
+                </Link>
+              )}
             </nav>
           </div>
           <div className="flex items-center gap-3">

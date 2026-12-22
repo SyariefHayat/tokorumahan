@@ -1950,7 +1950,7 @@ export type ListProductBatches423 = {
   error: ListProductBatches423Error;
 };
 
-export type GetProductsIdPurchaseHistoryParams = {
+export type ListProductPurchaseHistoryParams = {
   /** @minimum 1 */
   page?: number;
   /**
@@ -1960,11 +1960,12 @@ export type GetProductsIdPurchaseHistoryParams = {
   per_page?: number;
 };
 
-export type GetProductsIdPurchaseHistory200DataItem = {
+export type ListProductPurchaseHistory200DataItem = {
   product_id?: number;
   product_name?: string;
   quantity_purchased?: number;
   unit_name?: string;
+  factor_to_base?: number;
   quantity_base?: number;
   /**
      * Rupiah, tanpa desimal
@@ -1977,57 +1978,72 @@ export type GetProductsIdPurchaseHistory200DataItem = {
      * @minimum 0
      */
   selling_price?: number;
+  /** @nullable */
+  batch_id?: number | null;
   purchase_date?: string;
 };
 
-export type GetProductsIdPurchaseHistory200Meta = {
+export type ListProductPurchaseHistory200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetProductsIdPurchaseHistory200 = {
-  data: GetProductsIdPurchaseHistory200DataItem[];
-  meta: GetProductsIdPurchaseHistory200Meta;
+export type ListProductPurchaseHistory200 = {
+  data: ListProductPurchaseHistory200DataItem[];
+  meta: ListProductPurchaseHistory200Meta;
 };
 
-export type GetProductsIdPurchaseHistory401ErrorDetails = { [key: string]: unknown };
+export type ListProductPurchaseHistory401ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdPurchaseHistory401Error = {
+export type ListProductPurchaseHistory401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdPurchaseHistory401ErrorDetails;
+  details?: ListProductPurchaseHistory401ErrorDetails;
 };
 
-export type GetProductsIdPurchaseHistory401 = {
-  error: GetProductsIdPurchaseHistory401Error;
+export type ListProductPurchaseHistory401 = {
+  error: ListProductPurchaseHistory401Error;
 };
 
-export type GetProductsIdPurchaseHistory403ErrorDetails = { [key: string]: unknown };
+export type ListProductPurchaseHistory403ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdPurchaseHistory403Error = {
+export type ListProductPurchaseHistory403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdPurchaseHistory403ErrorDetails;
+  details?: ListProductPurchaseHistory403ErrorDetails;
 };
 
-export type GetProductsIdPurchaseHistory403 = {
-  error: GetProductsIdPurchaseHistory403Error;
+export type ListProductPurchaseHistory403 = {
+  error: ListProductPurchaseHistory403Error;
 };
 
-export type GetProductsIdPurchaseHistory423ErrorDetails = { [key: string]: unknown };
+export type ListProductPurchaseHistory404ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdPurchaseHistory423Error = {
+export type ListProductPurchaseHistory404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdPurchaseHistory423ErrorDetails;
+  details?: ListProductPurchaseHistory404ErrorDetails;
 };
 
-export type GetProductsIdPurchaseHistory423 = {
-  error: GetProductsIdPurchaseHistory423Error;
+export type ListProductPurchaseHistory404 = {
+  error: ListProductPurchaseHistory404Error;
+};
+
+export type ListProductPurchaseHistory423ErrorDetails = { [key: string]: unknown };
+
+export type ListProductPurchaseHistory423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: ListProductPurchaseHistory423ErrorDetails;
+};
+
+export type ListProductPurchaseHistory423 = {
+  error: ListProductPurchaseHistory423Error;
 };
 
 export type GetCustomersParams = {
@@ -4165,44 +4181,63 @@ export type ListStockMovements423 = {
   error: ListStockMovements423Error;
 };
 
-export type PostStockPurchasesBodyItemsItem = {
+export type CreateStockPurchaseBodyItemsItem = {
   product_id: number;
   /**
-     * null = satuan dasar
+     * null atau kosong = satuan dasar produk; atau nama satuan alternatif terdaftar di PRD (mis. karung)
+     * @maxLength 50
      * @nullable
      */
-  product_unit_id?: number | null;
+  unit_name?: string | null;
   /** @exclusiveMinimum 0 */
   quantity_purchased: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
   line_cost: number;
   /**
-     * Harga jual untuk batch ini
+     * Harga jual untuk batch ini (Rupiah, tanpa desimal)
      * @minimum 0
      */
   selling_price: number;
 };
 
 /**
- * Server mengonversi satuan, membuat batch, pergerakan stok, dan (bila paid_from_cash) baris kas.
+ * Server mengonversi satuan lewat PRD, membuat batch dan pergerakan stok lewat INV secara atomik, dan menerbitkan event kas hanya bila paid_from_cash bernilai true.
  */
-export type PostStockPurchasesBody = {
-  business_unit_id: number;
+export type CreateStockPurchaseBody = {
+  business_unit_id: string;
+  /**
+     * Opsional untuk idempotensi retry (CON-08)
+     * @nullable
+     */
+  client_uuid?: string | null;
   purchase_date: string;
   paid_from_cash?: boolean;
-  note?: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
   /** @minItems 1 */
-  items: PostStockPurchasesBodyItemsItem[];
+  items: CreateStockPurchaseBodyItemsItem[];
 };
 
-export type PostStockPurchases201DataItemsItem = {
+export type CreateStockPurchase200DataPaymentStatus = typeof CreateStockPurchase200DataPaymentStatus[keyof typeof CreateStockPurchase200DataPaymentStatus];
+
+
+export const CreateStockPurchase200DataPaymentStatus = {
+  unpaid: 'unpaid',
+  paid: 'paid',
+} as const;
+
+export type CreateStockPurchase200DataItemsItem = {
   product_id?: number;
   product_name?: string;
   quantity_purchased?: number;
   unit_name?: string;
+  factor_to_base?: number;
   quantity_base?: number;
   /**
      * Rupiah, tanpa desimal
@@ -4215,93 +4250,167 @@ export type PostStockPurchases201DataItemsItem = {
      * @minimum 0
      */
   selling_price?: number;
+  /** @nullable */
+  batch_id?: number | null;
   purchase_date?: string;
 };
 
-export type PostStockPurchases201Data = {
+export type CreateStockPurchase200Data = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
+  /** @nullable */
+  client_uuid?: string | null;
   purchase_date?: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
   total_cost?: number;
   paid_from_cash?: boolean;
-  items?: PostStockPurchases201DataItemsItem[];
+  payment_status?: CreateStockPurchase200DataPaymentStatus;
+  /** @nullable */
+  note?: string | null;
+  items?: CreateStockPurchase200DataItemsItem[];
   created_by?: number;
 };
 
-export type PostStockPurchases201 = {
-  data: PostStockPurchases201Data;
+export type CreateStockPurchase200 = {
+  data: CreateStockPurchase200Data;
 };
 
-export type PostStockPurchases401ErrorDetails = { [key: string]: unknown };
+export type CreateStockPurchase201DataPaymentStatus = typeof CreateStockPurchase201DataPaymentStatus[keyof typeof CreateStockPurchase201DataPaymentStatus];
 
-export type PostStockPurchases401Error = {
+
+export const CreateStockPurchase201DataPaymentStatus = {
+  unpaid: 'unpaid',
+  paid: 'paid',
+} as const;
+
+export type CreateStockPurchase201DataItemsItem = {
+  product_id?: number;
+  product_name?: string;
+  quantity_purchased?: number;
+  unit_name?: string;
+  factor_to_base?: number;
+  quantity_base?: number;
+  /**
+     * Rupiah, tanpa desimal
+     * @minimum 0
+     */
+  line_cost?: number;
+  unit_cost?: number;
+  /**
+     * Rupiah, tanpa desimal
+     * @minimum 0
+     */
+  selling_price?: number;
+  /** @nullable */
+  batch_id?: number | null;
+  purchase_date?: string;
+};
+
+export type CreateStockPurchase201Data = {
+  id?: number;
+  business_unit_id?: string;
+  /** @nullable */
+  client_uuid?: string | null;
+  purchase_date?: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  total_cost?: number;
+  paid_from_cash?: boolean;
+  payment_status?: CreateStockPurchase201DataPaymentStatus;
+  /** @nullable */
+  note?: string | null;
+  items?: CreateStockPurchase201DataItemsItem[];
+  created_by?: number;
+};
+
+export type CreateStockPurchase201 = {
+  data: CreateStockPurchase201Data;
+};
+
+export type CreateStockPurchase401ErrorDetails = { [key: string]: unknown };
+
+export type CreateStockPurchase401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockPurchases401ErrorDetails;
+  details?: CreateStockPurchase401ErrorDetails;
 };
 
-export type PostStockPurchases401 = {
-  error: PostStockPurchases401Error;
+export type CreateStockPurchase401 = {
+  error: CreateStockPurchase401Error;
 };
 
-export type PostStockPurchases403ErrorDetails = { [key: string]: unknown };
+export type CreateStockPurchase403ErrorDetails = { [key: string]: unknown };
 
-export type PostStockPurchases403Error = {
+export type CreateStockPurchase403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockPurchases403ErrorDetails;
+  details?: CreateStockPurchase403ErrorDetails;
 };
 
-export type PostStockPurchases403 = {
-  error: PostStockPurchases403Error;
+export type CreateStockPurchase403 = {
+  error: CreateStockPurchase403Error;
 };
 
-export type PostStockPurchases409ErrorDetails = { [key: string]: unknown };
+export type CreateStockPurchase404ErrorDetails = { [key: string]: unknown };
 
-export type PostStockPurchases409Error = {
+export type CreateStockPurchase404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockPurchases409ErrorDetails;
+  details?: CreateStockPurchase404ErrorDetails;
 };
 
-export type PostStockPurchases409 = {
-  error: PostStockPurchases409Error;
+export type CreateStockPurchase404 = {
+  error: CreateStockPurchase404Error;
 };
 
-export type PostStockPurchases422ErrorDetails = { [key: string]: unknown };
+export type CreateStockPurchase409ErrorDetails = { [key: string]: unknown };
 
-export type PostStockPurchases422Error = {
+export type CreateStockPurchase409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockPurchases422ErrorDetails;
+  details?: CreateStockPurchase409ErrorDetails;
 };
 
-export type PostStockPurchases422 = {
-  error: PostStockPurchases422Error;
+export type CreateStockPurchase409 = {
+  error: CreateStockPurchase409Error;
 };
 
-export type PostStockPurchases423ErrorDetails = { [key: string]: unknown };
+export type CreateStockPurchase422ErrorDetails = { [key: string]: unknown };
 
-export type PostStockPurchases423Error = {
+export type CreateStockPurchase422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockPurchases423ErrorDetails;
+  details?: CreateStockPurchase422ErrorDetails;
 };
 
-export type PostStockPurchases423 = {
-  error: PostStockPurchases423Error;
+export type CreateStockPurchase422 = {
+  error: CreateStockPurchase422Error;
 };
 
-export type GetStockPurchasesParams = {
+export type CreateStockPurchase423ErrorDetails = { [key: string]: unknown };
+
+export type CreateStockPurchase423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateStockPurchase423ErrorDetails;
+};
+
+export type CreateStockPurchase423 = {
+  error: CreateStockPurchase423Error;
+};
+
+export type ListStockPurchasesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   /** Tanggal awal (WIB) */
@@ -4317,11 +4426,20 @@ export type GetStockPurchasesParams = {
   per_page?: number;
 };
 
-export type GetStockPurchases200DataItemItemsItem = {
+export type ListStockPurchases200DataItemPaymentStatus = typeof ListStockPurchases200DataItemPaymentStatus[keyof typeof ListStockPurchases200DataItemPaymentStatus];
+
+
+export const ListStockPurchases200DataItemPaymentStatus = {
+  unpaid: 'unpaid',
+  paid: 'paid',
+} as const;
+
+export type ListStockPurchases200DataItemItemsItem = {
   product_id?: number;
   product_name?: string;
   quantity_purchased?: number;
   unit_name?: string;
+  factor_to_base?: number;
   quantity_base?: number;
   /**
      * Rupiah, tanpa desimal
@@ -4334,78 +4452,94 @@ export type GetStockPurchases200DataItemItemsItem = {
      * @minimum 0
      */
   selling_price?: number;
+  /** @nullable */
+  batch_id?: number | null;
   purchase_date?: string;
 };
 
-export type GetStockPurchases200DataItem = {
+export type ListStockPurchases200DataItem = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
+  /** @nullable */
+  client_uuid?: string | null;
   purchase_date?: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
   total_cost?: number;
   paid_from_cash?: boolean;
-  items?: GetStockPurchases200DataItemItemsItem[];
+  payment_status?: ListStockPurchases200DataItemPaymentStatus;
+  /** @nullable */
+  note?: string | null;
+  items?: ListStockPurchases200DataItemItemsItem[];
   created_by?: number;
 };
 
-export type GetStockPurchases200Meta = {
+export type ListStockPurchases200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetStockPurchases200 = {
-  data: GetStockPurchases200DataItem[];
-  meta: GetStockPurchases200Meta;
+export type ListStockPurchases200 = {
+  data: ListStockPurchases200DataItem[];
+  meta: ListStockPurchases200Meta;
 };
 
-export type GetStockPurchases401ErrorDetails = { [key: string]: unknown };
+export type ListStockPurchases401ErrorDetails = { [key: string]: unknown };
 
-export type GetStockPurchases401Error = {
+export type ListStockPurchases401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockPurchases401ErrorDetails;
+  details?: ListStockPurchases401ErrorDetails;
 };
 
-export type GetStockPurchases401 = {
-  error: GetStockPurchases401Error;
+export type ListStockPurchases401 = {
+  error: ListStockPurchases401Error;
 };
 
-export type GetStockPurchases403ErrorDetails = { [key: string]: unknown };
+export type ListStockPurchases403ErrorDetails = { [key: string]: unknown };
 
-export type GetStockPurchases403Error = {
+export type ListStockPurchases403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockPurchases403ErrorDetails;
+  details?: ListStockPurchases403ErrorDetails;
 };
 
-export type GetStockPurchases403 = {
-  error: GetStockPurchases403Error;
+export type ListStockPurchases403 = {
+  error: ListStockPurchases403Error;
 };
 
-export type GetStockPurchases423ErrorDetails = { [key: string]: unknown };
+export type ListStockPurchases423ErrorDetails = { [key: string]: unknown };
 
-export type GetStockPurchases423Error = {
+export type ListStockPurchases423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockPurchases423ErrorDetails;
+  details?: ListStockPurchases423ErrorDetails;
 };
 
-export type GetStockPurchases423 = {
-  error: GetStockPurchases423Error;
+export type ListStockPurchases423 = {
+  error: ListStockPurchases423Error;
 };
 
-export type GetStockPurchasesId200DataItemsItem = {
+export type GetStockPurchaseById200DataPaymentStatus = typeof GetStockPurchaseById200DataPaymentStatus[keyof typeof GetStockPurchaseById200DataPaymentStatus];
+
+
+export const GetStockPurchaseById200DataPaymentStatus = {
+  unpaid: 'unpaid',
+  paid: 'paid',
+} as const;
+
+export type GetStockPurchaseById200DataItemsItem = {
   product_id?: number;
   product_name?: string;
   quantity_purchased?: number;
   unit_name?: string;
+  factor_to_base?: number;
   quantity_base?: number;
   /**
      * Rupiah, tanpa desimal
@@ -4418,77 +4552,84 @@ export type GetStockPurchasesId200DataItemsItem = {
      * @minimum 0
      */
   selling_price?: number;
+  /** @nullable */
+  batch_id?: number | null;
   purchase_date?: string;
 };
 
-export type GetStockPurchasesId200Data = {
+export type GetStockPurchaseById200Data = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
+  /** @nullable */
+  client_uuid?: string | null;
   purchase_date?: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
   total_cost?: number;
   paid_from_cash?: boolean;
-  items?: GetStockPurchasesId200DataItemsItem[];
+  payment_status?: GetStockPurchaseById200DataPaymentStatus;
+  /** @nullable */
+  note?: string | null;
+  items?: GetStockPurchaseById200DataItemsItem[];
   created_by?: number;
 };
 
-export type GetStockPurchasesId200 = {
-  data: GetStockPurchasesId200Data;
+export type GetStockPurchaseById200 = {
+  data: GetStockPurchaseById200Data;
 };
 
-export type GetStockPurchasesId401ErrorDetails = { [key: string]: unknown };
+export type GetStockPurchaseById401ErrorDetails = { [key: string]: unknown };
 
-export type GetStockPurchasesId401Error = {
+export type GetStockPurchaseById401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockPurchasesId401ErrorDetails;
+  details?: GetStockPurchaseById401ErrorDetails;
 };
 
-export type GetStockPurchasesId401 = {
-  error: GetStockPurchasesId401Error;
+export type GetStockPurchaseById401 = {
+  error: GetStockPurchaseById401Error;
 };
 
-export type GetStockPurchasesId403ErrorDetails = { [key: string]: unknown };
+export type GetStockPurchaseById403ErrorDetails = { [key: string]: unknown };
 
-export type GetStockPurchasesId403Error = {
+export type GetStockPurchaseById403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockPurchasesId403ErrorDetails;
+  details?: GetStockPurchaseById403ErrorDetails;
 };
 
-export type GetStockPurchasesId403 = {
-  error: GetStockPurchasesId403Error;
+export type GetStockPurchaseById403 = {
+  error: GetStockPurchaseById403Error;
 };
 
-export type GetStockPurchasesId404ErrorDetails = { [key: string]: unknown };
+export type GetStockPurchaseById404ErrorDetails = { [key: string]: unknown };
 
-export type GetStockPurchasesId404Error = {
+export type GetStockPurchaseById404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockPurchasesId404ErrorDetails;
+  details?: GetStockPurchaseById404ErrorDetails;
 };
 
-export type GetStockPurchasesId404 = {
-  error: GetStockPurchasesId404Error;
+export type GetStockPurchaseById404 = {
+  error: GetStockPurchaseById404Error;
 };
 
-export type GetStockPurchasesId423ErrorDetails = { [key: string]: unknown };
+export type GetStockPurchaseById423ErrorDetails = { [key: string]: unknown };
 
-export type GetStockPurchasesId423Error = {
+export type GetStockPurchaseById423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockPurchasesId423ErrorDetails;
+  details?: GetStockPurchaseById423ErrorDetails;
 };
 
-export type GetStockPurchasesId423 = {
-  error: GetStockPurchasesId423Error;
+export type GetStockPurchaseById423 = {
+  error: GetStockPurchaseById423Error;
 };
 
 export type CreateStockAdjustmentBodyAdjustmentType = typeof CreateStockAdjustmentBodyAdjustmentType[keyof typeof CreateStockAdjustmentBodyAdjustmentType];
