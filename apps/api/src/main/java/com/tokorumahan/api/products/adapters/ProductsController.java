@@ -18,7 +18,6 @@ import com.tokorumahan.contract.model.ListProducts200ResponseDataInner;
 import com.tokorumahan.contract.model.ListProducts200ResponseDataInnerOneOf;
 import com.tokorumahan.contract.model.ListProducts200ResponseDataInnerOneOf1;
 import com.tokorumahan.contract.model.ListProducts200ResponseDataInnerOneOfUnitsInner;
-import com.tokorumahan.contract.model.ProductsIdBatchesGet200Response;
 import com.tokorumahan.contract.model.ProductsIdPurchaseHistoryGet200Response;
 import com.tokorumahan.contract.model.ReplaceProductUnits200Response;
 import com.tokorumahan.contract.model.UpdateProductRequest;
@@ -192,13 +191,6 @@ public class ProductsController implements ProdukApi {
                 result.perPage(),
                 Math.toIntExact(result.total()));
         return ResponseEntity.ok(new ListProductPriceHistory200Response(items, meta));
-    }
-
-    @Override
-    public ResponseEntity<ProductsIdBatchesGet200Response> productsIdBatchesGet(Long id, Boolean onlyRemaining) {
-        throw new ResponseStatusException(
-                HttpStatus.NOT_IMPLEMENTED,
-                "Endpoint batch persediaan akan diimplementasikan pada modul Persediaan (INV).");
     }
 
     @Override
