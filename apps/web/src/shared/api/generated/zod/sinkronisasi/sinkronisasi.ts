@@ -34,7 +34,7 @@ export const GetSyncBootstrapResponse = zod.object({
   "barcode": zod.string().nullish(),
   "name": zod.string().optional(),
   "base_unit": zod.string().optional(),
-  "sale_price": zod.int().min(getSyncBootstrapResponseDataProductsItemSalePriceMin).optional().describe('Harga jual batch FIFO terdepan'),
+  "sale_price": zod.int().min(getSyncBootstrapResponseDataProductsItemSalePriceMin).optional().describe('Harga jual batch FIFO terdepan atau harga katalog saat ini'),
   "stock_qty": zod.number().optional(),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional(),
   "is_active": zod.boolean().optional()

@@ -1167,7 +1167,7 @@ export type UpdateCategory423 = {
   error: UpdateCategory423Error;
 };
 
-export type GetProductsParams = {
+export type ListProductsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   /** Cari nama/kode */
@@ -1175,7 +1175,7 @@ export type GetProductsParams = {
   category_id?: number;
   barcode?: string;
   is_active?: boolean;
-  stock_status?: GetProductsStockStatus;
+  stock_status?: ListProductsStockStatus;
   /** @minimum 1 */
   page?: number;
   /**
@@ -1185,16 +1185,16 @@ export type GetProductsParams = {
   per_page?: number;
 };
 
-export type GetProductsStockStatus = typeof GetProductsStockStatus[keyof typeof GetProductsStockStatus];
+export type ListProductsStockStatus = typeof ListProductsStockStatus[keyof typeof ListProductsStockStatus];
 
 
-export const GetProductsStockStatus = {
+export const ListProductsStockStatus = {
   aman: 'aman',
   rendah: 'rendah',
   habis: 'habis',
 } as const;
 
-export type GetProducts200DataItem = {
+export type ListProducts200DataItem = {
   id?: number;
   business_unit_id?: string;
   /** @nullable */
@@ -1206,6 +1206,10 @@ export type GetProducts200DataItem = {
   name?: string;
   base_unit?: string;
   min_stock?: number;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
   current_cost_price?: number;
   /**
      * Rupiah, tanpa desimal
@@ -1232,7 +1236,7 @@ export type GetProducts200DataItem = {
   name?: string;
   base_unit?: string;
   /**
-     * Harga jual batch FIFO terdepan
+     * Harga jual batch FIFO terdepan atau harga katalog saat ini
      * @minimum 0
      */
   sale_price?: number;
@@ -1241,97 +1245,110 @@ export type GetProducts200DataItem = {
   is_active?: boolean;
 };
 
-export type GetProducts200Meta = {
+export type ListProducts200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetProducts200 = {
-  data?: GetProducts200DataItem[];
-  meta?: GetProducts200Meta;
+export type ListProducts200 = {
+  data?: ListProducts200DataItem[];
+  meta?: ListProducts200Meta;
 };
 
-export type GetProducts401ErrorDetails = { [key: string]: unknown };
+export type ListProducts401ErrorDetails = { [key: string]: unknown };
 
-export type GetProducts401Error = {
+export type ListProducts401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProducts401ErrorDetails;
+  details?: ListProducts401ErrorDetails;
 };
 
-export type GetProducts401 = {
-  error: GetProducts401Error;
+export type ListProducts401 = {
+  error: ListProducts401Error;
 };
 
-export type GetProducts403ErrorDetails = { [key: string]: unknown };
+export type ListProducts403ErrorDetails = { [key: string]: unknown };
 
-export type GetProducts403Error = {
+export type ListProducts403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProducts403ErrorDetails;
+  details?: ListProducts403ErrorDetails;
 };
 
-export type GetProducts403 = {
-  error: GetProducts403Error;
+export type ListProducts403 = {
+  error: ListProducts403Error;
 };
 
-export type GetProducts423ErrorDetails = { [key: string]: unknown };
+export type ListProducts423ErrorDetails = { [key: string]: unknown };
 
-export type GetProducts423Error = {
+export type ListProducts423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProducts423ErrorDetails;
+  details?: ListProducts423ErrorDetails;
 };
 
-export type GetProducts423 = {
-  error: GetProducts423Error;
+export type ListProducts423 = {
+  error: ListProducts423Error;
 };
 
-export type PostProductsBodyUnitsItem = {
+export type CreateProductBodyUnitsItem = {
   unit_name: string;
   /** @exclusiveMinimum 0 */
   factor_to_base: number;
 };
 
-export type PostProductsBody = {
+export type CreateProductBody = {
   business_unit_id: string;
   category_id?: number;
+  /** @maxLength 50 */
   code?: string;
+  /** @maxLength 64 */
   barcode?: string;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
   name: string;
+  /**
+     * @minLength 1
+     * @maxLength 50
+     */
   base_unit: string;
   /** @minimum 0 */
   min_stock?: number;
-  /** @minimum 0 */
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
   cost_price?: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
   selling_price: number;
-  units?: PostProductsBodyUnitsItem[];
+  units?: CreateProductBodyUnitsItem[];
 };
 
-export type PostProducts201DataUnitsItem = {
+export type CreateProduct201DataUnitsItem = {
   unit_name: string;
   /** @exclusiveMinimum 0 */
   factor_to_base: number;
 };
 
-export type PostProducts201DataStockStatus = typeof PostProducts201DataStockStatus[keyof typeof PostProducts201DataStockStatus];
+export type CreateProduct201DataStockStatus = typeof CreateProduct201DataStockStatus[keyof typeof CreateProduct201DataStockStatus];
 
 
-export const PostProducts201DataStockStatus = {
+export const CreateProduct201DataStockStatus = {
   aman: 'aman',
   rendah: 'rendah',
   habis: 'habis',
 } as const;
 
-export type PostProducts201Data = {
+export type CreateProduct201Data = {
   id?: number;
   business_unit_id?: string;
   /** @nullable */
@@ -1343,6 +1360,10 @@ export type PostProducts201Data = {
   name?: string;
   base_unit?: string;
   min_stock?: number;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
   current_cost_price?: number;
   /**
      * Rupiah, tanpa desimal
@@ -1350,81 +1371,81 @@ export type PostProducts201Data = {
      */
   current_selling_price?: number;
   is_active?: boolean;
-  units?: PostProducts201DataUnitsItem[];
+  units?: CreateProduct201DataUnitsItem[];
   stock_qty?: number;
-  stock_status?: PostProducts201DataStockStatus;
+  stock_status?: CreateProduct201DataStockStatus;
 };
 
-export type PostProducts201 = {
-  data: PostProducts201Data;
+export type CreateProduct201 = {
+  data: CreateProduct201Data;
 };
 
-export type PostProducts401ErrorDetails = { [key: string]: unknown };
+export type CreateProduct401ErrorDetails = { [key: string]: unknown };
 
-export type PostProducts401Error = {
+export type CreateProduct401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostProducts401ErrorDetails;
+  details?: CreateProduct401ErrorDetails;
 };
 
-export type PostProducts401 = {
-  error: PostProducts401Error;
+export type CreateProduct401 = {
+  error: CreateProduct401Error;
 };
 
-export type PostProducts403ErrorDetails = { [key: string]: unknown };
+export type CreateProduct403ErrorDetails = { [key: string]: unknown };
 
-export type PostProducts403Error = {
+export type CreateProduct403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostProducts403ErrorDetails;
+  details?: CreateProduct403ErrorDetails;
 };
 
-export type PostProducts403 = {
-  error: PostProducts403Error;
+export type CreateProduct403 = {
+  error: CreateProduct403Error;
 };
 
-export type PostProducts409ErrorDetails = { [key: string]: unknown };
+export type CreateProduct409ErrorDetails = { [key: string]: unknown };
 
-export type PostProducts409Error = {
+export type CreateProduct409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostProducts409ErrorDetails;
+  details?: CreateProduct409ErrorDetails;
 };
 
-export type PostProducts409 = {
-  error: PostProducts409Error;
+export type CreateProduct409 = {
+  error: CreateProduct409Error;
 };
 
-export type PostProducts422ErrorDetails = { [key: string]: unknown };
+export type CreateProduct422ErrorDetails = { [key: string]: unknown };
 
-export type PostProducts422Error = {
+export type CreateProduct422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostProducts422ErrorDetails;
+  details?: CreateProduct422ErrorDetails;
 };
 
-export type PostProducts422 = {
-  error: PostProducts422Error;
+export type CreateProduct422 = {
+  error: CreateProduct422Error;
 };
 
-export type PostProducts423ErrorDetails = { [key: string]: unknown };
+export type CreateProduct423ErrorDetails = { [key: string]: unknown };
 
-export type PostProducts423Error = {
+export type CreateProduct423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostProducts423ErrorDetails;
+  details?: CreateProduct423ErrorDetails;
 };
 
-export type PostProducts423 = {
-  error: PostProducts423Error;
+export type CreateProduct423 = {
+  error: CreateProduct423Error;
 };
 
-export type GetProductsId200Data = {
+export type GetProductById200Data = {
   id?: number;
   business_unit_id?: string;
   /** @nullable */
@@ -1436,6 +1457,10 @@ export type GetProductsId200Data = {
   name?: string;
   base_unit?: string;
   min_stock?: number;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
   current_cost_price?: number;
   /**
      * Rupiah, tanpa desimal
@@ -1462,7 +1487,7 @@ export type GetProductsId200Data = {
   name?: string;
   base_unit?: string;
   /**
-     * Harga jual batch FIFO terdepan
+     * Harga jual batch FIFO terdepan atau harga katalog saat ini
      * @minimum 0
      */
   sale_price?: number;
@@ -1471,70 +1496,86 @@ export type GetProductsId200Data = {
   is_active?: boolean;
 };
 
-export type GetProductsId200 = {
-  data: GetProductsId200Data;
+export type GetProductById200 = {
+  data: GetProductById200Data;
 };
 
-export type GetProductsId401ErrorDetails = { [key: string]: unknown };
+export type GetProductById401ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsId401Error = {
+export type GetProductById401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsId401ErrorDetails;
+  details?: GetProductById401ErrorDetails;
 };
 
-export type GetProductsId401 = {
-  error: GetProductsId401Error;
+export type GetProductById401 = {
+  error: GetProductById401Error;
 };
 
-export type GetProductsId403ErrorDetails = { [key: string]: unknown };
+export type GetProductById403ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsId403Error = {
+export type GetProductById403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsId403ErrorDetails;
+  details?: GetProductById403ErrorDetails;
 };
 
-export type GetProductsId403 = {
-  error: GetProductsId403Error;
+export type GetProductById403 = {
+  error: GetProductById403Error;
 };
 
-export type GetProductsId404ErrorDetails = { [key: string]: unknown };
+export type GetProductById404ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsId404Error = {
+export type GetProductById404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsId404ErrorDetails;
+  details?: GetProductById404ErrorDetails;
 };
 
-export type GetProductsId404 = {
-  error: GetProductsId404Error;
+export type GetProductById404 = {
+  error: GetProductById404Error;
 };
 
-export type GetProductsId423ErrorDetails = { [key: string]: unknown };
+export type GetProductById423ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsId423Error = {
+export type GetProductById423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsId423ErrorDetails;
+  details?: GetProductById423ErrorDetails;
 };
 
-export type GetProductsId423 = {
-  error: GetProductsId423Error;
+export type GetProductById423 = {
+  error: GetProductById423Error;
 };
 
-export type PatchProductsIdBody = {
-  category_id?: number;
-  code?: string;
-  barcode?: string;
+export type UpdateProductBody = {
+  /** @nullable */
+  category_id?: number | null;
+  /**
+     * @maxLength 50
+     * @nullable
+     */
+  code?: string | null;
+  /**
+     * @maxLength 64
+     * @nullable
+     */
+  barcode?: string | null;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
   name?: string;
   /** @minimum 0 */
   min_stock?: number;
-  /** @minimum 0 */
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
   current_cost_price?: number;
   /**
      * Rupiah, tanpa desimal
@@ -1544,22 +1585,22 @@ export type PatchProductsIdBody = {
   is_active?: boolean;
 };
 
-export type PatchProductsId200DataUnitsItem = {
+export type UpdateProduct200DataUnitsItem = {
   unit_name: string;
   /** @exclusiveMinimum 0 */
   factor_to_base: number;
 };
 
-export type PatchProductsId200DataStockStatus = typeof PatchProductsId200DataStockStatus[keyof typeof PatchProductsId200DataStockStatus];
+export type UpdateProduct200DataStockStatus = typeof UpdateProduct200DataStockStatus[keyof typeof UpdateProduct200DataStockStatus];
 
 
-export const PatchProductsId200DataStockStatus = {
+export const UpdateProduct200DataStockStatus = {
   aman: 'aman',
   rendah: 'rendah',
   habis: 'habis',
 } as const;
 
-export type PatchProductsId200Data = {
+export type UpdateProduct200Data = {
   id?: number;
   business_unit_id?: string;
   /** @nullable */
@@ -1571,6 +1612,10 @@ export type PatchProductsId200Data = {
   name?: string;
   base_unit?: string;
   min_stock?: number;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
   current_cost_price?: number;
   /**
      * Rupiah, tanpa desimal
@@ -1578,162 +1623,175 @@ export type PatchProductsId200Data = {
      */
   current_selling_price?: number;
   is_active?: boolean;
-  units?: PatchProductsId200DataUnitsItem[];
+  units?: UpdateProduct200DataUnitsItem[];
   stock_qty?: number;
-  stock_status?: PatchProductsId200DataStockStatus;
+  stock_status?: UpdateProduct200DataStockStatus;
 };
 
-export type PatchProductsId200 = {
-  data: PatchProductsId200Data;
+export type UpdateProduct200 = {
+  data: UpdateProduct200Data;
 };
 
-export type PatchProductsId401ErrorDetails = { [key: string]: unknown };
+export type UpdateProduct401ErrorDetails = { [key: string]: unknown };
 
-export type PatchProductsId401Error = {
+export type UpdateProduct401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchProductsId401ErrorDetails;
+  details?: UpdateProduct401ErrorDetails;
 };
 
-export type PatchProductsId401 = {
-  error: PatchProductsId401Error;
+export type UpdateProduct401 = {
+  error: UpdateProduct401Error;
 };
 
-export type PatchProductsId403ErrorDetails = { [key: string]: unknown };
+export type UpdateProduct403ErrorDetails = { [key: string]: unknown };
 
-export type PatchProductsId403Error = {
+export type UpdateProduct403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchProductsId403ErrorDetails;
+  details?: UpdateProduct403ErrorDetails;
 };
 
-export type PatchProductsId403 = {
-  error: PatchProductsId403Error;
+export type UpdateProduct403 = {
+  error: UpdateProduct403Error;
 };
 
-export type PatchProductsId404ErrorDetails = { [key: string]: unknown };
+export type UpdateProduct404ErrorDetails = { [key: string]: unknown };
 
-export type PatchProductsId404Error = {
+export type UpdateProduct404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchProductsId404ErrorDetails;
+  details?: UpdateProduct404ErrorDetails;
 };
 
-export type PatchProductsId404 = {
-  error: PatchProductsId404Error;
+export type UpdateProduct404 = {
+  error: UpdateProduct404Error;
 };
 
-export type PatchProductsId409ErrorDetails = { [key: string]: unknown };
+export type UpdateProduct409ErrorDetails = { [key: string]: unknown };
 
-export type PatchProductsId409Error = {
+export type UpdateProduct409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchProductsId409ErrorDetails;
+  details?: UpdateProduct409ErrorDetails;
 };
 
-export type PatchProductsId409 = {
-  error: PatchProductsId409Error;
+export type UpdateProduct409 = {
+  error: UpdateProduct409Error;
 };
 
-export type PatchProductsId422ErrorDetails = { [key: string]: unknown };
+export type UpdateProduct422ErrorDetails = { [key: string]: unknown };
 
-export type PatchProductsId422Error = {
+export type UpdateProduct422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchProductsId422ErrorDetails;
+  details?: UpdateProduct422ErrorDetails;
 };
 
-export type PatchProductsId422 = {
-  error: PatchProductsId422Error;
+export type UpdateProduct422 = {
+  error: UpdateProduct422Error;
 };
 
-export type PatchProductsId423ErrorDetails = { [key: string]: unknown };
+export type UpdateProduct423ErrorDetails = { [key: string]: unknown };
 
-export type PatchProductsId423Error = {
+export type UpdateProduct423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchProductsId423ErrorDetails;
+  details?: UpdateProduct423ErrorDetails;
 };
 
-export type PatchProductsId423 = {
-  error: PatchProductsId423Error;
+export type UpdateProduct423 = {
+  error: UpdateProduct423Error;
 };
 
-export type PutProductsIdUnitsBodyItem = {
+export type ReplaceProductUnitsBodyItem = {
   unit_name: string;
   /** @exclusiveMinimum 0 */
   factor_to_base: number;
 };
 
-export type PutProductsIdUnits200DataItem = {
+export type ReplaceProductUnits200DataItem = {
   unit_name: string;
   /** @exclusiveMinimum 0 */
   factor_to_base: number;
 };
 
-export type PutProductsIdUnits200 = {
-  data: PutProductsIdUnits200DataItem[];
+export type ReplaceProductUnits200 = {
+  data: ReplaceProductUnits200DataItem[];
 };
 
-export type PutProductsIdUnits401ErrorDetails = { [key: string]: unknown };
+export type ReplaceProductUnits401ErrorDetails = { [key: string]: unknown };
 
-export type PutProductsIdUnits401Error = {
+export type ReplaceProductUnits401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PutProductsIdUnits401ErrorDetails;
+  details?: ReplaceProductUnits401ErrorDetails;
 };
 
-export type PutProductsIdUnits401 = {
-  error: PutProductsIdUnits401Error;
+export type ReplaceProductUnits401 = {
+  error: ReplaceProductUnits401Error;
 };
 
-export type PutProductsIdUnits403ErrorDetails = { [key: string]: unknown };
+export type ReplaceProductUnits403ErrorDetails = { [key: string]: unknown };
 
-export type PutProductsIdUnits403Error = {
+export type ReplaceProductUnits403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PutProductsIdUnits403ErrorDetails;
+  details?: ReplaceProductUnits403ErrorDetails;
 };
 
-export type PutProductsIdUnits403 = {
-  error: PutProductsIdUnits403Error;
+export type ReplaceProductUnits403 = {
+  error: ReplaceProductUnits403Error;
 };
 
-export type PutProductsIdUnits422ErrorDetails = { [key: string]: unknown };
+export type ReplaceProductUnits404ErrorDetails = { [key: string]: unknown };
 
-export type PutProductsIdUnits422Error = {
+export type ReplaceProductUnits404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PutProductsIdUnits422ErrorDetails;
+  details?: ReplaceProductUnits404ErrorDetails;
 };
 
-export type PutProductsIdUnits422 = {
-  error: PutProductsIdUnits422Error;
+export type ReplaceProductUnits404 = {
+  error: ReplaceProductUnits404Error;
 };
 
-export type PutProductsIdUnits423ErrorDetails = { [key: string]: unknown };
+export type ReplaceProductUnits422ErrorDetails = { [key: string]: unknown };
 
-export type PutProductsIdUnits423Error = {
+export type ReplaceProductUnits422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PutProductsIdUnits423ErrorDetails;
+  details?: ReplaceProductUnits422ErrorDetails;
 };
 
-export type PutProductsIdUnits423 = {
-  error: PutProductsIdUnits423Error;
+export type ReplaceProductUnits422 = {
+  error: ReplaceProductUnits422Error;
 };
 
-export type GetProductsIdPriceHistoryParams = {
+export type ReplaceProductUnits423ErrorDetails = { [key: string]: unknown };
+
+export type ReplaceProductUnits423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: ReplaceProductUnits423ErrorDetails;
+};
+
+export type ReplaceProductUnits423 = {
+  error: ReplaceProductUnits423Error;
+};
+
+export type ListProductPriceHistoryParams = {
   /** @minimum 1 */
   page?: number;
   /**
@@ -1743,9 +1801,10 @@ export type GetProductsIdPriceHistoryParams = {
   per_page?: number;
 };
 
-export type GetProductsIdPriceHistory200DataItem = {
+export type ListProductPriceHistory200DataItem = {
   /** @nullable */
   old_cost_price?: number | null;
+  /** @minimum 0 */
   new_cost_price?: number;
   /** @nullable */
   old_selling_price?: number | null;
@@ -1758,54 +1817,54 @@ export type GetProductsIdPriceHistory200DataItem = {
   changed_at?: string;
 };
 
-export type GetProductsIdPriceHistory200Meta = {
+export type ListProductPriceHistory200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetProductsIdPriceHistory200 = {
-  data: GetProductsIdPriceHistory200DataItem[];
-  meta: GetProductsIdPriceHistory200Meta;
+export type ListProductPriceHistory200 = {
+  data: ListProductPriceHistory200DataItem[];
+  meta: ListProductPriceHistory200Meta;
 };
 
-export type GetProductsIdPriceHistory401ErrorDetails = { [key: string]: unknown };
+export type ListProductPriceHistory401ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdPriceHistory401Error = {
+export type ListProductPriceHistory401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdPriceHistory401ErrorDetails;
+  details?: ListProductPriceHistory401ErrorDetails;
 };
 
-export type GetProductsIdPriceHistory401 = {
-  error: GetProductsIdPriceHistory401Error;
+export type ListProductPriceHistory401 = {
+  error: ListProductPriceHistory401Error;
 };
 
-export type GetProductsIdPriceHistory403ErrorDetails = { [key: string]: unknown };
+export type ListProductPriceHistory403ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdPriceHistory403Error = {
+export type ListProductPriceHistory403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdPriceHistory403ErrorDetails;
+  details?: ListProductPriceHistory403ErrorDetails;
 };
 
-export type GetProductsIdPriceHistory403 = {
-  error: GetProductsIdPriceHistory403Error;
+export type ListProductPriceHistory403 = {
+  error: ListProductPriceHistory403Error;
 };
 
-export type GetProductsIdPriceHistory423ErrorDetails = { [key: string]: unknown };
+export type ListProductPriceHistory423ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdPriceHistory423Error = {
+export type ListProductPriceHistory423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdPriceHistory423ErrorDetails;
+  details?: ListProductPriceHistory423ErrorDetails;
 };
 
-export type GetProductsIdPriceHistory423 = {
-  error: GetProductsIdPriceHistory423Error;
+export type ListProductPriceHistory423 = {
+  error: ListProductPriceHistory423Error;
 };
 
 export type GetProductsIdBatchesParams = {
@@ -7160,7 +7219,7 @@ export type GetSyncBootstrap200DataProductsItem = {
   name?: string;
   base_unit?: string;
   /**
-     * Harga jual batch FIFO terdepan
+     * Harga jual batch FIFO terdepan atau harga katalog saat ini
      * @minimum 0
      */
   sale_price?: number;

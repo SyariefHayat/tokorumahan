@@ -25,52 +25,53 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetProducts200,
-  GetProducts401,
-  GetProducts403,
-  GetProducts423,
-  GetProductsId200,
-  GetProductsId401,
-  GetProductsId403,
-  GetProductsId404,
-  GetProductsId423,
+  CreateProduct201,
+  CreateProduct401,
+  CreateProduct403,
+  CreateProduct409,
+  CreateProduct422,
+  CreateProduct423,
+  CreateProductBody,
+  GetProductById200,
+  GetProductById401,
+  GetProductById403,
+  GetProductById404,
+  GetProductById423,
   GetProductsIdBatches200,
   GetProductsIdBatches401,
   GetProductsIdBatches403,
   GetProductsIdBatches423,
   GetProductsIdBatchesParams,
-  GetProductsIdPriceHistory200,
-  GetProductsIdPriceHistory401,
-  GetProductsIdPriceHistory403,
-  GetProductsIdPriceHistory423,
-  GetProductsIdPriceHistoryParams,
   GetProductsIdPurchaseHistory200,
   GetProductsIdPurchaseHistory401,
   GetProductsIdPurchaseHistory403,
   GetProductsIdPurchaseHistory423,
   GetProductsIdPurchaseHistoryParams,
-  GetProductsParams,
-  PatchProductsId200,
-  PatchProductsId401,
-  PatchProductsId403,
-  PatchProductsId404,
-  PatchProductsId409,
-  PatchProductsId422,
-  PatchProductsId423,
-  PatchProductsIdBody,
-  PostProducts201,
-  PostProducts401,
-  PostProducts403,
-  PostProducts409,
-  PostProducts422,
-  PostProducts423,
-  PostProductsBody,
-  PutProductsIdUnits200,
-  PutProductsIdUnits401,
-  PutProductsIdUnits403,
-  PutProductsIdUnits422,
-  PutProductsIdUnits423,
-  PutProductsIdUnitsBodyItem
+  ListProductPriceHistory200,
+  ListProductPriceHistory401,
+  ListProductPriceHistory403,
+  ListProductPriceHistory423,
+  ListProductPriceHistoryParams,
+  ListProducts200,
+  ListProducts401,
+  ListProducts403,
+  ListProducts423,
+  ListProductsParams,
+  ReplaceProductUnits200,
+  ReplaceProductUnits401,
+  ReplaceProductUnits403,
+  ReplaceProductUnits404,
+  ReplaceProductUnits422,
+  ReplaceProductUnits423,
+  ReplaceProductUnitsBodyItem,
+  UpdateProduct200,
+  UpdateProduct401,
+  UpdateProduct403,
+  UpdateProduct404,
+  UpdateProduct409,
+  UpdateProduct422,
+  UpdateProduct423,
+  UpdateProductBody
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -112,36 +113,36 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getProductsResponse200 = {
-  data: GetProducts200
+export type listProductsResponse200 = {
+  data: ListProducts200
   status: 200
 }
 
-export type getProductsResponse401 = {
-  data: GetProducts401
+export type listProductsResponse401 = {
+  data: ListProducts401
   status: 401
 }
 
-export type getProductsResponse403 = {
-  data: GetProducts403
+export type listProductsResponse403 = {
+  data: ListProducts403
   status: 403
 }
 
-export type getProductsResponse423 = {
-  data: GetProducts423
+export type listProductsResponse423 = {
+  data: ListProducts423
   status: 423
 }
 
-export type getProductsResponseSuccess = (getProductsResponse200) & {
+export type listProductsResponseSuccess = (listProductsResponse200) & {
   headers: Headers;
 };
-export type getProductsResponseError = (getProductsResponse401 | getProductsResponse403 | getProductsResponse423) & {
+export type listProductsResponseError = (listProductsResponse401 | listProductsResponse403 | listProductsResponse423) & {
   headers: Headers;
 };
 
-export type getProductsResponse = (getProductsResponseSuccess | getProductsResponseError)
+export type listProductsResponse = (listProductsResponseSuccess | listProductsResponseError)
 
-export const getGetProductsUrl = (params?: GetProductsParams,) => {
+export const getListProductsUrl = (params?: ListProductsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -157,11 +158,12 @@ export const getGetProductsUrl = (params?: GetProductsParams,) => {
 }
 
 /**
+ * Mengembalikan katalog produk per unit usaha. Pemilik menerima Product dengan harga modal; Kasir menerima ProductPublic tanpa harga modal.
  * @summary Cari produk (nama, kategori, barcode) dengan harga dan stok
  */
-export const getProducts = async (params?: GetProductsParams, options?: RequestInit): Promise<getProductsResponse> => {
+export const listProducts = async (params?: ListProductsParams, options?: RequestInit): Promise<listProductsResponse> => {
 
-  const res = await fetch(getGetProductsUrl(params),
+  const res = await fetch(getListProductsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -173,77 +175,89 @@ export const getProducts = async (params?: GetProductsParams, options?: RequestI
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getProductsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getProductsResponse
+  const data: listProductsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listProductsResponse
 }
 
 
 
 
 
-export const getGetProductsQueryKey = (params?: GetProductsParams,) => {
+export const getListProductsQueryKey = (params?: ListProductsParams,) => {
     return [
     `/api/v1/products`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetProductsQueryOptions = <TData = Awaited<ReturnType<typeof getProducts>>, TError = GetProducts401 | GetProducts403 | GetProducts423>(params?: GetProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProducts>>, TError, TData>>, fetch?: RequestInit}
+export const getListProductsQueryOptions = <TData = Awaited<ReturnType<typeof listProducts>>, TError = ListProducts401 | ListProducts403 | ListProducts423>(params?: ListProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProducts>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetProductsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListProductsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProducts>>> = ({ signal }) => getProducts(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProducts>>> = ({ signal }) => listProducts(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProducts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProducts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetProductsQueryResult = NonNullable<Awaited<ReturnType<typeof getProducts>>>
-export type GetProductsQueryError = GetProducts401 | GetProducts403 | GetProducts423
+export type ListProductsQueryResult = NonNullable<Awaited<ReturnType<typeof listProducts>>>
+export type ListProductsQueryError = ListProducts401 | ListProducts403 | ListProducts423
 
 
-/** @summary Cari produk (nama, kategori, barcode) dengan harga dan stok */
-export function useGetProducts<TData = Awaited<ReturnType<typeof getProducts>>, TError = GetProducts401 | GetProducts403 | GetProducts423>(
- params: undefined |  GetProductsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProducts>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan katalog produk per unit usaha. Pemilik menerima Product dengan harga modal; Kasir menerima ProductPublic tanpa harga modal.
+ * @summary Cari produk (nama, kategori, barcode) dengan harga dan stok
+ */
+export function useListProducts<TData = Awaited<ReturnType<typeof listProducts>>, TError = ListProducts401 | ListProducts403 | ListProducts423>(
+ params: undefined |  ListProductsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProducts>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getProducts>>,
+          Awaited<ReturnType<typeof listProducts>>,
           TError,
-          Awaited<ReturnType<typeof getProducts>>
+          Awaited<ReturnType<typeof listProducts>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Cari produk (nama, kategori, barcode) dengan harga dan stok */
-export function useGetProducts<TData = Awaited<ReturnType<typeof getProducts>>, TError = GetProducts401 | GetProducts403 | GetProducts423>(
- params?: GetProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProducts>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan katalog produk per unit usaha. Pemilik menerima Product dengan harga modal; Kasir menerima ProductPublic tanpa harga modal.
+ * @summary Cari produk (nama, kategori, barcode) dengan harga dan stok
+ */
+export function useListProducts<TData = Awaited<ReturnType<typeof listProducts>>, TError = ListProducts401 | ListProducts403 | ListProducts423>(
+ params?: ListProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProducts>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getProducts>>,
+          Awaited<ReturnType<typeof listProducts>>,
           TError,
-          Awaited<ReturnType<typeof getProducts>>
+          Awaited<ReturnType<typeof listProducts>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Cari produk (nama, kategori, barcode) dengan harga dan stok */
-export function useGetProducts<TData = Awaited<ReturnType<typeof getProducts>>, TError = GetProducts401 | GetProducts403 | GetProducts423>(
- params?: GetProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProducts>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan katalog produk per unit usaha. Pemilik menerima Product dengan harga modal; Kasir menerima ProductPublic tanpa harga modal.
+ * @summary Cari produk (nama, kategori, barcode) dengan harga dan stok
+ */
+export function useListProducts<TData = Awaited<ReturnType<typeof listProducts>>, TError = ListProducts401 | ListProducts403 | ListProducts423>(
+ params?: ListProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProducts>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Cari produk (nama, kategori, barcode) dengan harga dan stok */
-export function useGetProducts<TData = Awaited<ReturnType<typeof getProducts>>, TError = GetProducts401 | GetProducts403 | GetProducts423>(
- params?: GetProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProducts>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan katalog produk per unit usaha. Pemilik menerima Product dengan harga modal; Kasir menerima ProductPublic tanpa harga modal.
+ * @summary Cari produk (nama, kategori, barcode) dengan harga dan stok
+ */
+export function useListProducts<TData = Awaited<ReturnType<typeof listProducts>>, TError = ListProducts401 | ListProducts403 | ListProducts423>(
+ params?: ListProductsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProducts>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetProductsQueryOptions(params,options)
+  const queryOptions = getListProductsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -255,46 +269,46 @@ export function useGetProducts<TData = Awaited<ReturnType<typeof getProducts>>, 
 
 
 
-export type postProductsResponse201 = {
-  data: PostProducts201
+export type createProductResponse201 = {
+  data: CreateProduct201
   status: 201
 }
 
-export type postProductsResponse401 = {
-  data: PostProducts401
+export type createProductResponse401 = {
+  data: CreateProduct401
   status: 401
 }
 
-export type postProductsResponse403 = {
-  data: PostProducts403
+export type createProductResponse403 = {
+  data: CreateProduct403
   status: 403
 }
 
-export type postProductsResponse409 = {
-  data: PostProducts409
+export type createProductResponse409 = {
+  data: CreateProduct409
   status: 409
 }
 
-export type postProductsResponse422 = {
-  data: PostProducts422
+export type createProductResponse422 = {
+  data: CreateProduct422
   status: 422
 }
 
-export type postProductsResponse423 = {
-  data: PostProducts423
+export type createProductResponse423 = {
+  data: CreateProduct423
   status: 423
 }
 
-export type postProductsResponseSuccess = (postProductsResponse201) & {
+export type createProductResponseSuccess = (createProductResponse201) & {
   headers: Headers;
 };
-export type postProductsResponseError = (postProductsResponse401 | postProductsResponse403 | postProductsResponse409 | postProductsResponse422 | postProductsResponse423) & {
+export type createProductResponseError = (createProductResponse401 | createProductResponse403 | createProductResponse409 | createProductResponse422 | createProductResponse423) & {
   headers: Headers;
 };
 
-export type postProductsResponse = (postProductsResponseSuccess | postProductsResponseError)
+export type createProductResponse = (createProductResponseSuccess | createProductResponseError)
 
-export const getPostProductsUrl = () => {
+export const getCreateProductUrl = () => {
 
 
 
@@ -303,37 +317,38 @@ export const getPostProductsUrl = () => {
 }
 
 /**
+ * Menambahkan produk baru ke katalog pada unit usaha dan kategori aktif yang valid (khusus Pemilik).
  * @summary Tambah produk
  */
-export const postProducts = async (postProductsBody: PostProductsBody, options?: RequestInit): Promise<postProductsResponse> => {
+export const createProduct = async (createProductBody: CreateProductBody, options?: RequestInit): Promise<createProductResponse> => {
 
-  const res = await fetch(getPostProductsUrl(),
+  const res = await fetch(getCreateProductUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postProductsBody)
+    body: JSON.stringify(createProductBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postProductsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postProductsResponse
+  const data: createProductResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createProductResponse
 }
 
 
 
 
 
-export const getPostProductsMutationKey = () => ['postProducts'] as const;
+export const getCreateProductMutationKey = () => ['createProduct'] as const;
 
-export const getPostProductsMutationOptions = <TError = PostProducts401 | PostProducts403 | PostProducts409 | PostProducts422 | PostProducts423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProducts>>, TError,PostProductsMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postProducts>>, TError,PostProductsMutationVariables, TContext> => {
+export const getCreateProductMutationOptions = <TError = CreateProduct401 | CreateProduct403 | CreateProduct409 | CreateProduct422 | CreateProduct423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProduct>>, TError,CreateProductMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createProduct>>, TError,CreateProductMutationVariables, TContext> => {
 
-const mutationKey = getPostProductsMutationKey();
+const mutationKey = getCreateProductMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -343,10 +358,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postProducts>>, PostProductsMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createProduct>>, CreateProductMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postProducts(data,fetchOptions)
+          return  createProduct(data,fetchOptions)
         }
 
 
@@ -356,57 +371,60 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostProductsMutationResult = NonNullable<Awaited<ReturnType<typeof postProducts>>>
-    export type PostProductsMutationBody = PostProductsBody
-    export type PostProductsMutationError = PostProducts401 | PostProducts403 | PostProducts409 | PostProducts422 | PostProducts423
-    export type PostProductsMutationVariables = {data: PostProductsBody}
+    export type CreateProductMutationResult = NonNullable<Awaited<ReturnType<typeof createProduct>>>
+    export type CreateProductMutationBody = CreateProductBody
+    export type CreateProductMutationError = CreateProduct401 | CreateProduct403 | CreateProduct409 | CreateProduct422 | CreateProduct423
+    export type CreateProductMutationVariables = {data: CreateProductBody}
 
-    /** @summary Tambah produk */
-export const usePostProducts = <TError = PostProducts401 | PostProducts403 | PostProducts409 | PostProducts422 | PostProducts423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProducts>>, TError,PostProductsMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Menambahkan produk baru ke katalog pada unit usaha dan kategori aktif yang valid (khusus Pemilik).
+ * @summary Tambah produk
+ */
+export const useCreateProduct = <TError = CreateProduct401 | CreateProduct403 | CreateProduct409 | CreateProduct422 | CreateProduct423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProduct>>, TError,CreateProductMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postProducts>>,
+        Awaited<ReturnType<typeof createProduct>>,
         TError,
-        PostProductsMutationVariables,
+        CreateProductMutationVariables,
         TContext
       > => {
-      return useMutation(getPostProductsMutationOptions(options), queryClient);
+      return useMutation(getCreateProductMutationOptions(options), queryClient);
     }
-    export type getProductsIdResponse200 = {
-  data: GetProductsId200
+    export type getProductByIdResponse200 = {
+  data: GetProductById200
   status: 200
 }
 
-export type getProductsIdResponse401 = {
-  data: GetProductsId401
+export type getProductByIdResponse401 = {
+  data: GetProductById401
   status: 401
 }
 
-export type getProductsIdResponse403 = {
-  data: GetProductsId403
+export type getProductByIdResponse403 = {
+  data: GetProductById403
   status: 403
 }
 
-export type getProductsIdResponse404 = {
-  data: GetProductsId404
+export type getProductByIdResponse404 = {
+  data: GetProductById404
   status: 404
 }
 
-export type getProductsIdResponse423 = {
-  data: GetProductsId423
+export type getProductByIdResponse423 = {
+  data: GetProductById423
   status: 423
 }
 
-export type getProductsIdResponseSuccess = (getProductsIdResponse200) & {
+export type getProductByIdResponseSuccess = (getProductByIdResponse200) & {
   headers: Headers;
 };
-export type getProductsIdResponseError = (getProductsIdResponse401 | getProductsIdResponse403 | getProductsIdResponse404 | getProductsIdResponse423) & {
+export type getProductByIdResponseError = (getProductByIdResponse401 | getProductByIdResponse403 | getProductByIdResponse404 | getProductByIdResponse423) & {
   headers: Headers;
 };
 
-export type getProductsIdResponse = (getProductsIdResponseSuccess | getProductsIdResponseError)
+export type getProductByIdResponse = (getProductByIdResponseSuccess | getProductByIdResponseError)
 
-export const getGetProductsIdUrl = (id: number,) => {
+export const getGetProductByIdUrl = (id: number,) => {
 
 
 
@@ -415,11 +433,12 @@ export const getGetProductsIdUrl = (id: number,) => {
 }
 
 /**
+ * Mengembalikan detail satu produk sesuai peran (Product untuk Pemilik, ProductPublic tanpa harga modal untuk Kasir).
  * @summary Detail produk
  */
-export const getProductsId = async (id: number, options?: RequestInit): Promise<getProductsIdResponse> => {
+export const getProductById = async (id: number, options?: RequestInit): Promise<getProductByIdResponse> => {
 
-  const res = await fetch(getGetProductsIdUrl(id),
+  const res = await fetch(getGetProductByIdUrl(id),
   {
     ...options,
     method: 'GET'
@@ -431,77 +450,89 @@ export const getProductsId = async (id: number, options?: RequestInit): Promise<
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getProductsIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getProductsIdResponse
+  const data: getProductByIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getProductByIdResponse
 }
 
 
 
 
 
-export const getGetProductsIdQueryKey = (id: number,) => {
+export const getGetProductByIdQueryKey = (id: number,) => {
     return [
     `/api/v1/products/${id}`
     ] as const;
     }
 
 
-export const getGetProductsIdQueryOptions = <TData = Awaited<ReturnType<typeof getProductsId>>, TError = GetProductsId401 | GetProductsId403 | GetProductsId404 | GetProductsId423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsId>>, TError, TData>>, fetch?: RequestInit}
+export const getGetProductByIdQueryOptions = <TData = Awaited<ReturnType<typeof getProductById>>, TError = GetProductById401 | GetProductById403 | GetProductById404 | GetProductById423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetProductsIdQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetProductByIdQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProductsId>>> = ({ signal }) => getProductsId(id, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProductById>>> = ({ signal }) => getProductById(id, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProductsId>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetProductsIdQueryResult = NonNullable<Awaited<ReturnType<typeof getProductsId>>>
-export type GetProductsIdQueryError = GetProductsId401 | GetProductsId403 | GetProductsId404 | GetProductsId423
+export type GetProductByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getProductById>>>
+export type GetProductByIdQueryError = GetProductById401 | GetProductById403 | GetProductById404 | GetProductById423
 
 
-/** @summary Detail produk */
-export function useGetProductsId<TData = Awaited<ReturnType<typeof getProductsId>>, TError = GetProductsId401 | GetProductsId403 | GetProductsId404 | GetProductsId423>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan detail satu produk sesuai peran (Product untuk Pemilik, ProductPublic tanpa harga modal untuk Kasir).
+ * @summary Detail produk
+ */
+export function useGetProductById<TData = Awaited<ReturnType<typeof getProductById>>, TError = GetProductById401 | GetProductById403 | GetProductById404 | GetProductById423>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getProductsId>>,
+          Awaited<ReturnType<typeof getProductById>>,
           TError,
-          Awaited<ReturnType<typeof getProductsId>>
+          Awaited<ReturnType<typeof getProductById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail produk */
-export function useGetProductsId<TData = Awaited<ReturnType<typeof getProductsId>>, TError = GetProductsId401 | GetProductsId403 | GetProductsId404 | GetProductsId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan detail satu produk sesuai peran (Product untuk Pemilik, ProductPublic tanpa harga modal untuk Kasir).
+ * @summary Detail produk
+ */
+export function useGetProductById<TData = Awaited<ReturnType<typeof getProductById>>, TError = GetProductById401 | GetProductById403 | GetProductById404 | GetProductById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getProductsId>>,
+          Awaited<ReturnType<typeof getProductById>>,
           TError,
-          Awaited<ReturnType<typeof getProductsId>>
+          Awaited<ReturnType<typeof getProductById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail produk */
-export function useGetProductsId<TData = Awaited<ReturnType<typeof getProductsId>>, TError = GetProductsId401 | GetProductsId403 | GetProductsId404 | GetProductsId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan detail satu produk sesuai peran (Product untuk Pemilik, ProductPublic tanpa harga modal untuk Kasir).
+ * @summary Detail produk
+ */
+export function useGetProductById<TData = Awaited<ReturnType<typeof getProductById>>, TError = GetProductById401 | GetProductById403 | GetProductById404 | GetProductById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail produk */
-export function useGetProductsId<TData = Awaited<ReturnType<typeof getProductsId>>, TError = GetProductsId401 | GetProductsId403 | GetProductsId404 | GetProductsId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan detail satu produk sesuai peran (Product untuk Pemilik, ProductPublic tanpa harga modal untuk Kasir).
+ * @summary Detail produk
+ */
+export function useGetProductById<TData = Awaited<ReturnType<typeof getProductById>>, TError = GetProductById401 | GetProductById403 | GetProductById404 | GetProductById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetProductsIdQueryOptions(id,options)
+  const queryOptions = getGetProductByIdQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -513,51 +544,51 @@ export function useGetProductsId<TData = Awaited<ReturnType<typeof getProductsId
 
 
 
-export type patchProductsIdResponse200 = {
-  data: PatchProductsId200
+export type updateProductResponse200 = {
+  data: UpdateProduct200
   status: 200
 }
 
-export type patchProductsIdResponse401 = {
-  data: PatchProductsId401
+export type updateProductResponse401 = {
+  data: UpdateProduct401
   status: 401
 }
 
-export type patchProductsIdResponse403 = {
-  data: PatchProductsId403
+export type updateProductResponse403 = {
+  data: UpdateProduct403
   status: 403
 }
 
-export type patchProductsIdResponse404 = {
-  data: PatchProductsId404
+export type updateProductResponse404 = {
+  data: UpdateProduct404
   status: 404
 }
 
-export type patchProductsIdResponse409 = {
-  data: PatchProductsId409
+export type updateProductResponse409 = {
+  data: UpdateProduct409
   status: 409
 }
 
-export type patchProductsIdResponse422 = {
-  data: PatchProductsId422
+export type updateProductResponse422 = {
+  data: UpdateProduct422
   status: 422
 }
 
-export type patchProductsIdResponse423 = {
-  data: PatchProductsId423
+export type updateProductResponse423 = {
+  data: UpdateProduct423
   status: 423
 }
 
-export type patchProductsIdResponseSuccess = (patchProductsIdResponse200) & {
+export type updateProductResponseSuccess = (updateProductResponse200) & {
   headers: Headers;
 };
-export type patchProductsIdResponseError = (patchProductsIdResponse401 | patchProductsIdResponse403 | patchProductsIdResponse404 | patchProductsIdResponse409 | patchProductsIdResponse422 | patchProductsIdResponse423) & {
+export type updateProductResponseError = (updateProductResponse401 | updateProductResponse403 | updateProductResponse404 | updateProductResponse409 | updateProductResponse422 | updateProductResponse423) & {
   headers: Headers;
 };
 
-export type patchProductsIdResponse = (patchProductsIdResponseSuccess | patchProductsIdResponseError)
+export type updateProductResponse = (updateProductResponseSuccess | updateProductResponseError)
 
-export const getPatchProductsIdUrl = (id: number,) => {
+export const getUpdateProductUrl = (id: number,) => {
 
 
 
@@ -569,36 +600,36 @@ export const getPatchProductsIdUrl = (id: number,) => {
  * Perubahan harga otomatis masuk product_price_history dan audit_logs. Harga baru tidak mengubah transaksi lama.
  * @summary Ubah produk, harga, atau nonaktifkan (tidak ada hapus permanen)
  */
-export const patchProductsId = async (id: number,
-    patchProductsIdBody: PatchProductsIdBody, options?: RequestInit): Promise<patchProductsIdResponse> => {
+export const updateProduct = async (id: number,
+    updateProductBody: UpdateProductBody, options?: RequestInit): Promise<updateProductResponse> => {
 
-  const res = await fetch(getPatchProductsIdUrl(id),
+  const res = await fetch(getUpdateProductUrl(id),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(patchProductsIdBody)
+    body: JSON.stringify(updateProductBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: patchProductsIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as patchProductsIdResponse
+  const data: updateProductResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateProductResponse
 }
 
 
 
 
 
-export const getPatchProductsIdMutationKey = () => ['patchProductsId'] as const;
+export const getUpdateProductMutationKey = () => ['updateProduct'] as const;
 
-export const getPatchProductsIdMutationOptions = <TError = PatchProductsId401 | PatchProductsId403 | PatchProductsId404 | PatchProductsId409 | PatchProductsId422 | PatchProductsId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProductsId>>, TError,PatchProductsIdMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof patchProductsId>>, TError,PatchProductsIdMutationVariables, TContext> => {
+export const getUpdateProductMutationOptions = <TError = UpdateProduct401 | UpdateProduct403 | UpdateProduct404 | UpdateProduct409 | UpdateProduct422 | UpdateProduct423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProduct>>, TError,UpdateProductMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof updateProduct>>, TError,UpdateProductMutationVariables, TContext> => {
 
-const mutationKey = getPatchProductsIdMutationKey();
+const mutationKey = getUpdateProductMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -608,10 +639,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchProductsId>>, PatchProductsIdMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateProduct>>, UpdateProductMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  patchProductsId(id,data,fetchOptions)
+          return  updateProduct(id,data,fetchOptions)
         }
 
 
@@ -621,60 +652,65 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PatchProductsIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchProductsId>>>
-    export type PatchProductsIdMutationBody = PatchProductsIdBody
-    export type PatchProductsIdMutationError = PatchProductsId401 | PatchProductsId403 | PatchProductsId404 | PatchProductsId409 | PatchProductsId422 | PatchProductsId423
-    export type PatchProductsIdMutationVariables = {id: number;data: PatchProductsIdBody}
+    export type UpdateProductMutationResult = NonNullable<Awaited<ReturnType<typeof updateProduct>>>
+    export type UpdateProductMutationBody = UpdateProductBody
+    export type UpdateProductMutationError = UpdateProduct401 | UpdateProduct403 | UpdateProduct404 | UpdateProduct409 | UpdateProduct422 | UpdateProduct423
+    export type UpdateProductMutationVariables = {id: number;data: UpdateProductBody}
 
     /**
  * Perubahan harga otomatis masuk product_price_history dan audit_logs. Harga baru tidak mengubah transaksi lama.
  * @summary Ubah produk, harga, atau nonaktifkan (tidak ada hapus permanen)
  */
-export const usePatchProductsId = <TError = PatchProductsId401 | PatchProductsId403 | PatchProductsId404 | PatchProductsId409 | PatchProductsId422 | PatchProductsId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProductsId>>, TError,PatchProductsIdMutationVariables, TContext>, fetch?: RequestInit}
+export const useUpdateProduct = <TError = UpdateProduct401 | UpdateProduct403 | UpdateProduct404 | UpdateProduct409 | UpdateProduct422 | UpdateProduct423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProduct>>, TError,UpdateProductMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof patchProductsId>>,
+        Awaited<ReturnType<typeof updateProduct>>,
         TError,
-        PatchProductsIdMutationVariables,
+        UpdateProductMutationVariables,
         TContext
       > => {
-      return useMutation(getPatchProductsIdMutationOptions(options), queryClient);
+      return useMutation(getUpdateProductMutationOptions(options), queryClient);
     }
-    export type putProductsIdUnitsResponse200 = {
-  data: PutProductsIdUnits200
+    export type replaceProductUnitsResponse200 = {
+  data: ReplaceProductUnits200
   status: 200
 }
 
-export type putProductsIdUnitsResponse401 = {
-  data: PutProductsIdUnits401
+export type replaceProductUnitsResponse401 = {
+  data: ReplaceProductUnits401
   status: 401
 }
 
-export type putProductsIdUnitsResponse403 = {
-  data: PutProductsIdUnits403
+export type replaceProductUnitsResponse403 = {
+  data: ReplaceProductUnits403
   status: 403
 }
 
-export type putProductsIdUnitsResponse422 = {
-  data: PutProductsIdUnits422
+export type replaceProductUnitsResponse404 = {
+  data: ReplaceProductUnits404
+  status: 404
+}
+
+export type replaceProductUnitsResponse422 = {
+  data: ReplaceProductUnits422
   status: 422
 }
 
-export type putProductsIdUnitsResponse423 = {
-  data: PutProductsIdUnits423
+export type replaceProductUnitsResponse423 = {
+  data: ReplaceProductUnits423
   status: 423
 }
 
-export type putProductsIdUnitsResponseSuccess = (putProductsIdUnitsResponse200) & {
+export type replaceProductUnitsResponseSuccess = (replaceProductUnitsResponse200) & {
   headers: Headers;
 };
-export type putProductsIdUnitsResponseError = (putProductsIdUnitsResponse401 | putProductsIdUnitsResponse403 | putProductsIdUnitsResponse422 | putProductsIdUnitsResponse423) & {
+export type replaceProductUnitsResponseError = (replaceProductUnitsResponse401 | replaceProductUnitsResponse403 | replaceProductUnitsResponse404 | replaceProductUnitsResponse422 | replaceProductUnitsResponse423) & {
   headers: Headers;
 };
 
-export type putProductsIdUnitsResponse = (putProductsIdUnitsResponseSuccess | putProductsIdUnitsResponseError)
+export type replaceProductUnitsResponse = (replaceProductUnitsResponseSuccess | replaceProductUnitsResponseError)
 
-export const getPutProductsIdUnitsUrl = (id: number,) => {
+export const getReplaceProductUnitsUrl = (id: number,) => {
 
 
 
@@ -683,38 +719,39 @@ export const getPutProductsIdUnitsUrl = (id: number,) => {
 }
 
 /**
+ * Mengatur daftar satuan pembelian alternatif dan faktor konversi positif ke satuan dasar produk (khusus Pemilik).
  * @summary Atur satuan pembelian dan faktor konversi
  */
-export const putProductsIdUnits = async (id: number,
-    putProductsIdUnitsBodyItem: PutProductsIdUnitsBodyItem[], options?: RequestInit): Promise<putProductsIdUnitsResponse> => {
+export const replaceProductUnits = async (id: number,
+    replaceProductUnitsBodyItem: ReplaceProductUnitsBodyItem[], options?: RequestInit): Promise<replaceProductUnitsResponse> => {
 
-  const res = await fetch(getPutProductsIdUnitsUrl(id),
+  const res = await fetch(getReplaceProductUnitsUrl(id),
   {
     ...options,
     method: 'PUT',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(putProductsIdUnitsBodyItem)
+    body: JSON.stringify(replaceProductUnitsBodyItem)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: putProductsIdUnitsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as putProductsIdUnitsResponse
+  const data: replaceProductUnitsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as replaceProductUnitsResponse
 }
 
 
 
 
 
-export const getPutProductsIdUnitsMutationKey = () => ['putProductsIdUnits'] as const;
+export const getReplaceProductUnitsMutationKey = () => ['replaceProductUnits'] as const;
 
-export const getPutProductsIdUnitsMutationOptions = <TError = PutProductsIdUnits401 | PutProductsIdUnits403 | PutProductsIdUnits422 | PutProductsIdUnits423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putProductsIdUnits>>, TError,PutProductsIdUnitsMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof putProductsIdUnits>>, TError,PutProductsIdUnitsMutationVariables, TContext> => {
+export const getReplaceProductUnitsMutationOptions = <TError = ReplaceProductUnits401 | ReplaceProductUnits403 | ReplaceProductUnits404 | ReplaceProductUnits422 | ReplaceProductUnits423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof replaceProductUnits>>, TError,ReplaceProductUnitsMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof replaceProductUnits>>, TError,ReplaceProductUnitsMutationVariables, TContext> => {
 
-const mutationKey = getPutProductsIdUnitsMutationKey();
+const mutationKey = getReplaceProductUnitsMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -724,10 +761,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putProductsIdUnits>>, PutProductsIdUnitsMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof replaceProductUnits>>, ReplaceProductUnitsMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  putProductsIdUnits(id,data,fetchOptions)
+          return  replaceProductUnits(id,data,fetchOptions)
         }
 
 
@@ -737,53 +774,56 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PutProductsIdUnitsMutationResult = NonNullable<Awaited<ReturnType<typeof putProductsIdUnits>>>
-    export type PutProductsIdUnitsMutationBody = PutProductsIdUnitsBodyItem[]
-    export type PutProductsIdUnitsMutationError = PutProductsIdUnits401 | PutProductsIdUnits403 | PutProductsIdUnits422 | PutProductsIdUnits423
-    export type PutProductsIdUnitsMutationVariables = {id: number;data: PutProductsIdUnitsBodyItem[]}
+    export type ReplaceProductUnitsMutationResult = NonNullable<Awaited<ReturnType<typeof replaceProductUnits>>>
+    export type ReplaceProductUnitsMutationBody = ReplaceProductUnitsBodyItem[]
+    export type ReplaceProductUnitsMutationError = ReplaceProductUnits401 | ReplaceProductUnits403 | ReplaceProductUnits404 | ReplaceProductUnits422 | ReplaceProductUnits423
+    export type ReplaceProductUnitsMutationVariables = {id: number;data: ReplaceProductUnitsBodyItem[]}
 
-    /** @summary Atur satuan pembelian dan faktor konversi */
-export const usePutProductsIdUnits = <TError = PutProductsIdUnits401 | PutProductsIdUnits403 | PutProductsIdUnits422 | PutProductsIdUnits423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putProductsIdUnits>>, TError,PutProductsIdUnitsMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Mengatur daftar satuan pembelian alternatif dan faktor konversi positif ke satuan dasar produk (khusus Pemilik).
+ * @summary Atur satuan pembelian dan faktor konversi
+ */
+export const useReplaceProductUnits = <TError = ReplaceProductUnits401 | ReplaceProductUnits403 | ReplaceProductUnits404 | ReplaceProductUnits422 | ReplaceProductUnits423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof replaceProductUnits>>, TError,ReplaceProductUnitsMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof putProductsIdUnits>>,
+        Awaited<ReturnType<typeof replaceProductUnits>>,
         TError,
-        PutProductsIdUnitsMutationVariables,
+        ReplaceProductUnitsMutationVariables,
         TContext
       > => {
-      return useMutation(getPutProductsIdUnitsMutationOptions(options), queryClient);
+      return useMutation(getReplaceProductUnitsMutationOptions(options), queryClient);
     }
-    export type getProductsIdPriceHistoryResponse200 = {
-  data: GetProductsIdPriceHistory200
+    export type listProductPriceHistoryResponse200 = {
+  data: ListProductPriceHistory200
   status: 200
 }
 
-export type getProductsIdPriceHistoryResponse401 = {
-  data: GetProductsIdPriceHistory401
+export type listProductPriceHistoryResponse401 = {
+  data: ListProductPriceHistory401
   status: 401
 }
 
-export type getProductsIdPriceHistoryResponse403 = {
-  data: GetProductsIdPriceHistory403
+export type listProductPriceHistoryResponse403 = {
+  data: ListProductPriceHistory403
   status: 403
 }
 
-export type getProductsIdPriceHistoryResponse423 = {
-  data: GetProductsIdPriceHistory423
+export type listProductPriceHistoryResponse423 = {
+  data: ListProductPriceHistory423
   status: 423
 }
 
-export type getProductsIdPriceHistoryResponseSuccess = (getProductsIdPriceHistoryResponse200) & {
+export type listProductPriceHistoryResponseSuccess = (listProductPriceHistoryResponse200) & {
   headers: Headers;
 };
-export type getProductsIdPriceHistoryResponseError = (getProductsIdPriceHistoryResponse401 | getProductsIdPriceHistoryResponse403 | getProductsIdPriceHistoryResponse423) & {
+export type listProductPriceHistoryResponseError = (listProductPriceHistoryResponse401 | listProductPriceHistoryResponse403 | listProductPriceHistoryResponse423) & {
   headers: Headers;
 };
 
-export type getProductsIdPriceHistoryResponse = (getProductsIdPriceHistoryResponseSuccess | getProductsIdPriceHistoryResponseError)
+export type listProductPriceHistoryResponse = (listProductPriceHistoryResponseSuccess | listProductPriceHistoryResponseError)
 
-export const getGetProductsIdPriceHistoryUrl = (id: number,
-    params?: GetProductsIdPriceHistoryParams,) => {
+export const getListProductPriceHistoryUrl = (id: number,
+    params?: ListProductPriceHistoryParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -799,12 +839,13 @@ export const getGetProductsIdPriceHistoryUrl = (id: number,
 }
 
 /**
+ * Mengembalikan riwayat perubahan harga modal dan harga jual produk secara append-only (khusus Pemilik).
  * @summary Riwayat perubahan harga
  */
-export const getProductsIdPriceHistory = async (id: number,
-    params?: GetProductsIdPriceHistoryParams, options?: RequestInit): Promise<getProductsIdPriceHistoryResponse> => {
+export const listProductPriceHistory = async (id: number,
+    params?: ListProductPriceHistoryParams, options?: RequestInit): Promise<listProductPriceHistoryResponse> => {
 
-  const res = await fetch(getGetProductsIdPriceHistoryUrl(id,params),
+  const res = await fetch(getListProductPriceHistoryUrl(id,params),
   {
     ...options,
     method: 'GET'
@@ -816,83 +857,95 @@ export const getProductsIdPriceHistory = async (id: number,
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getProductsIdPriceHistoryResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getProductsIdPriceHistoryResponse
+  const data: listProductPriceHistoryResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listProductPriceHistoryResponse
 }
 
 
 
 
 
-export const getGetProductsIdPriceHistoryQueryKey = (id: number,
-    params?: GetProductsIdPriceHistoryParams,) => {
+export const getListProductPriceHistoryQueryKey = (id: number,
+    params?: ListProductPriceHistoryParams,) => {
     return [
     `/api/v1/products/${id}/price-history`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetProductsIdPriceHistoryQueryOptions = <TData = Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError = GetProductsIdPriceHistory401 | GetProductsIdPriceHistory403 | GetProductsIdPriceHistory423>(id: number,
-    params?: GetProductsIdPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError, TData>>, fetch?: RequestInit}
+export const getListProductPriceHistoryQueryOptions = <TData = Awaited<ReturnType<typeof listProductPriceHistory>>, TError = ListProductPriceHistory401 | ListProductPriceHistory403 | ListProductPriceHistory423>(id: number,
+    params?: ListProductPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductPriceHistory>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetProductsIdPriceHistoryQueryKey(id,params);
+  const queryKey =  queryOptions?.queryKey ?? getListProductPriceHistoryQueryKey(id,params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProductsIdPriceHistory>>> = ({ signal }) => getProductsIdPriceHistory(id,params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProductPriceHistory>>> = ({ signal }) => listProductPriceHistory(id,params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProductPriceHistory>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetProductsIdPriceHistoryQueryResult = NonNullable<Awaited<ReturnType<typeof getProductsIdPriceHistory>>>
-export type GetProductsIdPriceHistoryQueryError = GetProductsIdPriceHistory401 | GetProductsIdPriceHistory403 | GetProductsIdPriceHistory423
+export type ListProductPriceHistoryQueryResult = NonNullable<Awaited<ReturnType<typeof listProductPriceHistory>>>
+export type ListProductPriceHistoryQueryError = ListProductPriceHistory401 | ListProductPriceHistory403 | ListProductPriceHistory423
 
 
-/** @summary Riwayat perubahan harga */
-export function useGetProductsIdPriceHistory<TData = Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError = GetProductsIdPriceHistory401 | GetProductsIdPriceHistory403 | GetProductsIdPriceHistory423>(
+/**
+ * Mengembalikan riwayat perubahan harga modal dan harga jual produk secara append-only (khusus Pemilik).
+ * @summary Riwayat perubahan harga
+ */
+export function useListProductPriceHistory<TData = Awaited<ReturnType<typeof listProductPriceHistory>>, TError = ListProductPriceHistory401 | ListProductPriceHistory403 | ListProductPriceHistory423>(
  id: number,
-    params: undefined |  GetProductsIdPriceHistoryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError, TData>> & Pick<
+    params: undefined |  ListProductPriceHistoryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductPriceHistory>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getProductsIdPriceHistory>>,
+          Awaited<ReturnType<typeof listProductPriceHistory>>,
           TError,
-          Awaited<ReturnType<typeof getProductsIdPriceHistory>>
+          Awaited<ReturnType<typeof listProductPriceHistory>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat perubahan harga */
-export function useGetProductsIdPriceHistory<TData = Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError = GetProductsIdPriceHistory401 | GetProductsIdPriceHistory403 | GetProductsIdPriceHistory423>(
+/**
+ * Mengembalikan riwayat perubahan harga modal dan harga jual produk secara append-only (khusus Pemilik).
+ * @summary Riwayat perubahan harga
+ */
+export function useListProductPriceHistory<TData = Awaited<ReturnType<typeof listProductPriceHistory>>, TError = ListProductPriceHistory401 | ListProductPriceHistory403 | ListProductPriceHistory423>(
  id: number,
-    params?: GetProductsIdPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError, TData>> & Pick<
+    params?: ListProductPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductPriceHistory>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getProductsIdPriceHistory>>,
+          Awaited<ReturnType<typeof listProductPriceHistory>>,
           TError,
-          Awaited<ReturnType<typeof getProductsIdPriceHistory>>
+          Awaited<ReturnType<typeof listProductPriceHistory>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat perubahan harga */
-export function useGetProductsIdPriceHistory<TData = Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError = GetProductsIdPriceHistory401 | GetProductsIdPriceHistory403 | GetProductsIdPriceHistory423>(
+/**
+ * Mengembalikan riwayat perubahan harga modal dan harga jual produk secara append-only (khusus Pemilik).
+ * @summary Riwayat perubahan harga
+ */
+export function useListProductPriceHistory<TData = Awaited<ReturnType<typeof listProductPriceHistory>>, TError = ListProductPriceHistory401 | ListProductPriceHistory403 | ListProductPriceHistory423>(
  id: number,
-    params?: GetProductsIdPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError, TData>>, fetch?: RequestInit}
+    params?: ListProductPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductPriceHistory>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat perubahan harga */
-export function useGetProductsIdPriceHistory<TData = Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError = GetProductsIdPriceHistory401 | GetProductsIdPriceHistory403 | GetProductsIdPriceHistory423>(
+/**
+ * Mengembalikan riwayat perubahan harga modal dan harga jual produk secara append-only (khusus Pemilik).
+ * @summary Riwayat perubahan harga
+ */
+export function useListProductPriceHistory<TData = Awaited<ReturnType<typeof listProductPriceHistory>>, TError = ListProductPriceHistory401 | ListProductPriceHistory403 | ListProductPriceHistory423>(
  id: number,
-    params?: GetProductsIdPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProductsIdPriceHistory>>, TError, TData>>, fetch?: RequestInit}
+    params?: ListProductPriceHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductPriceHistory>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetProductsIdPriceHistoryQueryOptions(id,params,options)
+  const queryOptions = getListProductPriceHistoryQueryOptions(id,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

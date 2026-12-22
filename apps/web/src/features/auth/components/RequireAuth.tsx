@@ -44,6 +44,9 @@ export function RequireAuth({ children }: { children: ReactNode }) {
               <Link to="/master" className="text-muted-foreground hover:text-foreground">
                 Unit &amp; Kategori
               </Link>
+              <Link to="/products" className="text-muted-foreground hover:text-foreground">
+                Produk
+              </Link>
             </nav>
           </div>
           <div className="flex items-center gap-3">
