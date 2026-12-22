@@ -22,7 +22,7 @@ export const getAuditLogsQueryPerPageMax = 100;
 
 
 export const GetAuditLogsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "user_id": zod.int().optional(),
   "action": zod.string().optional(),
   "entity_table": zod.string().optional(),

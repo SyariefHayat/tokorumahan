@@ -25,34 +25,39 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetBusinessUnits200,
-  GetBusinessUnits401,
-  GetBusinessUnits403,
-  GetBusinessUnits423,
-  GetCategories200,
-  GetCategories401,
-  GetCategories403,
-  GetCategories423,
-  GetCategoriesParams,
-  PatchBusinessUnitsId200,
-  PatchBusinessUnitsId401,
-  PatchBusinessUnitsId403,
-  PatchBusinessUnitsId422,
-  PatchBusinessUnitsId423,
-  PatchBusinessUnitsIdBody,
-  PatchCategoriesId200,
-  PatchCategoriesId401,
-  PatchCategoriesId403,
-  PatchCategoriesId422,
-  PatchCategoriesId423,
-  PatchCategoriesIdBody,
-  PostCategories201,
-  PostCategories401,
-  PostCategories403,
-  PostCategories409,
-  PostCategories422,
-  PostCategories423,
-  PostCategoriesBody
+  CreateCategory201,
+  CreateCategory401,
+  CreateCategory403,
+  CreateCategory404,
+  CreateCategory409,
+  CreateCategory422,
+  CreateCategory423,
+  CreateCategoryBody,
+  ListBusinessUnits200,
+  ListBusinessUnits401,
+  ListBusinessUnits403,
+  ListBusinessUnits423,
+  ListCategories200,
+  ListCategories401,
+  ListCategories403,
+  ListCategories404,
+  ListCategories423,
+  ListCategoriesParams,
+  UpdateBusinessUnit200,
+  UpdateBusinessUnit401,
+  UpdateBusinessUnit403,
+  UpdateBusinessUnit404,
+  UpdateBusinessUnit422,
+  UpdateBusinessUnit423,
+  UpdateBusinessUnitBody,
+  UpdateCategory200,
+  UpdateCategory401,
+  UpdateCategory403,
+  UpdateCategory404,
+  UpdateCategory409,
+  UpdateCategory422,
+  UpdateCategory423,
+  UpdateCategoryBody
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -94,36 +99,36 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getBusinessUnitsResponse200 = {
-  data: GetBusinessUnits200
+export type listBusinessUnitsResponse200 = {
+  data: ListBusinessUnits200
   status: 200
 }
 
-export type getBusinessUnitsResponse401 = {
-  data: GetBusinessUnits401
+export type listBusinessUnitsResponse401 = {
+  data: ListBusinessUnits401
   status: 401
 }
 
-export type getBusinessUnitsResponse403 = {
-  data: GetBusinessUnits403
+export type listBusinessUnitsResponse403 = {
+  data: ListBusinessUnits403
   status: 403
 }
 
-export type getBusinessUnitsResponse423 = {
-  data: GetBusinessUnits423
+export type listBusinessUnitsResponse423 = {
+  data: ListBusinessUnits423
   status: 423
 }
 
-export type getBusinessUnitsResponseSuccess = (getBusinessUnitsResponse200) & {
+export type listBusinessUnitsResponseSuccess = (listBusinessUnitsResponse200) & {
   headers: Headers;
 };
-export type getBusinessUnitsResponseError = (getBusinessUnitsResponse401 | getBusinessUnitsResponse403 | getBusinessUnitsResponse423) & {
+export type listBusinessUnitsResponseError = (listBusinessUnitsResponse401 | listBusinessUnitsResponse403 | listBusinessUnitsResponse423) & {
   headers: Headers;
 };
 
-export type getBusinessUnitsResponse = (getBusinessUnitsResponseSuccess | getBusinessUnitsResponseError)
+export type listBusinessUnitsResponse = (listBusinessUnitsResponseSuccess | listBusinessUnitsResponseError)
 
-export const getGetBusinessUnitsUrl = () => {
+export const getListBusinessUnitsUrl = () => {
 
 
 
@@ -132,11 +137,12 @@ export const getGetBusinessUnitsUrl = () => {
 }
 
 /**
+ * Mengembalikan daftar tiga unit usaha tetap (SEMBAKO, GALON, LPG) dengan UUID stabil.
  * @summary Daftar tiga unit usaha
  */
-export const getBusinessUnits = async ( options?: RequestInit): Promise<getBusinessUnitsResponse> => {
+export const listBusinessUnits = async ( options?: RequestInit): Promise<listBusinessUnitsResponse> => {
 
-  const res = await fetch(getGetBusinessUnitsUrl(),
+  const res = await fetch(getListBusinessUnitsUrl(),
   {
     ...options,
     method: 'GET'
@@ -148,77 +154,89 @@ export const getBusinessUnits = async ( options?: RequestInit): Promise<getBusin
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getBusinessUnitsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getBusinessUnitsResponse
+  const data: listBusinessUnitsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listBusinessUnitsResponse
 }
 
 
 
 
 
-export const getGetBusinessUnitsQueryKey = () => {
+export const getListBusinessUnitsQueryKey = () => {
     return [
     `/api/v1/business-units`
     ] as const;
     }
 
 
-export const getGetBusinessUnitsQueryOptions = <TData = Awaited<ReturnType<typeof getBusinessUnits>>, TError = GetBusinessUnits401 | GetBusinessUnits403 | GetBusinessUnits423>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBusinessUnits>>, TError, TData>>, fetch?: RequestInit}
+export const getListBusinessUnitsQueryOptions = <TData = Awaited<ReturnType<typeof listBusinessUnits>>, TError = ListBusinessUnits401 | ListBusinessUnits403 | ListBusinessUnits423>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listBusinessUnits>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetBusinessUnitsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getListBusinessUnitsQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBusinessUnits>>> = ({ signal }) => getBusinessUnits({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listBusinessUnits>>> = ({ signal }) => listBusinessUnits({ signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBusinessUnits>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listBusinessUnits>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetBusinessUnitsQueryResult = NonNullable<Awaited<ReturnType<typeof getBusinessUnits>>>
-export type GetBusinessUnitsQueryError = GetBusinessUnits401 | GetBusinessUnits403 | GetBusinessUnits423
+export type ListBusinessUnitsQueryResult = NonNullable<Awaited<ReturnType<typeof listBusinessUnits>>>
+export type ListBusinessUnitsQueryError = ListBusinessUnits401 | ListBusinessUnits403 | ListBusinessUnits423
 
 
-/** @summary Daftar tiga unit usaha */
-export function useGetBusinessUnits<TData = Awaited<ReturnType<typeof getBusinessUnits>>, TError = GetBusinessUnits401 | GetBusinessUnits403 | GetBusinessUnits423>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBusinessUnits>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar tiga unit usaha tetap (SEMBAKO, GALON, LPG) dengan UUID stabil.
+ * @summary Daftar tiga unit usaha
+ */
+export function useListBusinessUnits<TData = Awaited<ReturnType<typeof listBusinessUnits>>, TError = ListBusinessUnits401 | ListBusinessUnits403 | ListBusinessUnits423>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listBusinessUnits>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBusinessUnits>>,
+          Awaited<ReturnType<typeof listBusinessUnits>>,
           TError,
-          Awaited<ReturnType<typeof getBusinessUnits>>
+          Awaited<ReturnType<typeof listBusinessUnits>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar tiga unit usaha */
-export function useGetBusinessUnits<TData = Awaited<ReturnType<typeof getBusinessUnits>>, TError = GetBusinessUnits401 | GetBusinessUnits403 | GetBusinessUnits423>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBusinessUnits>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar tiga unit usaha tetap (SEMBAKO, GALON, LPG) dengan UUID stabil.
+ * @summary Daftar tiga unit usaha
+ */
+export function useListBusinessUnits<TData = Awaited<ReturnType<typeof listBusinessUnits>>, TError = ListBusinessUnits401 | ListBusinessUnits403 | ListBusinessUnits423>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listBusinessUnits>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBusinessUnits>>,
+          Awaited<ReturnType<typeof listBusinessUnits>>,
           TError,
-          Awaited<ReturnType<typeof getBusinessUnits>>
+          Awaited<ReturnType<typeof listBusinessUnits>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar tiga unit usaha */
-export function useGetBusinessUnits<TData = Awaited<ReturnType<typeof getBusinessUnits>>, TError = GetBusinessUnits401 | GetBusinessUnits403 | GetBusinessUnits423>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBusinessUnits>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar tiga unit usaha tetap (SEMBAKO, GALON, LPG) dengan UUID stabil.
+ * @summary Daftar tiga unit usaha
+ */
+export function useListBusinessUnits<TData = Awaited<ReturnType<typeof listBusinessUnits>>, TError = ListBusinessUnits401 | ListBusinessUnits403 | ListBusinessUnits423>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listBusinessUnits>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar tiga unit usaha */
-export function useGetBusinessUnits<TData = Awaited<ReturnType<typeof getBusinessUnits>>, TError = GetBusinessUnits401 | GetBusinessUnits403 | GetBusinessUnits423>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBusinessUnits>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar tiga unit usaha tetap (SEMBAKO, GALON, LPG) dengan UUID stabil.
+ * @summary Daftar tiga unit usaha
+ */
+export function useListBusinessUnits<TData = Awaited<ReturnType<typeof listBusinessUnits>>, TError = ListBusinessUnits401 | ListBusinessUnits403 | ListBusinessUnits423>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listBusinessUnits>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetBusinessUnitsQueryOptions(options)
+  const queryOptions = getListBusinessUnitsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -230,41 +248,46 @@ export function useGetBusinessUnits<TData = Awaited<ReturnType<typeof getBusines
 
 
 
-export type patchBusinessUnitsIdResponse200 = {
-  data: PatchBusinessUnitsId200
+export type updateBusinessUnitResponse200 = {
+  data: UpdateBusinessUnit200
   status: 200
 }
 
-export type patchBusinessUnitsIdResponse401 = {
-  data: PatchBusinessUnitsId401
+export type updateBusinessUnitResponse401 = {
+  data: UpdateBusinessUnit401
   status: 401
 }
 
-export type patchBusinessUnitsIdResponse403 = {
-  data: PatchBusinessUnitsId403
+export type updateBusinessUnitResponse403 = {
+  data: UpdateBusinessUnit403
   status: 403
 }
 
-export type patchBusinessUnitsIdResponse422 = {
-  data: PatchBusinessUnitsId422
+export type updateBusinessUnitResponse404 = {
+  data: UpdateBusinessUnit404
+  status: 404
+}
+
+export type updateBusinessUnitResponse422 = {
+  data: UpdateBusinessUnit422
   status: 422
 }
 
-export type patchBusinessUnitsIdResponse423 = {
-  data: PatchBusinessUnitsId423
+export type updateBusinessUnitResponse423 = {
+  data: UpdateBusinessUnit423
   status: 423
 }
 
-export type patchBusinessUnitsIdResponseSuccess = (patchBusinessUnitsIdResponse200) & {
+export type updateBusinessUnitResponseSuccess = (updateBusinessUnitResponse200) & {
   headers: Headers;
 };
-export type patchBusinessUnitsIdResponseError = (patchBusinessUnitsIdResponse401 | patchBusinessUnitsIdResponse403 | patchBusinessUnitsIdResponse422 | patchBusinessUnitsIdResponse423) & {
+export type updateBusinessUnitResponseError = (updateBusinessUnitResponse401 | updateBusinessUnitResponse403 | updateBusinessUnitResponse404 | updateBusinessUnitResponse422 | updateBusinessUnitResponse423) & {
   headers: Headers;
 };
 
-export type patchBusinessUnitsIdResponse = (patchBusinessUnitsIdResponseSuccess | patchBusinessUnitsIdResponseError)
+export type updateBusinessUnitResponse = (updateBusinessUnitResponseSuccess | updateBusinessUnitResponseError)
 
-export const getPatchBusinessUnitsIdUrl = (id: number,) => {
+export const getUpdateBusinessUnitUrl = (id: string,) => {
 
 
 
@@ -273,38 +296,39 @@ export const getPatchBusinessUnitsIdUrl = (id: number,) => {
 }
 
 /**
+ * Mengubah nama tampilan atau status unit usaha tanpa mengubah UUID maupun kode unit.
  * @summary Ubah nama unit usaha
  */
-export const patchBusinessUnitsId = async (id: number,
-    patchBusinessUnitsIdBody: PatchBusinessUnitsIdBody, options?: RequestInit): Promise<patchBusinessUnitsIdResponse> => {
+export const updateBusinessUnit = async (id: string,
+    updateBusinessUnitBody: UpdateBusinessUnitBody, options?: RequestInit): Promise<updateBusinessUnitResponse> => {
 
-  const res = await fetch(getPatchBusinessUnitsIdUrl(id),
+  const res = await fetch(getUpdateBusinessUnitUrl(id),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(patchBusinessUnitsIdBody)
+    body: JSON.stringify(updateBusinessUnitBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: patchBusinessUnitsIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as patchBusinessUnitsIdResponse
+  const data: updateBusinessUnitResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateBusinessUnitResponse
 }
 
 
 
 
 
-export const getPatchBusinessUnitsIdMutationKey = () => ['patchBusinessUnitsId'] as const;
+export const getUpdateBusinessUnitMutationKey = () => ['updateBusinessUnit'] as const;
 
-export const getPatchBusinessUnitsIdMutationOptions = <TError = PatchBusinessUnitsId401 | PatchBusinessUnitsId403 | PatchBusinessUnitsId422 | PatchBusinessUnitsId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchBusinessUnitsId>>, TError,PatchBusinessUnitsIdMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof patchBusinessUnitsId>>, TError,PatchBusinessUnitsIdMutationVariables, TContext> => {
+export const getUpdateBusinessUnitMutationOptions = <TError = UpdateBusinessUnit401 | UpdateBusinessUnit403 | UpdateBusinessUnit404 | UpdateBusinessUnit422 | UpdateBusinessUnit423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBusinessUnit>>, TError,UpdateBusinessUnitMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof updateBusinessUnit>>, TError,UpdateBusinessUnitMutationVariables, TContext> => {
 
-const mutationKey = getPatchBusinessUnitsIdMutationKey();
+const mutationKey = getUpdateBusinessUnitMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -314,10 +338,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchBusinessUnitsId>>, PatchBusinessUnitsIdMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateBusinessUnit>>, UpdateBusinessUnitMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  patchBusinessUnitsId(id,data,fetchOptions)
+          return  updateBusinessUnit(id,data,fetchOptions)
         }
 
 
@@ -327,52 +351,60 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PatchBusinessUnitsIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchBusinessUnitsId>>>
-    export type PatchBusinessUnitsIdMutationBody = PatchBusinessUnitsIdBody
-    export type PatchBusinessUnitsIdMutationError = PatchBusinessUnitsId401 | PatchBusinessUnitsId403 | PatchBusinessUnitsId422 | PatchBusinessUnitsId423
-    export type PatchBusinessUnitsIdMutationVariables = {id: number;data: PatchBusinessUnitsIdBody}
+    export type UpdateBusinessUnitMutationResult = NonNullable<Awaited<ReturnType<typeof updateBusinessUnit>>>
+    export type UpdateBusinessUnitMutationBody = UpdateBusinessUnitBody
+    export type UpdateBusinessUnitMutationError = UpdateBusinessUnit401 | UpdateBusinessUnit403 | UpdateBusinessUnit404 | UpdateBusinessUnit422 | UpdateBusinessUnit423
+    export type UpdateBusinessUnitMutationVariables = {id: string;data: UpdateBusinessUnitBody}
 
-    /** @summary Ubah nama unit usaha */
-export const usePatchBusinessUnitsId = <TError = PatchBusinessUnitsId401 | PatchBusinessUnitsId403 | PatchBusinessUnitsId422 | PatchBusinessUnitsId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchBusinessUnitsId>>, TError,PatchBusinessUnitsIdMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Mengubah nama tampilan atau status unit usaha tanpa mengubah UUID maupun kode unit.
+ * @summary Ubah nama unit usaha
+ */
+export const useUpdateBusinessUnit = <TError = UpdateBusinessUnit401 | UpdateBusinessUnit403 | UpdateBusinessUnit404 | UpdateBusinessUnit422 | UpdateBusinessUnit423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBusinessUnit>>, TError,UpdateBusinessUnitMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof patchBusinessUnitsId>>,
+        Awaited<ReturnType<typeof updateBusinessUnit>>,
         TError,
-        PatchBusinessUnitsIdMutationVariables,
+        UpdateBusinessUnitMutationVariables,
         TContext
       > => {
-      return useMutation(getPatchBusinessUnitsIdMutationOptions(options), queryClient);
+      return useMutation(getUpdateBusinessUnitMutationOptions(options), queryClient);
     }
-    export type getCategoriesResponse200 = {
-  data: GetCategories200
+    export type listCategoriesResponse200 = {
+  data: ListCategories200
   status: 200
 }
 
-export type getCategoriesResponse401 = {
-  data: GetCategories401
+export type listCategoriesResponse401 = {
+  data: ListCategories401
   status: 401
 }
 
-export type getCategoriesResponse403 = {
-  data: GetCategories403
+export type listCategoriesResponse403 = {
+  data: ListCategories403
   status: 403
 }
 
-export type getCategoriesResponse423 = {
-  data: GetCategories423
+export type listCategoriesResponse404 = {
+  data: ListCategories404
+  status: 404
+}
+
+export type listCategoriesResponse423 = {
+  data: ListCategories423
   status: 423
 }
 
-export type getCategoriesResponseSuccess = (getCategoriesResponse200) & {
+export type listCategoriesResponseSuccess = (listCategoriesResponse200) & {
   headers: Headers;
 };
-export type getCategoriesResponseError = (getCategoriesResponse401 | getCategoriesResponse403 | getCategoriesResponse423) & {
+export type listCategoriesResponseError = (listCategoriesResponse401 | listCategoriesResponse403 | listCategoriesResponse404 | listCategoriesResponse423) & {
   headers: Headers;
 };
 
-export type getCategoriesResponse = (getCategoriesResponseSuccess | getCategoriesResponseError)
+export type listCategoriesResponse = (listCategoriesResponseSuccess | listCategoriesResponseError)
 
-export const getGetCategoriesUrl = (params?: GetCategoriesParams,) => {
+export const getListCategoriesUrl = (params?: ListCategoriesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -388,11 +420,12 @@ export const getGetCategoriesUrl = (params?: GetCategoriesParams,) => {
 }
 
 /**
+ * Mengembalikan daftar kategori produk per unit usaha dengan opsi filter hanya kategori aktif.
  * @summary Daftar kategori
  */
-export const getCategories = async (params?: GetCategoriesParams, options?: RequestInit): Promise<getCategoriesResponse> => {
+export const listCategories = async (params?: ListCategoriesParams, options?: RequestInit): Promise<listCategoriesResponse> => {
 
-  const res = await fetch(getGetCategoriesUrl(params),
+  const res = await fetch(getListCategoriesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -404,77 +437,89 @@ export const getCategories = async (params?: GetCategoriesParams, options?: Requ
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getCategoriesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getCategoriesResponse
+  const data: listCategoriesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listCategoriesResponse
 }
 
 
 
 
 
-export const getGetCategoriesQueryKey = (params?: GetCategoriesParams,) => {
+export const getListCategoriesQueryKey = (params?: ListCategoriesParams,) => {
     return [
     `/api/v1/categories`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof getCategories>>, TError = GetCategories401 | GetCategories403 | GetCategories423>(params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, fetch?: RequestInit}
+export const getListCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof listCategories>>, TError = ListCategories401 | ListCategories403 | ListCategories404 | ListCategories423>(params?: ListCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCategoriesQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListCategoriesQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategories>>> = ({ signal }) => getCategories(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCategories>>> = ({ signal }) => listCategories(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof getCategories>>>
-export type GetCategoriesQueryError = GetCategories401 | GetCategories403 | GetCategories423
+export type ListCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof listCategories>>>
+export type ListCategoriesQueryError = ListCategories401 | ListCategories403 | ListCategories404 | ListCategories423
 
 
-/** @summary Daftar kategori */
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = GetCategories401 | GetCategories403 | GetCategories423>(
- params: undefined |  GetCategoriesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar kategori produk per unit usaha dengan opsi filter hanya kategori aktif.
+ * @summary Daftar kategori
+ */
+export function useListCategories<TData = Awaited<ReturnType<typeof listCategories>>, TError = ListCategories401 | ListCategories403 | ListCategories404 | ListCategories423>(
+ params: undefined |  ListCategoriesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCategories>>,
+          Awaited<ReturnType<typeof listCategories>>,
           TError,
-          Awaited<ReturnType<typeof getCategories>>
+          Awaited<ReturnType<typeof listCategories>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar kategori */
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = GetCategories401 | GetCategories403 | GetCategories423>(
- params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar kategori produk per unit usaha dengan opsi filter hanya kategori aktif.
+ * @summary Daftar kategori
+ */
+export function useListCategories<TData = Awaited<ReturnType<typeof listCategories>>, TError = ListCategories401 | ListCategories403 | ListCategories404 | ListCategories423>(
+ params?: ListCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCategories>>,
+          Awaited<ReturnType<typeof listCategories>>,
           TError,
-          Awaited<ReturnType<typeof getCategories>>
+          Awaited<ReturnType<typeof listCategories>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar kategori */
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = GetCategories401 | GetCategories403 | GetCategories423>(
- params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar kategori produk per unit usaha dengan opsi filter hanya kategori aktif.
+ * @summary Daftar kategori
+ */
+export function useListCategories<TData = Awaited<ReturnType<typeof listCategories>>, TError = ListCategories401 | ListCategories403 | ListCategories404 | ListCategories423>(
+ params?: ListCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar kategori */
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = GetCategories401 | GetCategories403 | GetCategories423>(
- params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar kategori produk per unit usaha dengan opsi filter hanya kategori aktif.
+ * @summary Daftar kategori
+ */
+export function useListCategories<TData = Awaited<ReturnType<typeof listCategories>>, TError = ListCategories401 | ListCategories403 | ListCategories404 | ListCategories423>(
+ params?: ListCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCategories>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCategoriesQueryOptions(params,options)
+  const queryOptions = getListCategoriesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -486,46 +531,51 @@ export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories
 
 
 
-export type postCategoriesResponse201 = {
-  data: PostCategories201
+export type createCategoryResponse201 = {
+  data: CreateCategory201
   status: 201
 }
 
-export type postCategoriesResponse401 = {
-  data: PostCategories401
+export type createCategoryResponse401 = {
+  data: CreateCategory401
   status: 401
 }
 
-export type postCategoriesResponse403 = {
-  data: PostCategories403
+export type createCategoryResponse403 = {
+  data: CreateCategory403
   status: 403
 }
 
-export type postCategoriesResponse409 = {
-  data: PostCategories409
+export type createCategoryResponse404 = {
+  data: CreateCategory404
+  status: 404
+}
+
+export type createCategoryResponse409 = {
+  data: CreateCategory409
   status: 409
 }
 
-export type postCategoriesResponse422 = {
-  data: PostCategories422
+export type createCategoryResponse422 = {
+  data: CreateCategory422
   status: 422
 }
 
-export type postCategoriesResponse423 = {
-  data: PostCategories423
+export type createCategoryResponse423 = {
+  data: CreateCategory423
   status: 423
 }
 
-export type postCategoriesResponseSuccess = (postCategoriesResponse201) & {
+export type createCategoryResponseSuccess = (createCategoryResponse201) & {
   headers: Headers;
 };
-export type postCategoriesResponseError = (postCategoriesResponse401 | postCategoriesResponse403 | postCategoriesResponse409 | postCategoriesResponse422 | postCategoriesResponse423) & {
+export type createCategoryResponseError = (createCategoryResponse401 | createCategoryResponse403 | createCategoryResponse404 | createCategoryResponse409 | createCategoryResponse422 | createCategoryResponse423) & {
   headers: Headers;
 };
 
-export type postCategoriesResponse = (postCategoriesResponseSuccess | postCategoriesResponseError)
+export type createCategoryResponse = (createCategoryResponseSuccess | createCategoryResponseError)
 
-export const getPostCategoriesUrl = () => {
+export const getCreateCategoryUrl = () => {
 
 
 
@@ -534,37 +584,38 @@ export const getPostCategoriesUrl = () => {
 }
 
 /**
+ * Membuat kategori baru yang terikat pada satu unit usaha (khusus Pemilik).
  * @summary Tambah kategori
  */
-export const postCategories = async (postCategoriesBody: PostCategoriesBody, options?: RequestInit): Promise<postCategoriesResponse> => {
+export const createCategory = async (createCategoryBody: CreateCategoryBody, options?: RequestInit): Promise<createCategoryResponse> => {
 
-  const res = await fetch(getPostCategoriesUrl(),
+  const res = await fetch(getCreateCategoryUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postCategoriesBody)
+    body: JSON.stringify(createCategoryBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postCategoriesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postCategoriesResponse
+  const data: createCategoryResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createCategoryResponse
 }
 
 
 
 
 
-export const getPostCategoriesMutationKey = () => ['postCategories'] as const;
+export const getCreateCategoryMutationKey = () => ['createCategory'] as const;
 
-export const getPostCategoriesMutationOptions = <TError = PostCategories401 | PostCategories403 | PostCategories409 | PostCategories422 | PostCategories423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCategories>>, TError,PostCategoriesMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postCategories>>, TError,PostCategoriesMutationVariables, TContext> => {
+export const getCreateCategoryMutationOptions = <TError = CreateCategory401 | CreateCategory403 | CreateCategory404 | CreateCategory409 | CreateCategory422 | CreateCategory423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCategory>>, TError,CreateCategoryMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createCategory>>, TError,CreateCategoryMutationVariables, TContext> => {
 
-const mutationKey = getPostCategoriesMutationKey();
+const mutationKey = getCreateCategoryMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -574,10 +625,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCategories>>, PostCategoriesMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCategory>>, CreateCategoryMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postCategories(data,fetchOptions)
+          return  createCategory(data,fetchOptions)
         }
 
 
@@ -587,57 +638,70 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostCategoriesMutationResult = NonNullable<Awaited<ReturnType<typeof postCategories>>>
-    export type PostCategoriesMutationBody = PostCategoriesBody
-    export type PostCategoriesMutationError = PostCategories401 | PostCategories403 | PostCategories409 | PostCategories422 | PostCategories423
-    export type PostCategoriesMutationVariables = {data: PostCategoriesBody}
+    export type CreateCategoryMutationResult = NonNullable<Awaited<ReturnType<typeof createCategory>>>
+    export type CreateCategoryMutationBody = CreateCategoryBody
+    export type CreateCategoryMutationError = CreateCategory401 | CreateCategory403 | CreateCategory404 | CreateCategory409 | CreateCategory422 | CreateCategory423
+    export type CreateCategoryMutationVariables = {data: CreateCategoryBody}
 
-    /** @summary Tambah kategori */
-export const usePostCategories = <TError = PostCategories401 | PostCategories403 | PostCategories409 | PostCategories422 | PostCategories423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCategories>>, TError,PostCategoriesMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Membuat kategori baru yang terikat pada satu unit usaha (khusus Pemilik).
+ * @summary Tambah kategori
+ */
+export const useCreateCategory = <TError = CreateCategory401 | CreateCategory403 | CreateCategory404 | CreateCategory409 | CreateCategory422 | CreateCategory423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCategory>>, TError,CreateCategoryMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postCategories>>,
+        Awaited<ReturnType<typeof createCategory>>,
         TError,
-        PostCategoriesMutationVariables,
+        CreateCategoryMutationVariables,
         TContext
       > => {
-      return useMutation(getPostCategoriesMutationOptions(options), queryClient);
+      return useMutation(getCreateCategoryMutationOptions(options), queryClient);
     }
-    export type patchCategoriesIdResponse200 = {
-  data: PatchCategoriesId200
+    export type updateCategoryResponse200 = {
+  data: UpdateCategory200
   status: 200
 }
 
-export type patchCategoriesIdResponse401 = {
-  data: PatchCategoriesId401
+export type updateCategoryResponse401 = {
+  data: UpdateCategory401
   status: 401
 }
 
-export type patchCategoriesIdResponse403 = {
-  data: PatchCategoriesId403
+export type updateCategoryResponse403 = {
+  data: UpdateCategory403
   status: 403
 }
 
-export type patchCategoriesIdResponse422 = {
-  data: PatchCategoriesId422
+export type updateCategoryResponse404 = {
+  data: UpdateCategory404
+  status: 404
+}
+
+export type updateCategoryResponse409 = {
+  data: UpdateCategory409
+  status: 409
+}
+
+export type updateCategoryResponse422 = {
+  data: UpdateCategory422
   status: 422
 }
 
-export type patchCategoriesIdResponse423 = {
-  data: PatchCategoriesId423
+export type updateCategoryResponse423 = {
+  data: UpdateCategory423
   status: 423
 }
 
-export type patchCategoriesIdResponseSuccess = (patchCategoriesIdResponse200) & {
+export type updateCategoryResponseSuccess = (updateCategoryResponse200) & {
   headers: Headers;
 };
-export type patchCategoriesIdResponseError = (patchCategoriesIdResponse401 | patchCategoriesIdResponse403 | patchCategoriesIdResponse422 | patchCategoriesIdResponse423) & {
+export type updateCategoryResponseError = (updateCategoryResponse401 | updateCategoryResponse403 | updateCategoryResponse404 | updateCategoryResponse409 | updateCategoryResponse422 | updateCategoryResponse423) & {
   headers: Headers;
 };
 
-export type patchCategoriesIdResponse = (patchCategoriesIdResponseSuccess | patchCategoriesIdResponseError)
+export type updateCategoryResponse = (updateCategoryResponseSuccess | updateCategoryResponseError)
 
-export const getPatchCategoriesIdUrl = (id: number,) => {
+export const getUpdateCategoryUrl = (id: number,) => {
 
 
 
@@ -646,38 +710,39 @@ export const getPatchCategoriesIdUrl = (id: number,) => {
 }
 
 /**
+ * Mengubah nama atau status aktif/nonaktif kategori tanpa mengubah unit usaha asalnya (khusus Pemilik).
  * @summary Ubah/nonaktifkan kategori
  */
-export const patchCategoriesId = async (id: number,
-    patchCategoriesIdBody: PatchCategoriesIdBody, options?: RequestInit): Promise<patchCategoriesIdResponse> => {
+export const updateCategory = async (id: number,
+    updateCategoryBody: UpdateCategoryBody, options?: RequestInit): Promise<updateCategoryResponse> => {
 
-  const res = await fetch(getPatchCategoriesIdUrl(id),
+  const res = await fetch(getUpdateCategoryUrl(id),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(patchCategoriesIdBody)
+    body: JSON.stringify(updateCategoryBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: patchCategoriesIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as patchCategoriesIdResponse
+  const data: updateCategoryResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateCategoryResponse
 }
 
 
 
 
 
-export const getPatchCategoriesIdMutationKey = () => ['patchCategoriesId'] as const;
+export const getUpdateCategoryMutationKey = () => ['updateCategory'] as const;
 
-export const getPatchCategoriesIdMutationOptions = <TError = PatchCategoriesId401 | PatchCategoriesId403 | PatchCategoriesId422 | PatchCategoriesId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCategoriesId>>, TError,PatchCategoriesIdMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof patchCategoriesId>>, TError,PatchCategoriesIdMutationVariables, TContext> => {
+export const getUpdateCategoryMutationOptions = <TError = UpdateCategory401 | UpdateCategory403 | UpdateCategory404 | UpdateCategory409 | UpdateCategory422 | UpdateCategory423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCategory>>, TError,UpdateCategoryMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof updateCategory>>, TError,UpdateCategoryMutationVariables, TContext> => {
 
-const mutationKey = getPatchCategoriesIdMutationKey();
+const mutationKey = getUpdateCategoryMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -687,10 +752,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchCategoriesId>>, PatchCategoriesIdMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateCategory>>, UpdateCategoryMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  patchCategoriesId(id,data,fetchOptions)
+          return  updateCategory(id,data,fetchOptions)
         }
 
 
@@ -700,19 +765,22 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PatchCategoriesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchCategoriesId>>>
-    export type PatchCategoriesIdMutationBody = PatchCategoriesIdBody
-    export type PatchCategoriesIdMutationError = PatchCategoriesId401 | PatchCategoriesId403 | PatchCategoriesId422 | PatchCategoriesId423
-    export type PatchCategoriesIdMutationVariables = {id: number;data: PatchCategoriesIdBody}
+    export type UpdateCategoryMutationResult = NonNullable<Awaited<ReturnType<typeof updateCategory>>>
+    export type UpdateCategoryMutationBody = UpdateCategoryBody
+    export type UpdateCategoryMutationError = UpdateCategory401 | UpdateCategory403 | UpdateCategory404 | UpdateCategory409 | UpdateCategory422 | UpdateCategory423
+    export type UpdateCategoryMutationVariables = {id: number;data: UpdateCategoryBody}
 
-    /** @summary Ubah/nonaktifkan kategori */
-export const usePatchCategoriesId = <TError = PatchCategoriesId401 | PatchCategoriesId403 | PatchCategoriesId422 | PatchCategoriesId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCategoriesId>>, TError,PatchCategoriesIdMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Mengubah nama atau status aktif/nonaktif kategori tanpa mengubah unit usaha asalnya (khusus Pemilik).
+ * @summary Ubah/nonaktifkan kategori
+ */
+export const useUpdateCategory = <TError = UpdateCategory401 | UpdateCategory403 | UpdateCategory404 | UpdateCategory409 | UpdateCategory422 | UpdateCategory423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCategory>>, TError,UpdateCategoryMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof patchCategoriesId>>,
+        Awaited<ReturnType<typeof updateCategory>>,
         TError,
-        PatchCategoriesIdMutationVariables,
+        UpdateCategoryMutationVariables,
         TContext
       > => {
-      return useMutation(getPatchCategoriesIdMutationOptions(options), queryClient);
+      return useMutation(getUpdateCategoryMutationOptions(options), queryClient);
     }

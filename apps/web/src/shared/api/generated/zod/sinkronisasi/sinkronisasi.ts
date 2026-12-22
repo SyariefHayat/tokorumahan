@@ -28,7 +28,7 @@ export const GetSyncBootstrapResponse = zod.object({
   "server_time": zod.iso.datetime({"offset":true}).optional(),
   "products": zod.array(zod.object({
   "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
+  "business_unit_id": zod.uuid().optional(),
   "category_id": zod.int().nullish(),
   "code": zod.string().nullish(),
   "barcode": zod.string().nullish(),
@@ -52,16 +52,16 @@ export const GetSyncBootstrapResponse = zod.object({
 })).optional()
 })).optional(),
   "categories": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "name": zod.string(),
+  "is_active": zod.boolean()
 })).optional(),
   "business_units": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "code": zod.enum(['SEMBAKO', 'GALON', 'LPG']).optional(),
-  "name": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+  "id": zod.uuid(),
+  "code": zod.enum(['SEMBAKO', 'GALON', 'LPG']),
+  "name": zod.string(),
+  "is_active": zod.boolean()
 })).optional(),
   "open_days": zod.array(zod.object({
   "id": zod.int().optional(),

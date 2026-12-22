@@ -39,7 +39,7 @@ export const GetDashboardResponse = zod.object({
  * @summary Penjualan harian/bulanan; bedakan penjualan, tunai, bon, pembayaran piutang
  */
 export const GetReportsSalesSummaryQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "group_by": zod.enum(['day', 'month']).optional()
@@ -64,7 +64,7 @@ export const GetReportsSalesSummaryResponse = zod.object({
  * @summary Jumlah dan nilai terjual per produk
  */
 export const GetReportsSalesByProductQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)')
 })
@@ -88,7 +88,7 @@ export const GetReportsSalesByProductResponse = zod.object({
  * @summary Laba kotor berdasar HPP batch
  */
 export const GetReportsProfitQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "group_by": zod.enum(['product', 'sale', 'day', 'month', 'unit']).optional()
@@ -113,7 +113,7 @@ export const GetReportsProfitResponse = zod.object({
  * @summary Piutang dan riwayat pembayaran
  */
 export const GetReportsReceivablesQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)')
 })
@@ -137,7 +137,7 @@ export const GetReportsReceivablesResponse = zod.object({
  * @summary Ringkasan kas per unit
  */
 export const GetReportsCashQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)')
 })
@@ -161,7 +161,7 @@ export const GetReportsCashResponse = zod.object({
  * @summary Stok, stok rendah/habis, riwayat masuk-keluar
  */
 export const GetReportsStockQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)')
 })
@@ -185,7 +185,7 @@ export const GetReportsStockResponse = zod.object({
  * @summary Aktivitas kasir
  */
 export const GetReportsCashierActivityQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "user_id": zod.int().optional()
@@ -215,7 +215,7 @@ export const GetReportsReportPdfParams = zod.object({
 })
 
 export const GetReportsReportPdfQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "group_by": zod.string().optional()

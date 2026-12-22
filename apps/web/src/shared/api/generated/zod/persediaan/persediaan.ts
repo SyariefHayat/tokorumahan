@@ -21,7 +21,7 @@ export const getInventoryStockQueryPerPageMax = 100;
 
 
 export const GetInventoryStockQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "stock_status": zod.enum(['aman', 'rendah', 'habis']).optional(),
   "page": zod.int().min(getInventoryStockQueryPageMin).default(getInventoryStockQueryPageDefault),
   "per_page": zod.int().min(getInventoryStockQueryPerPageMin).max(getInventoryStockQueryPerPageMax).default(getInventoryStockQueryPerPageDefault)
@@ -48,7 +48,7 @@ export const GetInventoryStockResponse = zod.object({
  * @summary Daftar stok rendah dan habis
  */
 export const GetInventoryLowStockQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)')
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)')
 })
 
 export const GetInventoryLowStockResponse = zod.object({
@@ -81,7 +81,7 @@ export const getInventoryMovementsQueryPerPageMax = 100;
 
 
 export const GetInventoryMovementsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "product_id": zod.int().optional(),
   "movement_type": zod.enum(['opening', 'purchase', 'sale', 'sale_cancel', 'adjustment', 'damaged', 'lost']).optional(),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
@@ -179,7 +179,7 @@ export const getStockPurchasesQueryPerPageMax = 100;
 
 
 export const GetStockPurchasesQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "page": zod.int().min(getStockPurchasesQueryPageMin).default(getStockPurchasesQueryPageDefault),
@@ -305,7 +305,7 @@ export const getStockAdjustmentsQueryPerPageMax = 100;
 
 
 export const GetStockAdjustmentsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "product_id": zod.int().optional(),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
@@ -340,7 +340,7 @@ export const GetStockAdjustmentsResponse = zod.object({
  * @summary Daftar belanja kulakan manual
  */
 export const GetShoppingListQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "status": zod.enum(['pending', 'purchased', 'cancelled']).optional()
 })
 
@@ -427,7 +427,7 @@ export const PatchShoppingListIdResponse = zod.object({
  * @summary Stok minus hasil sinkronisasi yang perlu ditinjau
  */
 export const GetStockReviewFlagsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "status": zod.enum(['open', 'resolved']).optional()
 })
 

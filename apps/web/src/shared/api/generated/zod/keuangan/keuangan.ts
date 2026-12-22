@@ -66,7 +66,7 @@ export const getCashTransactionsQueryPerPageMax = 100;
 
 
 export const GetCashTransactionsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "txn_type": zod.string().optional(),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
@@ -142,7 +142,7 @@ export const getExpensesQueryPerPageMax = 100;
 
 
 export const GetExpensesQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "page": zod.int().min(getExpensesQueryPageMin).default(getExpensesQueryPageDefault),
@@ -216,7 +216,7 @@ export const getOwnerWithdrawalsQueryPerPageMax = 100;
 
 
 export const GetOwnerWithdrawalsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "page": zod.int().min(getOwnerWithdrawalsQueryPageMin).default(getOwnerWithdrawalsQueryPageDefault),
