@@ -11,8 +11,11 @@ import com.tokorumahan.api.users.domain.UserAccount;
 import com.tokorumahan.api.users.domain.UserRepository;
 import com.tokorumahan.api.users.domain.UserRole;
 import com.tokorumahan.api.users.infrastructure.Argon2PinHasher;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.BeforeEach;
@@ -153,6 +156,25 @@ class OwnerBootstrapServiceTest {
             savedUsers.add(persisted);
             bootstrapCompleted.set(true);
             return persisted;
+        }
+
+        @Override
+        public Optional<UserAuthRecord> findAuthRecordByUsername(String username) {
+            return Optional.empty();
+        }
+
+        @Override
+        public Optional<UserAuthRecord> findAuthRecordById(long userId) {
+            return Optional.empty();
+        }
+
+        @Override
+        public FailedLoginResult recordFailedLogin(long userId, Instant now, int maxFailures, Duration lockDuration) {
+            return new FailedLoginResult(0, null);
+        }
+
+        @Override
+        public void resetLoginFailures(long userId, Instant now) {
         }
     }
 }

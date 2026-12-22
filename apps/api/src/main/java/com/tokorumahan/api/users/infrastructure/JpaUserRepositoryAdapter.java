@@ -1,11 +1,15 @@
 package com.tokorumahan.api.users.infrastructure;
 
+import com.tokorumahan.api.users.FailedLoginResult;
+import com.tokorumahan.api.users.UserAuthRecord;
 import com.tokorumahan.api.users.domain.BootstrapAlreadyCompletedException;
 import com.tokorumahan.api.users.domain.UserAccount;
 import com.tokorumahan.api.users.domain.UserRepository;
 import com.tokorumahan.api.users.domain.UserRole;
 import jakarta.persistence.EntityManager;
+import java.time.Duration;
 import java.time.Instant;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -67,5 +71,50 @@ public class JpaUserRepositoryAdapter implements UserRepository {
                 UserRole.fromValue(savedUser.getRole()),
                 savedUser.getPinHash(),
                 savedUser.isActive());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<UserAuthRecord> findAuthRecordByUsername(String username) {
+        return userJpaRepository.findByUsernameIgnoreCase(username).map(JpaUserRepositoryAdapter::toAuthRecord);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<UserAuthRecord> findAuthRecordById(long userId) {
+        return userJpaRepository.findById(userId).map(JpaUserRepositoryAdapter::toAuthRecord);
+    }
+
+    @Override
+    @Transactional
+    public FailedLoginResult recordFailedLogin(long userId, Instant now, int maxFailures, Duration lockDuration) {
+        UserEntity entity = userJpaRepository.findById(userId)
+                .orElseThrow(() -> new IllegalStateException("Pengguna tidak ditemukan: " + userId));
+        entity.recordFailedLogin(now, maxFailures, lockDuration);
+        userJpaRepository.saveAndFlush(entity);
+        return new FailedLoginResult(entity.getFailedLoginCount(), entity.getLockedUntil());
+    }
+
+    @Override
+    @Transactional
+    public void resetLoginFailures(long userId, Instant now) {
+        userJpaRepository.findById(userId).ifPresent(entity -> {
+            if (entity.getFailedLoginCount() > 0 || entity.getLockedUntil() != null) {
+                entity.resetLoginFailures(now);
+                userJpaRepository.saveAndFlush(entity);
+            }
+        });
+    }
+
+    private static UserAuthRecord toAuthRecord(UserEntity entity) {
+        return new UserAuthRecord(
+                entity.getId(),
+                entity.getUsername(),
+                entity.getFullName(),
+                entity.getRole(),
+                entity.getPinHash(),
+                entity.isActive(),
+                entity.getFailedLoginCount(),
+                entity.getLockedUntil());
     }
 }

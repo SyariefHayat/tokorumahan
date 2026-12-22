@@ -32,6 +32,7 @@ import type {
   PostAuthLogin200,
   PostAuthLogin401,
   PostAuthLogin422,
+  PostAuthLogin429,
   PostAuthLoginBody,
   PostAuthLogout401,
   PostAuthLogout403,
@@ -41,6 +42,7 @@ import type {
   PostAuthUnlock403,
   PostAuthUnlock422,
   PostAuthUnlock423,
+  PostAuthUnlock429,
   PostAuthUnlockBody
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
@@ -99,7 +101,7 @@ export type postAuthLoginResponse422 = {
 }
 
 export type postAuthLoginResponse429 = {
-  data: void
+  data: PostAuthLogin429
   status: 429
 }
 
@@ -147,7 +149,7 @@ export const postAuthLogin = async (postAuthLoginBody: PostAuthLoginBody, option
 
 export const getPostAuthLoginMutationKey = () => ['postAuthLogin'] as const;
 
-export const getPostAuthLoginMutationOptions = <TError = PostAuthLogin401 | PostAuthLogin422 | void,
+export const getPostAuthLoginMutationOptions = <TError = PostAuthLogin401 | PostAuthLogin422 | PostAuthLogin429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAuthLogin>>, TError,PostAuthLoginMutationVariables, TContext>, fetch?: RequestInit}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAuthLogin>>, TError,PostAuthLoginMutationVariables, TContext> => {
 
@@ -176,11 +178,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export type PostAuthLoginMutationResult = NonNullable<Awaited<ReturnType<typeof postAuthLogin>>>
     export type PostAuthLoginMutationBody = PostAuthLoginBody
-    export type PostAuthLoginMutationError = PostAuthLogin401 | PostAuthLogin422 | void
+    export type PostAuthLoginMutationError = PostAuthLogin401 | PostAuthLogin422 | PostAuthLogin429
     export type PostAuthLoginMutationVariables = {data: PostAuthLoginBody}
 
     /** @summary Masuk dengan username dan PIN */
-export const usePostAuthLogin = <TError = PostAuthLogin401 | PostAuthLogin422 | void,
+export const usePostAuthLogin = <TError = PostAuthLogin401 | PostAuthLogin422 | PostAuthLogin429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAuthLogin>>, TError,PostAuthLoginMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAuthLogin>>,
@@ -215,10 +217,15 @@ export type postAuthUnlockResponse423 = {
   status: 423
 }
 
+export type postAuthUnlockResponse429 = {
+  data: PostAuthUnlock429
+  status: 429
+}
+
 export type postAuthUnlockResponseSuccess = (postAuthUnlockResponse200) & {
   headers: Headers;
 };
-export type postAuthUnlockResponseError = (postAuthUnlockResponse401 | postAuthUnlockResponse403 | postAuthUnlockResponse422 | postAuthUnlockResponse423) & {
+export type postAuthUnlockResponseError = (postAuthUnlockResponse401 | postAuthUnlockResponse403 | postAuthUnlockResponse422 | postAuthUnlockResponse423 | postAuthUnlockResponse429) & {
   headers: Headers;
 };
 
@@ -260,7 +267,7 @@ export const postAuthUnlock = async (postAuthUnlockBody: PostAuthUnlockBody, opt
 
 export const getPostAuthUnlockMutationKey = () => ['postAuthUnlock'] as const;
 
-export const getPostAuthUnlockMutationOptions = <TError = PostAuthUnlock401 | PostAuthUnlock403 | PostAuthUnlock422 | PostAuthUnlock423,
+export const getPostAuthUnlockMutationOptions = <TError = PostAuthUnlock401 | PostAuthUnlock403 | PostAuthUnlock422 | PostAuthUnlock423 | PostAuthUnlock429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAuthUnlock>>, TError,PostAuthUnlockMutationVariables, TContext>, fetch?: RequestInit}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAuthUnlock>>, TError,PostAuthUnlockMutationVariables, TContext> => {
 
@@ -289,14 +296,14 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export type PostAuthUnlockMutationResult = NonNullable<Awaited<ReturnType<typeof postAuthUnlock>>>
     export type PostAuthUnlockMutationBody = PostAuthUnlockBody
-    export type PostAuthUnlockMutationError = PostAuthUnlock401 | PostAuthUnlock403 | PostAuthUnlock422 | PostAuthUnlock423
+    export type PostAuthUnlockMutationError = PostAuthUnlock401 | PostAuthUnlock403 | PostAuthUnlock422 | PostAuthUnlock423 | PostAuthUnlock429
     export type PostAuthUnlockMutationVariables = {data: PostAuthUnlockBody}
 
     /**
  * Hanya endpoint ini dan /auth/logout yang boleh dipanggil saat sesi berstatus terkunci.
  * @summary Autentikasi ulang setelah sesi terkunci 5 menit
  */
-export const usePostAuthUnlock = <TError = PostAuthUnlock401 | PostAuthUnlock403 | PostAuthUnlock422 | PostAuthUnlock423,
+export const usePostAuthUnlock = <TError = PostAuthUnlock401 | PostAuthUnlock403 | PostAuthUnlock422 | PostAuthUnlock423 | PostAuthUnlock429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAuthUnlock>>, TError,PostAuthUnlockMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAuthUnlock>>,

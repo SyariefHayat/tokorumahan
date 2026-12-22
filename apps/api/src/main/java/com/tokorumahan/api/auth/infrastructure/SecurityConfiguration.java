@@ -1,6 +1,8 @@
-package com.tokorumahan.api.users.infrastructure;
+package com.tokorumahan.api.auth.infrastructure;
 
+import com.tokorumahan.api.auth.application.AuthService;
 import java.nio.charset.StandardCharsets;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -10,11 +12,12 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
  * Konfigurasi keamanan HTTP default-deny (CON-10).
- * Hanya membuka endpoint publik bootstrap satu kali USR dan health check;
- * endpoint lain mensyaratkan autentikasi di server.
+ * Hanya membuka endpoint publik bootstrap USR satu kali, login AUTH, dan health check;
+ * seluruh endpoint lain mensyaratkan Bearer token sesi aktif di server.
  */
 @Configuration
 public class SecurityConfiguration {
@@ -26,8 +29,10 @@ public class SecurityConfiguration {
             "{\"error\":{\"code\":\"FORBIDDEN\",\"message\":\"Fitur ini hanya untuk Pemilik.\"}}";
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            ObjectProvider<AuthService> authServiceProvider) throws Exception {
+        http
                 .csrf(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
@@ -35,6 +40,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/v1/users/bootstrap/status").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/bootstrap").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/health", "/actuator/health").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
@@ -49,7 +55,15 @@ public class SecurityConfiguration {
                             response.setCharacterEncoding(StandardCharsets.UTF_8.name());
                             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
                             response.getWriter().write(FORBIDDEN_BODY);
-                        }))
-                .build();
+                        }));
+
+        AuthService authService = authServiceProvider.getIfAvailable();
+        if (authService != null) {
+            http.addFilterBefore(
+                    new BearerSessionAuthenticationFilter(authService),
+                    UsernamePasswordAuthenticationFilter.class);
+        }
+
+        return http.build();
     }
 }
