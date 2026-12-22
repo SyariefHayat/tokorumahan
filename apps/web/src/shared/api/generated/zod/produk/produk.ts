@@ -341,39 +341,6 @@ export const ListProductPriceHistoryResponse = zod.object({
 })
 
 /**
- * @summary Batch persediaan beserta modal dan harga jual
- */
-export const GetProductsIdBatchesParams = zod.object({
-  "id": zod.int()
-})
-
-export const GetProductsIdBatchesQueryParams = zod.object({
-  "only_remaining": zod.boolean().optional()
-})
-
-export const getProductsIdBatchesResponseDataItemSellingPriceMin = 0;
-
-
-
-export const GetProductsIdBatchesResponse = zod.object({
-  "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "received_at": zod.iso.datetime({"offset":true}).optional(),
-  "initial_qty": zod.number().optional(),
-  "remaining_qty": zod.number().optional(),
-  "unit_cost": zod.number().optional(),
-  "selling_price": zod.int().min(getProductsIdBatchesResponseDataItemSellingPriceMin).optional().describe('Rupiah, tanpa desimal'),
-  "source_type": zod.string().optional(),
-  "is_deficit": zod.boolean().optional()
-})),
-  "meta": zod.object({
-  "page": zod.int(),
-  "per_page": zod.int(),
-  "total": zod.int()
-})
-})
-
-/**
  * @summary Riwayat kulakan produk
  */
 export const GetProductsIdPurchaseHistoryParams = zod.object({

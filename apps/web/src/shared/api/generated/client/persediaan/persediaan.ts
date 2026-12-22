@@ -25,31 +25,21 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetInventoryLowStock200,
-  GetInventoryLowStock401,
-  GetInventoryLowStock403,
-  GetInventoryLowStock423,
-  GetInventoryLowStockParams,
-  GetInventoryMovements200,
-  GetInventoryMovements401,
-  GetInventoryMovements403,
-  GetInventoryMovements423,
-  GetInventoryMovementsParams,
-  GetInventoryStock200,
-  GetInventoryStock401,
-  GetInventoryStock403,
-  GetInventoryStock423,
-  GetInventoryStockParams,
-  GetShoppingList200,
-  GetShoppingList401,
-  GetShoppingList403,
-  GetShoppingList423,
-  GetShoppingListParams,
-  GetStockAdjustments200,
-  GetStockAdjustments401,
-  GetStockAdjustments403,
-  GetStockAdjustments423,
-  GetStockAdjustmentsParams,
+  CreateShoppingListItem201,
+  CreateShoppingListItem401,
+  CreateShoppingListItem403,
+  CreateShoppingListItem404,
+  CreateShoppingListItem422,
+  CreateShoppingListItem423,
+  CreateShoppingListItemBody,
+  CreateStockAdjustment201,
+  CreateStockAdjustment401,
+  CreateStockAdjustment403,
+  CreateStockAdjustment404,
+  CreateStockAdjustment409,
+  CreateStockAdjustment422,
+  CreateStockAdjustment423,
+  CreateStockAdjustmentBody,
   GetStockPurchases200,
   GetStockPurchases401,
   GetStockPurchases403,
@@ -60,30 +50,42 @@ import type {
   GetStockPurchasesId404,
   GetStockPurchasesId423,
   GetStockPurchasesParams,
-  GetStockReviewFlags200,
-  GetStockReviewFlags401,
-  GetStockReviewFlags403,
-  GetStockReviewFlags423,
-  GetStockReviewFlagsParams,
-  PatchShoppingListId200,
-  PatchShoppingListId401,
-  PatchShoppingListId403,
-  PatchShoppingListId422,
-  PatchShoppingListId423,
-  PatchShoppingListIdBody,
-  PostShoppingList201,
-  PostShoppingList401,
-  PostShoppingList403,
-  PostShoppingList422,
-  PostShoppingList423,
-  PostShoppingListBody,
-  PostStockAdjustments201,
-  PostStockAdjustments401,
-  PostStockAdjustments403,
-  PostStockAdjustments409,
-  PostStockAdjustments422,
-  PostStockAdjustments423,
-  PostStockAdjustmentsBody,
+  ListInventoryStock200,
+  ListInventoryStock401,
+  ListInventoryStock403,
+  ListInventoryStock423,
+  ListInventoryStockParams,
+  ListLowStock200,
+  ListLowStock401,
+  ListLowStock403,
+  ListLowStock423,
+  ListLowStockParams,
+  ListProductBatches200,
+  ListProductBatches401,
+  ListProductBatches403,
+  ListProductBatches404,
+  ListProductBatches423,
+  ListProductBatchesParams,
+  ListShoppingList200,
+  ListShoppingList401,
+  ListShoppingList403,
+  ListShoppingList423,
+  ListShoppingListParams,
+  ListStockAdjustments200,
+  ListStockAdjustments401,
+  ListStockAdjustments403,
+  ListStockAdjustments423,
+  ListStockAdjustmentsParams,
+  ListStockMovements200,
+  ListStockMovements401,
+  ListStockMovements403,
+  ListStockMovements423,
+  ListStockMovementsParams,
+  ListStockReviewFlags200,
+  ListStockReviewFlags401,
+  ListStockReviewFlags403,
+  ListStockReviewFlags423,
+  ListStockReviewFlagsParams,
   PostStockPurchases201,
   PostStockPurchases401,
   PostStockPurchases403,
@@ -91,12 +93,20 @@ import type {
   PostStockPurchases422,
   PostStockPurchases423,
   PostStockPurchasesBody,
-  PostStockReviewFlagsIdResolve200,
-  PostStockReviewFlagsIdResolve401,
-  PostStockReviewFlagsIdResolve403,
-  PostStockReviewFlagsIdResolve422,
-  PostStockReviewFlagsIdResolve423,
-  PostStockReviewFlagsIdResolveBody
+  ResolveStockReviewFlag200,
+  ResolveStockReviewFlag401,
+  ResolveStockReviewFlag403,
+  ResolveStockReviewFlag404,
+  ResolveStockReviewFlag422,
+  ResolveStockReviewFlag423,
+  ResolveStockReviewFlagBody,
+  UpdateShoppingListItem200,
+  UpdateShoppingListItem401,
+  UpdateShoppingListItem403,
+  UpdateShoppingListItem404,
+  UpdateShoppingListItem422,
+  UpdateShoppingListItem423,
+  UpdateShoppingListItemBody
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -138,36 +148,205 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getInventoryStockResponse200 = {
-  data: GetInventoryStock200
+export type listProductBatchesResponse200 = {
+  data: ListProductBatches200
   status: 200
 }
 
-export type getInventoryStockResponse401 = {
-  data: GetInventoryStock401
+export type listProductBatchesResponse401 = {
+  data: ListProductBatches401
   status: 401
 }
 
-export type getInventoryStockResponse403 = {
-  data: GetInventoryStock403
+export type listProductBatchesResponse403 = {
+  data: ListProductBatches403
   status: 403
 }
 
-export type getInventoryStockResponse423 = {
-  data: GetInventoryStock423
+export type listProductBatchesResponse404 = {
+  data: ListProductBatches404
+  status: 404
+}
+
+export type listProductBatchesResponse423 = {
+  data: ListProductBatches423
   status: 423
 }
 
-export type getInventoryStockResponseSuccess = (getInventoryStockResponse200) & {
+export type listProductBatchesResponseSuccess = (listProductBatchesResponse200) & {
   headers: Headers;
 };
-export type getInventoryStockResponseError = (getInventoryStockResponse401 | getInventoryStockResponse403 | getInventoryStockResponse423) & {
+export type listProductBatchesResponseError = (listProductBatchesResponse401 | listProductBatchesResponse403 | listProductBatchesResponse404 | listProductBatchesResponse423) & {
   headers: Headers;
 };
 
-export type getInventoryStockResponse = (getInventoryStockResponseSuccess | getInventoryStockResponseError)
+export type listProductBatchesResponse = (listProductBatchesResponseSuccess | listProductBatchesResponseError)
 
-export const getGetInventoryStockUrl = (params?: GetInventoryStockParams,) => {
+export const getListProductBatchesUrl = (id: number,
+    params?: ListProductBatchesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/products/${id}/batches?${stringifiedParams}` : `/api/v1/products/${id}/batches`
+}
+
+/**
+ * Mengembalikan daftar batch persediaan produk lengkap dengan sisa kuantitas, modal per satuan, dan harga jual per batch (khusus Pemilik).
+ * @summary Batch persediaan beserta modal dan harga jual
+ */
+export const listProductBatches = async (id: number,
+    params?: ListProductBatchesParams, options?: RequestInit): Promise<listProductBatchesResponse> => {
+
+  const res = await fetch(getListProductBatchesUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listProductBatchesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listProductBatchesResponse
+}
+
+
+
+
+
+export const getListProductBatchesQueryKey = (id: number,
+    params?: ListProductBatchesParams,) => {
+    return [
+    `/api/v1/products/${id}/batches`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListProductBatchesQueryOptions = <TData = Awaited<ReturnType<typeof listProductBatches>>, TError = ListProductBatches401 | ListProductBatches403 | ListProductBatches404 | ListProductBatches423>(id: number,
+    params?: ListProductBatchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductBatches>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListProductBatchesQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProductBatches>>> = ({ signal }) => listProductBatches(id,params, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProductBatches>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListProductBatchesQueryResult = NonNullable<Awaited<ReturnType<typeof listProductBatches>>>
+export type ListProductBatchesQueryError = ListProductBatches401 | ListProductBatches403 | ListProductBatches404 | ListProductBatches423
+
+
+/**
+ * Mengembalikan daftar batch persediaan produk lengkap dengan sisa kuantitas, modal per satuan, dan harga jual per batch (khusus Pemilik).
+ * @summary Batch persediaan beserta modal dan harga jual
+ */
+export function useListProductBatches<TData = Awaited<ReturnType<typeof listProductBatches>>, TError = ListProductBatches401 | ListProductBatches403 | ListProductBatches404 | ListProductBatches423>(
+ id: number,
+    params: undefined |  ListProductBatchesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductBatches>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listProductBatches>>,
+          TError,
+          Awaited<ReturnType<typeof listProductBatches>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Mengembalikan daftar batch persediaan produk lengkap dengan sisa kuantitas, modal per satuan, dan harga jual per batch (khusus Pemilik).
+ * @summary Batch persediaan beserta modal dan harga jual
+ */
+export function useListProductBatches<TData = Awaited<ReturnType<typeof listProductBatches>>, TError = ListProductBatches401 | ListProductBatches403 | ListProductBatches404 | ListProductBatches423>(
+ id: number,
+    params?: ListProductBatchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductBatches>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listProductBatches>>,
+          TError,
+          Awaited<ReturnType<typeof listProductBatches>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Mengembalikan daftar batch persediaan produk lengkap dengan sisa kuantitas, modal per satuan, dan harga jual per batch (khusus Pemilik).
+ * @summary Batch persediaan beserta modal dan harga jual
+ */
+export function useListProductBatches<TData = Awaited<ReturnType<typeof listProductBatches>>, TError = ListProductBatches401 | ListProductBatches403 | ListProductBatches404 | ListProductBatches423>(
+ id: number,
+    params?: ListProductBatchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductBatches>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Mengembalikan daftar batch persediaan produk lengkap dengan sisa kuantitas, modal per satuan, dan harga jual per batch (khusus Pemilik).
+ * @summary Batch persediaan beserta modal dan harga jual
+ */
+export function useListProductBatches<TData = Awaited<ReturnType<typeof listProductBatches>>, TError = ListProductBatches401 | ListProductBatches403 | ListProductBatches404 | ListProductBatches423>(
+ id: number,
+    params?: ListProductBatchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProductBatches>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListProductBatchesQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type listInventoryStockResponse200 = {
+  data: ListInventoryStock200
+  status: 200
+}
+
+export type listInventoryStockResponse401 = {
+  data: ListInventoryStock401
+  status: 401
+}
+
+export type listInventoryStockResponse403 = {
+  data: ListInventoryStock403
+  status: 403
+}
+
+export type listInventoryStockResponse423 = {
+  data: ListInventoryStock423
+  status: 423
+}
+
+export type listInventoryStockResponseSuccess = (listInventoryStockResponse200) & {
+  headers: Headers;
+};
+export type listInventoryStockResponseError = (listInventoryStockResponse401 | listInventoryStockResponse403 | listInventoryStockResponse423) & {
+  headers: Headers;
+};
+
+export type listInventoryStockResponse = (listInventoryStockResponseSuccess | listInventoryStockResponseError)
+
+export const getListInventoryStockUrl = (params?: ListInventoryStockParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -183,11 +362,12 @@ export const getGetInventoryStockUrl = (params?: GetInventoryStockParams,) => {
 }
 
 /**
+ * Menampilkan saldo stok dan status stok (aman, rendah, habis) setiap produk per unit usaha secara terpisah.
  * @summary Stok semua produk per unit
  */
-export const getInventoryStock = async (params?: GetInventoryStockParams, options?: RequestInit): Promise<getInventoryStockResponse> => {
+export const listInventoryStock = async (params?: ListInventoryStockParams, options?: RequestInit): Promise<listInventoryStockResponse> => {
 
-  const res = await fetch(getGetInventoryStockUrl(params),
+  const res = await fetch(getListInventoryStockUrl(params),
   {
     ...options,
     method: 'GET'
@@ -199,77 +379,89 @@ export const getInventoryStock = async (params?: GetInventoryStockParams, option
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getInventoryStockResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getInventoryStockResponse
+  const data: listInventoryStockResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listInventoryStockResponse
 }
 
 
 
 
 
-export const getGetInventoryStockQueryKey = (params?: GetInventoryStockParams,) => {
+export const getListInventoryStockQueryKey = (params?: ListInventoryStockParams,) => {
     return [
     `/api/v1/inventory/stock`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetInventoryStockQueryOptions = <TData = Awaited<ReturnType<typeof getInventoryStock>>, TError = GetInventoryStock401 | GetInventoryStock403 | GetInventoryStock423>(params?: GetInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryStock>>, TError, TData>>, fetch?: RequestInit}
+export const getListInventoryStockQueryOptions = <TData = Awaited<ReturnType<typeof listInventoryStock>>, TError = ListInventoryStock401 | ListInventoryStock403 | ListInventoryStock423>(params?: ListInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listInventoryStock>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetInventoryStockQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListInventoryStockQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getInventoryStock>>> = ({ signal }) => getInventoryStock(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listInventoryStock>>> = ({ signal }) => listInventoryStock(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getInventoryStock>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listInventoryStock>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetInventoryStockQueryResult = NonNullable<Awaited<ReturnType<typeof getInventoryStock>>>
-export type GetInventoryStockQueryError = GetInventoryStock401 | GetInventoryStock403 | GetInventoryStock423
+export type ListInventoryStockQueryResult = NonNullable<Awaited<ReturnType<typeof listInventoryStock>>>
+export type ListInventoryStockQueryError = ListInventoryStock401 | ListInventoryStock403 | ListInventoryStock423
 
 
-/** @summary Stok semua produk per unit */
-export function useGetInventoryStock<TData = Awaited<ReturnType<typeof getInventoryStock>>, TError = GetInventoryStock401 | GetInventoryStock403 | GetInventoryStock423>(
- params: undefined |  GetInventoryStockParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryStock>>, TError, TData>> & Pick<
+/**
+ * Menampilkan saldo stok dan status stok (aman, rendah, habis) setiap produk per unit usaha secara terpisah.
+ * @summary Stok semua produk per unit
+ */
+export function useListInventoryStock<TData = Awaited<ReturnType<typeof listInventoryStock>>, TError = ListInventoryStock401 | ListInventoryStock403 | ListInventoryStock423>(
+ params: undefined |  ListInventoryStockParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listInventoryStock>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getInventoryStock>>,
+          Awaited<ReturnType<typeof listInventoryStock>>,
           TError,
-          Awaited<ReturnType<typeof getInventoryStock>>
+          Awaited<ReturnType<typeof listInventoryStock>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Stok semua produk per unit */
-export function useGetInventoryStock<TData = Awaited<ReturnType<typeof getInventoryStock>>, TError = GetInventoryStock401 | GetInventoryStock403 | GetInventoryStock423>(
- params?: GetInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryStock>>, TError, TData>> & Pick<
+/**
+ * Menampilkan saldo stok dan status stok (aman, rendah, habis) setiap produk per unit usaha secara terpisah.
+ * @summary Stok semua produk per unit
+ */
+export function useListInventoryStock<TData = Awaited<ReturnType<typeof listInventoryStock>>, TError = ListInventoryStock401 | ListInventoryStock403 | ListInventoryStock423>(
+ params?: ListInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listInventoryStock>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getInventoryStock>>,
+          Awaited<ReturnType<typeof listInventoryStock>>,
           TError,
-          Awaited<ReturnType<typeof getInventoryStock>>
+          Awaited<ReturnType<typeof listInventoryStock>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Stok semua produk per unit */
-export function useGetInventoryStock<TData = Awaited<ReturnType<typeof getInventoryStock>>, TError = GetInventoryStock401 | GetInventoryStock403 | GetInventoryStock423>(
- params?: GetInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryStock>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Menampilkan saldo stok dan status stok (aman, rendah, habis) setiap produk per unit usaha secara terpisah.
+ * @summary Stok semua produk per unit
+ */
+export function useListInventoryStock<TData = Awaited<ReturnType<typeof listInventoryStock>>, TError = ListInventoryStock401 | ListInventoryStock403 | ListInventoryStock423>(
+ params?: ListInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listInventoryStock>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Stok semua produk per unit */
-export function useGetInventoryStock<TData = Awaited<ReturnType<typeof getInventoryStock>>, TError = GetInventoryStock401 | GetInventoryStock403 | GetInventoryStock423>(
- params?: GetInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryStock>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Menampilkan saldo stok dan status stok (aman, rendah, habis) setiap produk per unit usaha secara terpisah.
+ * @summary Stok semua produk per unit
+ */
+export function useListInventoryStock<TData = Awaited<ReturnType<typeof listInventoryStock>>, TError = ListInventoryStock401 | ListInventoryStock403 | ListInventoryStock423>(
+ params?: ListInventoryStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listInventoryStock>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetInventoryStockQueryOptions(params,options)
+  const queryOptions = getListInventoryStockQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -281,36 +473,36 @@ export function useGetInventoryStock<TData = Awaited<ReturnType<typeof getInvent
 
 
 
-export type getInventoryLowStockResponse200 = {
-  data: GetInventoryLowStock200
+export type listLowStockResponse200 = {
+  data: ListLowStock200
   status: 200
 }
 
-export type getInventoryLowStockResponse401 = {
-  data: GetInventoryLowStock401
+export type listLowStockResponse401 = {
+  data: ListLowStock401
   status: 401
 }
 
-export type getInventoryLowStockResponse403 = {
-  data: GetInventoryLowStock403
+export type listLowStockResponse403 = {
+  data: ListLowStock403
   status: 403
 }
 
-export type getInventoryLowStockResponse423 = {
-  data: GetInventoryLowStock423
+export type listLowStockResponse423 = {
+  data: ListLowStock423
   status: 423
 }
 
-export type getInventoryLowStockResponseSuccess = (getInventoryLowStockResponse200) & {
+export type listLowStockResponseSuccess = (listLowStockResponse200) & {
   headers: Headers;
 };
-export type getInventoryLowStockResponseError = (getInventoryLowStockResponse401 | getInventoryLowStockResponse403 | getInventoryLowStockResponse423) & {
+export type listLowStockResponseError = (listLowStockResponse401 | listLowStockResponse403 | listLowStockResponse423) & {
   headers: Headers;
 };
 
-export type getInventoryLowStockResponse = (getInventoryLowStockResponseSuccess | getInventoryLowStockResponseError)
+export type listLowStockResponse = (listLowStockResponseSuccess | listLowStockResponseError)
 
-export const getGetInventoryLowStockUrl = (params?: GetInventoryLowStockParams,) => {
+export const getListLowStockUrl = (params?: ListLowStockParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -326,11 +518,12 @@ export const getGetInventoryLowStockUrl = (params?: GetInventoryLowStockParams,)
 }
 
 /**
+ * Mengembalikan daftar produk berstatus stok rendah atau habis per unit usaha untuk membantu Pemilik menyusun kulakan manual.
  * @summary Daftar stok rendah dan habis
  */
-export const getInventoryLowStock = async (params?: GetInventoryLowStockParams, options?: RequestInit): Promise<getInventoryLowStockResponse> => {
+export const listLowStock = async (params?: ListLowStockParams, options?: RequestInit): Promise<listLowStockResponse> => {
 
-  const res = await fetch(getGetInventoryLowStockUrl(params),
+  const res = await fetch(getListLowStockUrl(params),
   {
     ...options,
     method: 'GET'
@@ -342,77 +535,89 @@ export const getInventoryLowStock = async (params?: GetInventoryLowStockParams, 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getInventoryLowStockResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getInventoryLowStockResponse
+  const data: listLowStockResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listLowStockResponse
 }
 
 
 
 
 
-export const getGetInventoryLowStockQueryKey = (params?: GetInventoryLowStockParams,) => {
+export const getListLowStockQueryKey = (params?: ListLowStockParams,) => {
     return [
     `/api/v1/inventory/low-stock`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetInventoryLowStockQueryOptions = <TData = Awaited<ReturnType<typeof getInventoryLowStock>>, TError = GetInventoryLowStock401 | GetInventoryLowStock403 | GetInventoryLowStock423>(params?: GetInventoryLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryLowStock>>, TError, TData>>, fetch?: RequestInit}
+export const getListLowStockQueryOptions = <TData = Awaited<ReturnType<typeof listLowStock>>, TError = ListLowStock401 | ListLowStock403 | ListLowStock423>(params?: ListLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLowStock>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetInventoryLowStockQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListLowStockQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getInventoryLowStock>>> = ({ signal }) => getInventoryLowStock(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLowStock>>> = ({ signal }) => listLowStock(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getInventoryLowStock>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLowStock>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetInventoryLowStockQueryResult = NonNullable<Awaited<ReturnType<typeof getInventoryLowStock>>>
-export type GetInventoryLowStockQueryError = GetInventoryLowStock401 | GetInventoryLowStock403 | GetInventoryLowStock423
+export type ListLowStockQueryResult = NonNullable<Awaited<ReturnType<typeof listLowStock>>>
+export type ListLowStockQueryError = ListLowStock401 | ListLowStock403 | ListLowStock423
 
 
-/** @summary Daftar stok rendah dan habis */
-export function useGetInventoryLowStock<TData = Awaited<ReturnType<typeof getInventoryLowStock>>, TError = GetInventoryLowStock401 | GetInventoryLowStock403 | GetInventoryLowStock423>(
- params: undefined |  GetInventoryLowStockParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryLowStock>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar produk berstatus stok rendah atau habis per unit usaha untuk membantu Pemilik menyusun kulakan manual.
+ * @summary Daftar stok rendah dan habis
+ */
+export function useListLowStock<TData = Awaited<ReturnType<typeof listLowStock>>, TError = ListLowStock401 | ListLowStock403 | ListLowStock423>(
+ params: undefined |  ListLowStockParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLowStock>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getInventoryLowStock>>,
+          Awaited<ReturnType<typeof listLowStock>>,
           TError,
-          Awaited<ReturnType<typeof getInventoryLowStock>>
+          Awaited<ReturnType<typeof listLowStock>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar stok rendah dan habis */
-export function useGetInventoryLowStock<TData = Awaited<ReturnType<typeof getInventoryLowStock>>, TError = GetInventoryLowStock401 | GetInventoryLowStock403 | GetInventoryLowStock423>(
- params?: GetInventoryLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryLowStock>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar produk berstatus stok rendah atau habis per unit usaha untuk membantu Pemilik menyusun kulakan manual.
+ * @summary Daftar stok rendah dan habis
+ */
+export function useListLowStock<TData = Awaited<ReturnType<typeof listLowStock>>, TError = ListLowStock401 | ListLowStock403 | ListLowStock423>(
+ params?: ListLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLowStock>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getInventoryLowStock>>,
+          Awaited<ReturnType<typeof listLowStock>>,
           TError,
-          Awaited<ReturnType<typeof getInventoryLowStock>>
+          Awaited<ReturnType<typeof listLowStock>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar stok rendah dan habis */
-export function useGetInventoryLowStock<TData = Awaited<ReturnType<typeof getInventoryLowStock>>, TError = GetInventoryLowStock401 | GetInventoryLowStock403 | GetInventoryLowStock423>(
- params?: GetInventoryLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryLowStock>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar produk berstatus stok rendah atau habis per unit usaha untuk membantu Pemilik menyusun kulakan manual.
+ * @summary Daftar stok rendah dan habis
+ */
+export function useListLowStock<TData = Awaited<ReturnType<typeof listLowStock>>, TError = ListLowStock401 | ListLowStock403 | ListLowStock423>(
+ params?: ListLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLowStock>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar stok rendah dan habis */
-export function useGetInventoryLowStock<TData = Awaited<ReturnType<typeof getInventoryLowStock>>, TError = GetInventoryLowStock401 | GetInventoryLowStock403 | GetInventoryLowStock423>(
- params?: GetInventoryLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryLowStock>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar produk berstatus stok rendah atau habis per unit usaha untuk membantu Pemilik menyusun kulakan manual.
+ * @summary Daftar stok rendah dan habis
+ */
+export function useListLowStock<TData = Awaited<ReturnType<typeof listLowStock>>, TError = ListLowStock401 | ListLowStock403 | ListLowStock423>(
+ params?: ListLowStockParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLowStock>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetInventoryLowStockQueryOptions(params,options)
+  const queryOptions = getListLowStockQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -424,36 +629,36 @@ export function useGetInventoryLowStock<TData = Awaited<ReturnType<typeof getInv
 
 
 
-export type getInventoryMovementsResponse200 = {
-  data: GetInventoryMovements200
+export type listStockMovementsResponse200 = {
+  data: ListStockMovements200
   status: 200
 }
 
-export type getInventoryMovementsResponse401 = {
-  data: GetInventoryMovements401
+export type listStockMovementsResponse401 = {
+  data: ListStockMovements401
   status: 401
 }
 
-export type getInventoryMovementsResponse403 = {
-  data: GetInventoryMovements403
+export type listStockMovementsResponse403 = {
+  data: ListStockMovements403
   status: 403
 }
 
-export type getInventoryMovementsResponse423 = {
-  data: GetInventoryMovements423
+export type listStockMovementsResponse423 = {
+  data: ListStockMovements423
   status: 423
 }
 
-export type getInventoryMovementsResponseSuccess = (getInventoryMovementsResponse200) & {
+export type listStockMovementsResponseSuccess = (listStockMovementsResponse200) & {
   headers: Headers;
 };
-export type getInventoryMovementsResponseError = (getInventoryMovementsResponse401 | getInventoryMovementsResponse403 | getInventoryMovementsResponse423) & {
+export type listStockMovementsResponseError = (listStockMovementsResponse401 | listStockMovementsResponse403 | listStockMovementsResponse423) & {
   headers: Headers;
 };
 
-export type getInventoryMovementsResponse = (getInventoryMovementsResponseSuccess | getInventoryMovementsResponseError)
+export type listStockMovementsResponse = (listStockMovementsResponseSuccess | listStockMovementsResponseError)
 
-export const getGetInventoryMovementsUrl = (params?: GetInventoryMovementsParams,) => {
+export const getListStockMovementsUrl = (params?: ListStockMovementsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -469,11 +674,12 @@ export const getGetInventoryMovementsUrl = (params?: GetInventoryMovementsParams
 }
 
 /**
+ * Mengembalikan ledger pergerakan stok append-only (pembelian, penjualan, pembatalan, penyesuaian, barang rusak/hilang) khusus Pemilik.
  * @summary Riwayat pergerakan stok
  */
-export const getInventoryMovements = async (params?: GetInventoryMovementsParams, options?: RequestInit): Promise<getInventoryMovementsResponse> => {
+export const listStockMovements = async (params?: ListStockMovementsParams, options?: RequestInit): Promise<listStockMovementsResponse> => {
 
-  const res = await fetch(getGetInventoryMovementsUrl(params),
+  const res = await fetch(getListStockMovementsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -485,77 +691,89 @@ export const getInventoryMovements = async (params?: GetInventoryMovementsParams
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getInventoryMovementsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getInventoryMovementsResponse
+  const data: listStockMovementsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listStockMovementsResponse
 }
 
 
 
 
 
-export const getGetInventoryMovementsQueryKey = (params?: GetInventoryMovementsParams,) => {
+export const getListStockMovementsQueryKey = (params?: ListStockMovementsParams,) => {
     return [
     `/api/v1/inventory/movements`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetInventoryMovementsQueryOptions = <TData = Awaited<ReturnType<typeof getInventoryMovements>>, TError = GetInventoryMovements401 | GetInventoryMovements403 | GetInventoryMovements423>(params?: GetInventoryMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryMovements>>, TError, TData>>, fetch?: RequestInit}
+export const getListStockMovementsQueryOptions = <TData = Awaited<ReturnType<typeof listStockMovements>>, TError = ListStockMovements401 | ListStockMovements403 | ListStockMovements423>(params?: ListStockMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockMovements>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetInventoryMovementsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListStockMovementsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getInventoryMovements>>> = ({ signal }) => getInventoryMovements(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStockMovements>>> = ({ signal }) => listStockMovements(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getInventoryMovements>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStockMovements>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetInventoryMovementsQueryResult = NonNullable<Awaited<ReturnType<typeof getInventoryMovements>>>
-export type GetInventoryMovementsQueryError = GetInventoryMovements401 | GetInventoryMovements403 | GetInventoryMovements423
+export type ListStockMovementsQueryResult = NonNullable<Awaited<ReturnType<typeof listStockMovements>>>
+export type ListStockMovementsQueryError = ListStockMovements401 | ListStockMovements403 | ListStockMovements423
 
 
-/** @summary Riwayat pergerakan stok */
-export function useGetInventoryMovements<TData = Awaited<ReturnType<typeof getInventoryMovements>>, TError = GetInventoryMovements401 | GetInventoryMovements403 | GetInventoryMovements423>(
- params: undefined |  GetInventoryMovementsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryMovements>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan ledger pergerakan stok append-only (pembelian, penjualan, pembatalan, penyesuaian, barang rusak/hilang) khusus Pemilik.
+ * @summary Riwayat pergerakan stok
+ */
+export function useListStockMovements<TData = Awaited<ReturnType<typeof listStockMovements>>, TError = ListStockMovements401 | ListStockMovements403 | ListStockMovements423>(
+ params: undefined |  ListStockMovementsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockMovements>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getInventoryMovements>>,
+          Awaited<ReturnType<typeof listStockMovements>>,
           TError,
-          Awaited<ReturnType<typeof getInventoryMovements>>
+          Awaited<ReturnType<typeof listStockMovements>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat pergerakan stok */
-export function useGetInventoryMovements<TData = Awaited<ReturnType<typeof getInventoryMovements>>, TError = GetInventoryMovements401 | GetInventoryMovements403 | GetInventoryMovements423>(
- params?: GetInventoryMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryMovements>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan ledger pergerakan stok append-only (pembelian, penjualan, pembatalan, penyesuaian, barang rusak/hilang) khusus Pemilik.
+ * @summary Riwayat pergerakan stok
+ */
+export function useListStockMovements<TData = Awaited<ReturnType<typeof listStockMovements>>, TError = ListStockMovements401 | ListStockMovements403 | ListStockMovements423>(
+ params?: ListStockMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockMovements>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getInventoryMovements>>,
+          Awaited<ReturnType<typeof listStockMovements>>,
           TError,
-          Awaited<ReturnType<typeof getInventoryMovements>>
+          Awaited<ReturnType<typeof listStockMovements>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat pergerakan stok */
-export function useGetInventoryMovements<TData = Awaited<ReturnType<typeof getInventoryMovements>>, TError = GetInventoryMovements401 | GetInventoryMovements403 | GetInventoryMovements423>(
- params?: GetInventoryMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryMovements>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan ledger pergerakan stok append-only (pembelian, penjualan, pembatalan, penyesuaian, barang rusak/hilang) khusus Pemilik.
+ * @summary Riwayat pergerakan stok
+ */
+export function useListStockMovements<TData = Awaited<ReturnType<typeof listStockMovements>>, TError = ListStockMovements401 | ListStockMovements403 | ListStockMovements423>(
+ params?: ListStockMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockMovements>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat pergerakan stok */
-export function useGetInventoryMovements<TData = Awaited<ReturnType<typeof getInventoryMovements>>, TError = GetInventoryMovements401 | GetInventoryMovements403 | GetInventoryMovements423>(
- params?: GetInventoryMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInventoryMovements>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan ledger pergerakan stok append-only (pembelian, penjualan, pembatalan, penyesuaian, barang rusak/hilang) khusus Pemilik.
+ * @summary Riwayat pergerakan stok
+ */
+export function useListStockMovements<TData = Awaited<ReturnType<typeof listStockMovements>>, TError = ListStockMovements401 | ListStockMovements403 | ListStockMovements423>(
+ params?: ListStockMovementsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockMovements>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetInventoryMovementsQueryOptions(params,options)
+  const queryOptions = getListStockMovementsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -968,46 +1186,51 @@ export function useGetStockPurchasesId<TData = Awaited<ReturnType<typeof getStoc
 
 
 
-export type postStockAdjustmentsResponse201 = {
-  data: PostStockAdjustments201
+export type createStockAdjustmentResponse201 = {
+  data: CreateStockAdjustment201
   status: 201
 }
 
-export type postStockAdjustmentsResponse401 = {
-  data: PostStockAdjustments401
+export type createStockAdjustmentResponse401 = {
+  data: CreateStockAdjustment401
   status: 401
 }
 
-export type postStockAdjustmentsResponse403 = {
-  data: PostStockAdjustments403
+export type createStockAdjustmentResponse403 = {
+  data: CreateStockAdjustment403
   status: 403
 }
 
-export type postStockAdjustmentsResponse409 = {
-  data: PostStockAdjustments409
+export type createStockAdjustmentResponse404 = {
+  data: CreateStockAdjustment404
+  status: 404
+}
+
+export type createStockAdjustmentResponse409 = {
+  data: CreateStockAdjustment409
   status: 409
 }
 
-export type postStockAdjustmentsResponse422 = {
-  data: PostStockAdjustments422
+export type createStockAdjustmentResponse422 = {
+  data: CreateStockAdjustment422
   status: 422
 }
 
-export type postStockAdjustmentsResponse423 = {
-  data: PostStockAdjustments423
+export type createStockAdjustmentResponse423 = {
+  data: CreateStockAdjustment423
   status: 423
 }
 
-export type postStockAdjustmentsResponseSuccess = (postStockAdjustmentsResponse201) & {
+export type createStockAdjustmentResponseSuccess = (createStockAdjustmentResponse201) & {
   headers: Headers;
 };
-export type postStockAdjustmentsResponseError = (postStockAdjustmentsResponse401 | postStockAdjustmentsResponse403 | postStockAdjustmentsResponse409 | postStockAdjustmentsResponse422 | postStockAdjustmentsResponse423) & {
+export type createStockAdjustmentResponseError = (createStockAdjustmentResponse401 | createStockAdjustmentResponse403 | createStockAdjustmentResponse404 | createStockAdjustmentResponse409 | createStockAdjustmentResponse422 | createStockAdjustmentResponse423) & {
   headers: Headers;
 };
 
-export type postStockAdjustmentsResponse = (postStockAdjustmentsResponseSuccess | postStockAdjustmentsResponseError)
+export type createStockAdjustmentResponse = (createStockAdjustmentResponseSuccess | createStockAdjustmentResponseError)
 
-export const getPostStockAdjustmentsUrl = () => {
+export const getCreateStockAdjustmentUrl = () => {
 
 
 
@@ -1016,37 +1239,38 @@ export const getPostStockAdjustmentsUrl = () => {
 }
 
 /**
+ * Mencatat penyesuaian stok atau barang rusak/hilang dengan alasan wajib, memperbarui batch, dan menulis stock_movements serta audit_logs secara atomik (khusus Pemilik).
  * @summary Penyesuaian stok / barang rusak / hilang
  */
-export const postStockAdjustments = async (postStockAdjustmentsBody: PostStockAdjustmentsBody, options?: RequestInit): Promise<postStockAdjustmentsResponse> => {
+export const createStockAdjustment = async (createStockAdjustmentBody: CreateStockAdjustmentBody, options?: RequestInit): Promise<createStockAdjustmentResponse> => {
 
-  const res = await fetch(getPostStockAdjustmentsUrl(),
+  const res = await fetch(getCreateStockAdjustmentUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postStockAdjustmentsBody)
+    body: JSON.stringify(createStockAdjustmentBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postStockAdjustmentsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postStockAdjustmentsResponse
+  const data: createStockAdjustmentResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createStockAdjustmentResponse
 }
 
 
 
 
 
-export const getPostStockAdjustmentsMutationKey = () => ['postStockAdjustments'] as const;
+export const getCreateStockAdjustmentMutationKey = () => ['createStockAdjustment'] as const;
 
-export const getPostStockAdjustmentsMutationOptions = <TError = PostStockAdjustments401 | PostStockAdjustments403 | PostStockAdjustments409 | PostStockAdjustments422 | PostStockAdjustments423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postStockAdjustments>>, TError,PostStockAdjustmentsMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postStockAdjustments>>, TError,PostStockAdjustmentsMutationVariables, TContext> => {
+export const getCreateStockAdjustmentMutationOptions = <TError = CreateStockAdjustment401 | CreateStockAdjustment403 | CreateStockAdjustment404 | CreateStockAdjustment409 | CreateStockAdjustment422 | CreateStockAdjustment423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStockAdjustment>>, TError,CreateStockAdjustmentMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createStockAdjustment>>, TError,CreateStockAdjustmentMutationVariables, TContext> => {
 
-const mutationKey = getPostStockAdjustmentsMutationKey();
+const mutationKey = getCreateStockAdjustmentMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1056,10 +1280,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postStockAdjustments>>, PostStockAdjustmentsMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createStockAdjustment>>, CreateStockAdjustmentMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postStockAdjustments(data,fetchOptions)
+          return  createStockAdjustment(data,fetchOptions)
         }
 
 
@@ -1069,52 +1293,55 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostStockAdjustmentsMutationResult = NonNullable<Awaited<ReturnType<typeof postStockAdjustments>>>
-    export type PostStockAdjustmentsMutationBody = PostStockAdjustmentsBody
-    export type PostStockAdjustmentsMutationError = PostStockAdjustments401 | PostStockAdjustments403 | PostStockAdjustments409 | PostStockAdjustments422 | PostStockAdjustments423
-    export type PostStockAdjustmentsMutationVariables = {data: PostStockAdjustmentsBody}
+    export type CreateStockAdjustmentMutationResult = NonNullable<Awaited<ReturnType<typeof createStockAdjustment>>>
+    export type CreateStockAdjustmentMutationBody = CreateStockAdjustmentBody
+    export type CreateStockAdjustmentMutationError = CreateStockAdjustment401 | CreateStockAdjustment403 | CreateStockAdjustment404 | CreateStockAdjustment409 | CreateStockAdjustment422 | CreateStockAdjustment423
+    export type CreateStockAdjustmentMutationVariables = {data: CreateStockAdjustmentBody}
 
-    /** @summary Penyesuaian stok / barang rusak / hilang */
-export const usePostStockAdjustments = <TError = PostStockAdjustments401 | PostStockAdjustments403 | PostStockAdjustments409 | PostStockAdjustments422 | PostStockAdjustments423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postStockAdjustments>>, TError,PostStockAdjustmentsMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Mencatat penyesuaian stok atau barang rusak/hilang dengan alasan wajib, memperbarui batch, dan menulis stock_movements serta audit_logs secara atomik (khusus Pemilik).
+ * @summary Penyesuaian stok / barang rusak / hilang
+ */
+export const useCreateStockAdjustment = <TError = CreateStockAdjustment401 | CreateStockAdjustment403 | CreateStockAdjustment404 | CreateStockAdjustment409 | CreateStockAdjustment422 | CreateStockAdjustment423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStockAdjustment>>, TError,CreateStockAdjustmentMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postStockAdjustments>>,
+        Awaited<ReturnType<typeof createStockAdjustment>>,
         TError,
-        PostStockAdjustmentsMutationVariables,
+        CreateStockAdjustmentMutationVariables,
         TContext
       > => {
-      return useMutation(getPostStockAdjustmentsMutationOptions(options), queryClient);
+      return useMutation(getCreateStockAdjustmentMutationOptions(options), queryClient);
     }
-    export type getStockAdjustmentsResponse200 = {
-  data: GetStockAdjustments200
+    export type listStockAdjustmentsResponse200 = {
+  data: ListStockAdjustments200
   status: 200
 }
 
-export type getStockAdjustmentsResponse401 = {
-  data: GetStockAdjustments401
+export type listStockAdjustmentsResponse401 = {
+  data: ListStockAdjustments401
   status: 401
 }
 
-export type getStockAdjustmentsResponse403 = {
-  data: GetStockAdjustments403
+export type listStockAdjustmentsResponse403 = {
+  data: ListStockAdjustments403
   status: 403
 }
 
-export type getStockAdjustmentsResponse423 = {
-  data: GetStockAdjustments423
+export type listStockAdjustmentsResponse423 = {
+  data: ListStockAdjustments423
   status: 423
 }
 
-export type getStockAdjustmentsResponseSuccess = (getStockAdjustmentsResponse200) & {
+export type listStockAdjustmentsResponseSuccess = (listStockAdjustmentsResponse200) & {
   headers: Headers;
 };
-export type getStockAdjustmentsResponseError = (getStockAdjustmentsResponse401 | getStockAdjustmentsResponse403 | getStockAdjustmentsResponse423) & {
+export type listStockAdjustmentsResponseError = (listStockAdjustmentsResponse401 | listStockAdjustmentsResponse403 | listStockAdjustmentsResponse423) & {
   headers: Headers;
 };
 
-export type getStockAdjustmentsResponse = (getStockAdjustmentsResponseSuccess | getStockAdjustmentsResponseError)
+export type listStockAdjustmentsResponse = (listStockAdjustmentsResponseSuccess | listStockAdjustmentsResponseError)
 
-export const getGetStockAdjustmentsUrl = (params?: GetStockAdjustmentsParams,) => {
+export const getListStockAdjustmentsUrl = (params?: ListStockAdjustmentsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -1130,11 +1357,12 @@ export const getGetStockAdjustmentsUrl = (params?: GetStockAdjustmentsParams,) =
 }
 
 /**
+ * Mengembalikan riwayat penyesuaian stok dan pencatatan barang rusak/hilang khusus Pemilik.
  * @summary Riwayat penyesuaian
  */
-export const getStockAdjustments = async (params?: GetStockAdjustmentsParams, options?: RequestInit): Promise<getStockAdjustmentsResponse> => {
+export const listStockAdjustments = async (params?: ListStockAdjustmentsParams, options?: RequestInit): Promise<listStockAdjustmentsResponse> => {
 
-  const res = await fetch(getGetStockAdjustmentsUrl(params),
+  const res = await fetch(getListStockAdjustmentsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1146,77 +1374,89 @@ export const getStockAdjustments = async (params?: GetStockAdjustmentsParams, op
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getStockAdjustmentsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getStockAdjustmentsResponse
+  const data: listStockAdjustmentsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listStockAdjustmentsResponse
 }
 
 
 
 
 
-export const getGetStockAdjustmentsQueryKey = (params?: GetStockAdjustmentsParams,) => {
+export const getListStockAdjustmentsQueryKey = (params?: ListStockAdjustmentsParams,) => {
     return [
     `/api/v1/stock-adjustments`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetStockAdjustmentsQueryOptions = <TData = Awaited<ReturnType<typeof getStockAdjustments>>, TError = GetStockAdjustments401 | GetStockAdjustments403 | GetStockAdjustments423>(params?: GetStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockAdjustments>>, TError, TData>>, fetch?: RequestInit}
+export const getListStockAdjustmentsQueryOptions = <TData = Awaited<ReturnType<typeof listStockAdjustments>>, TError = ListStockAdjustments401 | ListStockAdjustments403 | ListStockAdjustments423>(params?: ListStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockAdjustments>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetStockAdjustmentsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListStockAdjustmentsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStockAdjustments>>> = ({ signal }) => getStockAdjustments(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStockAdjustments>>> = ({ signal }) => listStockAdjustments(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStockAdjustments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStockAdjustments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetStockAdjustmentsQueryResult = NonNullable<Awaited<ReturnType<typeof getStockAdjustments>>>
-export type GetStockAdjustmentsQueryError = GetStockAdjustments401 | GetStockAdjustments403 | GetStockAdjustments423
+export type ListStockAdjustmentsQueryResult = NonNullable<Awaited<ReturnType<typeof listStockAdjustments>>>
+export type ListStockAdjustmentsQueryError = ListStockAdjustments401 | ListStockAdjustments403 | ListStockAdjustments423
 
 
-/** @summary Riwayat penyesuaian */
-export function useGetStockAdjustments<TData = Awaited<ReturnType<typeof getStockAdjustments>>, TError = GetStockAdjustments401 | GetStockAdjustments403 | GetStockAdjustments423>(
- params: undefined |  GetStockAdjustmentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockAdjustments>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat penyesuaian stok dan pencatatan barang rusak/hilang khusus Pemilik.
+ * @summary Riwayat penyesuaian
+ */
+export function useListStockAdjustments<TData = Awaited<ReturnType<typeof listStockAdjustments>>, TError = ListStockAdjustments401 | ListStockAdjustments403 | ListStockAdjustments423>(
+ params: undefined |  ListStockAdjustmentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockAdjustments>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getStockAdjustments>>,
+          Awaited<ReturnType<typeof listStockAdjustments>>,
           TError,
-          Awaited<ReturnType<typeof getStockAdjustments>>
+          Awaited<ReturnType<typeof listStockAdjustments>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat penyesuaian */
-export function useGetStockAdjustments<TData = Awaited<ReturnType<typeof getStockAdjustments>>, TError = GetStockAdjustments401 | GetStockAdjustments403 | GetStockAdjustments423>(
- params?: GetStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockAdjustments>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat penyesuaian stok dan pencatatan barang rusak/hilang khusus Pemilik.
+ * @summary Riwayat penyesuaian
+ */
+export function useListStockAdjustments<TData = Awaited<ReturnType<typeof listStockAdjustments>>, TError = ListStockAdjustments401 | ListStockAdjustments403 | ListStockAdjustments423>(
+ params?: ListStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockAdjustments>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getStockAdjustments>>,
+          Awaited<ReturnType<typeof listStockAdjustments>>,
           TError,
-          Awaited<ReturnType<typeof getStockAdjustments>>
+          Awaited<ReturnType<typeof listStockAdjustments>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat penyesuaian */
-export function useGetStockAdjustments<TData = Awaited<ReturnType<typeof getStockAdjustments>>, TError = GetStockAdjustments401 | GetStockAdjustments403 | GetStockAdjustments423>(
- params?: GetStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockAdjustments>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat penyesuaian stok dan pencatatan barang rusak/hilang khusus Pemilik.
+ * @summary Riwayat penyesuaian
+ */
+export function useListStockAdjustments<TData = Awaited<ReturnType<typeof listStockAdjustments>>, TError = ListStockAdjustments401 | ListStockAdjustments403 | ListStockAdjustments423>(
+ params?: ListStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockAdjustments>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat penyesuaian */
-export function useGetStockAdjustments<TData = Awaited<ReturnType<typeof getStockAdjustments>>, TError = GetStockAdjustments401 | GetStockAdjustments403 | GetStockAdjustments423>(
- params?: GetStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockAdjustments>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat penyesuaian stok dan pencatatan barang rusak/hilang khusus Pemilik.
+ * @summary Riwayat penyesuaian
+ */
+export function useListStockAdjustments<TData = Awaited<ReturnType<typeof listStockAdjustments>>, TError = ListStockAdjustments401 | ListStockAdjustments403 | ListStockAdjustments423>(
+ params?: ListStockAdjustmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockAdjustments>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetStockAdjustmentsQueryOptions(params,options)
+  const queryOptions = getListStockAdjustmentsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1228,36 +1468,36 @@ export function useGetStockAdjustments<TData = Awaited<ReturnType<typeof getStoc
 
 
 
-export type getShoppingListResponse200 = {
-  data: GetShoppingList200
+export type listShoppingListResponse200 = {
+  data: ListShoppingList200
   status: 200
 }
 
-export type getShoppingListResponse401 = {
-  data: GetShoppingList401
+export type listShoppingListResponse401 = {
+  data: ListShoppingList401
   status: 401
 }
 
-export type getShoppingListResponse403 = {
-  data: GetShoppingList403
+export type listShoppingListResponse403 = {
+  data: ListShoppingList403
   status: 403
 }
 
-export type getShoppingListResponse423 = {
-  data: GetShoppingList423
+export type listShoppingListResponse423 = {
+  data: ListShoppingList423
   status: 423
 }
 
-export type getShoppingListResponseSuccess = (getShoppingListResponse200) & {
+export type listShoppingListResponseSuccess = (listShoppingListResponse200) & {
   headers: Headers;
 };
-export type getShoppingListResponseError = (getShoppingListResponse401 | getShoppingListResponse403 | getShoppingListResponse423) & {
+export type listShoppingListResponseError = (listShoppingListResponse401 | listShoppingListResponse403 | listShoppingListResponse423) & {
   headers: Headers;
 };
 
-export type getShoppingListResponse = (getShoppingListResponseSuccess | getShoppingListResponseError)
+export type listShoppingListResponse = (listShoppingListResponseSuccess | listShoppingListResponseError)
 
-export const getGetShoppingListUrl = (params?: GetShoppingListParams,) => {
+export const getListShoppingListUrl = (params?: ListShoppingListParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -1273,11 +1513,12 @@ export const getGetShoppingListUrl = (params?: GetShoppingListParams,) => {
 }
 
 /**
+ * Mengembalikan daftar belanja kulakan manual per unit usaha tanpa prediksi otomatis (khusus Pemilik).
  * @summary Daftar belanja kulakan manual
  */
-export const getShoppingList = async (params?: GetShoppingListParams, options?: RequestInit): Promise<getShoppingListResponse> => {
+export const listShoppingList = async (params?: ListShoppingListParams, options?: RequestInit): Promise<listShoppingListResponse> => {
 
-  const res = await fetch(getGetShoppingListUrl(params),
+  const res = await fetch(getListShoppingListUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1289,77 +1530,89 @@ export const getShoppingList = async (params?: GetShoppingListParams, options?: 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getShoppingListResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getShoppingListResponse
+  const data: listShoppingListResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listShoppingListResponse
 }
 
 
 
 
 
-export const getGetShoppingListQueryKey = (params?: GetShoppingListParams,) => {
+export const getListShoppingListQueryKey = (params?: ListShoppingListParams,) => {
     return [
     `/api/v1/shopping-list`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetShoppingListQueryOptions = <TData = Awaited<ReturnType<typeof getShoppingList>>, TError = GetShoppingList401 | GetShoppingList403 | GetShoppingList423>(params?: GetShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getShoppingList>>, TError, TData>>, fetch?: RequestInit}
+export const getListShoppingListQueryOptions = <TData = Awaited<ReturnType<typeof listShoppingList>>, TError = ListShoppingList401 | ListShoppingList403 | ListShoppingList423>(params?: ListShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listShoppingList>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetShoppingListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListShoppingListQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getShoppingList>>> = ({ signal }) => getShoppingList(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listShoppingList>>> = ({ signal }) => listShoppingList(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getShoppingList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listShoppingList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetShoppingListQueryResult = NonNullable<Awaited<ReturnType<typeof getShoppingList>>>
-export type GetShoppingListQueryError = GetShoppingList401 | GetShoppingList403 | GetShoppingList423
+export type ListShoppingListQueryResult = NonNullable<Awaited<ReturnType<typeof listShoppingList>>>
+export type ListShoppingListQueryError = ListShoppingList401 | ListShoppingList403 | ListShoppingList423
 
 
-/** @summary Daftar belanja kulakan manual */
-export function useGetShoppingList<TData = Awaited<ReturnType<typeof getShoppingList>>, TError = GetShoppingList401 | GetShoppingList403 | GetShoppingList423>(
- params: undefined |  GetShoppingListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getShoppingList>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar belanja kulakan manual per unit usaha tanpa prediksi otomatis (khusus Pemilik).
+ * @summary Daftar belanja kulakan manual
+ */
+export function useListShoppingList<TData = Awaited<ReturnType<typeof listShoppingList>>, TError = ListShoppingList401 | ListShoppingList403 | ListShoppingList423>(
+ params: undefined |  ListShoppingListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listShoppingList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getShoppingList>>,
+          Awaited<ReturnType<typeof listShoppingList>>,
           TError,
-          Awaited<ReturnType<typeof getShoppingList>>
+          Awaited<ReturnType<typeof listShoppingList>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar belanja kulakan manual */
-export function useGetShoppingList<TData = Awaited<ReturnType<typeof getShoppingList>>, TError = GetShoppingList401 | GetShoppingList403 | GetShoppingList423>(
- params?: GetShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getShoppingList>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar belanja kulakan manual per unit usaha tanpa prediksi otomatis (khusus Pemilik).
+ * @summary Daftar belanja kulakan manual
+ */
+export function useListShoppingList<TData = Awaited<ReturnType<typeof listShoppingList>>, TError = ListShoppingList401 | ListShoppingList403 | ListShoppingList423>(
+ params?: ListShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listShoppingList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getShoppingList>>,
+          Awaited<ReturnType<typeof listShoppingList>>,
           TError,
-          Awaited<ReturnType<typeof getShoppingList>>
+          Awaited<ReturnType<typeof listShoppingList>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar belanja kulakan manual */
-export function useGetShoppingList<TData = Awaited<ReturnType<typeof getShoppingList>>, TError = GetShoppingList401 | GetShoppingList403 | GetShoppingList423>(
- params?: GetShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getShoppingList>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar belanja kulakan manual per unit usaha tanpa prediksi otomatis (khusus Pemilik).
+ * @summary Daftar belanja kulakan manual
+ */
+export function useListShoppingList<TData = Awaited<ReturnType<typeof listShoppingList>>, TError = ListShoppingList401 | ListShoppingList403 | ListShoppingList423>(
+ params?: ListShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listShoppingList>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar belanja kulakan manual */
-export function useGetShoppingList<TData = Awaited<ReturnType<typeof getShoppingList>>, TError = GetShoppingList401 | GetShoppingList403 | GetShoppingList423>(
- params?: GetShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getShoppingList>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar belanja kulakan manual per unit usaha tanpa prediksi otomatis (khusus Pemilik).
+ * @summary Daftar belanja kulakan manual
+ */
+export function useListShoppingList<TData = Awaited<ReturnType<typeof listShoppingList>>, TError = ListShoppingList401 | ListShoppingList403 | ListShoppingList423>(
+ params?: ListShoppingListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listShoppingList>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetShoppingListQueryOptions(params,options)
+  const queryOptions = getListShoppingListQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1371,41 +1624,46 @@ export function useGetShoppingList<TData = Awaited<ReturnType<typeof getShopping
 
 
 
-export type postShoppingListResponse201 = {
-  data: PostShoppingList201
+export type createShoppingListItemResponse201 = {
+  data: CreateShoppingListItem201
   status: 201
 }
 
-export type postShoppingListResponse401 = {
-  data: PostShoppingList401
+export type createShoppingListItemResponse401 = {
+  data: CreateShoppingListItem401
   status: 401
 }
 
-export type postShoppingListResponse403 = {
-  data: PostShoppingList403
+export type createShoppingListItemResponse403 = {
+  data: CreateShoppingListItem403
   status: 403
 }
 
-export type postShoppingListResponse422 = {
-  data: PostShoppingList422
+export type createShoppingListItemResponse404 = {
+  data: CreateShoppingListItem404
+  status: 404
+}
+
+export type createShoppingListItemResponse422 = {
+  data: CreateShoppingListItem422
   status: 422
 }
 
-export type postShoppingListResponse423 = {
-  data: PostShoppingList423
+export type createShoppingListItemResponse423 = {
+  data: CreateShoppingListItem423
   status: 423
 }
 
-export type postShoppingListResponseSuccess = (postShoppingListResponse201) & {
+export type createShoppingListItemResponseSuccess = (createShoppingListItemResponse201) & {
   headers: Headers;
 };
-export type postShoppingListResponseError = (postShoppingListResponse401 | postShoppingListResponse403 | postShoppingListResponse422 | postShoppingListResponse423) & {
+export type createShoppingListItemResponseError = (createShoppingListItemResponse401 | createShoppingListItemResponse403 | createShoppingListItemResponse404 | createShoppingListItemResponse422 | createShoppingListItemResponse423) & {
   headers: Headers;
 };
 
-export type postShoppingListResponse = (postShoppingListResponseSuccess | postShoppingListResponseError)
+export type createShoppingListItemResponse = (createShoppingListItemResponseSuccess | createShoppingListItemResponseError)
 
-export const getPostShoppingListUrl = () => {
+export const getCreateShoppingListItemUrl = () => {
 
 
 
@@ -1414,37 +1672,38 @@ export const getPostShoppingListUrl = () => {
 }
 
 /**
+ * Menambahkan item baru ke daftar belanja kulakan manual tanpa membuat pembelian atau menambah stok secara otomatis (khusus Pemilik).
  * @summary Tambah item daftar belanja
  */
-export const postShoppingList = async (postShoppingListBody: PostShoppingListBody, options?: RequestInit): Promise<postShoppingListResponse> => {
+export const createShoppingListItem = async (createShoppingListItemBody: CreateShoppingListItemBody, options?: RequestInit): Promise<createShoppingListItemResponse> => {
 
-  const res = await fetch(getPostShoppingListUrl(),
+  const res = await fetch(getCreateShoppingListItemUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postShoppingListBody)
+    body: JSON.stringify(createShoppingListItemBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postShoppingListResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postShoppingListResponse
+  const data: createShoppingListItemResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createShoppingListItemResponse
 }
 
 
 
 
 
-export const getPostShoppingListMutationKey = () => ['postShoppingList'] as const;
+export const getCreateShoppingListItemMutationKey = () => ['createShoppingListItem'] as const;
 
-export const getPostShoppingListMutationOptions = <TError = PostShoppingList401 | PostShoppingList403 | PostShoppingList422 | PostShoppingList423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postShoppingList>>, TError,PostShoppingListMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postShoppingList>>, TError,PostShoppingListMutationVariables, TContext> => {
+export const getCreateShoppingListItemMutationOptions = <TError = CreateShoppingListItem401 | CreateShoppingListItem403 | CreateShoppingListItem404 | CreateShoppingListItem422 | CreateShoppingListItem423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createShoppingListItem>>, TError,CreateShoppingListItemMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createShoppingListItem>>, TError,CreateShoppingListItemMutationVariables, TContext> => {
 
-const mutationKey = getPostShoppingListMutationKey();
+const mutationKey = getCreateShoppingListItemMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1454,10 +1713,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postShoppingList>>, PostShoppingListMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createShoppingListItem>>, CreateShoppingListItemMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postShoppingList(data,fetchOptions)
+          return  createShoppingListItem(data,fetchOptions)
         }
 
 
@@ -1467,57 +1726,65 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostShoppingListMutationResult = NonNullable<Awaited<ReturnType<typeof postShoppingList>>>
-    export type PostShoppingListMutationBody = PostShoppingListBody
-    export type PostShoppingListMutationError = PostShoppingList401 | PostShoppingList403 | PostShoppingList422 | PostShoppingList423
-    export type PostShoppingListMutationVariables = {data: PostShoppingListBody}
+    export type CreateShoppingListItemMutationResult = NonNullable<Awaited<ReturnType<typeof createShoppingListItem>>>
+    export type CreateShoppingListItemMutationBody = CreateShoppingListItemBody
+    export type CreateShoppingListItemMutationError = CreateShoppingListItem401 | CreateShoppingListItem403 | CreateShoppingListItem404 | CreateShoppingListItem422 | CreateShoppingListItem423
+    export type CreateShoppingListItemMutationVariables = {data: CreateShoppingListItemBody}
 
-    /** @summary Tambah item daftar belanja */
-export const usePostShoppingList = <TError = PostShoppingList401 | PostShoppingList403 | PostShoppingList422 | PostShoppingList423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postShoppingList>>, TError,PostShoppingListMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Menambahkan item baru ke daftar belanja kulakan manual tanpa membuat pembelian atau menambah stok secara otomatis (khusus Pemilik).
+ * @summary Tambah item daftar belanja
+ */
+export const useCreateShoppingListItem = <TError = CreateShoppingListItem401 | CreateShoppingListItem403 | CreateShoppingListItem404 | CreateShoppingListItem422 | CreateShoppingListItem423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createShoppingListItem>>, TError,CreateShoppingListItemMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postShoppingList>>,
+        Awaited<ReturnType<typeof createShoppingListItem>>,
         TError,
-        PostShoppingListMutationVariables,
+        CreateShoppingListItemMutationVariables,
         TContext
       > => {
-      return useMutation(getPostShoppingListMutationOptions(options), queryClient);
+      return useMutation(getCreateShoppingListItemMutationOptions(options), queryClient);
     }
-    export type patchShoppingListIdResponse200 = {
-  data: PatchShoppingListId200
+    export type updateShoppingListItemResponse200 = {
+  data: UpdateShoppingListItem200
   status: 200
 }
 
-export type patchShoppingListIdResponse401 = {
-  data: PatchShoppingListId401
+export type updateShoppingListItemResponse401 = {
+  data: UpdateShoppingListItem401
   status: 401
 }
 
-export type patchShoppingListIdResponse403 = {
-  data: PatchShoppingListId403
+export type updateShoppingListItemResponse403 = {
+  data: UpdateShoppingListItem403
   status: 403
 }
 
-export type patchShoppingListIdResponse422 = {
-  data: PatchShoppingListId422
+export type updateShoppingListItemResponse404 = {
+  data: UpdateShoppingListItem404
+  status: 404
+}
+
+export type updateShoppingListItemResponse422 = {
+  data: UpdateShoppingListItem422
   status: 422
 }
 
-export type patchShoppingListIdResponse423 = {
-  data: PatchShoppingListId423
+export type updateShoppingListItemResponse423 = {
+  data: UpdateShoppingListItem423
   status: 423
 }
 
-export type patchShoppingListIdResponseSuccess = (patchShoppingListIdResponse200) & {
+export type updateShoppingListItemResponseSuccess = (updateShoppingListItemResponse200) & {
   headers: Headers;
 };
-export type patchShoppingListIdResponseError = (patchShoppingListIdResponse401 | patchShoppingListIdResponse403 | patchShoppingListIdResponse422 | patchShoppingListIdResponse423) & {
+export type updateShoppingListItemResponseError = (updateShoppingListItemResponse401 | updateShoppingListItemResponse403 | updateShoppingListItemResponse404 | updateShoppingListItemResponse422 | updateShoppingListItemResponse423) & {
   headers: Headers;
 };
 
-export type patchShoppingListIdResponse = (patchShoppingListIdResponseSuccess | patchShoppingListIdResponseError)
+export type updateShoppingListItemResponse = (updateShoppingListItemResponseSuccess | updateShoppingListItemResponseError)
 
-export const getPatchShoppingListIdUrl = (id: number,) => {
+export const getUpdateShoppingListItemUrl = (id: number,) => {
 
 
 
@@ -1526,38 +1793,39 @@ export const getPatchShoppingListIdUrl = (id: number,) => {
 }
 
 /**
+ * Memperbarui jumlah rencana, satuan, catatan, atau status item daftar belanja manual (khusus Pemilik).
  * @summary Ubah item atau tandai sudah dibeli/batal
  */
-export const patchShoppingListId = async (id: number,
-    patchShoppingListIdBody: PatchShoppingListIdBody, options?: RequestInit): Promise<patchShoppingListIdResponse> => {
+export const updateShoppingListItem = async (id: number,
+    updateShoppingListItemBody: UpdateShoppingListItemBody, options?: RequestInit): Promise<updateShoppingListItemResponse> => {
 
-  const res = await fetch(getPatchShoppingListIdUrl(id),
+  const res = await fetch(getUpdateShoppingListItemUrl(id),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(patchShoppingListIdBody)
+    body: JSON.stringify(updateShoppingListItemBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: patchShoppingListIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as patchShoppingListIdResponse
+  const data: updateShoppingListItemResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateShoppingListItemResponse
 }
 
 
 
 
 
-export const getPatchShoppingListIdMutationKey = () => ['patchShoppingListId'] as const;
+export const getUpdateShoppingListItemMutationKey = () => ['updateShoppingListItem'] as const;
 
-export const getPatchShoppingListIdMutationOptions = <TError = PatchShoppingListId401 | PatchShoppingListId403 | PatchShoppingListId422 | PatchShoppingListId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchShoppingListId>>, TError,PatchShoppingListIdMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof patchShoppingListId>>, TError,PatchShoppingListIdMutationVariables, TContext> => {
+export const getUpdateShoppingListItemMutationOptions = <TError = UpdateShoppingListItem401 | UpdateShoppingListItem403 | UpdateShoppingListItem404 | UpdateShoppingListItem422 | UpdateShoppingListItem423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateShoppingListItem>>, TError,UpdateShoppingListItemMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof updateShoppingListItem>>, TError,UpdateShoppingListItemMutationVariables, TContext> => {
 
-const mutationKey = getPatchShoppingListIdMutationKey();
+const mutationKey = getUpdateShoppingListItemMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1567,10 +1835,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchShoppingListId>>, PatchShoppingListIdMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateShoppingListItem>>, UpdateShoppingListItemMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  patchShoppingListId(id,data,fetchOptions)
+          return  updateShoppingListItem(id,data,fetchOptions)
         }
 
 
@@ -1580,52 +1848,55 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PatchShoppingListIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchShoppingListId>>>
-    export type PatchShoppingListIdMutationBody = PatchShoppingListIdBody
-    export type PatchShoppingListIdMutationError = PatchShoppingListId401 | PatchShoppingListId403 | PatchShoppingListId422 | PatchShoppingListId423
-    export type PatchShoppingListIdMutationVariables = {id: number;data: PatchShoppingListIdBody}
+    export type UpdateShoppingListItemMutationResult = NonNullable<Awaited<ReturnType<typeof updateShoppingListItem>>>
+    export type UpdateShoppingListItemMutationBody = UpdateShoppingListItemBody
+    export type UpdateShoppingListItemMutationError = UpdateShoppingListItem401 | UpdateShoppingListItem403 | UpdateShoppingListItem404 | UpdateShoppingListItem422 | UpdateShoppingListItem423
+    export type UpdateShoppingListItemMutationVariables = {id: number;data: UpdateShoppingListItemBody}
 
-    /** @summary Ubah item atau tandai sudah dibeli/batal */
-export const usePatchShoppingListId = <TError = PatchShoppingListId401 | PatchShoppingListId403 | PatchShoppingListId422 | PatchShoppingListId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchShoppingListId>>, TError,PatchShoppingListIdMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Memperbarui jumlah rencana, satuan, catatan, atau status item daftar belanja manual (khusus Pemilik).
+ * @summary Ubah item atau tandai sudah dibeli/batal
+ */
+export const useUpdateShoppingListItem = <TError = UpdateShoppingListItem401 | UpdateShoppingListItem403 | UpdateShoppingListItem404 | UpdateShoppingListItem422 | UpdateShoppingListItem423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateShoppingListItem>>, TError,UpdateShoppingListItemMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof patchShoppingListId>>,
+        Awaited<ReturnType<typeof updateShoppingListItem>>,
         TError,
-        PatchShoppingListIdMutationVariables,
+        UpdateShoppingListItemMutationVariables,
         TContext
       > => {
-      return useMutation(getPatchShoppingListIdMutationOptions(options), queryClient);
+      return useMutation(getUpdateShoppingListItemMutationOptions(options), queryClient);
     }
-    export type getStockReviewFlagsResponse200 = {
-  data: GetStockReviewFlags200
+    export type listStockReviewFlagsResponse200 = {
+  data: ListStockReviewFlags200
   status: 200
 }
 
-export type getStockReviewFlagsResponse401 = {
-  data: GetStockReviewFlags401
+export type listStockReviewFlagsResponse401 = {
+  data: ListStockReviewFlags401
   status: 401
 }
 
-export type getStockReviewFlagsResponse403 = {
-  data: GetStockReviewFlags403
+export type listStockReviewFlagsResponse403 = {
+  data: ListStockReviewFlags403
   status: 403
 }
 
-export type getStockReviewFlagsResponse423 = {
-  data: GetStockReviewFlags423
+export type listStockReviewFlagsResponse423 = {
+  data: ListStockReviewFlags423
   status: 423
 }
 
-export type getStockReviewFlagsResponseSuccess = (getStockReviewFlagsResponse200) & {
+export type listStockReviewFlagsResponseSuccess = (listStockReviewFlagsResponse200) & {
   headers: Headers;
 };
-export type getStockReviewFlagsResponseError = (getStockReviewFlagsResponse401 | getStockReviewFlagsResponse403 | getStockReviewFlagsResponse423) & {
+export type listStockReviewFlagsResponseError = (listStockReviewFlagsResponse401 | listStockReviewFlagsResponse403 | listStockReviewFlagsResponse423) & {
   headers: Headers;
 };
 
-export type getStockReviewFlagsResponse = (getStockReviewFlagsResponseSuccess | getStockReviewFlagsResponseError)
+export type listStockReviewFlagsResponse = (listStockReviewFlagsResponseSuccess | listStockReviewFlagsResponseError)
 
-export const getGetStockReviewFlagsUrl = (params?: GetStockReviewFlagsParams,) => {
+export const getListStockReviewFlagsUrl = (params?: ListStockReviewFlagsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -1641,11 +1912,12 @@ export const getGetStockReviewFlagsUrl = (params?: GetStockReviewFlagsParams,) =
 }
 
 /**
+ * Mengembalikan daftar penanda konflik atau defisit stok hasil sinkronisasi offline untuk ditinjau Pemilik.
  * @summary Stok minus hasil sinkronisasi yang perlu ditinjau
  */
-export const getStockReviewFlags = async (params?: GetStockReviewFlagsParams, options?: RequestInit): Promise<getStockReviewFlagsResponse> => {
+export const listStockReviewFlags = async (params?: ListStockReviewFlagsParams, options?: RequestInit): Promise<listStockReviewFlagsResponse> => {
 
-  const res = await fetch(getGetStockReviewFlagsUrl(params),
+  const res = await fetch(getListStockReviewFlagsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1657,77 +1929,89 @@ export const getStockReviewFlags = async (params?: GetStockReviewFlagsParams, op
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getStockReviewFlagsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getStockReviewFlagsResponse
+  const data: listStockReviewFlagsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listStockReviewFlagsResponse
 }
 
 
 
 
 
-export const getGetStockReviewFlagsQueryKey = (params?: GetStockReviewFlagsParams,) => {
+export const getListStockReviewFlagsQueryKey = (params?: ListStockReviewFlagsParams,) => {
     return [
     `/api/v1/stock-review-flags`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetStockReviewFlagsQueryOptions = <TData = Awaited<ReturnType<typeof getStockReviewFlags>>, TError = GetStockReviewFlags401 | GetStockReviewFlags403 | GetStockReviewFlags423>(params?: GetStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockReviewFlags>>, TError, TData>>, fetch?: RequestInit}
+export const getListStockReviewFlagsQueryOptions = <TData = Awaited<ReturnType<typeof listStockReviewFlags>>, TError = ListStockReviewFlags401 | ListStockReviewFlags403 | ListStockReviewFlags423>(params?: ListStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockReviewFlags>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetStockReviewFlagsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListStockReviewFlagsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStockReviewFlags>>> = ({ signal }) => getStockReviewFlags(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStockReviewFlags>>> = ({ signal }) => listStockReviewFlags(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStockReviewFlags>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStockReviewFlags>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetStockReviewFlagsQueryResult = NonNullable<Awaited<ReturnType<typeof getStockReviewFlags>>>
-export type GetStockReviewFlagsQueryError = GetStockReviewFlags401 | GetStockReviewFlags403 | GetStockReviewFlags423
+export type ListStockReviewFlagsQueryResult = NonNullable<Awaited<ReturnType<typeof listStockReviewFlags>>>
+export type ListStockReviewFlagsQueryError = ListStockReviewFlags401 | ListStockReviewFlags403 | ListStockReviewFlags423
 
 
-/** @summary Stok minus hasil sinkronisasi yang perlu ditinjau */
-export function useGetStockReviewFlags<TData = Awaited<ReturnType<typeof getStockReviewFlags>>, TError = GetStockReviewFlags401 | GetStockReviewFlags403 | GetStockReviewFlags423>(
- params: undefined |  GetStockReviewFlagsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockReviewFlags>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar penanda konflik atau defisit stok hasil sinkronisasi offline untuk ditinjau Pemilik.
+ * @summary Stok minus hasil sinkronisasi yang perlu ditinjau
+ */
+export function useListStockReviewFlags<TData = Awaited<ReturnType<typeof listStockReviewFlags>>, TError = ListStockReviewFlags401 | ListStockReviewFlags403 | ListStockReviewFlags423>(
+ params: undefined |  ListStockReviewFlagsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockReviewFlags>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getStockReviewFlags>>,
+          Awaited<ReturnType<typeof listStockReviewFlags>>,
           TError,
-          Awaited<ReturnType<typeof getStockReviewFlags>>
+          Awaited<ReturnType<typeof listStockReviewFlags>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Stok minus hasil sinkronisasi yang perlu ditinjau */
-export function useGetStockReviewFlags<TData = Awaited<ReturnType<typeof getStockReviewFlags>>, TError = GetStockReviewFlags401 | GetStockReviewFlags403 | GetStockReviewFlags423>(
- params?: GetStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockReviewFlags>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar penanda konflik atau defisit stok hasil sinkronisasi offline untuk ditinjau Pemilik.
+ * @summary Stok minus hasil sinkronisasi yang perlu ditinjau
+ */
+export function useListStockReviewFlags<TData = Awaited<ReturnType<typeof listStockReviewFlags>>, TError = ListStockReviewFlags401 | ListStockReviewFlags403 | ListStockReviewFlags423>(
+ params?: ListStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockReviewFlags>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getStockReviewFlags>>,
+          Awaited<ReturnType<typeof listStockReviewFlags>>,
           TError,
-          Awaited<ReturnType<typeof getStockReviewFlags>>
+          Awaited<ReturnType<typeof listStockReviewFlags>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Stok minus hasil sinkronisasi yang perlu ditinjau */
-export function useGetStockReviewFlags<TData = Awaited<ReturnType<typeof getStockReviewFlags>>, TError = GetStockReviewFlags401 | GetStockReviewFlags403 | GetStockReviewFlags423>(
- params?: GetStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockReviewFlags>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar penanda konflik atau defisit stok hasil sinkronisasi offline untuk ditinjau Pemilik.
+ * @summary Stok minus hasil sinkronisasi yang perlu ditinjau
+ */
+export function useListStockReviewFlags<TData = Awaited<ReturnType<typeof listStockReviewFlags>>, TError = ListStockReviewFlags401 | ListStockReviewFlags403 | ListStockReviewFlags423>(
+ params?: ListStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockReviewFlags>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Stok minus hasil sinkronisasi yang perlu ditinjau */
-export function useGetStockReviewFlags<TData = Awaited<ReturnType<typeof getStockReviewFlags>>, TError = GetStockReviewFlags401 | GetStockReviewFlags403 | GetStockReviewFlags423>(
- params?: GetStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStockReviewFlags>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar penanda konflik atau defisit stok hasil sinkronisasi offline untuk ditinjau Pemilik.
+ * @summary Stok minus hasil sinkronisasi yang perlu ditinjau
+ */
+export function useListStockReviewFlags<TData = Awaited<ReturnType<typeof listStockReviewFlags>>, TError = ListStockReviewFlags401 | ListStockReviewFlags403 | ListStockReviewFlags423>(
+ params?: ListStockReviewFlagsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStockReviewFlags>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetStockReviewFlagsQueryOptions(params,options)
+  const queryOptions = getListStockReviewFlagsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1739,41 +2023,46 @@ export function useGetStockReviewFlags<TData = Awaited<ReturnType<typeof getStoc
 
 
 
-export type postStockReviewFlagsIdResolveResponse200 = {
-  data: PostStockReviewFlagsIdResolve200
+export type resolveStockReviewFlagResponse200 = {
+  data: ResolveStockReviewFlag200
   status: 200
 }
 
-export type postStockReviewFlagsIdResolveResponse401 = {
-  data: PostStockReviewFlagsIdResolve401
+export type resolveStockReviewFlagResponse401 = {
+  data: ResolveStockReviewFlag401
   status: 401
 }
 
-export type postStockReviewFlagsIdResolveResponse403 = {
-  data: PostStockReviewFlagsIdResolve403
+export type resolveStockReviewFlagResponse403 = {
+  data: ResolveStockReviewFlag403
   status: 403
 }
 
-export type postStockReviewFlagsIdResolveResponse422 = {
-  data: PostStockReviewFlagsIdResolve422
+export type resolveStockReviewFlagResponse404 = {
+  data: ResolveStockReviewFlag404
+  status: 404
+}
+
+export type resolveStockReviewFlagResponse422 = {
+  data: ResolveStockReviewFlag422
   status: 422
 }
 
-export type postStockReviewFlagsIdResolveResponse423 = {
-  data: PostStockReviewFlagsIdResolve423
+export type resolveStockReviewFlagResponse423 = {
+  data: ResolveStockReviewFlag423
   status: 423
 }
 
-export type postStockReviewFlagsIdResolveResponseSuccess = (postStockReviewFlagsIdResolveResponse200) & {
+export type resolveStockReviewFlagResponseSuccess = (resolveStockReviewFlagResponse200) & {
   headers: Headers;
 };
-export type postStockReviewFlagsIdResolveResponseError = (postStockReviewFlagsIdResolveResponse401 | postStockReviewFlagsIdResolveResponse403 | postStockReviewFlagsIdResolveResponse422 | postStockReviewFlagsIdResolveResponse423) & {
+export type resolveStockReviewFlagResponseError = (resolveStockReviewFlagResponse401 | resolveStockReviewFlagResponse403 | resolveStockReviewFlagResponse404 | resolveStockReviewFlagResponse422 | resolveStockReviewFlagResponse423) & {
   headers: Headers;
 };
 
-export type postStockReviewFlagsIdResolveResponse = (postStockReviewFlagsIdResolveResponseSuccess | postStockReviewFlagsIdResolveResponseError)
+export type resolveStockReviewFlagResponse = (resolveStockReviewFlagResponseSuccess | resolveStockReviewFlagResponseError)
 
-export const getPostStockReviewFlagsIdResolveUrl = (id: number,) => {
+export const getResolveStockReviewFlagUrl = (id: number,) => {
 
 
 
@@ -1782,38 +2071,39 @@ export const getPostStockReviewFlagsIdResolveUrl = (id: number,) => {
 }
 
 /**
+ * Menutup penanda konflik stok setelah Pemilik meninjau stok fisik dengan catatan resolusi wajib (transaksi asal tidak dihapus).
  * @summary Tandai sudah ditinjau
  */
-export const postStockReviewFlagsIdResolve = async (id: number,
-    postStockReviewFlagsIdResolveBody: PostStockReviewFlagsIdResolveBody, options?: RequestInit): Promise<postStockReviewFlagsIdResolveResponse> => {
+export const resolveStockReviewFlag = async (id: number,
+    resolveStockReviewFlagBody: ResolveStockReviewFlagBody, options?: RequestInit): Promise<resolveStockReviewFlagResponse> => {
 
-  const res = await fetch(getPostStockReviewFlagsIdResolveUrl(id),
+  const res = await fetch(getResolveStockReviewFlagUrl(id),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postStockReviewFlagsIdResolveBody)
+    body: JSON.stringify(resolveStockReviewFlagBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postStockReviewFlagsIdResolveResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postStockReviewFlagsIdResolveResponse
+  const data: resolveStockReviewFlagResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as resolveStockReviewFlagResponse
 }
 
 
 
 
 
-export const getPostStockReviewFlagsIdResolveMutationKey = () => ['postStockReviewFlagsIdResolve'] as const;
+export const getResolveStockReviewFlagMutationKey = () => ['resolveStockReviewFlag'] as const;
 
-export const getPostStockReviewFlagsIdResolveMutationOptions = <TError = PostStockReviewFlagsIdResolve401 | PostStockReviewFlagsIdResolve403 | PostStockReviewFlagsIdResolve422 | PostStockReviewFlagsIdResolve423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postStockReviewFlagsIdResolve>>, TError,PostStockReviewFlagsIdResolveMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postStockReviewFlagsIdResolve>>, TError,PostStockReviewFlagsIdResolveMutationVariables, TContext> => {
+export const getResolveStockReviewFlagMutationOptions = <TError = ResolveStockReviewFlag401 | ResolveStockReviewFlag403 | ResolveStockReviewFlag404 | ResolveStockReviewFlag422 | ResolveStockReviewFlag423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resolveStockReviewFlag>>, TError,ResolveStockReviewFlagMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof resolveStockReviewFlag>>, TError,ResolveStockReviewFlagMutationVariables, TContext> => {
 
-const mutationKey = getPostStockReviewFlagsIdResolveMutationKey();
+const mutationKey = getResolveStockReviewFlagMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1823,10 +2113,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postStockReviewFlagsIdResolve>>, PostStockReviewFlagsIdResolveMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resolveStockReviewFlag>>, ResolveStockReviewFlagMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  postStockReviewFlagsIdResolve(id,data,fetchOptions)
+          return  resolveStockReviewFlag(id,data,fetchOptions)
         }
 
 
@@ -1836,19 +2126,22 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostStockReviewFlagsIdResolveMutationResult = NonNullable<Awaited<ReturnType<typeof postStockReviewFlagsIdResolve>>>
-    export type PostStockReviewFlagsIdResolveMutationBody = PostStockReviewFlagsIdResolveBody
-    export type PostStockReviewFlagsIdResolveMutationError = PostStockReviewFlagsIdResolve401 | PostStockReviewFlagsIdResolve403 | PostStockReviewFlagsIdResolve422 | PostStockReviewFlagsIdResolve423
-    export type PostStockReviewFlagsIdResolveMutationVariables = {id: number;data: PostStockReviewFlagsIdResolveBody}
+    export type ResolveStockReviewFlagMutationResult = NonNullable<Awaited<ReturnType<typeof resolveStockReviewFlag>>>
+    export type ResolveStockReviewFlagMutationBody = ResolveStockReviewFlagBody
+    export type ResolveStockReviewFlagMutationError = ResolveStockReviewFlag401 | ResolveStockReviewFlag403 | ResolveStockReviewFlag404 | ResolveStockReviewFlag422 | ResolveStockReviewFlag423
+    export type ResolveStockReviewFlagMutationVariables = {id: number;data: ResolveStockReviewFlagBody}
 
-    /** @summary Tandai sudah ditinjau */
-export const usePostStockReviewFlagsIdResolve = <TError = PostStockReviewFlagsIdResolve401 | PostStockReviewFlagsIdResolve403 | PostStockReviewFlagsIdResolve422 | PostStockReviewFlagsIdResolve423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postStockReviewFlagsIdResolve>>, TError,PostStockReviewFlagsIdResolveMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Menutup penanda konflik stok setelah Pemilik meninjau stok fisik dengan catatan resolusi wajib (transaksi asal tidak dihapus).
+ * @summary Tandai sudah ditinjau
+ */
+export const useResolveStockReviewFlag = <TError = ResolveStockReviewFlag401 | ResolveStockReviewFlag403 | ResolveStockReviewFlag404 | ResolveStockReviewFlag422 | ResolveStockReviewFlag423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resolveStockReviewFlag>>, TError,ResolveStockReviewFlagMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postStockReviewFlagsIdResolve>>,
+        Awaited<ReturnType<typeof resolveStockReviewFlag>>,
         TError,
-        PostStockReviewFlagsIdResolveMutationVariables,
+        ResolveStockReviewFlagMutationVariables,
         TContext
       > => {
-      return useMutation(getPostStockReviewFlagsIdResolveMutationOptions(options), queryClient);
+      return useMutation(getResolveStockReviewFlagMutationOptions(options), queryClient);
     }

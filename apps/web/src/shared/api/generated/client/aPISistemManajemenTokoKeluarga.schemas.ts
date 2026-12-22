@@ -1867,15 +1867,16 @@ export type ListProductPriceHistory423 = {
   error: ListProductPriceHistory423Error;
 };
 
-export type GetProductsIdBatchesParams = {
+export type ListProductBatchesParams = {
   only_remaining?: boolean;
 };
 
-export type GetProductsIdBatches200DataItem = {
+export type ListProductBatches200DataItem = {
   id?: number;
   received_at?: string;
   initial_qty?: number;
   remaining_qty?: number;
+  /** @minimum 0 */
   unit_cost?: number;
   /**
      * Rupiah, tanpa desimal
@@ -1886,54 +1887,67 @@ export type GetProductsIdBatches200DataItem = {
   is_deficit?: boolean;
 };
 
-export type GetProductsIdBatches200Meta = {
+export type ListProductBatches200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetProductsIdBatches200 = {
-  data: GetProductsIdBatches200DataItem[];
-  meta: GetProductsIdBatches200Meta;
+export type ListProductBatches200 = {
+  data: ListProductBatches200DataItem[];
+  meta: ListProductBatches200Meta;
 };
 
-export type GetProductsIdBatches401ErrorDetails = { [key: string]: unknown };
+export type ListProductBatches401ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdBatches401Error = {
+export type ListProductBatches401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdBatches401ErrorDetails;
+  details?: ListProductBatches401ErrorDetails;
 };
 
-export type GetProductsIdBatches401 = {
-  error: GetProductsIdBatches401Error;
+export type ListProductBatches401 = {
+  error: ListProductBatches401Error;
 };
 
-export type GetProductsIdBatches403ErrorDetails = { [key: string]: unknown };
+export type ListProductBatches403ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdBatches403Error = {
+export type ListProductBatches403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdBatches403ErrorDetails;
+  details?: ListProductBatches403ErrorDetails;
 };
 
-export type GetProductsIdBatches403 = {
-  error: GetProductsIdBatches403Error;
+export type ListProductBatches403 = {
+  error: ListProductBatches403Error;
 };
 
-export type GetProductsIdBatches423ErrorDetails = { [key: string]: unknown };
+export type ListProductBatches404ErrorDetails = { [key: string]: unknown };
 
-export type GetProductsIdBatches423Error = {
+export type ListProductBatches404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetProductsIdBatches423ErrorDetails;
+  details?: ListProductBatches404ErrorDetails;
 };
 
-export type GetProductsIdBatches423 = {
-  error: GetProductsIdBatches423Error;
+export type ListProductBatches404 = {
+  error: ListProductBatches404Error;
+};
+
+export type ListProductBatches423ErrorDetails = { [key: string]: unknown };
+
+export type ListProductBatches423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: ListProductBatches423ErrorDetails;
+};
+
+export type ListProductBatches423 = {
+  error: ListProductBatches423Error;
 };
 
 export type GetProductsIdPurchaseHistoryParams = {
@@ -3892,10 +3906,10 @@ export type GetReceivablePayments423 = {
   error: GetReceivablePayments423Error;
 };
 
-export type GetInventoryStockParams = {
+export type ListInventoryStockParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
-  stock_status?: GetInventoryStockStockStatus;
+  stock_status?: ListInventoryStockStockStatus;
   /** @minimum 1 */
   page?: number;
   /**
@@ -3905,163 +3919,163 @@ export type GetInventoryStockParams = {
   per_page?: number;
 };
 
-export type GetInventoryStockStockStatus = typeof GetInventoryStockStockStatus[keyof typeof GetInventoryStockStockStatus];
+export type ListInventoryStockStockStatus = typeof ListInventoryStockStockStatus[keyof typeof ListInventoryStockStockStatus];
 
 
-export const GetInventoryStockStockStatus = {
+export const ListInventoryStockStockStatus = {
   aman: 'aman',
   rendah: 'rendah',
   habis: 'habis',
 } as const;
 
-export type GetInventoryStock200DataItemStockStatus = typeof GetInventoryStock200DataItemStockStatus[keyof typeof GetInventoryStock200DataItemStockStatus];
+export type ListInventoryStock200DataItemStockStatus = typeof ListInventoryStock200DataItemStockStatus[keyof typeof ListInventoryStock200DataItemStockStatus];
 
 
-export const GetInventoryStock200DataItemStockStatus = {
+export const ListInventoryStock200DataItemStockStatus = {
   aman: 'aman',
   rendah: 'rendah',
   habis: 'habis',
 } as const;
 
-export type GetInventoryStock200DataItem = {
+export type ListInventoryStock200DataItem = {
   product_id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   name?: string;
   base_unit?: string;
   min_stock?: number;
   stock_qty?: number;
-  stock_status?: GetInventoryStock200DataItemStockStatus;
+  stock_status?: ListInventoryStock200DataItemStockStatus;
 };
 
-export type GetInventoryStock200Meta = {
+export type ListInventoryStock200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetInventoryStock200 = {
-  data: GetInventoryStock200DataItem[];
-  meta: GetInventoryStock200Meta;
+export type ListInventoryStock200 = {
+  data: ListInventoryStock200DataItem[];
+  meta: ListInventoryStock200Meta;
 };
 
-export type GetInventoryStock401ErrorDetails = { [key: string]: unknown };
+export type ListInventoryStock401ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryStock401Error = {
+export type ListInventoryStock401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryStock401ErrorDetails;
+  details?: ListInventoryStock401ErrorDetails;
 };
 
-export type GetInventoryStock401 = {
-  error: GetInventoryStock401Error;
+export type ListInventoryStock401 = {
+  error: ListInventoryStock401Error;
 };
 
-export type GetInventoryStock403ErrorDetails = { [key: string]: unknown };
+export type ListInventoryStock403ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryStock403Error = {
+export type ListInventoryStock403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryStock403ErrorDetails;
+  details?: ListInventoryStock403ErrorDetails;
 };
 
-export type GetInventoryStock403 = {
-  error: GetInventoryStock403Error;
+export type ListInventoryStock403 = {
+  error: ListInventoryStock403Error;
 };
 
-export type GetInventoryStock423ErrorDetails = { [key: string]: unknown };
+export type ListInventoryStock423ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryStock423Error = {
+export type ListInventoryStock423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryStock423ErrorDetails;
+  details?: ListInventoryStock423ErrorDetails;
 };
 
-export type GetInventoryStock423 = {
-  error: GetInventoryStock423Error;
+export type ListInventoryStock423 = {
+  error: ListInventoryStock423Error;
 };
 
-export type GetInventoryLowStockParams = {
+export type ListLowStockParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
 };
 
-export type GetInventoryLowStock200DataItemStockStatus = typeof GetInventoryLowStock200DataItemStockStatus[keyof typeof GetInventoryLowStock200DataItemStockStatus];
+export type ListLowStock200DataItemStockStatus = typeof ListLowStock200DataItemStockStatus[keyof typeof ListLowStock200DataItemStockStatus];
 
 
-export const GetInventoryLowStock200DataItemStockStatus = {
+export const ListLowStock200DataItemStockStatus = {
   aman: 'aman',
   rendah: 'rendah',
   habis: 'habis',
 } as const;
 
-export type GetInventoryLowStock200DataItem = {
+export type ListLowStock200DataItem = {
   product_id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   name?: string;
   base_unit?: string;
   min_stock?: number;
   stock_qty?: number;
-  stock_status?: GetInventoryLowStock200DataItemStockStatus;
+  stock_status?: ListLowStock200DataItemStockStatus;
 };
 
-export type GetInventoryLowStock200Meta = {
+export type ListLowStock200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetInventoryLowStock200 = {
-  data: GetInventoryLowStock200DataItem[];
-  meta: GetInventoryLowStock200Meta;
+export type ListLowStock200 = {
+  data: ListLowStock200DataItem[];
+  meta: ListLowStock200Meta;
 };
 
-export type GetInventoryLowStock401ErrorDetails = { [key: string]: unknown };
+export type ListLowStock401ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryLowStock401Error = {
+export type ListLowStock401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryLowStock401ErrorDetails;
+  details?: ListLowStock401ErrorDetails;
 };
 
-export type GetInventoryLowStock401 = {
-  error: GetInventoryLowStock401Error;
+export type ListLowStock401 = {
+  error: ListLowStock401Error;
 };
 
-export type GetInventoryLowStock403ErrorDetails = { [key: string]: unknown };
+export type ListLowStock403ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryLowStock403Error = {
+export type ListLowStock403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryLowStock403ErrorDetails;
+  details?: ListLowStock403ErrorDetails;
 };
 
-export type GetInventoryLowStock403 = {
-  error: GetInventoryLowStock403Error;
+export type ListLowStock403 = {
+  error: ListLowStock403Error;
 };
 
-export type GetInventoryLowStock423ErrorDetails = { [key: string]: unknown };
+export type ListLowStock423ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryLowStock423Error = {
+export type ListLowStock423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryLowStock423ErrorDetails;
+  details?: ListLowStock423ErrorDetails;
 };
 
-export type GetInventoryLowStock423 = {
-  error: GetInventoryLowStock423Error;
+export type ListLowStock423 = {
+  error: ListLowStock423Error;
 };
 
-export type GetInventoryMovementsParams = {
+export type ListStockMovementsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   product_id?: number;
-  movement_type?: GetInventoryMovementsMovementType;
+  movement_type?: ListStockMovementsMovementType;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -4075,10 +4089,10 @@ export type GetInventoryMovementsParams = {
   per_page?: number;
 };
 
-export type GetInventoryMovementsMovementType = typeof GetInventoryMovementsMovementType[keyof typeof GetInventoryMovementsMovementType];
+export type ListStockMovementsMovementType = typeof ListStockMovementsMovementType[keyof typeof ListStockMovementsMovementType];
 
 
-export const GetInventoryMovementsMovementType = {
+export const ListStockMovementsMovementType = {
   opening: 'opening',
   purchase: 'purchase',
   sale: 'sale',
@@ -4088,65 +4102,67 @@ export const GetInventoryMovementsMovementType = {
   lost: 'lost',
 } as const;
 
-export type GetInventoryMovements200DataItem = {
+export type ListStockMovements200DataItem = {
   id?: number;
   product_id?: number;
-  batch_id?: number;
+  /** @nullable */
+  batch_id?: number | null;
   movement_type?: string;
   quantity_change?: number;
   occurred_at?: string;
   created_by?: number;
-  note?: string;
+  /** @nullable */
+  note?: string | null;
 };
 
-export type GetInventoryMovements200Meta = {
+export type ListStockMovements200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetInventoryMovements200 = {
-  data: GetInventoryMovements200DataItem[];
-  meta: GetInventoryMovements200Meta;
+export type ListStockMovements200 = {
+  data: ListStockMovements200DataItem[];
+  meta: ListStockMovements200Meta;
 };
 
-export type GetInventoryMovements401ErrorDetails = { [key: string]: unknown };
+export type ListStockMovements401ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryMovements401Error = {
+export type ListStockMovements401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryMovements401ErrorDetails;
+  details?: ListStockMovements401ErrorDetails;
 };
 
-export type GetInventoryMovements401 = {
-  error: GetInventoryMovements401Error;
+export type ListStockMovements401 = {
+  error: ListStockMovements401Error;
 };
 
-export type GetInventoryMovements403ErrorDetails = { [key: string]: unknown };
+export type ListStockMovements403ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryMovements403Error = {
+export type ListStockMovements403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryMovements403ErrorDetails;
+  details?: ListStockMovements403ErrorDetails;
 };
 
-export type GetInventoryMovements403 = {
-  error: GetInventoryMovements403Error;
+export type ListStockMovements403 = {
+  error: ListStockMovements403Error;
 };
 
-export type GetInventoryMovements423ErrorDetails = { [key: string]: unknown };
+export type ListStockMovements423ErrorDetails = { [key: string]: unknown };
 
-export type GetInventoryMovements423Error = {
+export type ListStockMovements423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetInventoryMovements423ErrorDetails;
+  details?: ListStockMovements423ErrorDetails;
 };
 
-export type GetInventoryMovements423 = {
-  error: GetInventoryMovements423Error;
+export type ListStockMovements423 = {
+  error: ListStockMovements423Error;
 };
 
 export type PostStockPurchasesBodyItemsItem = {
@@ -4475,44 +4491,67 @@ export type GetStockPurchasesId423 = {
   error: GetStockPurchasesId423Error;
 };
 
-export type PostStockAdjustmentsBodyAdjustmentType = typeof PostStockAdjustmentsBodyAdjustmentType[keyof typeof PostStockAdjustmentsBodyAdjustmentType];
+export type CreateStockAdjustmentBodyAdjustmentType = typeof CreateStockAdjustmentBodyAdjustmentType[keyof typeof CreateStockAdjustmentBodyAdjustmentType];
 
 
-export const PostStockAdjustmentsBodyAdjustmentType = {
+export const CreateStockAdjustmentBodyAdjustmentType = {
   correction: 'correction',
   damaged: 'damaged',
   lost: 'lost',
 } as const;
 
-export type PostStockAdjustmentsBody = {
-  business_unit_id: number;
+export type CreateStockAdjustmentBody = {
+  business_unit_id: string;
   product_id: number;
-  adjustment_type: PostStockAdjustmentsBodyAdjustmentType;
+  /**
+     * Opsional untuk memilih batch fisik tertentu saat pengurangan stok (CON-05)
+     * @nullable
+     */
+  batch_id?: number | null;
+  adjustment_type: CreateStockAdjustmentBodyAdjustmentType;
   /** Negatif mengurangi; positif hanya untuk correction */
   quantity_change: number;
-  /** Wajib bila correction menambah stok */
-  unit_cost?: number;
-  /** @minLength 1 */
+  /**
+     * Wajib bila correction menambah stok
+     * @minimum 0
+     * @nullable
+     */
+  unit_cost?: number | null;
+  /**
+     * Opsional untuk batch baru saat correction menambah stok (default harga jual produk saat ini)
+     * @minimum 0
+     * @nullable
+     */
+  selling_price?: number | null;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
   reason: string;
 };
 
-export type PostStockAdjustments201DataAdjustmentType = typeof PostStockAdjustments201DataAdjustmentType[keyof typeof PostStockAdjustments201DataAdjustmentType];
+export type CreateStockAdjustment201DataAdjustmentType = typeof CreateStockAdjustment201DataAdjustmentType[keyof typeof CreateStockAdjustment201DataAdjustmentType];
 
 
-export const PostStockAdjustments201DataAdjustmentType = {
+export const CreateStockAdjustment201DataAdjustmentType = {
   correction: 'correction',
   damaged: 'damaged',
   lost: 'lost',
 } as const;
 
-export type PostStockAdjustments201Data = {
-  business_unit_id: number;
+export type CreateStockAdjustment201Data = {
+  business_unit_id: string;
   product_id: number;
-  adjustment_type: PostStockAdjustments201DataAdjustmentType;
+  /** @nullable */
+  batch_id?: number | null;
+  adjustment_type: CreateStockAdjustment201DataAdjustmentType;
   /** Negatif mengurangi; positif hanya untuk correction */
   quantity_change: number;
-  /** Wajib bila correction menambah stok */
-  unit_cost?: number;
+  /**
+     * Wajib bila correction menambah stok
+     * @nullable
+     */
+  unit_cost?: number | null;
   /** @minLength 1 */
   reason: string;
   id?: number;
@@ -4520,76 +4559,89 @@ export type PostStockAdjustments201Data = {
   adjusted_at?: string;
 };
 
-export type PostStockAdjustments201 = {
-  data: PostStockAdjustments201Data;
+export type CreateStockAdjustment201 = {
+  data: CreateStockAdjustment201Data;
 };
 
-export type PostStockAdjustments401ErrorDetails = { [key: string]: unknown };
+export type CreateStockAdjustment401ErrorDetails = { [key: string]: unknown };
 
-export type PostStockAdjustments401Error = {
+export type CreateStockAdjustment401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockAdjustments401ErrorDetails;
+  details?: CreateStockAdjustment401ErrorDetails;
 };
 
-export type PostStockAdjustments401 = {
-  error: PostStockAdjustments401Error;
+export type CreateStockAdjustment401 = {
+  error: CreateStockAdjustment401Error;
 };
 
-export type PostStockAdjustments403ErrorDetails = { [key: string]: unknown };
+export type CreateStockAdjustment403ErrorDetails = { [key: string]: unknown };
 
-export type PostStockAdjustments403Error = {
+export type CreateStockAdjustment403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockAdjustments403ErrorDetails;
+  details?: CreateStockAdjustment403ErrorDetails;
 };
 
-export type PostStockAdjustments403 = {
-  error: PostStockAdjustments403Error;
+export type CreateStockAdjustment403 = {
+  error: CreateStockAdjustment403Error;
 };
 
-export type PostStockAdjustments409ErrorDetails = { [key: string]: unknown };
+export type CreateStockAdjustment404ErrorDetails = { [key: string]: unknown };
 
-export type PostStockAdjustments409Error = {
+export type CreateStockAdjustment404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockAdjustments409ErrorDetails;
+  details?: CreateStockAdjustment404ErrorDetails;
 };
 
-export type PostStockAdjustments409 = {
-  error: PostStockAdjustments409Error;
+export type CreateStockAdjustment404 = {
+  error: CreateStockAdjustment404Error;
 };
 
-export type PostStockAdjustments422ErrorDetails = { [key: string]: unknown };
+export type CreateStockAdjustment409ErrorDetails = { [key: string]: unknown };
 
-export type PostStockAdjustments422Error = {
+export type CreateStockAdjustment409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockAdjustments422ErrorDetails;
+  details?: CreateStockAdjustment409ErrorDetails;
 };
 
-export type PostStockAdjustments422 = {
-  error: PostStockAdjustments422Error;
+export type CreateStockAdjustment409 = {
+  error: CreateStockAdjustment409Error;
 };
 
-export type PostStockAdjustments423ErrorDetails = { [key: string]: unknown };
+export type CreateStockAdjustment422ErrorDetails = { [key: string]: unknown };
 
-export type PostStockAdjustments423Error = {
+export type CreateStockAdjustment422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockAdjustments423ErrorDetails;
+  details?: CreateStockAdjustment422ErrorDetails;
 };
 
-export type PostStockAdjustments423 = {
-  error: PostStockAdjustments423Error;
+export type CreateStockAdjustment422 = {
+  error: CreateStockAdjustment422Error;
 };
 
-export type GetStockAdjustmentsParams = {
+export type CreateStockAdjustment423ErrorDetails = { [key: string]: unknown };
+
+export type CreateStockAdjustment423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateStockAdjustment423ErrorDetails;
+};
+
+export type CreateStockAdjustment423 = {
+  error: CreateStockAdjustment423Error;
+};
+
+export type ListStockAdjustmentsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   product_id?: number;
@@ -4606,23 +4658,28 @@ export type GetStockAdjustmentsParams = {
   per_page?: number;
 };
 
-export type GetStockAdjustments200DataItemAdjustmentType = typeof GetStockAdjustments200DataItemAdjustmentType[keyof typeof GetStockAdjustments200DataItemAdjustmentType];
+export type ListStockAdjustments200DataItemAdjustmentType = typeof ListStockAdjustments200DataItemAdjustmentType[keyof typeof ListStockAdjustments200DataItemAdjustmentType];
 
 
-export const GetStockAdjustments200DataItemAdjustmentType = {
+export const ListStockAdjustments200DataItemAdjustmentType = {
   correction: 'correction',
   damaged: 'damaged',
   lost: 'lost',
 } as const;
 
-export type GetStockAdjustments200DataItem = {
-  business_unit_id: number;
+export type ListStockAdjustments200DataItem = {
+  business_unit_id: string;
   product_id: number;
-  adjustment_type: GetStockAdjustments200DataItemAdjustmentType;
+  /** @nullable */
+  batch_id?: number | null;
+  adjustment_type: ListStockAdjustments200DataItemAdjustmentType;
   /** Negatif mengurangi; positif hanya untuk correction */
   quantity_change: number;
-  /** Wajib bila correction menambah stok */
-  unit_cost?: number;
+  /**
+     * Wajib bila correction menambah stok
+     * @nullable
+     */
+  unit_cost?: number | null;
   /** @minLength 1 */
   reason: string;
   id?: number;
@@ -4630,74 +4687,83 @@ export type GetStockAdjustments200DataItem = {
   adjusted_at?: string;
 };
 
-export type GetStockAdjustments200Meta = {
+export type ListStockAdjustments200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetStockAdjustments200 = {
-  data: GetStockAdjustments200DataItem[];
-  meta: GetStockAdjustments200Meta;
+export type ListStockAdjustments200 = {
+  data: ListStockAdjustments200DataItem[];
+  meta: ListStockAdjustments200Meta;
 };
 
-export type GetStockAdjustments401ErrorDetails = { [key: string]: unknown };
+export type ListStockAdjustments401ErrorDetails = { [key: string]: unknown };
 
-export type GetStockAdjustments401Error = {
+export type ListStockAdjustments401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockAdjustments401ErrorDetails;
+  details?: ListStockAdjustments401ErrorDetails;
 };
 
-export type GetStockAdjustments401 = {
-  error: GetStockAdjustments401Error;
+export type ListStockAdjustments401 = {
+  error: ListStockAdjustments401Error;
 };
 
-export type GetStockAdjustments403ErrorDetails = { [key: string]: unknown };
+export type ListStockAdjustments403ErrorDetails = { [key: string]: unknown };
 
-export type GetStockAdjustments403Error = {
+export type ListStockAdjustments403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockAdjustments403ErrorDetails;
+  details?: ListStockAdjustments403ErrorDetails;
 };
 
-export type GetStockAdjustments403 = {
-  error: GetStockAdjustments403Error;
+export type ListStockAdjustments403 = {
+  error: ListStockAdjustments403Error;
 };
 
-export type GetStockAdjustments423ErrorDetails = { [key: string]: unknown };
+export type ListStockAdjustments423ErrorDetails = { [key: string]: unknown };
 
-export type GetStockAdjustments423Error = {
+export type ListStockAdjustments423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockAdjustments423ErrorDetails;
+  details?: ListStockAdjustments423ErrorDetails;
 };
 
-export type GetStockAdjustments423 = {
-  error: GetStockAdjustments423Error;
+export type ListStockAdjustments423 = {
+  error: ListStockAdjustments423Error;
 };
 
-export type GetShoppingListParams = {
+export type ListShoppingListParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
-  status?: GetShoppingListStatus;
+  status?: ListShoppingListStatus;
 };
 
-export type GetShoppingListStatus = typeof GetShoppingListStatus[keyof typeof GetShoppingListStatus];
+export type ListShoppingListStatus = typeof ListShoppingListStatus[keyof typeof ListShoppingListStatus];
 
 
-export const GetShoppingListStatus = {
+export const ListShoppingListStatus = {
   pending: 'pending',
   purchased: 'purchased',
   cancelled: 'cancelled',
 } as const;
 
-export type GetShoppingList200DataItem = {
+export type ListShoppingList200DataItemStatus = typeof ListShoppingList200DataItemStatus[keyof typeof ListShoppingList200DataItemStatus];
+
+
+export const ListShoppingList200DataItemStatus = {
+  pending: 'pending',
+  purchased: 'purchased',
+  cancelled: 'cancelled',
+} as const;
+
+export type ListShoppingList200DataItem = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   product_id?: number;
   product_name?: string;
   planned_qty?: number;
@@ -4705,157 +4771,82 @@ export type GetShoppingList200DataItem = {
   unit_label?: string | null;
   /** @nullable */
   note?: string | null;
-  status?: string;
+  status?: ListShoppingList200DataItemStatus;
 };
 
-export type GetShoppingList200Meta = {
+export type ListShoppingList200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetShoppingList200 = {
-  data: GetShoppingList200DataItem[];
-  meta: GetShoppingList200Meta;
+export type ListShoppingList200 = {
+  data: ListShoppingList200DataItem[];
+  meta: ListShoppingList200Meta;
 };
 
-export type GetShoppingList401ErrorDetails = { [key: string]: unknown };
+export type ListShoppingList401ErrorDetails = { [key: string]: unknown };
 
-export type GetShoppingList401Error = {
+export type ListShoppingList401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetShoppingList401ErrorDetails;
+  details?: ListShoppingList401ErrorDetails;
 };
 
-export type GetShoppingList401 = {
-  error: GetShoppingList401Error;
+export type ListShoppingList401 = {
+  error: ListShoppingList401Error;
 };
 
-export type GetShoppingList403ErrorDetails = { [key: string]: unknown };
+export type ListShoppingList403ErrorDetails = { [key: string]: unknown };
 
-export type GetShoppingList403Error = {
+export type ListShoppingList403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetShoppingList403ErrorDetails;
+  details?: ListShoppingList403ErrorDetails;
 };
 
-export type GetShoppingList403 = {
-  error: GetShoppingList403Error;
+export type ListShoppingList403 = {
+  error: ListShoppingList403Error;
 };
 
-export type GetShoppingList423ErrorDetails = { [key: string]: unknown };
+export type ListShoppingList423ErrorDetails = { [key: string]: unknown };
 
-export type GetShoppingList423Error = {
+export type ListShoppingList423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetShoppingList423ErrorDetails;
+  details?: ListShoppingList423ErrorDetails;
 };
 
-export type GetShoppingList423 = {
-  error: GetShoppingList423Error;
+export type ListShoppingList423 = {
+  error: ListShoppingList423Error;
 };
 
-export type PostShoppingListBody = {
-  business_unit_id: number;
+export type CreateShoppingListItemBody = {
+  business_unit_id: string;
   product_id: number;
   /** @exclusiveMinimum 0 */
   planned_qty: number;
+  /** @maxLength 50 */
   unit_label?: string;
+  /** @maxLength 500 */
   note?: string;
 };
 
-export type PostShoppingList201Data = {
-  id?: number;
-  business_unit_id?: number;
-  product_id?: number;
-  product_name?: string;
-  planned_qty?: number;
-  /** @nullable */
-  unit_label?: string | null;
-  /** @nullable */
-  note?: string | null;
-  status?: string;
-};
-
-export type PostShoppingList201 = {
-  data: PostShoppingList201Data;
-};
-
-export type PostShoppingList401ErrorDetails = { [key: string]: unknown };
-
-export type PostShoppingList401Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostShoppingList401ErrorDetails;
-};
-
-export type PostShoppingList401 = {
-  error: PostShoppingList401Error;
-};
-
-export type PostShoppingList403ErrorDetails = { [key: string]: unknown };
-
-export type PostShoppingList403Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostShoppingList403ErrorDetails;
-};
-
-export type PostShoppingList403 = {
-  error: PostShoppingList403Error;
-};
-
-export type PostShoppingList422ErrorDetails = { [key: string]: unknown };
-
-export type PostShoppingList422Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostShoppingList422ErrorDetails;
-};
-
-export type PostShoppingList422 = {
-  error: PostShoppingList422Error;
-};
-
-export type PostShoppingList423ErrorDetails = { [key: string]: unknown };
-
-export type PostShoppingList423Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostShoppingList423ErrorDetails;
-};
-
-export type PostShoppingList423 = {
-  error: PostShoppingList423Error;
-};
-
-export type PatchShoppingListIdBodyStatus = typeof PatchShoppingListIdBodyStatus[keyof typeof PatchShoppingListIdBodyStatus];
+export type CreateShoppingListItem201DataStatus = typeof CreateShoppingListItem201DataStatus[keyof typeof CreateShoppingListItem201DataStatus];
 
 
-export const PatchShoppingListIdBodyStatus = {
+export const CreateShoppingListItem201DataStatus = {
   pending: 'pending',
   purchased: 'purchased',
   cancelled: 'cancelled',
 } as const;
 
-export type PatchShoppingListIdBody = {
-  /** @exclusiveMinimum 0 */
-  planned_qty?: number;
-  unit_label?: string;
-  note?: string;
-  status?: PatchShoppingListIdBodyStatus;
-};
-
-export type PatchShoppingListId200Data = {
+export type CreateShoppingListItem201Data = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   product_id?: number;
   product_name?: string;
   planned_qty?: number;
@@ -4863,229 +4854,375 @@ export type PatchShoppingListId200Data = {
   unit_label?: string | null;
   /** @nullable */
   note?: string | null;
-  status?: string;
+  status?: CreateShoppingListItem201DataStatus;
 };
 
-export type PatchShoppingListId200 = {
-  data: PatchShoppingListId200Data;
+export type CreateShoppingListItem201 = {
+  data: CreateShoppingListItem201Data;
 };
 
-export type PatchShoppingListId401ErrorDetails = { [key: string]: unknown };
+export type CreateShoppingListItem401ErrorDetails = { [key: string]: unknown };
 
-export type PatchShoppingListId401Error = {
+export type CreateShoppingListItem401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchShoppingListId401ErrorDetails;
+  details?: CreateShoppingListItem401ErrorDetails;
 };
 
-export type PatchShoppingListId401 = {
-  error: PatchShoppingListId401Error;
+export type CreateShoppingListItem401 = {
+  error: CreateShoppingListItem401Error;
 };
 
-export type PatchShoppingListId403ErrorDetails = { [key: string]: unknown };
+export type CreateShoppingListItem403ErrorDetails = { [key: string]: unknown };
 
-export type PatchShoppingListId403Error = {
+export type CreateShoppingListItem403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchShoppingListId403ErrorDetails;
+  details?: CreateShoppingListItem403ErrorDetails;
 };
 
-export type PatchShoppingListId403 = {
-  error: PatchShoppingListId403Error;
+export type CreateShoppingListItem403 = {
+  error: CreateShoppingListItem403Error;
 };
 
-export type PatchShoppingListId422ErrorDetails = { [key: string]: unknown };
+export type CreateShoppingListItem404ErrorDetails = { [key: string]: unknown };
 
-export type PatchShoppingListId422Error = {
+export type CreateShoppingListItem404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchShoppingListId422ErrorDetails;
+  details?: CreateShoppingListItem404ErrorDetails;
 };
 
-export type PatchShoppingListId422 = {
-  error: PatchShoppingListId422Error;
+export type CreateShoppingListItem404 = {
+  error: CreateShoppingListItem404Error;
 };
 
-export type PatchShoppingListId423ErrorDetails = { [key: string]: unknown };
+export type CreateShoppingListItem422ErrorDetails = { [key: string]: unknown };
 
-export type PatchShoppingListId423Error = {
+export type CreateShoppingListItem422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchShoppingListId423ErrorDetails;
+  details?: CreateShoppingListItem422ErrorDetails;
 };
 
-export type PatchShoppingListId423 = {
-  error: PatchShoppingListId423Error;
+export type CreateShoppingListItem422 = {
+  error: CreateShoppingListItem422Error;
 };
 
-export type GetStockReviewFlagsParams = {
+export type CreateShoppingListItem423ErrorDetails = { [key: string]: unknown };
+
+export type CreateShoppingListItem423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateShoppingListItem423ErrorDetails;
+};
+
+export type CreateShoppingListItem423 = {
+  error: CreateShoppingListItem423Error;
+};
+
+export type UpdateShoppingListItemBodyStatus = typeof UpdateShoppingListItemBodyStatus[keyof typeof UpdateShoppingListItemBodyStatus];
+
+
+export const UpdateShoppingListItemBodyStatus = {
+  pending: 'pending',
+  purchased: 'purchased',
+  cancelled: 'cancelled',
+} as const;
+
+export type UpdateShoppingListItemBody = {
+  /** @exclusiveMinimum 0 */
+  planned_qty?: number;
+  /**
+     * @maxLength 50
+     * @nullable
+     */
+  unit_label?: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
+  status?: UpdateShoppingListItemBodyStatus;
+};
+
+export type UpdateShoppingListItem200DataStatus = typeof UpdateShoppingListItem200DataStatus[keyof typeof UpdateShoppingListItem200DataStatus];
+
+
+export const UpdateShoppingListItem200DataStatus = {
+  pending: 'pending',
+  purchased: 'purchased',
+  cancelled: 'cancelled',
+} as const;
+
+export type UpdateShoppingListItem200Data = {
+  id?: number;
+  business_unit_id?: string;
+  product_id?: number;
+  product_name?: string;
+  planned_qty?: number;
+  /** @nullable */
+  unit_label?: string | null;
+  /** @nullable */
+  note?: string | null;
+  status?: UpdateShoppingListItem200DataStatus;
+};
+
+export type UpdateShoppingListItem200 = {
+  data: UpdateShoppingListItem200Data;
+};
+
+export type UpdateShoppingListItem401ErrorDetails = { [key: string]: unknown };
+
+export type UpdateShoppingListItem401Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: UpdateShoppingListItem401ErrorDetails;
+};
+
+export type UpdateShoppingListItem401 = {
+  error: UpdateShoppingListItem401Error;
+};
+
+export type UpdateShoppingListItem403ErrorDetails = { [key: string]: unknown };
+
+export type UpdateShoppingListItem403Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: UpdateShoppingListItem403ErrorDetails;
+};
+
+export type UpdateShoppingListItem403 = {
+  error: UpdateShoppingListItem403Error;
+};
+
+export type UpdateShoppingListItem404ErrorDetails = { [key: string]: unknown };
+
+export type UpdateShoppingListItem404Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: UpdateShoppingListItem404ErrorDetails;
+};
+
+export type UpdateShoppingListItem404 = {
+  error: UpdateShoppingListItem404Error;
+};
+
+export type UpdateShoppingListItem422ErrorDetails = { [key: string]: unknown };
+
+export type UpdateShoppingListItem422Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: UpdateShoppingListItem422ErrorDetails;
+};
+
+export type UpdateShoppingListItem422 = {
+  error: UpdateShoppingListItem422Error;
+};
+
+export type UpdateShoppingListItem423ErrorDetails = { [key: string]: unknown };
+
+export type UpdateShoppingListItem423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: UpdateShoppingListItem423ErrorDetails;
+};
+
+export type UpdateShoppingListItem423 = {
+  error: UpdateShoppingListItem423Error;
+};
+
+export type ListStockReviewFlagsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
-  status?: GetStockReviewFlagsStatus;
+  status?: ListStockReviewFlagsStatus;
 };
 
-export type GetStockReviewFlagsStatus = typeof GetStockReviewFlagsStatus[keyof typeof GetStockReviewFlagsStatus];
+export type ListStockReviewFlagsStatus = typeof ListStockReviewFlagsStatus[keyof typeof ListStockReviewFlagsStatus];
 
 
-export const GetStockReviewFlagsStatus = {
+export const ListStockReviewFlagsStatus = {
   open: 'open',
   resolved: 'resolved',
 } as const;
 
-export type GetStockReviewFlags200DataItemStatus = typeof GetStockReviewFlags200DataItemStatus[keyof typeof GetStockReviewFlags200DataItemStatus];
+export type ListStockReviewFlags200DataItemStatus = typeof ListStockReviewFlags200DataItemStatus[keyof typeof ListStockReviewFlags200DataItemStatus];
 
 
-export const GetStockReviewFlags200DataItemStatus = {
+export const ListStockReviewFlags200DataItemStatus = {
   open: 'open',
   resolved: 'resolved',
 } as const;
 
-export type GetStockReviewFlags200DataItem = {
+export type ListStockReviewFlags200DataItem = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   product_id?: number;
   /** @nullable */
   sale_id?: number | null;
   stock_after?: number;
-  status?: GetStockReviewFlags200DataItemStatus;
+  status?: ListStockReviewFlags200DataItemStatus;
   detected_at?: string;
   /** @nullable */
   resolution_note?: string | null;
 };
 
-export type GetStockReviewFlags200Meta = {
+export type ListStockReviewFlags200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetStockReviewFlags200 = {
-  data: GetStockReviewFlags200DataItem[];
-  meta: GetStockReviewFlags200Meta;
+export type ListStockReviewFlags200 = {
+  data: ListStockReviewFlags200DataItem[];
+  meta: ListStockReviewFlags200Meta;
 };
 
-export type GetStockReviewFlags401ErrorDetails = { [key: string]: unknown };
+export type ListStockReviewFlags401ErrorDetails = { [key: string]: unknown };
 
-export type GetStockReviewFlags401Error = {
+export type ListStockReviewFlags401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockReviewFlags401ErrorDetails;
+  details?: ListStockReviewFlags401ErrorDetails;
 };
 
-export type GetStockReviewFlags401 = {
-  error: GetStockReviewFlags401Error;
+export type ListStockReviewFlags401 = {
+  error: ListStockReviewFlags401Error;
 };
 
-export type GetStockReviewFlags403ErrorDetails = { [key: string]: unknown };
+export type ListStockReviewFlags403ErrorDetails = { [key: string]: unknown };
 
-export type GetStockReviewFlags403Error = {
+export type ListStockReviewFlags403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockReviewFlags403ErrorDetails;
+  details?: ListStockReviewFlags403ErrorDetails;
 };
 
-export type GetStockReviewFlags403 = {
-  error: GetStockReviewFlags403Error;
+export type ListStockReviewFlags403 = {
+  error: ListStockReviewFlags403Error;
 };
 
-export type GetStockReviewFlags423ErrorDetails = { [key: string]: unknown };
+export type ListStockReviewFlags423ErrorDetails = { [key: string]: unknown };
 
-export type GetStockReviewFlags423Error = {
+export type ListStockReviewFlags423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetStockReviewFlags423ErrorDetails;
+  details?: ListStockReviewFlags423ErrorDetails;
 };
 
-export type GetStockReviewFlags423 = {
-  error: GetStockReviewFlags423Error;
+export type ListStockReviewFlags423 = {
+  error: ListStockReviewFlags423Error;
 };
 
-export type PostStockReviewFlagsIdResolveBody = {
+export type ResolveStockReviewFlagBody = {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
   resolution_note: string;
 };
 
-export type PostStockReviewFlagsIdResolve200DataStatus = typeof PostStockReviewFlagsIdResolve200DataStatus[keyof typeof PostStockReviewFlagsIdResolve200DataStatus];
+export type ResolveStockReviewFlag200DataStatus = typeof ResolveStockReviewFlag200DataStatus[keyof typeof ResolveStockReviewFlag200DataStatus];
 
 
-export const PostStockReviewFlagsIdResolve200DataStatus = {
+export const ResolveStockReviewFlag200DataStatus = {
   open: 'open',
   resolved: 'resolved',
 } as const;
 
-export type PostStockReviewFlagsIdResolve200Data = {
+export type ResolveStockReviewFlag200Data = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   product_id?: number;
   /** @nullable */
   sale_id?: number | null;
   stock_after?: number;
-  status?: PostStockReviewFlagsIdResolve200DataStatus;
+  status?: ResolveStockReviewFlag200DataStatus;
   detected_at?: string;
   /** @nullable */
   resolution_note?: string | null;
 };
 
-export type PostStockReviewFlagsIdResolve200 = {
-  data: PostStockReviewFlagsIdResolve200Data;
+export type ResolveStockReviewFlag200 = {
+  data: ResolveStockReviewFlag200Data;
 };
 
-export type PostStockReviewFlagsIdResolve401ErrorDetails = { [key: string]: unknown };
+export type ResolveStockReviewFlag401ErrorDetails = { [key: string]: unknown };
 
-export type PostStockReviewFlagsIdResolve401Error = {
+export type ResolveStockReviewFlag401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockReviewFlagsIdResolve401ErrorDetails;
+  details?: ResolveStockReviewFlag401ErrorDetails;
 };
 
-export type PostStockReviewFlagsIdResolve401 = {
-  error: PostStockReviewFlagsIdResolve401Error;
+export type ResolveStockReviewFlag401 = {
+  error: ResolveStockReviewFlag401Error;
 };
 
-export type PostStockReviewFlagsIdResolve403ErrorDetails = { [key: string]: unknown };
+export type ResolveStockReviewFlag403ErrorDetails = { [key: string]: unknown };
 
-export type PostStockReviewFlagsIdResolve403Error = {
+export type ResolveStockReviewFlag403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockReviewFlagsIdResolve403ErrorDetails;
+  details?: ResolveStockReviewFlag403ErrorDetails;
 };
 
-export type PostStockReviewFlagsIdResolve403 = {
-  error: PostStockReviewFlagsIdResolve403Error;
+export type ResolveStockReviewFlag403 = {
+  error: ResolveStockReviewFlag403Error;
 };
 
-export type PostStockReviewFlagsIdResolve422ErrorDetails = { [key: string]: unknown };
+export type ResolveStockReviewFlag404ErrorDetails = { [key: string]: unknown };
 
-export type PostStockReviewFlagsIdResolve422Error = {
+export type ResolveStockReviewFlag404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockReviewFlagsIdResolve422ErrorDetails;
+  details?: ResolveStockReviewFlag404ErrorDetails;
 };
 
-export type PostStockReviewFlagsIdResolve422 = {
-  error: PostStockReviewFlagsIdResolve422Error;
+export type ResolveStockReviewFlag404 = {
+  error: ResolveStockReviewFlag404Error;
 };
 
-export type PostStockReviewFlagsIdResolve423ErrorDetails = { [key: string]: unknown };
+export type ResolveStockReviewFlag422ErrorDetails = { [key: string]: unknown };
 
-export type PostStockReviewFlagsIdResolve423Error = {
+export type ResolveStockReviewFlag422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostStockReviewFlagsIdResolve423ErrorDetails;
+  details?: ResolveStockReviewFlag422ErrorDetails;
 };
 
-export type PostStockReviewFlagsIdResolve423 = {
-  error: PostStockReviewFlagsIdResolve423Error;
+export type ResolveStockReviewFlag422 = {
+  error: ResolveStockReviewFlag422Error;
+};
+
+export type ResolveStockReviewFlag423ErrorDetails = { [key: string]: unknown };
+
+export type ResolveStockReviewFlag423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: ResolveStockReviewFlag423ErrorDetails;
+};
+
+export type ResolveStockReviewFlag423 = {
+  error: ResolveStockReviewFlag423Error;
 };
 
 export type GetCashBalancesParams = {
