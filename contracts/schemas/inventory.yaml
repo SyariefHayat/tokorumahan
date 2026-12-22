@@ -5,8 +5,8 @@ StockLevel:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     name:
       type: string
     base_unit:
@@ -30,7 +30,9 @@ StockMovement:
       type: integer
       format: int64
     batch_id:
-      type: integer
+      type:
+      - integer
+      - 'null'
       format: int64
     movement_type:
       type: string
@@ -42,16 +44,24 @@ StockMovement:
       type: integer
       format: int64
     note:
-      type: string
+      type:
+      - string
+      - 'null'
 StockAdjustmentCreate:
   type: object
   properties:
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     product_id:
       type: integer
       format: int64
+    batch_id:
+      type:
+      - integer
+      - 'null'
+      format: int64
+      description: Opsional untuk memilih batch fisik tertentu saat pengurangan stok (CON-05)
     adjustment_type:
       enum:
       - correction
@@ -61,11 +71,22 @@ StockAdjustmentCreate:
       type: number
       description: Negatif mengurangi; positif hanya untuk correction
     unit_cost:
-      type: number
+      type:
+      - number
+      - 'null'
+      minimum: 0
       description: Wajib bila correction menambah stok
+    selling_price:
+      type:
+      - integer
+      - 'null'
+      format: int64
+      minimum: 0
+      description: Opsional untuk batch baru saat correction menambah stok (default harga jual produk saat ini)
     reason:
       type: string
       minLength: 1
+      maxLength: 500
   required:
   - business_unit_id
   - product_id
@@ -76,10 +97,15 @@ StockAdjustment:
   type: object
   properties:
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     product_id:
       type: integer
+      format: int64
+    batch_id:
+      type:
+      - integer
+      - 'null'
       format: int64
     adjustment_type:
       enum:
@@ -90,7 +116,9 @@ StockAdjustment:
       type: number
       description: Negatif mengurangi; positif hanya untuk correction
     unit_cost:
-      type: number
+      type:
+      - number
+      - 'null'
       description: Wajib bila correction menambah stok
     reason:
       type: string
@@ -116,8 +144,8 @@ ShoppingItem:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     product_id:
       type: integer
       format: int64
@@ -134,7 +162,10 @@ ShoppingItem:
       - string
       - 'null'
     status:
-      type: string
+      enum:
+      - pending
+      - purchased
+      - cancelled
 StockReviewFlag:
   type: object
   properties:
@@ -142,8 +173,8 @@ StockReviewFlag:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     product_id:
       type: integer
       format: int64
@@ -151,6 +182,7 @@ StockReviewFlag:
       type:
       - integer
       - 'null'
+      format: int64
     stock_after:
       type: number
     status:
@@ -177,8 +209,10 @@ Batch:
       type: number
     unit_cost:
       type: number
+      minimum: 0
     selling_price:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
     source_type:
