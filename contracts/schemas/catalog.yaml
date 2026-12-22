@@ -60,6 +60,7 @@ Product:
       type:
       - integer
       - 'null'
+      format: int64
     code:
       type:
       - string
@@ -75,9 +76,13 @@ Product:
     min_stock:
       type: number
     current_cost_price:
-      type: number
+      type: integer
+      format: int64
+      minimum: 0
+      description: Rupiah, tanpa desimal (CON-01)
     current_selling_price:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
     is_active:
@@ -106,6 +111,7 @@ ProductPublic:
       type:
       - integer
       - 'null'
+      format: int64
     code:
       type:
       - string
@@ -120,8 +126,9 @@ ProductPublic:
       type: string
     sale_price:
       type: integer
+      format: int64
       minimum: 0
-      description: Harga jual batch FIFO terdepan
+      description: Harga jual batch FIFO terdepan atau harga katalog saat ini
     stock_qty:
       type: number
     stock_status:
@@ -143,20 +150,29 @@ ProductCreate:
       format: int64
     code:
       type: string
+      maxLength: 50
     barcode:
       type: string
+      maxLength: 64
     name:
       type: string
+      minLength: 1
+      maxLength: 150
     base_unit:
       type: string
+      minLength: 1
+      maxLength: 50
     min_stock:
       type: number
       minimum: 0
     cost_price:
-      type: number
+      type: integer
+      format: int64
       minimum: 0
+      description: Rupiah, tanpa desimal (CON-01)
     selling_price:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
     units:
@@ -172,22 +188,35 @@ ProductUpdate:
   type: object
   properties:
     category_id:
-      type: integer
+      type:
+      - integer
+      - 'null'
       format: int64
     code:
-      type: string
+      type:
+      - string
+      - 'null'
+      maxLength: 50
     barcode:
-      type: string
+      type:
+      - string
+      - 'null'
+      maxLength: 64
     name:
       type: string
+      minLength: 1
+      maxLength: 150
     min_stock:
       type: number
       minimum: 0
     current_cost_price:
-      type: number
+      type: integer
+      format: int64
       minimum: 0
+      description: Rupiah, tanpa desimal (CON-01)
     current_selling_price:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
     is_active:
@@ -197,16 +226,21 @@ PriceHistory:
   properties:
     old_cost_price:
       type:
-      - number
+      - integer
       - 'null'
+      format: int64
     new_cost_price:
-      type: number
+      type: integer
+      format: int64
+      minimum: 0
     old_selling_price:
       type:
       - integer
       - 'null'
+      format: int64
     new_selling_price:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
     changed_by:
