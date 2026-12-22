@@ -2,15 +2,24 @@ StockPurchaseCreate:
   type: object
   properties:
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
+    client_uuid:
+      type:
+      - string
+      - 'null'
+      format: uuid
+      description: Opsional untuk idempotensi retry (CON-08)
     purchase_date:
       type: string
       format: date
     paid_from_cash:
       type: boolean
     note:
-      type: string
+      type:
+      - string
+      - 'null'
+      maxLength: 500
     items:
       type: array
       items:
@@ -19,23 +28,26 @@ StockPurchaseCreate:
           product_id:
             type: integer
             format: int64
-          product_unit_id:
+          unit_name:
             type:
-            - integer
+            - string
             - 'null'
-            description: null = satuan dasar
+            maxLength: 50
+            description: null atau kosong = satuan dasar produk; atau nama satuan alternatif terdaftar di PRD (mis. karung)
           quantity_purchased:
             type: number
             multipleOf: 0.001
             exclusiveMinimum: 0
           line_cost:
             type: integer
+            format: int64
             minimum: 0
-            description: Rupiah, tanpa desimal
+            description: Rupiah, tanpa desimal (CON-01)
           selling_price:
             type: integer
+            format: int64
             minimum: 0
-            description: Harga jual untuk batch ini
+            description: Harga jual untuk batch ini (Rupiah, tanpa desimal)
         required:
         - product_id
         - quantity_purchased
@@ -46,8 +58,7 @@ StockPurchaseCreate:
   - business_unit_id
   - purchase_date
   - items
-  description: Server mengonversi satuan, membuat batch, pergerakan stok, dan (bila paid_from_cash) baris
-    kas.
+  description: Server mengonversi satuan lewat PRD, membuat batch dan pergerakan stok lewat INV secara atomik, dan menerbitkan event kas hanya bila paid_from_cash bernilai true.
 StockPurchase:
   type: object
   properties:
@@ -55,17 +66,31 @@ StockPurchase:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
+    client_uuid:
+      type:
+      - string
+      - 'null'
+      format: uuid
     purchase_date:
       type: string
       format: date
     total_cost:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     paid_from_cash:
       type: boolean
+    payment_status:
+      enum:
+      - unpaid
+      - paid
+    note:
+      type:
+      - string
+      - 'null'
     items:
       type: array
       items:
@@ -85,18 +110,27 @@ StockPurchaseItemView:
       type: number
     unit_name:
       type: string
+    factor_to_base:
+      type: number
     quantity_base:
       type: number
     line_cost:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
     unit_cost:
       type: number
     selling_price:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
+    batch_id:
+      type:
+      - integer
+      - 'null'
+      format: int64
     purchase_date:
       type: string
       format: date
