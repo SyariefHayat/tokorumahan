@@ -21,7 +21,7 @@ export const getReceivablesQueryPerPageMax = 100;
 
 
 export const GetReceivablesQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "customer_id": zod.int().optional(),
   "status": zod.enum(['open', 'partial', 'paid', 'cancelled']).optional(),
   "page": zod.int().min(getReceivablesQueryPageMin).default(getReceivablesQueryPageDefault),
@@ -68,7 +68,7 @@ export const GetReceivablesResponse = zod.object({
  * @summary Total piutang per pelanggan
  */
 export const GetReceivablesSummaryQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)')
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)')
 })
 
 export const getReceivablesSummaryResponseDataItemTotalRemainingMin = 0;
@@ -188,7 +188,7 @@ export const getReceivablePaymentsQueryPerPageMax = 100;
 
 
 export const GetReceivablePaymentsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "customer_id": zod.int().optional(),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),

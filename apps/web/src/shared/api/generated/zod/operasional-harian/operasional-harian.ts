@@ -21,7 +21,7 @@ export const getDailyOperationsQueryPerPageMax = 100;
 
 
 export const GetDailyOperationsQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
   "page": zod.int().min(getDailyOperationsQueryPageMin).default(getDailyOperationsQueryPageDefault),

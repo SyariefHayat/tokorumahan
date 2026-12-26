@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.tokorumahan.api.TestDatabaseCleaner;
 import com.tokorumahan.api.TestcontainersConfiguration;
 import com.tokorumahan.api.users.domain.PinHasher;
 import java.util.ArrayList;
@@ -43,7 +44,7 @@ class OwnerBootstrapIT {
 
     @BeforeEach
     void cleanUsersTables() {
-        jdbc.execute("TRUNCATE TABLE owner_bootstrap_state, users RESTART IDENTITY CASCADE");
+        TestDatabaseCleaner.reset(jdbc);
     }
 
     @Test

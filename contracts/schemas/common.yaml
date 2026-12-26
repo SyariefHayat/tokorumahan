@@ -53,20 +53,27 @@ parameters:
     schema:
       type: integer
       format: int64
+  BusinessUnitId:
+    name: id
+    in: path
+    required: true
+    schema:
+      type: string
+      format: uuid
   BusinessUnitQuery:
     name: business_unit_id
     in: query
     schema:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     description: Kosong = semua unit (untuk laporan; data tetap dipisah per unit)
   BusinessUnitRequired:
     name: business_unit_id
     in: query
     required: true
     schema:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
   From:
     name: from
     in: query

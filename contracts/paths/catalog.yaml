@@ -1,8 +1,10 @@
 businessUnits:
   get:
+    operationId: listBusinessUnits
     tags:
     - Master
     summary: Daftar tiga unit usaha
+    description: Mengembalikan daftar tiga unit usaha tetap (SEMBAKO, GALON, LPG) dengan UUID stabil.
     x-roles:
     - owner
     - cashier
@@ -32,14 +34,16 @@ businessUnits:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 businessUnitById:
   patch:
+    operationId: updateBusinessUnit
     tags:
     - Master
     summary: Ubah nama unit usaha
+    description: Mengubah nama tampilan atau status unit usaha tanpa mengubah UUID maupun kode unit.
     x-roles:
     - owner
     x-srs: AUD-004
     parameters:
-    - $ref: ../schemas/common.yaml#/parameters/Id
+    - $ref: ../schemas/common.yaml#/parameters/BusinessUnitId
     requestBody:
       required: true
       content:
@@ -49,6 +53,8 @@ businessUnitById:
             properties:
               name:
                 type: string
+                minLength: 1
+                maxLength: 100
               is_active:
                 type: boolean
     responses:
@@ -69,19 +75,30 @@ businessUnitById:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
 categories:
   get:
+    operationId: listCategories
     tags:
     - Master
     summary: Daftar kategori
+    description: Mengembalikan daftar kategori produk per unit usaha dengan opsi filter hanya kategori aktif.
     x-roles:
     - owner
     - cashier
-    x-srs: SAL-002
+    x-srs: SAL-002, PRD-001
     parameters:
     - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
+    - name: active_only
+      in: query
+      required: false
+      schema:
+        type: boolean
+        default: false
+      description: Bernilai true untuk hanya menampilkan kategori aktif (digunakan saat memilih kategori produk baru).
     responses:
       '200':
         description: Berhasil
@@ -105,10 +122,14 @@ categories:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
   post:
+    operationId: createCategory
     tags:
     - Master
     summary: Tambah kategori
+    description: Membuat kategori baru yang terikat pada satu unit usaha (khusus Pemilik).
     x-roles:
     - owner
     x-srs: PRD-001
@@ -120,10 +141,12 @@ categories:
             type: object
             properties:
               business_unit_id:
-                type: integer
-                format: int64
+                type: string
+                format: uuid
               name:
                 type: string
+                minLength: 1
+                maxLength: 100
             required:
             - business_unit_id
             - name
@@ -145,15 +168,19 @@ categories:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
         $ref: ../schemas/common.yaml#/responses/Conflict
 categoryById:
   patch:
+    operationId: updateCategory
     tags:
     - Master
     summary: Ubah/nonaktifkan kategori
+    description: Mengubah nama atau status aktif/nonaktif kategori tanpa mengubah unit usaha asalnya (khusus Pemilik).
     x-roles:
     - owner
     x-srs: PRD-002
@@ -168,6 +195,8 @@ categoryById:
             properties:
               name:
                 type: string
+                minLength: 1
+                maxLength: 100
               is_active:
                 type: boolean
     responses:
@@ -188,8 +217,12 @@ categoryById:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
+      '409':
+        $ref: ../schemas/common.yaml#/responses/Conflict
 products:
   get:
     tags:

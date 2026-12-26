@@ -4,7 +4,7 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 
 | Requirement ID  | Sumber kanonis                | Turunan desain                                  | Acceptance Criteria | Status verifikasi implementasi/uji |
 | --------------- | ----------------------------- | ----------------------------------------------- | ------------------- | ---------------------------------- |
-| `REQ-F-SAL-001` | modules/sales/requirements.md; modules/master/requirements.md | Sales design — Alur teknis penjualan; Master design — Alur unit usaha | `AC-SAL-001`, `AC-MST-002` | Belum diverifikasi |
+| `REQ-F-SAL-001` | modules/sales/requirements.md; modules/master/requirements.md | Sales design — Alur teknis penjualan; Master design — Alur unit usaha | `AC-SAL-001`, `AC-MST-002` | Parsial: referensi daftar unit usaha MST diverifikasi (`MasterServiceTest`, `MasterFlowIT`, `MasterPage.test.tsx`); alur penjualan SAL belum diverifikasi |
 | `REQ-F-SAL-002` | modules/sales/requirements.md; modules/products/requirements.md | Sales design — Alur teknis penjualan; Product design — Hak akses dan privasi | `AC-SAL-002`, `AC-PRD-009` | Belum diverifikasi |
 | `REQ-F-SAL-003` | modules/sales/requirements.md; modules/products/requirements.md | Sales design — Alur teknis penjualan; Product design — API dan edge cases | `AC-SAL-003`, `AC-PRD-008` | Belum diverifikasi |
 | `REQ-F-SAL-004` | modules/sales/requirements.md | Sales design — State transaksi                  | `AC-SAL-004`        | Belum diverifikasi                 |
@@ -42,13 +42,13 @@ RTM ini dibangun bertahap. Cakupannya saat ini **Sales (SAL)**, **Inventory (INV
 | `REQ-F-INV-015` | modules/inventory/requirements.md; modules/purchasing/requirements.md | Inventory design — Aktor dan hak akses; Purchasing design — Riwayat dan hak akses | `AC-INV-015`, `AC-PUR-005` | Belum diverifikasi |
 | `REQ-F-INV-016` | modules/inventory/requirements.md; modules/notifications/requirements.md | Inventory design — Daftar kulakan dan stok minimum; Notifications design — Alur peristiwa dan baca | `AC-INV-016`, `AC-NTF-001`, `AC-NTF-003`, `AC-NTF-005` | Belum diverifikasi |
 | `REQ-F-INV-017` | modules/inventory/requirements.md | Inventory design — State persediaan | `AC-INV-017` | Belum diverifikasi |
-| `REQ-F-PRD-001` | modules/products/requirements.md; modules/master/requirements.md | Product design — Alur pengelolaan produk; Master design — Alur kategori | `AC-PRD-001`, `AC-MST-003`, `AC-MST-004` | Belum diverifikasi |
+| `REQ-F-PRD-001` | modules/products/requirements.md; modules/master/requirements.md | Product design — Alur pengelolaan produk; Master design — Alur kategori | `AC-PRD-001`, `AC-MST-003`, `AC-MST-004` | Parsial: pengelolaan kategori per unit & validasi keterikatan kategori aktif MST diverifikasi (`MasterServiceTest`, `MasterFlowIT`, `MasterPage.test.tsx`); CRUD produk PRD belum diverifikasi |
 | `REQ-F-PRD-002` | modules/products/requirements.md | Product design — Alur pengelolaan produk | `AC-PRD-003`, `AC-PRD-007` | Belum diverifikasi |
 | `REQ-F-PRD-003` | modules/products/requirements.md | Product design — Harga dan riwayat; Hak akses dan privasi | `AC-PRD-004` | Belum diverifikasi |
 | `REQ-F-PRD-004` | modules/products/requirements.md | Product design — Harga dan riwayat | `AC-PRD-005` | Belum diverifikasi |
 | `REQ-F-PRD-005` | modules/products/requirements.md | Product design — Satuan dan konversi | `AC-PRD-002` | Belum diverifikasi |
 | `REQ-F-PRD-006` | modules/products/requirements.md | Product design — Satuan dan konversi | `AC-PRD-002` | Belum diverifikasi |
-| `REQ-F-PRD-007` | modules/inventory/requirements.md; modules/master/requirements.md | Inventory design — Data dan integritas; Master design — Model data logis | `AC-INV-001`, `AC-MST-001`, `AC-MST-004` | Belum diverifikasi |
+| `REQ-F-PRD-007` | modules/inventory/requirements.md; modules/master/requirements.md | Inventory design — Data dan integritas; Master design — Model data logis | `AC-INV-001`, `AC-MST-001`, `AC-MST-004` | Parsial: 3 unit usaha tetap & validasi keterikatan kategori-unit MST diverifikasi (`BaselineMigrationIT`, `MasterServiceTest`, `MasterFlowIT`, `MasterPage.test.tsx`); persediaan INV belum diverifikasi |
 | `REQ-F-PRD-008` | modules/products/requirements.md | Product design — Model data logis; API dan edge cases | `AC-PRD-006` | Belum diverifikasi |
 | `REQ-F-PRD-009` | modules/products/requirements.md | Product design — Hak akses dan privasi; API dan edge cases | `AC-PRD-007` | Belum diverifikasi |
 | `REQ-F-PRD-010` | modules/products/requirements.md | Product design — Hak akses dan privasi | `AC-PRD-008` | Belum diverifikasi |

@@ -2,8 +2,8 @@ BusinessUnit:
   type: object
   properties:
     id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     code:
       enum:
       - SEMBAKO
@@ -13,6 +13,11 @@ BusinessUnit:
       type: string
     is_active:
       type: boolean
+  required:
+  - id
+  - code
+  - name
+  - is_active
 Category:
   type: object
   properties:
@@ -20,12 +25,17 @@ Category:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     name:
       type: string
     is_active:
       type: boolean
+  required:
+  - id
+  - business_unit_id
+  - name
+  - is_active
 ProductUnit:
   type: object
   properties:
@@ -44,8 +54,8 @@ Product:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     category_id:
       type:
       - integer
@@ -90,8 +100,8 @@ ProductPublic:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     category_id:
       type:
       - integer
@@ -126,8 +136,8 @@ ProductCreate:
   type: object
   properties:
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     category_id:
       type: integer
       format: int64

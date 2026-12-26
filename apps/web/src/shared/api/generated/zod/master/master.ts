@@ -9,14 +9,15 @@ import * as zod from 'zod';
 
 
 /**
+ * Mengembalikan daftar tiga unit usaha tetap (SEMBAKO, GALON, LPG) dengan UUID stabil.
  * @summary Daftar tiga unit usaha
  */
-export const GetBusinessUnitsResponse = zod.object({
+export const ListBusinessUnitsResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "code": zod.enum(['SEMBAKO', 'GALON', 'LPG']).optional(),
-  "name": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+  "id": zod.uuid(),
+  "code": zod.enum(['SEMBAKO', 'GALON', 'LPG']),
+  "name": zod.string(),
+  "is_active": zod.boolean()
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -26,39 +27,49 @@ export const GetBusinessUnitsResponse = zod.object({
 })
 
 /**
+ * Mengubah nama tampilan atau status unit usaha tanpa mengubah UUID maupun kode unit.
  * @summary Ubah nama unit usaha
  */
-export const PatchBusinessUnitsIdParams = zod.object({
-  "id": zod.int()
+export const UpdateBusinessUnitParams = zod.object({
+  "id": zod.uuid()
 })
 
-export const PatchBusinessUnitsIdBody = zod.object({
-  "name": zod.string().optional(),
+export const updateBusinessUnitBodyNameMin = 1;
+export const updateBusinessUnitBodyNameMax = 100;
+
+
+
+export const UpdateBusinessUnitBody = zod.object({
+  "name": zod.string().min(updateBusinessUnitBodyNameMin).max(updateBusinessUnitBodyNameMax).optional(),
   "is_active": zod.boolean().optional()
 })
 
-export const PatchBusinessUnitsIdResponse = zod.object({
+export const UpdateBusinessUnitResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "code": zod.enum(['SEMBAKO', 'GALON', 'LPG']).optional(),
-  "name": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+  "id": zod.uuid(),
+  "code": zod.enum(['SEMBAKO', 'GALON', 'LPG']),
+  "name": zod.string(),
+  "is_active": zod.boolean()
 })
 })
 
 /**
+ * Mengembalikan daftar kategori produk per unit usaha dengan opsi filter hanya kategori aktif.
  * @summary Daftar kategori
  */
-export const GetCategoriesQueryParams = zod.object({
-  "business_unit_id": zod.int().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)')
+export const listCategoriesQueryActiveOnlyDefault = false;
+
+export const ListCategoriesQueryParams = zod.object({
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "active_only": zod.boolean().default(listCategoriesQueryActiveOnlyDefault).describe('Bernilai true untuk hanya menampilkan kategori aktif (digunakan saat memilih kategori produk baru).')
 })
 
-export const GetCategoriesResponse = zod.object({
+export const ListCategoriesResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "name": zod.string(),
+  "is_active": zod.boolean()
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -68,40 +79,52 @@ export const GetCategoriesResponse = zod.object({
 })
 
 /**
+ * Membuat kategori baru yang terikat pada satu unit usaha (khusus Pemilik).
  * @summary Tambah kategori
  */
-export const PostCategoriesBody = zod.object({
-  "business_unit_id": zod.int(),
-  "name": zod.string()
+export const createCategoryBodyNameMin = 1;
+export const createCategoryBodyNameMax = 100;
+
+
+
+export const CreateCategoryBody = zod.object({
+  "business_unit_id": zod.uuid(),
+  "name": zod.string().min(createCategoryBodyNameMin).max(createCategoryBodyNameMax)
 })
 
-export const PostCategoriesResponse = zod.object({
+export const CreateCategoryResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "name": zod.string(),
+  "is_active": zod.boolean()
 })
 })
 
 /**
+ * Mengubah nama atau status aktif/nonaktif kategori tanpa mengubah unit usaha asalnya (khusus Pemilik).
  * @summary Ubah/nonaktifkan kategori
  */
-export const PatchCategoriesIdParams = zod.object({
+export const UpdateCategoryParams = zod.object({
   "id": zod.int()
 })
 
-export const PatchCategoriesIdBody = zod.object({
-  "name": zod.string().optional(),
+export const updateCategoryBodyNameMin = 1;
+export const updateCategoryBodyNameMax = 100;
+
+
+
+export const UpdateCategoryBody = zod.object({
+  "name": zod.string().min(updateCategoryBodyNameMin).max(updateCategoryBodyNameMax).optional(),
   "is_active": zod.boolean().optional()
 })
 
-export const PatchCategoriesIdResponse = zod.object({
+export const UpdateCategoryResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "name": zod.string(),
+  "is_active": zod.boolean()
 })
 })
 

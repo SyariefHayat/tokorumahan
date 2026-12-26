@@ -734,363 +734,442 @@ export type PutUsersIdPin423 = {
   error: PutUsersIdPin423Error;
 };
 
-export type GetBusinessUnits200DataItemCode = typeof GetBusinessUnits200DataItemCode[keyof typeof GetBusinessUnits200DataItemCode];
+export type ListBusinessUnits200DataItemCode = typeof ListBusinessUnits200DataItemCode[keyof typeof ListBusinessUnits200DataItemCode];
 
 
-export const GetBusinessUnits200DataItemCode = {
+export const ListBusinessUnits200DataItemCode = {
   SEMBAKO: 'SEMBAKO',
   GALON: 'GALON',
   LPG: 'LPG',
 } as const;
 
-export type GetBusinessUnits200DataItem = {
-  id?: number;
-  code?: GetBusinessUnits200DataItemCode;
-  name?: string;
-  is_active?: boolean;
+export type ListBusinessUnits200DataItem = {
+  id: string;
+  code: ListBusinessUnits200DataItemCode;
+  name: string;
+  is_active: boolean;
 };
 
-export type GetBusinessUnits200Meta = {
+export type ListBusinessUnits200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetBusinessUnits200 = {
-  data: GetBusinessUnits200DataItem[];
-  meta: GetBusinessUnits200Meta;
+export type ListBusinessUnits200 = {
+  data: ListBusinessUnits200DataItem[];
+  meta: ListBusinessUnits200Meta;
 };
 
-export type GetBusinessUnits401ErrorDetails = { [key: string]: unknown };
+export type ListBusinessUnits401ErrorDetails = { [key: string]: unknown };
 
-export type GetBusinessUnits401Error = {
+export type ListBusinessUnits401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetBusinessUnits401ErrorDetails;
+  details?: ListBusinessUnits401ErrorDetails;
 };
 
-export type GetBusinessUnits401 = {
-  error: GetBusinessUnits401Error;
+export type ListBusinessUnits401 = {
+  error: ListBusinessUnits401Error;
 };
 
-export type GetBusinessUnits403ErrorDetails = { [key: string]: unknown };
+export type ListBusinessUnits403ErrorDetails = { [key: string]: unknown };
 
-export type GetBusinessUnits403Error = {
+export type ListBusinessUnits403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetBusinessUnits403ErrorDetails;
+  details?: ListBusinessUnits403ErrorDetails;
 };
 
-export type GetBusinessUnits403 = {
-  error: GetBusinessUnits403Error;
+export type ListBusinessUnits403 = {
+  error: ListBusinessUnits403Error;
 };
 
-export type GetBusinessUnits423ErrorDetails = { [key: string]: unknown };
+export type ListBusinessUnits423ErrorDetails = { [key: string]: unknown };
 
-export type GetBusinessUnits423Error = {
+export type ListBusinessUnits423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetBusinessUnits423ErrorDetails;
+  details?: ListBusinessUnits423ErrorDetails;
 };
 
-export type GetBusinessUnits423 = {
-  error: GetBusinessUnits423Error;
+export type ListBusinessUnits423 = {
+  error: ListBusinessUnits423Error;
 };
 
-export type PatchBusinessUnitsIdBody = {
+export type UpdateBusinessUnitBody = {
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
   name?: string;
   is_active?: boolean;
 };
 
-export type PatchBusinessUnitsId200DataCode = typeof PatchBusinessUnitsId200DataCode[keyof typeof PatchBusinessUnitsId200DataCode];
+export type UpdateBusinessUnit200DataCode = typeof UpdateBusinessUnit200DataCode[keyof typeof UpdateBusinessUnit200DataCode];
 
 
-export const PatchBusinessUnitsId200DataCode = {
+export const UpdateBusinessUnit200DataCode = {
   SEMBAKO: 'SEMBAKO',
   GALON: 'GALON',
   LPG: 'LPG',
 } as const;
 
-export type PatchBusinessUnitsId200Data = {
-  id?: number;
-  code?: PatchBusinessUnitsId200DataCode;
-  name?: string;
-  is_active?: boolean;
+export type UpdateBusinessUnit200Data = {
+  id: string;
+  code: UpdateBusinessUnit200DataCode;
+  name: string;
+  is_active: boolean;
 };
 
-export type PatchBusinessUnitsId200 = {
-  data: PatchBusinessUnitsId200Data;
+export type UpdateBusinessUnit200 = {
+  data: UpdateBusinessUnit200Data;
 };
 
-export type PatchBusinessUnitsId401ErrorDetails = { [key: string]: unknown };
+export type UpdateBusinessUnit401ErrorDetails = { [key: string]: unknown };
 
-export type PatchBusinessUnitsId401Error = {
+export type UpdateBusinessUnit401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchBusinessUnitsId401ErrorDetails;
+  details?: UpdateBusinessUnit401ErrorDetails;
 };
 
-export type PatchBusinessUnitsId401 = {
-  error: PatchBusinessUnitsId401Error;
+export type UpdateBusinessUnit401 = {
+  error: UpdateBusinessUnit401Error;
 };
 
-export type PatchBusinessUnitsId403ErrorDetails = { [key: string]: unknown };
+export type UpdateBusinessUnit403ErrorDetails = { [key: string]: unknown };
 
-export type PatchBusinessUnitsId403Error = {
+export type UpdateBusinessUnit403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchBusinessUnitsId403ErrorDetails;
+  details?: UpdateBusinessUnit403ErrorDetails;
 };
 
-export type PatchBusinessUnitsId403 = {
-  error: PatchBusinessUnitsId403Error;
+export type UpdateBusinessUnit403 = {
+  error: UpdateBusinessUnit403Error;
 };
 
-export type PatchBusinessUnitsId422ErrorDetails = { [key: string]: unknown };
+export type UpdateBusinessUnit404ErrorDetails = { [key: string]: unknown };
 
-export type PatchBusinessUnitsId422Error = {
+export type UpdateBusinessUnit404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchBusinessUnitsId422ErrorDetails;
+  details?: UpdateBusinessUnit404ErrorDetails;
 };
 
-export type PatchBusinessUnitsId422 = {
-  error: PatchBusinessUnitsId422Error;
+export type UpdateBusinessUnit404 = {
+  error: UpdateBusinessUnit404Error;
 };
 
-export type PatchBusinessUnitsId423ErrorDetails = { [key: string]: unknown };
+export type UpdateBusinessUnit422ErrorDetails = { [key: string]: unknown };
 
-export type PatchBusinessUnitsId423Error = {
+export type UpdateBusinessUnit422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchBusinessUnitsId423ErrorDetails;
+  details?: UpdateBusinessUnit422ErrorDetails;
 };
 
-export type PatchBusinessUnitsId423 = {
-  error: PatchBusinessUnitsId423Error;
+export type UpdateBusinessUnit422 = {
+  error: UpdateBusinessUnit422Error;
 };
 
-export type GetCategoriesParams = {
+export type UpdateBusinessUnit423ErrorDetails = { [key: string]: unknown };
+
+export type UpdateBusinessUnit423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: UpdateBusinessUnit423ErrorDetails;
+};
+
+export type UpdateBusinessUnit423 = {
+  error: UpdateBusinessUnit423Error;
+};
+
+export type ListCategoriesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
+  /** Bernilai true untuk hanya menampilkan kategori aktif (digunakan saat memilih kategori produk baru). */
+  active_only?: boolean;
 };
 
-export type GetCategories200DataItem = {
-  id?: number;
-  business_unit_id?: number;
-  name?: string;
-  is_active?: boolean;
+export type ListCategories200DataItem = {
+  id: number;
+  business_unit_id: string;
+  name: string;
+  is_active: boolean;
 };
 
-export type GetCategories200Meta = {
+export type ListCategories200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetCategories200 = {
-  data: GetCategories200DataItem[];
-  meta: GetCategories200Meta;
+export type ListCategories200 = {
+  data: ListCategories200DataItem[];
+  meta: ListCategories200Meta;
 };
 
-export type GetCategories401ErrorDetails = { [key: string]: unknown };
+export type ListCategories401ErrorDetails = { [key: string]: unknown };
 
-export type GetCategories401Error = {
+export type ListCategories401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCategories401ErrorDetails;
+  details?: ListCategories401ErrorDetails;
 };
 
-export type GetCategories401 = {
-  error: GetCategories401Error;
+export type ListCategories401 = {
+  error: ListCategories401Error;
 };
 
-export type GetCategories403ErrorDetails = { [key: string]: unknown };
+export type ListCategories403ErrorDetails = { [key: string]: unknown };
 
-export type GetCategories403Error = {
+export type ListCategories403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCategories403ErrorDetails;
+  details?: ListCategories403ErrorDetails;
 };
 
-export type GetCategories403 = {
-  error: GetCategories403Error;
+export type ListCategories403 = {
+  error: ListCategories403Error;
 };
 
-export type GetCategories423ErrorDetails = { [key: string]: unknown };
+export type ListCategories404ErrorDetails = { [key: string]: unknown };
 
-export type GetCategories423Error = {
+export type ListCategories404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCategories423ErrorDetails;
+  details?: ListCategories404ErrorDetails;
 };
 
-export type GetCategories423 = {
-  error: GetCategories423Error;
+export type ListCategories404 = {
+  error: ListCategories404Error;
 };
 
-export type PostCategoriesBody = {
-  business_unit_id: number;
+export type ListCategories423ErrorDetails = { [key: string]: unknown };
+
+export type ListCategories423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: ListCategories423ErrorDetails;
+};
+
+export type ListCategories423 = {
+  error: ListCategories423Error;
+};
+
+export type CreateCategoryBody = {
+  business_unit_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
   name: string;
 };
 
-export type PostCategories201Data = {
-  id?: number;
-  business_unit_id?: number;
+export type CreateCategory201Data = {
+  id: number;
+  business_unit_id: string;
+  name: string;
+  is_active: boolean;
+};
+
+export type CreateCategory201 = {
+  data: CreateCategory201Data;
+};
+
+export type CreateCategory401ErrorDetails = { [key: string]: unknown };
+
+export type CreateCategory401Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateCategory401ErrorDetails;
+};
+
+export type CreateCategory401 = {
+  error: CreateCategory401Error;
+};
+
+export type CreateCategory403ErrorDetails = { [key: string]: unknown };
+
+export type CreateCategory403Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateCategory403ErrorDetails;
+};
+
+export type CreateCategory403 = {
+  error: CreateCategory403Error;
+};
+
+export type CreateCategory404ErrorDetails = { [key: string]: unknown };
+
+export type CreateCategory404Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateCategory404ErrorDetails;
+};
+
+export type CreateCategory404 = {
+  error: CreateCategory404Error;
+};
+
+export type CreateCategory409ErrorDetails = { [key: string]: unknown };
+
+export type CreateCategory409Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateCategory409ErrorDetails;
+};
+
+export type CreateCategory409 = {
+  error: CreateCategory409Error;
+};
+
+export type CreateCategory422ErrorDetails = { [key: string]: unknown };
+
+export type CreateCategory422Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateCategory422ErrorDetails;
+};
+
+export type CreateCategory422 = {
+  error: CreateCategory422Error;
+};
+
+export type CreateCategory423ErrorDetails = { [key: string]: unknown };
+
+export type CreateCategory423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateCategory423ErrorDetails;
+};
+
+export type CreateCategory423 = {
+  error: CreateCategory423Error;
+};
+
+export type UpdateCategoryBody = {
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
   name?: string;
   is_active?: boolean;
 };
 
-export type PostCategories201 = {
-  data: PostCategories201Data;
+export type UpdateCategory200Data = {
+  id: number;
+  business_unit_id: string;
+  name: string;
+  is_active: boolean;
 };
 
-export type PostCategories401ErrorDetails = { [key: string]: unknown };
+export type UpdateCategory200 = {
+  data: UpdateCategory200Data;
+};
 
-export type PostCategories401Error = {
+export type UpdateCategory401ErrorDetails = { [key: string]: unknown };
+
+export type UpdateCategory401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCategories401ErrorDetails;
+  details?: UpdateCategory401ErrorDetails;
 };
 
-export type PostCategories401 = {
-  error: PostCategories401Error;
+export type UpdateCategory401 = {
+  error: UpdateCategory401Error;
 };
 
-export type PostCategories403ErrorDetails = { [key: string]: unknown };
+export type UpdateCategory403ErrorDetails = { [key: string]: unknown };
 
-export type PostCategories403Error = {
+export type UpdateCategory403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCategories403ErrorDetails;
+  details?: UpdateCategory403ErrorDetails;
 };
 
-export type PostCategories403 = {
-  error: PostCategories403Error;
+export type UpdateCategory403 = {
+  error: UpdateCategory403Error;
 };
 
-export type PostCategories409ErrorDetails = { [key: string]: unknown };
+export type UpdateCategory404ErrorDetails = { [key: string]: unknown };
 
-export type PostCategories409Error = {
+export type UpdateCategory404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCategories409ErrorDetails;
+  details?: UpdateCategory404ErrorDetails;
 };
 
-export type PostCategories409 = {
-  error: PostCategories409Error;
+export type UpdateCategory404 = {
+  error: UpdateCategory404Error;
 };
 
-export type PostCategories422ErrorDetails = { [key: string]: unknown };
+export type UpdateCategory409ErrorDetails = { [key: string]: unknown };
 
-export type PostCategories422Error = {
+export type UpdateCategory409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCategories422ErrorDetails;
+  details?: UpdateCategory409ErrorDetails;
 };
 
-export type PostCategories422 = {
-  error: PostCategories422Error;
+export type UpdateCategory409 = {
+  error: UpdateCategory409Error;
 };
 
-export type PostCategories423ErrorDetails = { [key: string]: unknown };
+export type UpdateCategory422ErrorDetails = { [key: string]: unknown };
 
-export type PostCategories423Error = {
+export type UpdateCategory422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCategories423ErrorDetails;
+  details?: UpdateCategory422ErrorDetails;
 };
 
-export type PostCategories423 = {
-  error: PostCategories423Error;
+export type UpdateCategory422 = {
+  error: UpdateCategory422Error;
 };
 
-export type PatchCategoriesIdBody = {
-  name?: string;
-  is_active?: boolean;
-};
+export type UpdateCategory423ErrorDetails = { [key: string]: unknown };
 
-export type PatchCategoriesId200Data = {
-  id?: number;
-  business_unit_id?: number;
-  name?: string;
-  is_active?: boolean;
-};
-
-export type PatchCategoriesId200 = {
-  data: PatchCategoriesId200Data;
-};
-
-export type PatchCategoriesId401ErrorDetails = { [key: string]: unknown };
-
-export type PatchCategoriesId401Error = {
+export type UpdateCategory423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchCategoriesId401ErrorDetails;
+  details?: UpdateCategory423ErrorDetails;
 };
 
-export type PatchCategoriesId401 = {
-  error: PatchCategoriesId401Error;
-};
-
-export type PatchCategoriesId403ErrorDetails = { [key: string]: unknown };
-
-export type PatchCategoriesId403Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PatchCategoriesId403ErrorDetails;
-};
-
-export type PatchCategoriesId403 = {
-  error: PatchCategoriesId403Error;
-};
-
-export type PatchCategoriesId422ErrorDetails = { [key: string]: unknown };
-
-export type PatchCategoriesId422Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PatchCategoriesId422ErrorDetails;
-};
-
-export type PatchCategoriesId422 = {
-  error: PatchCategoriesId422Error;
-};
-
-export type PatchCategoriesId423ErrorDetails = { [key: string]: unknown };
-
-export type PatchCategoriesId423Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PatchCategoriesId423ErrorDetails;
-};
-
-export type PatchCategoriesId423 = {
-  error: PatchCategoriesId423Error;
+export type UpdateCategory423 = {
+  error: UpdateCategory423Error;
 };
 
 export type GetProductsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Cari nama/kode */
   q?: string;
   category_id?: number;
@@ -1117,7 +1196,7 @@ export const GetProductsStockStatus = {
 
 export type GetProducts200DataItem = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** @nullable */
   category_id?: number | null;
   /** @nullable */
@@ -1143,7 +1222,7 @@ export type GetProducts200DataItem = {
   stock_status?: 'aman' | 'rendah' | 'habis';
 } | {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** @nullable */
   category_id?: number | null;
   /** @nullable */
@@ -1219,7 +1298,7 @@ export type PostProductsBodyUnitsItem = {
 };
 
 export type PostProductsBody = {
-  business_unit_id: number;
+  business_unit_id: string;
   category_id?: number;
   code?: string;
   barcode?: string;
@@ -1254,7 +1333,7 @@ export const PostProducts201DataStockStatus = {
 
 export type PostProducts201Data = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** @nullable */
   category_id?: number | null;
   /** @nullable */
@@ -1347,7 +1426,7 @@ export type PostProducts423 = {
 
 export type GetProductsId200Data = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** @nullable */
   category_id?: number | null;
   /** @nullable */
@@ -1373,7 +1452,7 @@ export type GetProductsId200Data = {
   stock_status?: 'aman' | 'rendah' | 'habis';
 } | {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** @nullable */
   category_id?: number | null;
   /** @nullable */
@@ -1482,7 +1561,7 @@ export const PatchProductsId200DataStockStatus = {
 
 export type PatchProductsId200Data = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** @nullable */
   category_id?: number | null;
   /** @nullable */
@@ -2537,7 +2616,7 @@ export type PostSales423 = {
 
 export type GetSalesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -3218,7 +3297,7 @@ export type PostSalesIdCorrections423 = {
 
 export type GetReceivablesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   customer_id?: number;
   status?: GetReceivablesStatus;
   /** @minimum 1 */
@@ -3339,7 +3418,7 @@ export type GetReceivables423 = {
 
 export type GetReceivablesSummaryParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
 };
 
 export type GetReceivablesSummary200DataItem = {
@@ -3661,7 +3740,7 @@ export type PostReceivablePayments423 = {
 
 export type GetReceivablePaymentsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   customer_id?: number;
   /** Tanggal awal (WIB) */
   from?: string;
@@ -3756,7 +3835,7 @@ export type GetReceivablePayments423 = {
 
 export type GetInventoryStockParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   stock_status?: GetInventoryStockStockStatus;
   /** @minimum 1 */
   page?: number;
@@ -3847,7 +3926,7 @@ export type GetInventoryStock423 = {
 
 export type GetInventoryLowStockParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
 };
 
 export type GetInventoryLowStock200DataItemStockStatus = typeof GetInventoryLowStock200DataItemStockStatus[keyof typeof GetInventoryLowStock200DataItemStockStatus];
@@ -3921,7 +4000,7 @@ export type GetInventoryLowStock423 = {
 
 export type GetInventoryMovementsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   product_id?: number;
   movement_type?: GetInventoryMovementsMovementType;
   /** Tanggal awal (WIB) */
@@ -4149,7 +4228,7 @@ export type PostStockPurchases423 = {
 
 export type GetStockPurchasesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -4453,7 +4532,7 @@ export type PostStockAdjustments423 = {
 
 export type GetStockAdjustmentsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   product_id?: number;
   /** Tanggal awal (WIB) */
   from?: string;
@@ -4544,7 +4623,7 @@ export type GetStockAdjustments423 = {
 
 export type GetShoppingListParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   status?: GetShoppingListStatus;
 };
 
@@ -4786,7 +4865,7 @@ export type PatchShoppingListId423 = {
 
 export type GetStockReviewFlagsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   status?: GetStockReviewFlagsStatus;
 };
 
@@ -5050,7 +5129,7 @@ export type GetCashBalances423 = {
 
 export type GetCashTransactionsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   txn_type?: string;
   /** Tanggal awal (WIB) */
   from?: string;
@@ -5245,7 +5324,7 @@ export type PostExpenses423 = {
 
 export type GetExpensesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -5439,7 +5518,7 @@ export type PostOwnerWithdrawals423 = {
 
 export type GetOwnerWithdrawalsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -5692,7 +5771,7 @@ export type GetCashTransfers423 = {
 
 export type GetDailyOperationsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6416,7 +6495,7 @@ export type GetDashboard423 = {
 
 export type GetReportsSalesSummaryParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6506,7 +6585,7 @@ export type GetReportsSalesSummary423 = {
 
 export type GetReportsSalesByProductParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6587,7 +6666,7 @@ export type GetReportsSalesByProduct423 = {
 
 export type GetReportsProfitParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6680,7 +6759,7 @@ export type GetReportsProfit423 = {
 
 export type GetReportsReceivablesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6761,7 +6840,7 @@ export type GetReportsReceivables423 = {
 
 export type GetReportsCashParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6842,7 +6921,7 @@ export type GetReportsCash423 = {
 
 export type GetReportsStockParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6923,7 +7002,7 @@ export type GetReportsStock423 = {
 
 export type GetReportsCashierActivityParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -7005,7 +7084,7 @@ export type GetReportsCashierActivity423 = {
 
 export type GetReportsReportPdfParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -7071,7 +7150,7 @@ export const GetSyncBootstrap200DataProductsItemStockStatus = {
  */
 export type GetSyncBootstrap200DataProductsItem = {
   id?: number;
-  business_unit_id?: number;
+  business_unit_id?: string;
   /** @nullable */
   category_id?: number | null;
   /** @nullable */
@@ -7113,10 +7192,10 @@ export type GetSyncBootstrap200DataCustomersItem = {
 };
 
 export type GetSyncBootstrap200DataCategoriesItem = {
-  id?: number;
-  business_unit_id?: number;
-  name?: string;
-  is_active?: boolean;
+  id: number;
+  business_unit_id: string;
+  name: string;
+  is_active: boolean;
 };
 
 export type GetSyncBootstrap200DataBusinessUnitsItemCode = typeof GetSyncBootstrap200DataBusinessUnitsItemCode[keyof typeof GetSyncBootstrap200DataBusinessUnitsItemCode];
@@ -7129,10 +7208,10 @@ export const GetSyncBootstrap200DataBusinessUnitsItemCode = {
 } as const;
 
 export type GetSyncBootstrap200DataBusinessUnitsItem = {
-  id?: number;
-  code?: GetSyncBootstrap200DataBusinessUnitsItemCode;
-  name?: string;
-  is_active?: boolean;
+  id: string;
+  code: GetSyncBootstrap200DataBusinessUnitsItemCode;
+  name: string;
+  is_active: boolean;
 };
 
 export type GetSyncBootstrap200DataOpenDaysItemStatus = typeof GetSyncBootstrap200DataOpenDaysItemStatus[keyof typeof GetSyncBootstrap200DataOpenDaysItemStatus];
@@ -7484,7 +7563,7 @@ export type GetSyncRecords423 = {
 
 export type GetAuditLogsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
-  business_unit_id?: number;
+  business_unit_id?: string;
   user_id?: number;
   action?: string;
   entity_table?: string;

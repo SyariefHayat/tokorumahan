@@ -1,6 +1,6 @@
 import { LogOut, Store } from "lucide-react";
 import type { ReactNode } from "react";
-import { Navigate } from "react-router";
+import { Link, Navigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { BootstrapGate } from "@/features/users/components/BootstrapGate";
 import { useLogoutAction, useSessionSyncAndIdleLock } from "../hooks/use-auth";
@@ -32,9 +32,19 @@ export function RequireAuth({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Store className="size-5 text-primary" aria-hidden="true" />
-            <span className="text-sm font-semibold">Toko Rumahan</span>
+          <div className="flex items-center gap-4">
+            <Link to="/" className="flex items-center gap-2">
+              <Store className="size-5 text-primary" aria-hidden="true" />
+              <span className="text-sm font-semibold">Toko Rumahan</span>
+            </Link>
+            <nav aria-label="Navigasi utama" className="flex items-center gap-3 text-sm">
+              <Link to="/" className="text-muted-foreground hover:text-foreground">
+                Dashboard
+              </Link>
+              <Link to="/master" className="text-muted-foreground hover:text-foreground">
+                Unit &amp; Kategori
+              </Link>
+            </nav>
           </div>
           <div className="flex items-center gap-3">
             {user && (
