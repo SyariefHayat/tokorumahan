@@ -62,6 +62,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/v1/stock-review-flags/**").hasRole("OWNER")
                         .requestMatchers("/api/v1/stock-purchases", "/api/v1/stock-purchases/**").hasRole("OWNER")
                         .requestMatchers(HttpMethod.POST, "/api/v1/sales/*/cancel").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/customers/**").hasRole("OWNER")
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {
