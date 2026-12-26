@@ -225,9 +225,11 @@ categoryById:
         $ref: ../schemas/common.yaml#/responses/Conflict
 products:
   get:
+    operationId: listProducts
     tags:
     - Produk
     summary: Cari produk (nama, kategori, barcode) dengan harga dan stok
+    description: Mengembalikan katalog produk per unit usaha. Pemilik menerima Product dengan harga modal; Kasir menerima ProductPublic tanpa harga modal.
     x-roles:
     - owner
     - cashier
@@ -290,9 +292,11 @@ products:
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
   post:
+    operationId: createProduct
     tags:
     - Produk
     summary: Tambah produk
+    description: Menambahkan produk baru ke katalog pada unit usaha dan kategori aktif yang valid (khusus Pemilik).
     x-roles:
     - owner
     x-srs: PRD-001, PRD-003, PRD-007, PRD-008
@@ -326,9 +330,11 @@ products:
         $ref: ../schemas/common.yaml#/responses/Conflict
 productById:
   get:
+    operationId: getProductById
     tags:
     - Produk
     summary: Detail produk
+    description: Mengembalikan detail satu produk sesuai peran (Product untuk Pemilik, ProductPublic tanpa harga modal untuk Kasir).
     x-roles:
     - owner
     - cashier
@@ -358,6 +364,7 @@ productById:
       '404':
         $ref: ../schemas/common.yaml#/responses/NotFound
   patch:
+    operationId: updateProduct
     tags:
     - Produk
     summary: Ubah produk, harga, atau nonaktifkan (tidak ada hapus permanen)
@@ -400,9 +407,11 @@ productById:
         $ref: ../schemas/common.yaml#/responses/Conflict
 productUnits:
   put:
+    operationId: replaceProductUnits
     tags:
     - Produk
     summary: Atur satuan pembelian dan faktor konversi
+    description: Mengatur daftar satuan pembelian alternatif dan faktor konversi positif ke satuan dasar produk (khusus Pemilik).
     x-roles:
     - owner
     x-srs: PRD-005, PRD-006
@@ -436,13 +445,17 @@ productUnits:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
 productPriceHistory:
   get:
+    operationId: listProductPriceHistory
     tags:
     - Produk
     summary: Riwayat perubahan harga
+    description: Mengembalikan riwayat perubahan harga modal dan harga jual produk secara append-only (khusus Pemilik).
     x-roles:
     - owner
     x-srs: PRD-004, INV-014
