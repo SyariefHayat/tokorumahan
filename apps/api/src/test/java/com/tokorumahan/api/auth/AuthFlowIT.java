@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.tokorumahan.api.TestDatabaseCleaner;
 import com.tokorumahan.api.TestcontainersConfiguration;
 import com.tokorumahan.api.auth.domain.SessionTokenGenerator;
 import java.time.Clock;
@@ -91,7 +92,7 @@ class AuthFlowIT {
     @BeforeEach
     void setUpDatabaseWithBootstrappedOwner() throws Exception {
         clock.reset(Instant.parse("2026-12-15T08:00:00Z"));
-        jdbc.execute("TRUNCATE TABLE user_sessions, owner_bootstrap_state, users RESTART IDENTITY CASCADE");
+        TestDatabaseCleaner.reset(jdbc);
 
         // Alur end-to-end dengan USR bootstrap (#2)
         mockMvc.perform(post("/api/v1/users/bootstrap")

@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.tokorumahan.api.TestDatabaseCleaner;
 import com.tokorumahan.api.TestcontainersConfiguration;
 import com.tokorumahan.api.users.domain.PinHasher;
 import java.util.UUID;
@@ -49,8 +50,7 @@ class MasterFlowIT {
 
     @BeforeEach
     void setUpUsersAndSessions() throws Exception {
-        jdbc.execute("TRUNCATE TABLE audit_logs, categories, user_sessions, owner_bootstrap_state, users RESTART IDENTITY CASCADE");
-        jdbc.update("UPDATE business_units SET name = 'Toko Sembako', is_active = TRUE, updated_by = NULL WHERE code = 'SEMBAKO'");
+        TestDatabaseCleaner.reset(jdbc);
 
         // Bootstrap Pemilik pertama via USR (#2)
         mockMvc.perform(post("/api/v1/users/bootstrap")
