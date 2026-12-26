@@ -9,53 +9,54 @@ import * as zod from 'zod';
 
 
 /**
+ * Mengembalikan daftar piutang bon yang terikat pada unit usaha asal beserta riwayat alokasi pembayarannya.
  * @summary Daftar piutang (semua atau per pelanggan)
  */
-export const getReceivablesQueryPageDefault = 1;
-export const getReceivablesQueryPageMin = 1;
+export const listReceivablesQueryPageDefault = 1;
+export const listReceivablesQueryPageMin = 1;
 
-export const getReceivablesQueryPerPageDefault = 25;
-export const getReceivablesQueryPerPageMin = 1;
-export const getReceivablesQueryPerPageMax = 100;
+export const listReceivablesQueryPerPageDefault = 25;
+export const listReceivablesQueryPerPageMin = 1;
+export const listReceivablesQueryPerPageMax = 100;
 
 
 
-export const GetReceivablesQueryParams = zod.object({
+export const ListReceivablesQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "customer_id": zod.int().optional(),
   "status": zod.enum(['open', 'partial', 'paid', 'cancelled']).optional(),
-  "page": zod.int().min(getReceivablesQueryPageMin).default(getReceivablesQueryPageDefault),
-  "per_page": zod.int().min(getReceivablesQueryPerPageMin).max(getReceivablesQueryPerPageMax).default(getReceivablesQueryPerPageDefault)
+  "page": zod.int().min(listReceivablesQueryPageMin).default(listReceivablesQueryPageDefault),
+  "per_page": zod.int().min(listReceivablesQueryPerPageMin).max(listReceivablesQueryPerPageMax).default(listReceivablesQueryPerPageDefault)
 })
 
-export const getReceivablesResponseDataItemOriginalAmountMin = 0;
+export const listReceivablesResponseDataItemOriginalAmountMin = 0;
 
-export const getReceivablesResponseDataItemPaidAmountMin = 0;
+export const listReceivablesResponseDataItemPaidAmountMin = 0;
 
-export const getReceivablesResponseDataItemRemainingAmountMin = 0;
+export const listReceivablesResponseDataItemRemainingAmountMin = 0;
 
-export const getReceivablesResponseDataItemPaymentsItemAmountMin = 0;
+export const listReceivablesResponseDataItemPaymentsItemAmountMin = 0;
 
 
 
-export const GetReceivablesResponse = zod.object({
+export const ListReceivablesResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "customer_id": zod.int().optional(),
-  "customer_name": zod.string().optional(),
-  "sale_id": zod.int().optional(),
-  "sale_number": zod.string().optional(),
-  "original_amount": zod.int().min(getReceivablesResponseDataItemOriginalAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "paid_amount": zod.int().min(getReceivablesResponseDataItemPaidAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "remaining_amount": zod.int().min(getReceivablesResponseDataItemRemainingAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "status": zod.enum(['open', 'partial', 'paid', 'cancelled']).optional(),
-  "created_at": zod.iso.datetime({"offset":true}).optional(),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "customer_id": zod.int(),
+  "customer_name": zod.string(),
+  "sale_id": zod.int(),
+  "sale_number": zod.string(),
+  "original_amount": zod.int().min(listReceivablesResponseDataItemOriginalAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "paid_amount": zod.int().min(listReceivablesResponseDataItemPaidAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "remaining_amount": zod.int().min(listReceivablesResponseDataItemRemainingAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "status": zod.enum(['open', 'partial', 'paid', 'cancelled']),
+  "created_at": zod.iso.datetime({"offset":true}),
   "payments": zod.array(zod.object({
-  "payment_id": zod.int().optional(),
-  "amount": zod.int().min(getReceivablesResponseDataItemPaymentsItemAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "paid_at": zod.iso.datetime({"offset":true}).optional()
-})).optional()
+  "payment_id": zod.int(),
+  "amount": zod.int().min(listReceivablesResponseDataItemPaymentsItemAmountMin).describe('Rupiah, tanpa desimal'),
+  "paid_at": zod.iso.datetime({"offset":true})
+}))
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -65,23 +66,37 @@ export const GetReceivablesResponse = zod.object({
 })
 
 /**
+ * Mengembalikan ringkasan jumlah bon terbuka dan total sisa piutang per pelanggan pada tiap unit usaha.
  * @summary Total piutang per pelanggan
  */
-export const GetReceivablesSummaryQueryParams = zod.object({
-  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)')
+export const listReceivableSummaryQueryPageDefault = 1;
+export const listReceivableSummaryQueryPageMin = 1;
+
+export const listReceivableSummaryQueryPerPageDefault = 25;
+export const listReceivableSummaryQueryPerPageMin = 1;
+export const listReceivableSummaryQueryPerPageMax = 100;
+
+
+
+export const ListReceivableSummaryQueryParams = zod.object({
+  "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
+  "page": zod.int().min(listReceivableSummaryQueryPageMin).default(listReceivableSummaryQueryPageDefault),
+  "per_page": zod.int().min(listReceivableSummaryQueryPerPageMin).max(listReceivableSummaryQueryPerPageMax).default(listReceivableSummaryQueryPerPageDefault)
 })
 
-export const getReceivablesSummaryResponseDataItemTotalRemainingMin = 0;
+export const listReceivableSummaryResponseDataItemOpenReceivablesMin = 0;
+
+export const listReceivableSummaryResponseDataItemTotalRemainingMin = 0;
 
 
 
-export const GetReceivablesSummaryResponse = zod.object({
+export const ListReceivableSummaryResponse = zod.object({
   "data": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "customer_id": zod.int().optional(),
-  "customer_name": zod.string().optional(),
-  "open_receivables": zod.int().optional(),
-  "total_remaining": zod.int().min(getReceivablesSummaryResponseDataItemTotalRemainingMin).optional().describe('Rupiah, tanpa desimal')
+  "business_unit_id": zod.uuid(),
+  "customer_id": zod.int(),
+  "customer_name": zod.string(),
+  "open_receivables": zod.int().min(listReceivableSummaryResponseDataItemOpenReceivablesMin),
+  "total_remaining": zod.int().min(listReceivableSummaryResponseDataItemTotalRemainingMin).describe('Rupiah, tanpa desimal (CON-01)')
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -91,132 +106,157 @@ export const GetReceivablesSummaryResponse = zod.object({
 })
 
 /**
+ * Mengembalikan detail satu piutang bon beserta seluruh riwayat alokasi pembayarannya.
  * @summary Detail piutang dan riwayat pembayarannya
  */
-export const GetReceivablesIdParams = zod.object({
+export const GetReceivableByIdParams = zod.object({
   "id": zod.int()
 })
 
-export const getReceivablesIdResponseDataOriginalAmountMin = 0;
+export const getReceivableByIdResponseDataOriginalAmountMin = 0;
 
-export const getReceivablesIdResponseDataPaidAmountMin = 0;
+export const getReceivableByIdResponseDataPaidAmountMin = 0;
 
-export const getReceivablesIdResponseDataRemainingAmountMin = 0;
+export const getReceivableByIdResponseDataRemainingAmountMin = 0;
 
-export const getReceivablesIdResponseDataPaymentsItemAmountMin = 0;
+export const getReceivableByIdResponseDataPaymentsItemAmountMin = 0;
 
 
 
-export const GetReceivablesIdResponse = zod.object({
+export const GetReceivableByIdResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "customer_id": zod.int().optional(),
-  "customer_name": zod.string().optional(),
-  "sale_id": zod.int().optional(),
-  "sale_number": zod.string().optional(),
-  "original_amount": zod.int().min(getReceivablesIdResponseDataOriginalAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "paid_amount": zod.int().min(getReceivablesIdResponseDataPaidAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "remaining_amount": zod.int().min(getReceivablesIdResponseDataRemainingAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "status": zod.enum(['open', 'partial', 'paid', 'cancelled']).optional(),
-  "created_at": zod.iso.datetime({"offset":true}).optional(),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "customer_id": zod.int(),
+  "customer_name": zod.string(),
+  "sale_id": zod.int(),
+  "sale_number": zod.string(),
+  "original_amount": zod.int().min(getReceivableByIdResponseDataOriginalAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "paid_amount": zod.int().min(getReceivableByIdResponseDataPaidAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "remaining_amount": zod.int().min(getReceivableByIdResponseDataRemainingAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "status": zod.enum(['open', 'partial', 'paid', 'cancelled']),
+  "created_at": zod.iso.datetime({"offset":true}),
   "payments": zod.array(zod.object({
-  "payment_id": zod.int().optional(),
-  "amount": zod.int().min(getReceivablesIdResponseDataPaymentsItemAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "paid_at": zod.iso.datetime({"offset":true}).optional()
-})).optional()
+  "payment_id": zod.int(),
+  "amount": zod.int().min(getReceivableByIdResponseDataPaymentsItemAmountMin).describe('Rupiah, tanpa desimal'),
+  "paid_at": zod.iso.datetime({"offset":true})
+}))
 })
 })
 
 /**
- * Jika allocations dikosongkan, server melunasi bon tertua lebih dulu. Kebijakan final menunggu keputusan Pemilik (SRS bagian 9). Kelebihan bayar ditolak.
+ * Pembayaran dialokasikan ke bon yang dipilih (preferred_receivable_id) lebih dulu; kelebihannya dialokasikan ke bon terbuka paling lama milik pelanggan (termasuk lintas unit) sesuai Decision Log nomor 1. Kelebihan di atas total sisa bon ditolak 409 OVER_PAYMENT. Pengiriman ulang dengan client_uuid sama mengembalikan 200 tanpa menggandakan.
  * @summary Catat pembayaran bon (bukan penjualan baru)
  */
-export const postReceivablePaymentsBodyAmountMin = 1;
+export const createReceivablePaymentBodyAmountMin = 1;
 
-export const postReceivablePaymentsBodyAllocationsItemAmountMin = 1;
+export const createReceivablePaymentBodyAllocationsItemAmountMin = 1;
+
+export const createReceivablePaymentBodyNoteMax = 500;
 
 
 
-export const PostReceivablePaymentsBody = zod.object({
+export const CreateReceivablePaymentBody = zod.object({
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
+  "business_unit_id": zod.uuid().nullish().describe('Opsional. Unit usaha konteks pembayaran; alokasi lintas unit tetap dipecah per unit asal bon (AC-CRD-011).'),
   "customer_id": zod.int(),
-  "amount": zod.int().min(postReceivablePaymentsBodyAmountMin).describe('Rupiah, tanpa desimal'),
-  "paid_at": zod.iso.datetime({"offset":true}).optional(),
+  "amount": zod.int().min(createReceivablePaymentBodyAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "preferred_receivable_id": zod.int().nullish().describe('Bon pilihan yang dibayar lebih dulu; kelebihan dialokasikan ke bon terbuka paling lama (Decision Log'),
+  "paid_at": zod.iso.datetime({"offset":true}).nullish(),
   "allocations": zod.array(zod.object({
   "receivable_id": zod.int(),
-  "amount": zod.int().min(postReceivablePaymentsBodyAllocationsItemAmountMin).describe('Rupiah, tanpa desimal')
+  "amount": zod.int().min(createReceivablePaymentBodyAllocationsItemAmountMin).describe('Rupiah, tanpa desimal')
 })).optional(),
-  "note": zod.string().optional()
+  "note": zod.string().max(createReceivablePaymentBodyNoteMax).nullish()
 })
 
-export const postReceivablePaymentsResponseDataAmountMin = 0;
+export const createReceivablePaymentResponseDataAmountMin = 0;
 
-export const postReceivablePaymentsResponseDataAllocationsItemAmountMin = 0;
+export const createReceivablePaymentResponseDataAllocationsItemAmountMin = 0;
 
-export const postReceivablePaymentsResponseDataRemainingCustomerTotalMin = 0;
+export const createReceivablePaymentResponseDataUnitBreakdownItemAmountMin = 0;
+
+export const createReceivablePaymentResponseDataRemainingCustomerTotalMin = 0;
 
 
 
-export const PostReceivablePaymentsResponse = zod.object({
+export const CreateReceivablePaymentResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "customer_id": zod.int().optional(),
-  "amount": zod.int().min(postReceivablePaymentsResponseDataAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "paid_at": zod.iso.datetime({"offset":true}).optional(),
-  "received_by": zod.int().optional(),
+  "id": zod.int(),
+  "client_uuid": zod.uuid(),
+  "business_unit_id": zod.uuid(),
+  "customer_id": zod.int(),
+  "customer_name": zod.string(),
+  "amount": zod.int().min(createReceivablePaymentResponseDataAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "paid_at": zod.iso.datetime({"offset":true}),
+  "received_by": zod.int(),
+  "note": zod.string().nullish(),
   "allocations": zod.array(zod.object({
-  "receivable_id": zod.int().optional(),
-  "amount": zod.int().min(postReceivablePaymentsResponseDataAllocationsItemAmountMin).optional().describe('Rupiah, tanpa desimal')
-})).optional(),
-  "remaining_customer_total": zod.int().min(postReceivablePaymentsResponseDataRemainingCustomerTotalMin).optional().describe('Rupiah, tanpa desimal')
-}).optional()
+  "receivable_id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createReceivablePaymentResponseDataAllocationsItemAmountMin).describe('Rupiah, tanpa desimal')
+})),
+  "unit_breakdown": zod.array(zod.object({
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createReceivablePaymentResponseDataUnitBreakdownItemAmountMin).describe('Rupiah, tanpa desimal')
+})),
+  "remaining_customer_total": zod.int().min(createReceivablePaymentResponseDataRemainingCustomerTotalMin).describe('Rupiah, tanpa desimal')
+})
 })
 
 /**
+ * Mengembalikan riwayat penerimaan pembayaran bon per unit usaha dan rentang tanggal.
  * @summary Riwayat pembayaran bon
  */
-export const getReceivablePaymentsQueryPageDefault = 1;
-export const getReceivablePaymentsQueryPageMin = 1;
+export const listReceivablePaymentsQueryPageDefault = 1;
+export const listReceivablePaymentsQueryPageMin = 1;
 
-export const getReceivablePaymentsQueryPerPageDefault = 25;
-export const getReceivablePaymentsQueryPerPageMin = 1;
-export const getReceivablePaymentsQueryPerPageMax = 100;
+export const listReceivablePaymentsQueryPerPageDefault = 25;
+export const listReceivablePaymentsQueryPerPageMin = 1;
+export const listReceivablePaymentsQueryPerPageMax = 100;
 
 
 
-export const GetReceivablePaymentsQueryParams = zod.object({
+export const ListReceivablePaymentsQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "customer_id": zod.int().optional(),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
-  "page": zod.int().min(getReceivablePaymentsQueryPageMin).default(getReceivablePaymentsQueryPageDefault),
-  "per_page": zod.int().min(getReceivablePaymentsQueryPerPageMin).max(getReceivablePaymentsQueryPerPageMax).default(getReceivablePaymentsQueryPerPageDefault)
+  "page": zod.int().min(listReceivablePaymentsQueryPageMin).default(listReceivablePaymentsQueryPageDefault),
+  "per_page": zod.int().min(listReceivablePaymentsQueryPerPageMin).max(listReceivablePaymentsQueryPerPageMax).default(listReceivablePaymentsQueryPerPageDefault)
 })
 
-export const getReceivablePaymentsResponseDataItemAmountMin = 0;
+export const listReceivablePaymentsResponseDataItemAmountMin = 0;
 
-export const getReceivablePaymentsResponseDataItemAllocationsItemAmountMin = 0;
+export const listReceivablePaymentsResponseDataItemAllocationsItemAmountMin = 0;
 
-export const getReceivablePaymentsResponseDataItemRemainingCustomerTotalMin = 0;
+export const listReceivablePaymentsResponseDataItemUnitBreakdownItemAmountMin = 0;
+
+export const listReceivablePaymentsResponseDataItemRemainingCustomerTotalMin = 0;
 
 
 
-export const GetReceivablePaymentsResponse = zod.object({
+export const ListReceivablePaymentsResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "customer_id": zod.int().optional(),
-  "amount": zod.int().min(getReceivablePaymentsResponseDataItemAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "paid_at": zod.iso.datetime({"offset":true}).optional(),
-  "received_by": zod.int().optional(),
+  "id": zod.int(),
+  "client_uuid": zod.uuid(),
+  "business_unit_id": zod.uuid(),
+  "customer_id": zod.int(),
+  "customer_name": zod.string(),
+  "amount": zod.int().min(listReceivablePaymentsResponseDataItemAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "paid_at": zod.iso.datetime({"offset":true}),
+  "received_by": zod.int(),
+  "note": zod.string().nullish(),
   "allocations": zod.array(zod.object({
-  "receivable_id": zod.int().optional(),
-  "amount": zod.int().min(getReceivablePaymentsResponseDataItemAllocationsItemAmountMin).optional().describe('Rupiah, tanpa desimal')
-})).optional(),
-  "remaining_customer_total": zod.int().min(getReceivablePaymentsResponseDataItemRemainingCustomerTotalMin).optional().describe('Rupiah, tanpa desimal')
+  "receivable_id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(listReceivablePaymentsResponseDataItemAllocationsItemAmountMin).describe('Rupiah, tanpa desimal')
+})),
+  "unit_breakdown": zod.array(zod.object({
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(listReceivablePaymentsResponseDataItemUnitBreakdownItemAmountMin).describe('Rupiah, tanpa desimal')
+})),
+  "remaining_customer_total": zod.int().min(listReceivablePaymentsResponseDataItemRemainingCustomerTotalMin).describe('Rupiah, tanpa desimal')
 })),
   "meta": zod.object({
   "page": zod.int(),

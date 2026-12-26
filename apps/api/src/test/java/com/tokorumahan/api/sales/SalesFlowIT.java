@@ -134,6 +134,15 @@ class SalesFlowIT {
                                 """))
                 .andExpect(status().isCreated());
 
+        // Daftarkan pelanggan bon terlebih dahulu di CRD (id=1)
+        mockMvc.perform(post("/api/v1/customers")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + cashier1Token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name": "Bu Rina", "phone": "08123456789"}
+                                """))
+                .andExpect(status().isCreated());
+
         // 2. Kasir 1 menjual 3 kg dengan kombinasi tunai Rp30.000 (diterima Rp50.000) + bon Rp13.000
         String salePayload = """
                 {
@@ -144,7 +153,7 @@ class SalesFlowIT {
                   "payment": {
                     "cash_amount": 30000,
                     "cash_received": 50000,
-                    "customer_id": 101,
+                    "customer_id": 1,
                     "customer_name": "Bu Rina"
                   },
                   "note": "Sebagian bon"

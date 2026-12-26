@@ -9,39 +9,41 @@ import * as zod from 'zod';
 
 
 /**
+ * Mengembalikan daftar pelanggan global lintas unit usaha beserta total sisa piutang per unit.
  * @summary Cari pelanggan bon
  */
-export const getCustomersQueryPageDefault = 1;
-export const getCustomersQueryPageMin = 1;
+export const listCustomersQueryPageDefault = 1;
+export const listCustomersQueryPageMin = 1;
 
-export const getCustomersQueryPerPageDefault = 25;
-export const getCustomersQueryPerPageMin = 1;
-export const getCustomersQueryPerPageMax = 100;
+export const listCustomersQueryPerPageDefault = 25;
+export const listCustomersQueryPerPageMin = 1;
+export const listCustomersQueryPerPageMax = 100;
 
 
 
-export const GetCustomersQueryParams = zod.object({
+export const ListCustomersQueryParams = zod.object({
   "q": zod.string().optional(),
-  "page": zod.int().min(getCustomersQueryPageMin).default(getCustomersQueryPageDefault),
-  "per_page": zod.int().min(getCustomersQueryPerPageMin).max(getCustomersQueryPerPageMax).default(getCustomersQueryPerPageDefault)
+  "is_active": zod.boolean().optional(),
+  "page": zod.int().min(listCustomersQueryPageMin).default(listCustomersQueryPageDefault),
+  "per_page": zod.int().min(listCustomersQueryPerPageMin).max(listCustomersQueryPerPageMax).default(listCustomersQueryPerPageDefault)
 })
 
-export const getCustomersResponseDataItemTotalReceivableByUnitItemRemainingMin = 0;
+export const listCustomersResponseDataItemTotalReceivableByUnitItemRemainingMin = 0;
 
 
 
-export const GetCustomersResponse = zod.object({
+export const ListCustomersResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
+  "id": zod.int(),
+  "name": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
+  "is_active": zod.boolean(),
   "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(getCustomersResponseDataItemTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
+  "business_unit_id": zod.uuid(),
+  "remaining": zod.int().min(listCustomersResponseDataItemTotalReceivableByUnitItemRemainingMin).describe('Rupiah, tanpa desimal (CON-01)')
+}))
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -51,91 +53,115 @@ export const GetCustomersResponse = zod.object({
 })
 
 /**
+ * Menambahkan pelanggan baru pada direktori pelanggan global lintas unit usaha.
  * @summary Tambah pelanggan bon
  */
-export const PostCustomersBody = zod.object({
-  "name": zod.string(),
-  "phone": zod.string().optional(),
-  "address": zod.string().optional(),
-  "note": zod.string().optional()
+export const createCustomerBodyNameMin = 1;
+export const createCustomerBodyNameMax = 120;
+
+export const createCustomerBodyPhoneMax = 40;
+
+export const createCustomerBodyAddressMax = 500;
+
+export const createCustomerBodyNoteMax = 500;
+
+
+
+export const CreateCustomerBody = zod.object({
+  "name": zod.string().min(createCustomerBodyNameMin).max(createCustomerBodyNameMax),
+  "phone": zod.string().max(createCustomerBodyPhoneMax).nullish(),
+  "address": zod.string().max(createCustomerBodyAddressMax).nullish(),
+  "note": zod.string().max(createCustomerBodyNoteMax).nullish()
 })
 
-export const postCustomersResponseDataTotalReceivableByUnitItemRemainingMin = 0;
+export const createCustomerResponseDataTotalReceivableByUnitItemRemainingMin = 0;
 
 
 
-export const PostCustomersResponse = zod.object({
+export const CreateCustomerResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
+  "id": zod.int(),
+  "name": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
+  "is_active": zod.boolean(),
   "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(postCustomersResponseDataTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
+  "business_unit_id": zod.uuid(),
+  "remaining": zod.int().min(createCustomerResponseDataTotalReceivableByUnitItemRemainingMin).describe('Rupiah, tanpa desimal (CON-01)')
+}))
 })
 })
 
 /**
+ * Mengembalikan profil pelanggan beserta ringkasan total sisa piutang untuk tiap unit usaha.
  * @summary Detail pelanggan dengan total piutang per unit
  */
-export const GetCustomersIdParams = zod.object({
+export const GetCustomerByIdParams = zod.object({
   "id": zod.int()
 })
 
-export const getCustomersIdResponseDataTotalReceivableByUnitItemRemainingMin = 0;
+export const getCustomerByIdResponseDataTotalReceivableByUnitItemRemainingMin = 0;
 
 
 
-export const GetCustomersIdResponse = zod.object({
+export const GetCustomerByIdResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
+  "id": zod.int(),
+  "name": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
+  "is_active": zod.boolean(),
   "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(getCustomersIdResponseDataTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
+  "business_unit_id": zod.uuid(),
+  "remaining": zod.int().min(getCustomerByIdResponseDataTotalReceivableByUnitItemRemainingMin).describe('Rupiah, tanpa desimal (CON-01)')
+}))
 })
 })
 
 /**
+ * Memperbarui data atau status aktif pelanggan pada direktori global (khusus Pemilik).
  * @summary Ubah data pelanggan
  */
-export const PatchCustomersIdParams = zod.object({
+export const UpdateCustomerParams = zod.object({
   "id": zod.int()
 })
 
-export const PatchCustomersIdBody = zod.object({
-  "name": zod.string().optional(),
-  "phone": zod.string().optional(),
-  "address": zod.string().optional(),
-  "note": zod.string().optional(),
-  "is_active": zod.boolean().optional()
+export const updateCustomerBodyNameMax = 120;
+
+export const updateCustomerBodyPhoneMax = 40;
+
+export const updateCustomerBodyAddressMax = 500;
+
+export const updateCustomerBodyNoteMax = 500;
+
+
+
+export const UpdateCustomerBody = zod.object({
+  "name": zod.string().max(updateCustomerBodyNameMax).nullish(),
+  "phone": zod.string().max(updateCustomerBodyPhoneMax).nullish(),
+  "address": zod.string().max(updateCustomerBodyAddressMax).nullish(),
+  "note": zod.string().max(updateCustomerBodyNoteMax).nullish(),
+  "is_active": zod.boolean().nullish()
 })
 
-export const patchCustomersIdResponseDataTotalReceivableByUnitItemRemainingMin = 0;
+export const updateCustomerResponseDataTotalReceivableByUnitItemRemainingMin = 0;
 
 
 
-export const PatchCustomersIdResponse = zod.object({
+export const UpdateCustomerResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
+  "id": zod.int(),
+  "name": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
+  "is_active": zod.boolean(),
   "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(patchCustomersIdResponseDataTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
+  "business_unit_id": zod.uuid(),
+  "remaining": zod.int().min(updateCustomerResponseDataTotalReceivableByUnitItemRemainingMin).describe('Rupiah, tanpa desimal (CON-01)')
+}))
 })
 })
 

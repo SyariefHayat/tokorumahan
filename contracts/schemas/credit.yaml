@@ -1,3 +1,54 @@
+CustomerCreate:
+  type: object
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 120
+    phone:
+      type:
+      - string
+      - 'null'
+      maxLength: 40
+    address:
+      type:
+      - string
+      - 'null'
+      maxLength: 500
+    note:
+      type:
+      - string
+      - 'null'
+      maxLength: 500
+  required:
+  - name
+CustomerUpdate:
+  type: object
+  properties:
+    name:
+      type:
+      - string
+      - 'null'
+      maxLength: 120
+    phone:
+      type:
+      - string
+      - 'null'
+      maxLength: 40
+    address:
+      type:
+      - string
+      - 'null'
+      maxLength: 500
+    note:
+      type:
+      - string
+      - 'null'
+      maxLength: 500
+    is_active:
+      type:
+      - boolean
+      - 'null'
 Customer:
   type: object
   properties:
@@ -26,12 +77,21 @@ Customer:
         type: object
         properties:
           business_unit_id:
-            type: integer
-            format: int64
+            type: string
+            format: uuid
           remaining:
             type: integer
+            format: int64
             minimum: 0
-            description: Rupiah, tanpa desimal
+            description: Rupiah, tanpa desimal (CON-01)
+        required:
+        - business_unit_id
+        - remaining
+  required:
+  - id
+  - name
+  - is_active
+  - total_receivable_by_unit
 Receivable:
   type: object
   properties:
@@ -39,8 +99,8 @@ Receivable:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     customer_id:
       type: integer
       format: int64
@@ -53,16 +113,19 @@ Receivable:
       type: string
     original_amount:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     paid_amount:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     remaining_amount:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     status:
       enum:
       - open
@@ -81,16 +144,34 @@ Receivable:
             format: int64
           amount:
             type: integer
+            format: int64
             minimum: 0
             description: Rupiah, tanpa desimal
           paid_at:
             $ref: ../schemas/common.yaml#/Timestamp
+        required:
+        - payment_id
+        - amount
+        - paid_at
+  required:
+  - id
+  - business_unit_id
+  - customer_id
+  - customer_name
+  - sale_id
+  - sale_number
+  - original_amount
+  - paid_amount
+  - remaining_amount
+  - status
+  - created_at
+  - payments
 CustomerReceivableSummary:
   type: object
   properties:
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     customer_id:
       type: integer
       format: int64
@@ -98,27 +179,45 @@ CustomerReceivableSummary:
       type: string
     open_receivables:
       type: integer
+      minimum: 0
     total_remaining:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
+  required:
+  - business_unit_id
+  - customer_id
+  - customer_name
+  - open_receivables
+  - total_remaining
 ReceivablePaymentCreate:
   type: object
   properties:
     client_uuid:
       $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
-      type: integer
-      format: int64
+      type:
+      - string
+      - 'null'
+      format: uuid
+      description: Opsional. Unit usaha konteks pembayaran; alokasi lintas unit tetap dipecah per unit asal bon (AC-CRD-011).
     customer_id:
       type: integer
       format: int64
     amount:
       type: integer
+      format: int64
       minimum: 1
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
+    preferred_receivable_id:
+      type:
+      - integer
+      - 'null'
+      format: int64
+      description: Bon pilihan yang dibayar lebih dulu; kelebihan dialokasikan ke bon terbuka paling lama (Decision Log #1).
     paid_at:
-      $ref: ../schemas/common.yaml#/Timestamp
+      $ref: ../schemas/common.yaml#/TimestampNullable
     allocations:
       type: array
       items:
@@ -129,16 +228,19 @@ ReceivablePaymentCreate:
             format: int64
           amount:
             type: integer
+            format: int64
             minimum: 1
             description: Rupiah, tanpa desimal
         required:
         - receivable_id
         - amount
     note:
-      type: string
+      type:
+      - string
+      - 'null'
+      maxLength: 500
   required:
   - client_uuid
-  - business_unit_id
   - customer_id
   - amount
 ReceivablePayment:
@@ -147,21 +249,30 @@ ReceivablePayment:
     id:
       type: integer
       format: int64
+    client_uuid:
+      $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     customer_id:
       type: integer
       format: int64
+    customer_name:
+      type: string
     amount:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     paid_at:
       $ref: ../schemas/common.yaml#/Timestamp
     received_by:
       type: integer
       format: int64
+    note:
+      type:
+      - string
+      - 'null'
     allocations:
       type: array
       items:
@@ -170,11 +281,48 @@ ReceivablePayment:
           receivable_id:
             type: integer
             format: int64
+          business_unit_id:
+            type: string
+            format: uuid
           amount:
             type: integer
+            format: int64
             minimum: 0
             description: Rupiah, tanpa desimal
+        required:
+        - receivable_id
+        - business_unit_id
+        - amount
+    unit_breakdown:
+      type: array
+      items:
+        type: object
+        properties:
+          business_unit_id:
+            type: string
+            format: uuid
+          amount:
+            type: integer
+            format: int64
+            minimum: 0
+            description: Rupiah, tanpa desimal
+        required:
+        - business_unit_id
+        - amount
     remaining_customer_total:
       type: integer
+      format: int64
       minimum: 0
       description: Rupiah, tanpa desimal
+  required:
+  - id
+  - client_uuid
+  - business_unit_id
+  - customer_id
+  - customer_name
+  - amount
+  - paid_at
+  - received_by
+  - allocations
+  - unit_breakdown
+  - remaining_customer_total

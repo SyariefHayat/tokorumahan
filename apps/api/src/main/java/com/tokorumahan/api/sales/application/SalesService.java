@@ -220,7 +220,11 @@ public class SalesService implements SalesApi {
                 actor.userId(),
                 note));
 
-        return new CreateSaleResult(finalized, false);
+        Sale latest = payment.bonAmount() > 0L
+                ? repository.findById(finalized.id()).orElse(finalized)
+                : finalized;
+
+        return new CreateSaleResult(latest, false);
     }
 
     @Transactional(readOnly = true)
