@@ -25,54 +25,58 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetCashBalances200,
-  GetCashBalances401,
-  GetCashBalances403,
-  GetCashBalances423,
-  GetCashBalancesParams,
-  GetCashTransactions200,
-  GetCashTransactions401,
-  GetCashTransactions403,
-  GetCashTransactions423,
-  GetCashTransactionsParams,
-  GetCashTransfers200,
-  GetCashTransfers401,
-  GetCashTransfers403,
-  GetCashTransfers423,
-  GetCashTransfersParams,
-  GetExpenses200,
-  GetExpenses401,
-  GetExpenses403,
-  GetExpenses423,
-  GetExpensesParams,
-  GetOwnerWithdrawals200,
-  GetOwnerWithdrawals401,
-  GetOwnerWithdrawals403,
-  GetOwnerWithdrawals423,
-  GetOwnerWithdrawalsParams,
-  PostCashTransfers201,
-  PostCashTransfers401,
-  PostCashTransfers403,
-  PostCashTransfers409,
-  PostCashTransfers422,
-  PostCashTransfers423,
-  PostCashTransfersBody,
-  PostExpenses200,
-  PostExpenses201,
-  PostExpenses401,
-  PostExpenses403,
-  PostExpenses409,
-  PostExpenses422,
-  PostExpenses423,
-  PostExpensesBody,
-  PostOwnerWithdrawals200,
-  PostOwnerWithdrawals201,
-  PostOwnerWithdrawals401,
-  PostOwnerWithdrawals403,
-  PostOwnerWithdrawals409,
-  PostOwnerWithdrawals422,
-  PostOwnerWithdrawals423,
-  PostOwnerWithdrawalsBody
+  CreateCashTransfer200,
+  CreateCashTransfer201,
+  CreateCashTransfer401,
+  CreateCashTransfer403,
+  CreateCashTransfer404,
+  CreateCashTransfer409,
+  CreateCashTransfer422,
+  CreateCashTransfer423,
+  CreateCashTransferBody,
+  CreateExpense200,
+  CreateExpense201,
+  CreateExpense401,
+  CreateExpense403,
+  CreateExpense404,
+  CreateExpense409,
+  CreateExpense422,
+  CreateExpense423,
+  CreateExpenseBody,
+  CreateOwnerWithdrawal200,
+  CreateOwnerWithdrawal201,
+  CreateOwnerWithdrawal401,
+  CreateOwnerWithdrawal403,
+  CreateOwnerWithdrawal404,
+  CreateOwnerWithdrawal409,
+  CreateOwnerWithdrawal422,
+  CreateOwnerWithdrawal423,
+  CreateOwnerWithdrawalBody,
+  ListCashBalances200,
+  ListCashBalances401,
+  ListCashBalances403,
+  ListCashBalances423,
+  ListCashBalancesParams,
+  ListCashTransactions200,
+  ListCashTransactions401,
+  ListCashTransactions403,
+  ListCashTransactions423,
+  ListCashTransactionsParams,
+  ListCashTransfers200,
+  ListCashTransfers401,
+  ListCashTransfers403,
+  ListCashTransfers423,
+  ListCashTransfersParams,
+  ListExpenses200,
+  ListExpenses401,
+  ListExpenses403,
+  ListExpenses423,
+  ListExpensesParams,
+  ListOwnerWithdrawals200,
+  ListOwnerWithdrawals401,
+  ListOwnerWithdrawals403,
+  ListOwnerWithdrawals423,
+  ListOwnerWithdrawalsParams
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -114,36 +118,36 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getCashBalancesResponse200 = {
-  data: GetCashBalances200
+export type listCashBalancesResponse200 = {
+  data: ListCashBalances200
   status: 200
 }
 
-export type getCashBalancesResponse401 = {
-  data: GetCashBalances401
+export type listCashBalancesResponse401 = {
+  data: ListCashBalances401
   status: 401
 }
 
-export type getCashBalancesResponse403 = {
-  data: GetCashBalances403
+export type listCashBalancesResponse403 = {
+  data: ListCashBalances403
   status: 403
 }
 
-export type getCashBalancesResponse423 = {
-  data: GetCashBalances423
+export type listCashBalancesResponse423 = {
+  data: ListCashBalances423
   status: 423
 }
 
-export type getCashBalancesResponseSuccess = (getCashBalancesResponse200) & {
+export type listCashBalancesResponseSuccess = (listCashBalancesResponse200) & {
   headers: Headers;
 };
-export type getCashBalancesResponseError = (getCashBalancesResponse401 | getCashBalancesResponse403 | getCashBalancesResponse423) & {
+export type listCashBalancesResponseError = (listCashBalancesResponse401 | listCashBalancesResponse403 | listCashBalancesResponse423) & {
   headers: Headers;
 };
 
-export type getCashBalancesResponse = (getCashBalancesResponseSuccess | getCashBalancesResponseError)
+export type listCashBalancesResponse = (listCashBalancesResponseSuccess | listCashBalancesResponseError)
 
-export const getGetCashBalancesUrl = (params?: GetCashBalancesParams,) => {
+export const getListCashBalancesUrl = (params?: ListCashBalancesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -159,12 +163,12 @@ export const getGetCashBalancesUrl = (params?: GetCashBalancesParams,) => {
 }
 
 /**
- * Saldo tiap unit tidak pernah digabung (RPT-016).
+ * Saldo tiap unit usaha selalu ditampilkan terpisah dan tidak pernah digabung (RPT-016, CON-02).
  * @summary Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
  */
-export const getCashBalances = async (params?: GetCashBalancesParams, options?: RequestInit): Promise<getCashBalancesResponse> => {
+export const listCashBalances = async (params?: ListCashBalancesParams, options?: RequestInit): Promise<listCashBalancesResponse> => {
 
-  const res = await fetch(getGetCashBalancesUrl(params),
+  const res = await fetch(getListCashBalancesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -176,89 +180,89 @@ export const getCashBalances = async (params?: GetCashBalancesParams, options?: 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getCashBalancesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getCashBalancesResponse
+  const data: listCashBalancesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listCashBalancesResponse
 }
 
 
 
 
 
-export const getGetCashBalancesQueryKey = (params?: GetCashBalancesParams,) => {
+export const getListCashBalancesQueryKey = (params?: ListCashBalancesParams,) => {
     return [
     `/api/v1/cash/balances`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetCashBalancesQueryOptions = <TData = Awaited<ReturnType<typeof getCashBalances>>, TError = GetCashBalances401 | GetCashBalances403 | GetCashBalances423>(params?: GetCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashBalances>>, TError, TData>>, fetch?: RequestInit}
+export const getListCashBalancesQueryOptions = <TData = Awaited<ReturnType<typeof listCashBalances>>, TError = ListCashBalances401 | ListCashBalances403 | ListCashBalances423>(params?: ListCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashBalances>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCashBalancesQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListCashBalancesQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCashBalances>>> = ({ signal }) => getCashBalances(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCashBalances>>> = ({ signal }) => listCashBalances(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCashBalances>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCashBalances>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetCashBalancesQueryResult = NonNullable<Awaited<ReturnType<typeof getCashBalances>>>
-export type GetCashBalancesQueryError = GetCashBalances401 | GetCashBalances403 | GetCashBalances423
+export type ListCashBalancesQueryResult = NonNullable<Awaited<ReturnType<typeof listCashBalances>>>
+export type ListCashBalancesQueryError = ListCashBalances401 | ListCashBalances403 | ListCashBalances423
 
 
 /**
- * Saldo tiap unit tidak pernah digabung (RPT-016).
+ * Saldo tiap unit usaha selalu ditampilkan terpisah dan tidak pernah digabung (RPT-016, CON-02).
  * @summary Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
  */
-export function useGetCashBalances<TData = Awaited<ReturnType<typeof getCashBalances>>, TError = GetCashBalances401 | GetCashBalances403 | GetCashBalances423>(
- params: undefined |  GetCashBalancesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashBalances>>, TError, TData>> & Pick<
+export function useListCashBalances<TData = Awaited<ReturnType<typeof listCashBalances>>, TError = ListCashBalances401 | ListCashBalances403 | ListCashBalances423>(
+ params: undefined |  ListCashBalancesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashBalances>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCashBalances>>,
+          Awaited<ReturnType<typeof listCashBalances>>,
           TError,
-          Awaited<ReturnType<typeof getCashBalances>>
+          Awaited<ReturnType<typeof listCashBalances>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Saldo tiap unit tidak pernah digabung (RPT-016).
+ * Saldo tiap unit usaha selalu ditampilkan terpisah dan tidak pernah digabung (RPT-016, CON-02).
  * @summary Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
  */
-export function useGetCashBalances<TData = Awaited<ReturnType<typeof getCashBalances>>, TError = GetCashBalances401 | GetCashBalances403 | GetCashBalances423>(
- params?: GetCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashBalances>>, TError, TData>> & Pick<
+export function useListCashBalances<TData = Awaited<ReturnType<typeof listCashBalances>>, TError = ListCashBalances401 | ListCashBalances403 | ListCashBalances423>(
+ params?: ListCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashBalances>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCashBalances>>,
+          Awaited<ReturnType<typeof listCashBalances>>,
           TError,
-          Awaited<ReturnType<typeof getCashBalances>>
+          Awaited<ReturnType<typeof listCashBalances>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Saldo tiap unit tidak pernah digabung (RPT-016).
+ * Saldo tiap unit usaha selalu ditampilkan terpisah dan tidak pernah digabung (RPT-016, CON-02).
  * @summary Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
  */
-export function useGetCashBalances<TData = Awaited<ReturnType<typeof getCashBalances>>, TError = GetCashBalances401 | GetCashBalances403 | GetCashBalances423>(
- params?: GetCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashBalances>>, TError, TData>>, fetch?: RequestInit}
+export function useListCashBalances<TData = Awaited<ReturnType<typeof listCashBalances>>, TError = ListCashBalances401 | ListCashBalances403 | ListCashBalances423>(
+ params?: ListCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashBalances>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Saldo tiap unit tidak pernah digabung (RPT-016).
+ * Saldo tiap unit usaha selalu ditampilkan terpisah dan tidak pernah digabung (RPT-016, CON-02).
  * @summary Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
  */
-export function useGetCashBalances<TData = Awaited<ReturnType<typeof getCashBalances>>, TError = GetCashBalances401 | GetCashBalances403 | GetCashBalances423>(
- params?: GetCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashBalances>>, TError, TData>>, fetch?: RequestInit}
+export function useListCashBalances<TData = Awaited<ReturnType<typeof listCashBalances>>, TError = ListCashBalances401 | ListCashBalances403 | ListCashBalances423>(
+ params?: ListCashBalancesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashBalances>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCashBalancesQueryOptions(params,options)
+  const queryOptions = getListCashBalancesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -270,36 +274,36 @@ export function useGetCashBalances<TData = Awaited<ReturnType<typeof getCashBala
 
 
 
-export type getCashTransactionsResponse200 = {
-  data: GetCashTransactions200
+export type listCashTransactionsResponse200 = {
+  data: ListCashTransactions200
   status: 200
 }
 
-export type getCashTransactionsResponse401 = {
-  data: GetCashTransactions401
+export type listCashTransactionsResponse401 = {
+  data: ListCashTransactions401
   status: 401
 }
 
-export type getCashTransactionsResponse403 = {
-  data: GetCashTransactions403
+export type listCashTransactionsResponse403 = {
+  data: ListCashTransactions403
   status: 403
 }
 
-export type getCashTransactionsResponse423 = {
-  data: GetCashTransactions423
+export type listCashTransactionsResponse423 = {
+  data: ListCashTransactions423
   status: 423
 }
 
-export type getCashTransactionsResponseSuccess = (getCashTransactionsResponse200) & {
+export type listCashTransactionsResponseSuccess = (listCashTransactionsResponse200) & {
   headers: Headers;
 };
-export type getCashTransactionsResponseError = (getCashTransactionsResponse401 | getCashTransactionsResponse403 | getCashTransactionsResponse423) & {
+export type listCashTransactionsResponseError = (listCashTransactionsResponse401 | listCashTransactionsResponse403 | listCashTransactionsResponse423) & {
   headers: Headers;
 };
 
-export type getCashTransactionsResponse = (getCashTransactionsResponseSuccess | getCashTransactionsResponseError)
+export type listCashTransactionsResponse = (listCashTransactionsResponseSuccess | listCashTransactionsResponseError)
 
-export const getGetCashTransactionsUrl = (params?: GetCashTransactionsParams,) => {
+export const getListCashTransactionsUrl = (params?: ListCashTransactionsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -315,11 +319,12 @@ export const getGetCashTransactionsUrl = (params?: GetCashTransactionsParams,) =
 }
 
 /**
+ * Mengembalikan catatan ledger kas append-only per unit usaha dengan filter jenis aktivitas dan rentang tanggal WIB (khusus Pemilik).
  * @summary Buku kas
  */
-export const getCashTransactions = async (params?: GetCashTransactionsParams, options?: RequestInit): Promise<getCashTransactionsResponse> => {
+export const listCashTransactions = async (params?: ListCashTransactionsParams, options?: RequestInit): Promise<listCashTransactionsResponse> => {
 
-  const res = await fetch(getGetCashTransactionsUrl(params),
+  const res = await fetch(getListCashTransactionsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -331,77 +336,89 @@ export const getCashTransactions = async (params?: GetCashTransactionsParams, op
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getCashTransactionsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getCashTransactionsResponse
+  const data: listCashTransactionsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listCashTransactionsResponse
 }
 
 
 
 
 
-export const getGetCashTransactionsQueryKey = (params?: GetCashTransactionsParams,) => {
+export const getListCashTransactionsQueryKey = (params?: ListCashTransactionsParams,) => {
     return [
     `/api/v1/cash/transactions`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetCashTransactionsQueryOptions = <TData = Awaited<ReturnType<typeof getCashTransactions>>, TError = GetCashTransactions401 | GetCashTransactions403 | GetCashTransactions423>(params?: GetCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransactions>>, TError, TData>>, fetch?: RequestInit}
+export const getListCashTransactionsQueryOptions = <TData = Awaited<ReturnType<typeof listCashTransactions>>, TError = ListCashTransactions401 | ListCashTransactions403 | ListCashTransactions423>(params?: ListCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransactions>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCashTransactionsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListCashTransactionsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCashTransactions>>> = ({ signal }) => getCashTransactions(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCashTransactions>>> = ({ signal }) => listCashTransactions(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCashTransactions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCashTransactions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetCashTransactionsQueryResult = NonNullable<Awaited<ReturnType<typeof getCashTransactions>>>
-export type GetCashTransactionsQueryError = GetCashTransactions401 | GetCashTransactions403 | GetCashTransactions423
+export type ListCashTransactionsQueryResult = NonNullable<Awaited<ReturnType<typeof listCashTransactions>>>
+export type ListCashTransactionsQueryError = ListCashTransactions401 | ListCashTransactions403 | ListCashTransactions423
 
 
-/** @summary Buku kas */
-export function useGetCashTransactions<TData = Awaited<ReturnType<typeof getCashTransactions>>, TError = GetCashTransactions401 | GetCashTransactions403 | GetCashTransactions423>(
- params: undefined |  GetCashTransactionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransactions>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan catatan ledger kas append-only per unit usaha dengan filter jenis aktivitas dan rentang tanggal WIB (khusus Pemilik).
+ * @summary Buku kas
+ */
+export function useListCashTransactions<TData = Awaited<ReturnType<typeof listCashTransactions>>, TError = ListCashTransactions401 | ListCashTransactions403 | ListCashTransactions423>(
+ params: undefined |  ListCashTransactionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransactions>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCashTransactions>>,
+          Awaited<ReturnType<typeof listCashTransactions>>,
           TError,
-          Awaited<ReturnType<typeof getCashTransactions>>
+          Awaited<ReturnType<typeof listCashTransactions>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Buku kas */
-export function useGetCashTransactions<TData = Awaited<ReturnType<typeof getCashTransactions>>, TError = GetCashTransactions401 | GetCashTransactions403 | GetCashTransactions423>(
- params?: GetCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransactions>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan catatan ledger kas append-only per unit usaha dengan filter jenis aktivitas dan rentang tanggal WIB (khusus Pemilik).
+ * @summary Buku kas
+ */
+export function useListCashTransactions<TData = Awaited<ReturnType<typeof listCashTransactions>>, TError = ListCashTransactions401 | ListCashTransactions403 | ListCashTransactions423>(
+ params?: ListCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransactions>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCashTransactions>>,
+          Awaited<ReturnType<typeof listCashTransactions>>,
           TError,
-          Awaited<ReturnType<typeof getCashTransactions>>
+          Awaited<ReturnType<typeof listCashTransactions>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Buku kas */
-export function useGetCashTransactions<TData = Awaited<ReturnType<typeof getCashTransactions>>, TError = GetCashTransactions401 | GetCashTransactions403 | GetCashTransactions423>(
- params?: GetCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransactions>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan catatan ledger kas append-only per unit usaha dengan filter jenis aktivitas dan rentang tanggal WIB (khusus Pemilik).
+ * @summary Buku kas
+ */
+export function useListCashTransactions<TData = Awaited<ReturnType<typeof listCashTransactions>>, TError = ListCashTransactions401 | ListCashTransactions403 | ListCashTransactions423>(
+ params?: ListCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransactions>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Buku kas */
-export function useGetCashTransactions<TData = Awaited<ReturnType<typeof getCashTransactions>>, TError = GetCashTransactions401 | GetCashTransactions403 | GetCashTransactions423>(
- params?: GetCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransactions>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan catatan ledger kas append-only per unit usaha dengan filter jenis aktivitas dan rentang tanggal WIB (khusus Pemilik).
+ * @summary Buku kas
+ */
+export function useListCashTransactions<TData = Awaited<ReturnType<typeof listCashTransactions>>, TError = ListCashTransactions401 | ListCashTransactions403 | ListCashTransactions423>(
+ params?: ListCashTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransactions>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCashTransactionsQueryOptions(params,options)
+  const queryOptions = getListCashTransactionsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -413,51 +430,56 @@ export function useGetCashTransactions<TData = Awaited<ReturnType<typeof getCash
 
 
 
-export type postExpensesResponse200 = {
-  data: PostExpenses200
+export type createExpenseResponse200 = {
+  data: CreateExpense200
   status: 200
 }
 
-export type postExpensesResponse201 = {
-  data: PostExpenses201
+export type createExpenseResponse201 = {
+  data: CreateExpense201
   status: 201
 }
 
-export type postExpensesResponse401 = {
-  data: PostExpenses401
+export type createExpenseResponse401 = {
+  data: CreateExpense401
   status: 401
 }
 
-export type postExpensesResponse403 = {
-  data: PostExpenses403
+export type createExpenseResponse403 = {
+  data: CreateExpense403
   status: 403
 }
 
-export type postExpensesResponse409 = {
-  data: PostExpenses409
+export type createExpenseResponse404 = {
+  data: CreateExpense404
+  status: 404
+}
+
+export type createExpenseResponse409 = {
+  data: CreateExpense409
   status: 409
 }
 
-export type postExpensesResponse422 = {
-  data: PostExpenses422
+export type createExpenseResponse422 = {
+  data: CreateExpense422
   status: 422
 }
 
-export type postExpensesResponse423 = {
-  data: PostExpenses423
+export type createExpenseResponse423 = {
+  data: CreateExpense423
   status: 423
 }
 
-export type postExpensesResponseSuccess = (postExpensesResponse200 | postExpensesResponse201) & {
+export type createExpenseResponseSuccess = (createExpenseResponse200 | createExpenseResponse201) & {
   headers: Headers;
 };
-export type postExpensesResponseError = (postExpensesResponse401 | postExpensesResponse403 | postExpensesResponse409 | postExpensesResponse422 | postExpensesResponse423) & {
+export type createExpenseResponseError = (createExpenseResponse401 | createExpenseResponse403 | createExpenseResponse404 | createExpenseResponse409 | createExpenseResponse422 | createExpenseResponse423) & {
   headers: Headers;
 };
 
-export type postExpensesResponse = (postExpensesResponseSuccess | postExpensesResponseError)
+export type createExpenseResponse = (createExpenseResponseSuccess | createExpenseResponseError)
 
-export const getPostExpensesUrl = () => {
+export const getCreateExpenseUrl = () => {
 
 
 
@@ -466,38 +488,38 @@ export const getPostExpensesUrl = () => {
 }
 
 /**
- * Memicu notifikasi ke Pemilik. Wewenang Kasir menunggu konfirmasi (SRS bagian 9).
+ * Mencatat pengeluaran operasional oleh Pemilik atau Kasir (Decision Log D-00), menulis ledger kas keluar, dan menerbitkan notifikasi dalam aplikasi ke Pemilik. Idempoten berdasarkan client_uuid.
  * @summary Catat pengeluaran operasional
  */
-export const postExpenses = async (postExpensesBody: PostExpensesBody, options?: RequestInit): Promise<postExpensesResponse> => {
+export const createExpense = async (createExpenseBody: CreateExpenseBody, options?: RequestInit): Promise<createExpenseResponse> => {
 
-  const res = await fetch(getPostExpensesUrl(),
+  const res = await fetch(getCreateExpenseUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postExpensesBody)
+    body: JSON.stringify(createExpenseBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postExpensesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postExpensesResponse
+  const data: createExpenseResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createExpenseResponse
 }
 
 
 
 
 
-export const getPostExpensesMutationKey = () => ['postExpenses'] as const;
+export const getCreateExpenseMutationKey = () => ['createExpense'] as const;
 
-export const getPostExpensesMutationOptions = <TError = PostExpenses401 | PostExpenses403 | PostExpenses409 | PostExpenses422 | PostExpenses423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postExpenses>>, TError,PostExpensesMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postExpenses>>, TError,PostExpensesMutationVariables, TContext> => {
+export const getCreateExpenseMutationOptions = <TError = CreateExpense401 | CreateExpense403 | CreateExpense404 | CreateExpense409 | CreateExpense422 | CreateExpense423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpense>>, TError,CreateExpenseMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createExpense>>, TError,CreateExpenseMutationVariables, TContext> => {
 
-const mutationKey = getPostExpensesMutationKey();
+const mutationKey = getCreateExpenseMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -507,10 +529,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postExpenses>>, PostExpensesMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createExpense>>, CreateExpenseMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postExpenses(data,fetchOptions)
+          return  createExpense(data,fetchOptions)
         }
 
 
@@ -520,55 +542,55 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostExpensesMutationResult = NonNullable<Awaited<ReturnType<typeof postExpenses>>>
-    export type PostExpensesMutationBody = PostExpensesBody
-    export type PostExpensesMutationError = PostExpenses401 | PostExpenses403 | PostExpenses409 | PostExpenses422 | PostExpenses423
-    export type PostExpensesMutationVariables = {data: PostExpensesBody}
+    export type CreateExpenseMutationResult = NonNullable<Awaited<ReturnType<typeof createExpense>>>
+    export type CreateExpenseMutationBody = CreateExpenseBody
+    export type CreateExpenseMutationError = CreateExpense401 | CreateExpense403 | CreateExpense404 | CreateExpense409 | CreateExpense422 | CreateExpense423
+    export type CreateExpenseMutationVariables = {data: CreateExpenseBody}
 
     /**
- * Memicu notifikasi ke Pemilik. Wewenang Kasir menunggu konfirmasi (SRS bagian 9).
+ * Mencatat pengeluaran operasional oleh Pemilik atau Kasir (Decision Log D-00), menulis ledger kas keluar, dan menerbitkan notifikasi dalam aplikasi ke Pemilik. Idempoten berdasarkan client_uuid.
  * @summary Catat pengeluaran operasional
  */
-export const usePostExpenses = <TError = PostExpenses401 | PostExpenses403 | PostExpenses409 | PostExpenses422 | PostExpenses423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postExpenses>>, TError,PostExpensesMutationVariables, TContext>, fetch?: RequestInit}
+export const useCreateExpense = <TError = CreateExpense401 | CreateExpense403 | CreateExpense404 | CreateExpense409 | CreateExpense422 | CreateExpense423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpense>>, TError,CreateExpenseMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postExpenses>>,
+        Awaited<ReturnType<typeof createExpense>>,
         TError,
-        PostExpensesMutationVariables,
+        CreateExpenseMutationVariables,
         TContext
       > => {
-      return useMutation(getPostExpensesMutationOptions(options), queryClient);
+      return useMutation(getCreateExpenseMutationOptions(options), queryClient);
     }
-    export type getExpensesResponse200 = {
-  data: GetExpenses200
+    export type listExpensesResponse200 = {
+  data: ListExpenses200
   status: 200
 }
 
-export type getExpensesResponse401 = {
-  data: GetExpenses401
+export type listExpensesResponse401 = {
+  data: ListExpenses401
   status: 401
 }
 
-export type getExpensesResponse403 = {
-  data: GetExpenses403
+export type listExpensesResponse403 = {
+  data: ListExpenses403
   status: 403
 }
 
-export type getExpensesResponse423 = {
-  data: GetExpenses423
+export type listExpensesResponse423 = {
+  data: ListExpenses423
   status: 423
 }
 
-export type getExpensesResponseSuccess = (getExpensesResponse200) & {
+export type listExpensesResponseSuccess = (listExpensesResponse200) & {
   headers: Headers;
 };
-export type getExpensesResponseError = (getExpensesResponse401 | getExpensesResponse403 | getExpensesResponse423) & {
+export type listExpensesResponseError = (listExpensesResponse401 | listExpensesResponse403 | listExpensesResponse423) & {
   headers: Headers;
 };
 
-export type getExpensesResponse = (getExpensesResponseSuccess | getExpensesResponseError)
+export type listExpensesResponse = (listExpensesResponseSuccess | listExpensesResponseError)
 
-export const getGetExpensesUrl = (params?: GetExpensesParams,) => {
+export const getListExpensesUrl = (params?: ListExpensesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -584,12 +606,12 @@ export const getGetExpensesUrl = (params?: GetExpensesParams,) => {
 }
 
 /**
- * Kasir hanya melihat pengeluaran yang ia catat.
- * @summary Daftar pengeluaran
+ * Kasir hanya melihat pengeluaran operasional yang ia catat; Pemilik melihat semua.
+ * @summary Daftar pengeluaran operasional
  */
-export const getExpenses = async (params?: GetExpensesParams, options?: RequestInit): Promise<getExpensesResponse> => {
+export const listExpenses = async (params?: ListExpensesParams, options?: RequestInit): Promise<listExpensesResponse> => {
 
-  const res = await fetch(getGetExpensesUrl(params),
+  const res = await fetch(getListExpensesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -601,89 +623,89 @@ export const getExpenses = async (params?: GetExpensesParams, options?: RequestI
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getExpensesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getExpensesResponse
+  const data: listExpensesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listExpensesResponse
 }
 
 
 
 
 
-export const getGetExpensesQueryKey = (params?: GetExpensesParams,) => {
+export const getListExpensesQueryKey = (params?: ListExpensesParams,) => {
     return [
     `/api/v1/expenses`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetExpensesQueryOptions = <TData = Awaited<ReturnType<typeof getExpenses>>, TError = GetExpenses401 | GetExpenses403 | GetExpenses423>(params?: GetExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenses>>, TError, TData>>, fetch?: RequestInit}
+export const getListExpensesQueryOptions = <TData = Awaited<ReturnType<typeof listExpenses>>, TError = ListExpenses401 | ListExpenses403 | ListExpenses423>(params?: ListExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listExpenses>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetExpensesQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListExpensesQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getExpenses>>> = ({ signal }) => getExpenses(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listExpenses>>> = ({ signal }) => listExpenses(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getExpenses>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listExpenses>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetExpensesQueryResult = NonNullable<Awaited<ReturnType<typeof getExpenses>>>
-export type GetExpensesQueryError = GetExpenses401 | GetExpenses403 | GetExpenses423
+export type ListExpensesQueryResult = NonNullable<Awaited<ReturnType<typeof listExpenses>>>
+export type ListExpensesQueryError = ListExpenses401 | ListExpenses403 | ListExpenses423
 
 
 /**
- * Kasir hanya melihat pengeluaran yang ia catat.
- * @summary Daftar pengeluaran
+ * Kasir hanya melihat pengeluaran operasional yang ia catat; Pemilik melihat semua.
+ * @summary Daftar pengeluaran operasional
  */
-export function useGetExpenses<TData = Awaited<ReturnType<typeof getExpenses>>, TError = GetExpenses401 | GetExpenses403 | GetExpenses423>(
- params: undefined |  GetExpensesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenses>>, TError, TData>> & Pick<
+export function useListExpenses<TData = Awaited<ReturnType<typeof listExpenses>>, TError = ListExpenses401 | ListExpenses403 | ListExpenses423>(
+ params: undefined |  ListExpensesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listExpenses>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getExpenses>>,
+          Awaited<ReturnType<typeof listExpenses>>,
           TError,
-          Awaited<ReturnType<typeof getExpenses>>
+          Awaited<ReturnType<typeof listExpenses>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Kasir hanya melihat pengeluaran yang ia catat.
- * @summary Daftar pengeluaran
+ * Kasir hanya melihat pengeluaran operasional yang ia catat; Pemilik melihat semua.
+ * @summary Daftar pengeluaran operasional
  */
-export function useGetExpenses<TData = Awaited<ReturnType<typeof getExpenses>>, TError = GetExpenses401 | GetExpenses403 | GetExpenses423>(
- params?: GetExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenses>>, TError, TData>> & Pick<
+export function useListExpenses<TData = Awaited<ReturnType<typeof listExpenses>>, TError = ListExpenses401 | ListExpenses403 | ListExpenses423>(
+ params?: ListExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listExpenses>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getExpenses>>,
+          Awaited<ReturnType<typeof listExpenses>>,
           TError,
-          Awaited<ReturnType<typeof getExpenses>>
+          Awaited<ReturnType<typeof listExpenses>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Kasir hanya melihat pengeluaran yang ia catat.
- * @summary Daftar pengeluaran
+ * Kasir hanya melihat pengeluaran operasional yang ia catat; Pemilik melihat semua.
+ * @summary Daftar pengeluaran operasional
  */
-export function useGetExpenses<TData = Awaited<ReturnType<typeof getExpenses>>, TError = GetExpenses401 | GetExpenses403 | GetExpenses423>(
- params?: GetExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenses>>, TError, TData>>, fetch?: RequestInit}
+export function useListExpenses<TData = Awaited<ReturnType<typeof listExpenses>>, TError = ListExpenses401 | ListExpenses403 | ListExpenses423>(
+ params?: ListExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listExpenses>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Kasir hanya melihat pengeluaran yang ia catat.
- * @summary Daftar pengeluaran
+ * Kasir hanya melihat pengeluaran operasional yang ia catat; Pemilik melihat semua.
+ * @summary Daftar pengeluaran operasional
  */
-export function useGetExpenses<TData = Awaited<ReturnType<typeof getExpenses>>, TError = GetExpenses401 | GetExpenses403 | GetExpenses423>(
- params?: GetExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenses>>, TError, TData>>, fetch?: RequestInit}
+export function useListExpenses<TData = Awaited<ReturnType<typeof listExpenses>>, TError = ListExpenses401 | ListExpenses403 | ListExpenses423>(
+ params?: ListExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listExpenses>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetExpensesQueryOptions(params,options)
+  const queryOptions = getListExpensesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -695,51 +717,56 @@ export function useGetExpenses<TData = Awaited<ReturnType<typeof getExpenses>>, 
 
 
 
-export type postOwnerWithdrawalsResponse200 = {
-  data: PostOwnerWithdrawals200
+export type createOwnerWithdrawalResponse200 = {
+  data: CreateOwnerWithdrawal200
   status: 200
 }
 
-export type postOwnerWithdrawalsResponse201 = {
-  data: PostOwnerWithdrawals201
+export type createOwnerWithdrawalResponse201 = {
+  data: CreateOwnerWithdrawal201
   status: 201
 }
 
-export type postOwnerWithdrawalsResponse401 = {
-  data: PostOwnerWithdrawals401
+export type createOwnerWithdrawalResponse401 = {
+  data: CreateOwnerWithdrawal401
   status: 401
 }
 
-export type postOwnerWithdrawalsResponse403 = {
-  data: PostOwnerWithdrawals403
+export type createOwnerWithdrawalResponse403 = {
+  data: CreateOwnerWithdrawal403
   status: 403
 }
 
-export type postOwnerWithdrawalsResponse409 = {
-  data: PostOwnerWithdrawals409
+export type createOwnerWithdrawalResponse404 = {
+  data: CreateOwnerWithdrawal404
+  status: 404
+}
+
+export type createOwnerWithdrawalResponse409 = {
+  data: CreateOwnerWithdrawal409
   status: 409
 }
 
-export type postOwnerWithdrawalsResponse422 = {
-  data: PostOwnerWithdrawals422
+export type createOwnerWithdrawalResponse422 = {
+  data: CreateOwnerWithdrawal422
   status: 422
 }
 
-export type postOwnerWithdrawalsResponse423 = {
-  data: PostOwnerWithdrawals423
+export type createOwnerWithdrawalResponse423 = {
+  data: CreateOwnerWithdrawal423
   status: 423
 }
 
-export type postOwnerWithdrawalsResponseSuccess = (postOwnerWithdrawalsResponse200 | postOwnerWithdrawalsResponse201) & {
+export type createOwnerWithdrawalResponseSuccess = (createOwnerWithdrawalResponse200 | createOwnerWithdrawalResponse201) & {
   headers: Headers;
 };
-export type postOwnerWithdrawalsResponseError = (postOwnerWithdrawalsResponse401 | postOwnerWithdrawalsResponse403 | postOwnerWithdrawalsResponse409 | postOwnerWithdrawalsResponse422 | postOwnerWithdrawalsResponse423) & {
+export type createOwnerWithdrawalResponseError = (createOwnerWithdrawalResponse401 | createOwnerWithdrawalResponse403 | createOwnerWithdrawalResponse404 | createOwnerWithdrawalResponse409 | createOwnerWithdrawalResponse422 | createOwnerWithdrawalResponse423) & {
   headers: Headers;
 };
 
-export type postOwnerWithdrawalsResponse = (postOwnerWithdrawalsResponseSuccess | postOwnerWithdrawalsResponseError)
+export type createOwnerWithdrawalResponse = (createOwnerWithdrawalResponseSuccess | createOwnerWithdrawalResponseError)
 
-export const getPostOwnerWithdrawalsUrl = () => {
+export const getCreateOwnerWithdrawalUrl = () => {
 
 
 
@@ -748,37 +775,38 @@ export const getPostOwnerWithdrawalsUrl = () => {
 }
 
 /**
+ * Khusus Pemilik (Decision Log D-00). Dicatat terpisah dari pengeluaran operasional dan pembelian persediaan. Idempoten berdasarkan client_uuid.
  * @summary Catat penarikan untuk kebutuhan rumah tangga
  */
-export const postOwnerWithdrawals = async (postOwnerWithdrawalsBody: PostOwnerWithdrawalsBody, options?: RequestInit): Promise<postOwnerWithdrawalsResponse> => {
+export const createOwnerWithdrawal = async (createOwnerWithdrawalBody: CreateOwnerWithdrawalBody, options?: RequestInit): Promise<createOwnerWithdrawalResponse> => {
 
-  const res = await fetch(getPostOwnerWithdrawalsUrl(),
+  const res = await fetch(getCreateOwnerWithdrawalUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postOwnerWithdrawalsBody)
+    body: JSON.stringify(createOwnerWithdrawalBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postOwnerWithdrawalsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postOwnerWithdrawalsResponse
+  const data: createOwnerWithdrawalResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createOwnerWithdrawalResponse
 }
 
 
 
 
 
-export const getPostOwnerWithdrawalsMutationKey = () => ['postOwnerWithdrawals'] as const;
+export const getCreateOwnerWithdrawalMutationKey = () => ['createOwnerWithdrawal'] as const;
 
-export const getPostOwnerWithdrawalsMutationOptions = <TError = PostOwnerWithdrawals401 | PostOwnerWithdrawals403 | PostOwnerWithdrawals409 | PostOwnerWithdrawals422 | PostOwnerWithdrawals423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postOwnerWithdrawals>>, TError,PostOwnerWithdrawalsMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postOwnerWithdrawals>>, TError,PostOwnerWithdrawalsMutationVariables, TContext> => {
+export const getCreateOwnerWithdrawalMutationOptions = <TError = CreateOwnerWithdrawal401 | CreateOwnerWithdrawal403 | CreateOwnerWithdrawal404 | CreateOwnerWithdrawal409 | CreateOwnerWithdrawal422 | CreateOwnerWithdrawal423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createOwnerWithdrawal>>, TError,CreateOwnerWithdrawalMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createOwnerWithdrawal>>, TError,CreateOwnerWithdrawalMutationVariables, TContext> => {
 
-const mutationKey = getPostOwnerWithdrawalsMutationKey();
+const mutationKey = getCreateOwnerWithdrawalMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -788,10 +816,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postOwnerWithdrawals>>, PostOwnerWithdrawalsMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createOwnerWithdrawal>>, CreateOwnerWithdrawalMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postOwnerWithdrawals(data,fetchOptions)
+          return  createOwnerWithdrawal(data,fetchOptions)
         }
 
 
@@ -801,52 +829,55 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostOwnerWithdrawalsMutationResult = NonNullable<Awaited<ReturnType<typeof postOwnerWithdrawals>>>
-    export type PostOwnerWithdrawalsMutationBody = PostOwnerWithdrawalsBody
-    export type PostOwnerWithdrawalsMutationError = PostOwnerWithdrawals401 | PostOwnerWithdrawals403 | PostOwnerWithdrawals409 | PostOwnerWithdrawals422 | PostOwnerWithdrawals423
-    export type PostOwnerWithdrawalsMutationVariables = {data: PostOwnerWithdrawalsBody}
+    export type CreateOwnerWithdrawalMutationResult = NonNullable<Awaited<ReturnType<typeof createOwnerWithdrawal>>>
+    export type CreateOwnerWithdrawalMutationBody = CreateOwnerWithdrawalBody
+    export type CreateOwnerWithdrawalMutationError = CreateOwnerWithdrawal401 | CreateOwnerWithdrawal403 | CreateOwnerWithdrawal404 | CreateOwnerWithdrawal409 | CreateOwnerWithdrawal422 | CreateOwnerWithdrawal423
+    export type CreateOwnerWithdrawalMutationVariables = {data: CreateOwnerWithdrawalBody}
 
-    /** @summary Catat penarikan untuk kebutuhan rumah tangga */
-export const usePostOwnerWithdrawals = <TError = PostOwnerWithdrawals401 | PostOwnerWithdrawals403 | PostOwnerWithdrawals409 | PostOwnerWithdrawals422 | PostOwnerWithdrawals423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postOwnerWithdrawals>>, TError,PostOwnerWithdrawalsMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Khusus Pemilik (Decision Log D-00). Dicatat terpisah dari pengeluaran operasional dan pembelian persediaan. Idempoten berdasarkan client_uuid.
+ * @summary Catat penarikan untuk kebutuhan rumah tangga
+ */
+export const useCreateOwnerWithdrawal = <TError = CreateOwnerWithdrawal401 | CreateOwnerWithdrawal403 | CreateOwnerWithdrawal404 | CreateOwnerWithdrawal409 | CreateOwnerWithdrawal422 | CreateOwnerWithdrawal423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createOwnerWithdrawal>>, TError,CreateOwnerWithdrawalMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postOwnerWithdrawals>>,
+        Awaited<ReturnType<typeof createOwnerWithdrawal>>,
         TError,
-        PostOwnerWithdrawalsMutationVariables,
+        CreateOwnerWithdrawalMutationVariables,
         TContext
       > => {
-      return useMutation(getPostOwnerWithdrawalsMutationOptions(options), queryClient);
+      return useMutation(getCreateOwnerWithdrawalMutationOptions(options), queryClient);
     }
-    export type getOwnerWithdrawalsResponse200 = {
-  data: GetOwnerWithdrawals200
+    export type listOwnerWithdrawalsResponse200 = {
+  data: ListOwnerWithdrawals200
   status: 200
 }
 
-export type getOwnerWithdrawalsResponse401 = {
-  data: GetOwnerWithdrawals401
+export type listOwnerWithdrawalsResponse401 = {
+  data: ListOwnerWithdrawals401
   status: 401
 }
 
-export type getOwnerWithdrawalsResponse403 = {
-  data: GetOwnerWithdrawals403
+export type listOwnerWithdrawalsResponse403 = {
+  data: ListOwnerWithdrawals403
   status: 403
 }
 
-export type getOwnerWithdrawalsResponse423 = {
-  data: GetOwnerWithdrawals423
+export type listOwnerWithdrawalsResponse423 = {
+  data: ListOwnerWithdrawals423
   status: 423
 }
 
-export type getOwnerWithdrawalsResponseSuccess = (getOwnerWithdrawalsResponse200) & {
+export type listOwnerWithdrawalsResponseSuccess = (listOwnerWithdrawalsResponse200) & {
   headers: Headers;
 };
-export type getOwnerWithdrawalsResponseError = (getOwnerWithdrawalsResponse401 | getOwnerWithdrawalsResponse403 | getOwnerWithdrawalsResponse423) & {
+export type listOwnerWithdrawalsResponseError = (listOwnerWithdrawalsResponse401 | listOwnerWithdrawalsResponse403 | listOwnerWithdrawalsResponse423) & {
   headers: Headers;
 };
 
-export type getOwnerWithdrawalsResponse = (getOwnerWithdrawalsResponseSuccess | getOwnerWithdrawalsResponseError)
+export type listOwnerWithdrawalsResponse = (listOwnerWithdrawalsResponseSuccess | listOwnerWithdrawalsResponseError)
 
-export const getGetOwnerWithdrawalsUrl = (params?: GetOwnerWithdrawalsParams,) => {
+export const getListOwnerWithdrawalsUrl = (params?: ListOwnerWithdrawalsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -862,11 +893,12 @@ export const getGetOwnerWithdrawalsUrl = (params?: GetOwnerWithdrawalsParams,) =
 }
 
 /**
+ * Mengembalikan riwayat penarikan uang untuk kebutuhan rumah tangga per unit usaha (khusus Pemilik).
  * @summary Daftar penarikan rumah tangga
  */
-export const getOwnerWithdrawals = async (params?: GetOwnerWithdrawalsParams, options?: RequestInit): Promise<getOwnerWithdrawalsResponse> => {
+export const listOwnerWithdrawals = async (params?: ListOwnerWithdrawalsParams, options?: RequestInit): Promise<listOwnerWithdrawalsResponse> => {
 
-  const res = await fetch(getGetOwnerWithdrawalsUrl(params),
+  const res = await fetch(getListOwnerWithdrawalsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -878,77 +910,89 @@ export const getOwnerWithdrawals = async (params?: GetOwnerWithdrawalsParams, op
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getOwnerWithdrawalsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getOwnerWithdrawalsResponse
+  const data: listOwnerWithdrawalsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listOwnerWithdrawalsResponse
 }
 
 
 
 
 
-export const getGetOwnerWithdrawalsQueryKey = (params?: GetOwnerWithdrawalsParams,) => {
+export const getListOwnerWithdrawalsQueryKey = (params?: ListOwnerWithdrawalsParams,) => {
     return [
     `/api/v1/owner-withdrawals`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetOwnerWithdrawalsQueryOptions = <TData = Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError = GetOwnerWithdrawals401 | GetOwnerWithdrawals403 | GetOwnerWithdrawals423>(params?: GetOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError, TData>>, fetch?: RequestInit}
+export const getListOwnerWithdrawalsQueryOptions = <TData = Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError = ListOwnerWithdrawals401 | ListOwnerWithdrawals403 | ListOwnerWithdrawals423>(params?: ListOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetOwnerWithdrawalsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListOwnerWithdrawalsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getOwnerWithdrawals>>> = ({ signal }) => getOwnerWithdrawals(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listOwnerWithdrawals>>> = ({ signal }) => listOwnerWithdrawals(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetOwnerWithdrawalsQueryResult = NonNullable<Awaited<ReturnType<typeof getOwnerWithdrawals>>>
-export type GetOwnerWithdrawalsQueryError = GetOwnerWithdrawals401 | GetOwnerWithdrawals403 | GetOwnerWithdrawals423
+export type ListOwnerWithdrawalsQueryResult = NonNullable<Awaited<ReturnType<typeof listOwnerWithdrawals>>>
+export type ListOwnerWithdrawalsQueryError = ListOwnerWithdrawals401 | ListOwnerWithdrawals403 | ListOwnerWithdrawals423
 
 
-/** @summary Daftar penarikan rumah tangga */
-export function useGetOwnerWithdrawals<TData = Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError = GetOwnerWithdrawals401 | GetOwnerWithdrawals403 | GetOwnerWithdrawals423>(
- params: undefined |  GetOwnerWithdrawalsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat penarikan uang untuk kebutuhan rumah tangga per unit usaha (khusus Pemilik).
+ * @summary Daftar penarikan rumah tangga
+ */
+export function useListOwnerWithdrawals<TData = Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError = ListOwnerWithdrawals401 | ListOwnerWithdrawals403 | ListOwnerWithdrawals423>(
+ params: undefined |  ListOwnerWithdrawalsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getOwnerWithdrawals>>,
+          Awaited<ReturnType<typeof listOwnerWithdrawals>>,
           TError,
-          Awaited<ReturnType<typeof getOwnerWithdrawals>>
+          Awaited<ReturnType<typeof listOwnerWithdrawals>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar penarikan rumah tangga */
-export function useGetOwnerWithdrawals<TData = Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError = GetOwnerWithdrawals401 | GetOwnerWithdrawals403 | GetOwnerWithdrawals423>(
- params?: GetOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat penarikan uang untuk kebutuhan rumah tangga per unit usaha (khusus Pemilik).
+ * @summary Daftar penarikan rumah tangga
+ */
+export function useListOwnerWithdrawals<TData = Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError = ListOwnerWithdrawals401 | ListOwnerWithdrawals403 | ListOwnerWithdrawals423>(
+ params?: ListOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getOwnerWithdrawals>>,
+          Awaited<ReturnType<typeof listOwnerWithdrawals>>,
           TError,
-          Awaited<ReturnType<typeof getOwnerWithdrawals>>
+          Awaited<ReturnType<typeof listOwnerWithdrawals>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar penarikan rumah tangga */
-export function useGetOwnerWithdrawals<TData = Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError = GetOwnerWithdrawals401 | GetOwnerWithdrawals403 | GetOwnerWithdrawals423>(
- params?: GetOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat penarikan uang untuk kebutuhan rumah tangga per unit usaha (khusus Pemilik).
+ * @summary Daftar penarikan rumah tangga
+ */
+export function useListOwnerWithdrawals<TData = Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError = ListOwnerWithdrawals401 | ListOwnerWithdrawals403 | ListOwnerWithdrawals423>(
+ params?: ListOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar penarikan rumah tangga */
-export function useGetOwnerWithdrawals<TData = Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError = GetOwnerWithdrawals401 | GetOwnerWithdrawals403 | GetOwnerWithdrawals423>(
- params?: GetOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOwnerWithdrawals>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat penarikan uang untuk kebutuhan rumah tangga per unit usaha (khusus Pemilik).
+ * @summary Daftar penarikan rumah tangga
+ */
+export function useListOwnerWithdrawals<TData = Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError = ListOwnerWithdrawals401 | ListOwnerWithdrawals403 | ListOwnerWithdrawals423>(
+ params?: ListOwnerWithdrawalsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOwnerWithdrawals>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetOwnerWithdrawalsQueryOptions(params,options)
+  const queryOptions = getListOwnerWithdrawalsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -960,46 +1004,56 @@ export function useGetOwnerWithdrawals<TData = Awaited<ReturnType<typeof getOwne
 
 
 
-export type postCashTransfersResponse201 = {
-  data: PostCashTransfers201
+export type createCashTransferResponse200 = {
+  data: CreateCashTransfer200
+  status: 200
+}
+
+export type createCashTransferResponse201 = {
+  data: CreateCashTransfer201
   status: 201
 }
 
-export type postCashTransfersResponse401 = {
-  data: PostCashTransfers401
+export type createCashTransferResponse401 = {
+  data: CreateCashTransfer401
   status: 401
 }
 
-export type postCashTransfersResponse403 = {
-  data: PostCashTransfers403
+export type createCashTransferResponse403 = {
+  data: CreateCashTransfer403
   status: 403
 }
 
-export type postCashTransfersResponse409 = {
-  data: PostCashTransfers409
+export type createCashTransferResponse404 = {
+  data: CreateCashTransfer404
+  status: 404
+}
+
+export type createCashTransferResponse409 = {
+  data: CreateCashTransfer409
   status: 409
 }
 
-export type postCashTransfersResponse422 = {
-  data: PostCashTransfers422
+export type createCashTransferResponse422 = {
+  data: CreateCashTransfer422
   status: 422
 }
 
-export type postCashTransfersResponse423 = {
-  data: PostCashTransfers423
+export type createCashTransferResponse423 = {
+  data: CreateCashTransfer423
   status: 423
 }
 
-export type postCashTransfersResponseSuccess = (postCashTransfersResponse201) & {
+export type createCashTransferResponseSuccess = (createCashTransferResponse200 | createCashTransferResponse201) & {
   headers: Headers;
 };
-export type postCashTransfersResponseError = (postCashTransfersResponse401 | postCashTransfersResponse403 | postCashTransfersResponse409 | postCashTransfersResponse422 | postCashTransfersResponse423) & {
+export type createCashTransferResponseError = (createCashTransferResponse401 | createCashTransferResponse403 | createCashTransferResponse404 | createCashTransferResponse409 | createCashTransferResponse422 | createCashTransferResponse423) & {
   headers: Headers;
 };
 
-export type postCashTransfersResponse = (postCashTransfersResponseSuccess | postCashTransfersResponseError)
+export type createCashTransferResponse = (createCashTransferResponseSuccess | createCashTransferResponseError)
 
-export const getPostCashTransfersUrl = () => {
+export const getCreateCashTransferUrl = () => {
 
 
 
@@ -1008,38 +1062,38 @@ export const getPostCashTransfersUrl = () => {
 }
 
 /**
- * Membuat dua baris buku kas (keluar dan masuk) dalam satu transaksi database.
+ * Khusus Pemilik. Membuat dua baris buku kas (transfer_out di unit asal dan transfer_in di unit tujuan) secara atomik tanpa mengubah pendapatan/beban.
  * @summary Transfer kas antarunit (bukan pendapatan/pengeluaran)
  */
-export const postCashTransfers = async (postCashTransfersBody: PostCashTransfersBody, options?: RequestInit): Promise<postCashTransfersResponse> => {
+export const createCashTransfer = async (createCashTransferBody: CreateCashTransferBody, options?: RequestInit): Promise<createCashTransferResponse> => {
 
-  const res = await fetch(getPostCashTransfersUrl(),
+  const res = await fetch(getCreateCashTransferUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postCashTransfersBody)
+    body: JSON.stringify(createCashTransferBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postCashTransfersResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postCashTransfersResponse
+  const data: createCashTransferResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createCashTransferResponse
 }
 
 
 
 
 
-export const getPostCashTransfersMutationKey = () => ['postCashTransfers'] as const;
+export const getCreateCashTransferMutationKey = () => ['createCashTransfer'] as const;
 
-export const getPostCashTransfersMutationOptions = <TError = PostCashTransfers401 | PostCashTransfers403 | PostCashTransfers409 | PostCashTransfers422 | PostCashTransfers423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCashTransfers>>, TError,PostCashTransfersMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postCashTransfers>>, TError,PostCashTransfersMutationVariables, TContext> => {
+export const getCreateCashTransferMutationOptions = <TError = CreateCashTransfer401 | CreateCashTransfer403 | CreateCashTransfer404 | CreateCashTransfer409 | CreateCashTransfer422 | CreateCashTransfer423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCashTransfer>>, TError,CreateCashTransferMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createCashTransfer>>, TError,CreateCashTransferMutationVariables, TContext> => {
 
-const mutationKey = getPostCashTransfersMutationKey();
+const mutationKey = getCreateCashTransferMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1049,10 +1103,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCashTransfers>>, PostCashTransfersMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCashTransfer>>, CreateCashTransferMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postCashTransfers(data,fetchOptions)
+          return  createCashTransfer(data,fetchOptions)
         }
 
 
@@ -1062,55 +1116,55 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostCashTransfersMutationResult = NonNullable<Awaited<ReturnType<typeof postCashTransfers>>>
-    export type PostCashTransfersMutationBody = PostCashTransfersBody
-    export type PostCashTransfersMutationError = PostCashTransfers401 | PostCashTransfers403 | PostCashTransfers409 | PostCashTransfers422 | PostCashTransfers423
-    export type PostCashTransfersMutationVariables = {data: PostCashTransfersBody}
+    export type CreateCashTransferMutationResult = NonNullable<Awaited<ReturnType<typeof createCashTransfer>>>
+    export type CreateCashTransferMutationBody = CreateCashTransferBody
+    export type CreateCashTransferMutationError = CreateCashTransfer401 | CreateCashTransfer403 | CreateCashTransfer404 | CreateCashTransfer409 | CreateCashTransfer422 | CreateCashTransfer423
+    export type CreateCashTransferMutationVariables = {data: CreateCashTransferBody}
 
     /**
- * Membuat dua baris buku kas (keluar dan masuk) dalam satu transaksi database.
+ * Khusus Pemilik. Membuat dua baris buku kas (transfer_out di unit asal dan transfer_in di unit tujuan) secara atomik tanpa mengubah pendapatan/beban.
  * @summary Transfer kas antarunit (bukan pendapatan/pengeluaran)
  */
-export const usePostCashTransfers = <TError = PostCashTransfers401 | PostCashTransfers403 | PostCashTransfers409 | PostCashTransfers422 | PostCashTransfers423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCashTransfers>>, TError,PostCashTransfersMutationVariables, TContext>, fetch?: RequestInit}
+export const useCreateCashTransfer = <TError = CreateCashTransfer401 | CreateCashTransfer403 | CreateCashTransfer404 | CreateCashTransfer409 | CreateCashTransfer422 | CreateCashTransfer423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCashTransfer>>, TError,CreateCashTransferMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postCashTransfers>>,
+        Awaited<ReturnType<typeof createCashTransfer>>,
         TError,
-        PostCashTransfersMutationVariables,
+        CreateCashTransferMutationVariables,
         TContext
       > => {
-      return useMutation(getPostCashTransfersMutationOptions(options), queryClient);
+      return useMutation(getCreateCashTransferMutationOptions(options), queryClient);
     }
-    export type getCashTransfersResponse200 = {
-  data: GetCashTransfers200
+    export type listCashTransfersResponse200 = {
+  data: ListCashTransfers200
   status: 200
 }
 
-export type getCashTransfersResponse401 = {
-  data: GetCashTransfers401
+export type listCashTransfersResponse401 = {
+  data: ListCashTransfers401
   status: 401
 }
 
-export type getCashTransfersResponse403 = {
-  data: GetCashTransfers403
+export type listCashTransfersResponse403 = {
+  data: ListCashTransfers403
   status: 403
 }
 
-export type getCashTransfersResponse423 = {
-  data: GetCashTransfers423
+export type listCashTransfersResponse423 = {
+  data: ListCashTransfers423
   status: 423
 }
 
-export type getCashTransfersResponseSuccess = (getCashTransfersResponse200) & {
+export type listCashTransfersResponseSuccess = (listCashTransfersResponse200) & {
   headers: Headers;
 };
-export type getCashTransfersResponseError = (getCashTransfersResponse401 | getCashTransfersResponse403 | getCashTransfersResponse423) & {
+export type listCashTransfersResponseError = (listCashTransfersResponse401 | listCashTransfersResponse403 | listCashTransfersResponse423) & {
   headers: Headers;
 };
 
-export type getCashTransfersResponse = (getCashTransfersResponseSuccess | getCashTransfersResponseError)
+export type listCashTransfersResponse = (listCashTransfersResponseSuccess | listCashTransfersResponseError)
 
-export const getGetCashTransfersUrl = (params?: GetCashTransfersParams,) => {
+export const getListCashTransfersUrl = (params?: ListCashTransfersParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -1126,11 +1180,12 @@ export const getGetCashTransfersUrl = (params?: GetCashTransfersParams,) => {
 }
 
 /**
- * @summary Daftar transfer
+ * Mengembalikan riwayat transfer kas antarunit usaha (khusus Pemilik).
+ * @summary Daftar transfer kas antarunit
  */
-export const getCashTransfers = async (params?: GetCashTransfersParams, options?: RequestInit): Promise<getCashTransfersResponse> => {
+export const listCashTransfers = async (params?: ListCashTransfersParams, options?: RequestInit): Promise<listCashTransfersResponse> => {
 
-  const res = await fetch(getGetCashTransfersUrl(params),
+  const res = await fetch(getListCashTransfersUrl(params),
   {
     ...options,
     method: 'GET'
@@ -1142,77 +1197,89 @@ export const getCashTransfers = async (params?: GetCashTransfersParams, options?
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getCashTransfersResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getCashTransfersResponse
+  const data: listCashTransfersResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listCashTransfersResponse
 }
 
 
 
 
 
-export const getGetCashTransfersQueryKey = (params?: GetCashTransfersParams,) => {
+export const getListCashTransfersQueryKey = (params?: ListCashTransfersParams,) => {
     return [
     `/api/v1/cash-transfers`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetCashTransfersQueryOptions = <TData = Awaited<ReturnType<typeof getCashTransfers>>, TError = GetCashTransfers401 | GetCashTransfers403 | GetCashTransfers423>(params?: GetCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransfers>>, TError, TData>>, fetch?: RequestInit}
+export const getListCashTransfersQueryOptions = <TData = Awaited<ReturnType<typeof listCashTransfers>>, TError = ListCashTransfers401 | ListCashTransfers403 | ListCashTransfers423>(params?: ListCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransfers>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCashTransfersQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListCashTransfersQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCashTransfers>>> = ({ signal }) => getCashTransfers(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCashTransfers>>> = ({ signal }) => listCashTransfers(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCashTransfers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCashTransfers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetCashTransfersQueryResult = NonNullable<Awaited<ReturnType<typeof getCashTransfers>>>
-export type GetCashTransfersQueryError = GetCashTransfers401 | GetCashTransfers403 | GetCashTransfers423
+export type ListCashTransfersQueryResult = NonNullable<Awaited<ReturnType<typeof listCashTransfers>>>
+export type ListCashTransfersQueryError = ListCashTransfers401 | ListCashTransfers403 | ListCashTransfers423
 
 
-/** @summary Daftar transfer */
-export function useGetCashTransfers<TData = Awaited<ReturnType<typeof getCashTransfers>>, TError = GetCashTransfers401 | GetCashTransfers403 | GetCashTransfers423>(
- params: undefined |  GetCashTransfersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransfers>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat transfer kas antarunit usaha (khusus Pemilik).
+ * @summary Daftar transfer kas antarunit
+ */
+export function useListCashTransfers<TData = Awaited<ReturnType<typeof listCashTransfers>>, TError = ListCashTransfers401 | ListCashTransfers403 | ListCashTransfers423>(
+ params: undefined |  ListCashTransfersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransfers>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCashTransfers>>,
+          Awaited<ReturnType<typeof listCashTransfers>>,
           TError,
-          Awaited<ReturnType<typeof getCashTransfers>>
+          Awaited<ReturnType<typeof listCashTransfers>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar transfer */
-export function useGetCashTransfers<TData = Awaited<ReturnType<typeof getCashTransfers>>, TError = GetCashTransfers401 | GetCashTransfers403 | GetCashTransfers423>(
- params?: GetCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransfers>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat transfer kas antarunit usaha (khusus Pemilik).
+ * @summary Daftar transfer kas antarunit
+ */
+export function useListCashTransfers<TData = Awaited<ReturnType<typeof listCashTransfers>>, TError = ListCashTransfers401 | ListCashTransfers403 | ListCashTransfers423>(
+ params?: ListCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransfers>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCashTransfers>>,
+          Awaited<ReturnType<typeof listCashTransfers>>,
           TError,
-          Awaited<ReturnType<typeof getCashTransfers>>
+          Awaited<ReturnType<typeof listCashTransfers>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar transfer */
-export function useGetCashTransfers<TData = Awaited<ReturnType<typeof getCashTransfers>>, TError = GetCashTransfers401 | GetCashTransfers403 | GetCashTransfers423>(
- params?: GetCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransfers>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat transfer kas antarunit usaha (khusus Pemilik).
+ * @summary Daftar transfer kas antarunit
+ */
+export function useListCashTransfers<TData = Awaited<ReturnType<typeof listCashTransfers>>, TError = ListCashTransfers401 | ListCashTransfers403 | ListCashTransfers423>(
+ params?: ListCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransfers>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar transfer */
-export function useGetCashTransfers<TData = Awaited<ReturnType<typeof getCashTransfers>>, TError = GetCashTransfers401 | GetCashTransfers403 | GetCashTransfers423>(
- params?: GetCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCashTransfers>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat transfer kas antarunit usaha (khusus Pemilik).
+ * @summary Daftar transfer kas antarunit
+ */
+export function useListCashTransfers<TData = Awaited<ReturnType<typeof listCashTransfers>>, TError = ListCashTransfers401 | ListCashTransfers403 | ListCashTransfers423>(
+ params?: ListCashTransfersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCashTransfers>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCashTransfersQueryOptions(params,options)
+  const queryOptions = getListCashTransfersQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

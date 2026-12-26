@@ -108,8 +108,11 @@ export const postSyncBatchBodyOperationsItemPayloadTwoNoteMax = 500;
 export const postSyncBatchBodyOperationsItemPayloadThreeAmountMin = 1;
 
 export const postSyncBatchBodyOperationsItemPayloadThreeDescriptionMin = 1;
+export const postSyncBatchBodyOperationsItemPayloadThreeDescriptionMax = 500;
 
 export const postSyncBatchBodyOperationsItemPayloadFourAmountMin = 1;
+
+export const postSyncBatchBodyOperationsItemPayloadFourNoteMax = 500;
 
 
 
@@ -150,16 +153,16 @@ export const PostSyncBatchBody = zod.object({
   "note": zod.string().max(postSyncBatchBodyOperationsItemPayloadTwoNoteMax).nullish()
 }),zod.object({
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadThreeAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadThreeAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
   "expense_date": zod.iso.date(),
-  "description": zod.string().min(postSyncBatchBodyOperationsItemPayloadThreeDescriptionMin)
+  "description": zod.string().min(postSyncBatchBodyOperationsItemPayloadThreeDescriptionMin).max(postSyncBatchBodyOperationsItemPayloadThreeDescriptionMax)
 }),zod.object({
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadFourAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadFourAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
   "withdrawal_date": zod.iso.date(),
-  "note": zod.string().optional()
+  "note": zod.string().max(postSyncBatchBodyOperationsItemPayloadFourNoteMax).nullish()
 })])
 }))
 })

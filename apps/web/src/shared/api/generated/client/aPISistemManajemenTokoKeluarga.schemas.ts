@@ -5587,105 +5587,108 @@ export type ResolveStockReviewFlag423 = {
   error: ResolveStockReviewFlag423Error;
 };
 
-export type GetCashBalancesParams = {
+export type ListCashBalancesParams = {
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
   to?: string;
 };
 
-export type GetCashBalances200DataItem = {
-  business_unit_id?: number;
-  balance?: number;
+export type ListCashBalances200DataItem = {
+  business_unit_id: string;
+  business_unit_code: string;
+  business_unit_name: string;
+  /** Rupiah, tanpa desimal (CON-01) */
+  opening_balance: number;
+  /** Saldo kas sistem unit usaha (Rupiah, tanpa desimal) */
+  balance: number;
+  /** Penerimaan bersih penjualan tunai (sale_cash + sale_refund + sale_correction) */
+  cash_sales: number;
   /**
-     * Rupiah, tanpa desimal
+     * Penerimaan pembayaran bon/piutang (Rupiah, tanpa desimal)
      * @minimum 0
      */
-  cash_sales?: number;
+  receivable_payments: number;
   /**
-     * Rupiah, tanpa desimal
+     * Pengeluaran operasional (Rupiah, tanpa desimal)
      * @minimum 0
      */
-  receivable_payments?: number;
+  expenses: number;
   /**
-     * Rupiah, tanpa desimal
+     * Penarikan rumah tangga Pemilik (Rupiah, tanpa desimal)
      * @minimum 0
      */
-  expenses?: number;
+  owner_withdrawals: number;
   /**
-     * Rupiah, tanpa desimal
+     * Transfer internal masuk (Rupiah, tanpa desimal)
      * @minimum 0
      */
-  owner_withdrawals?: number;
+  transfers_in: number;
   /**
-     * Rupiah, tanpa desimal
+     * Transfer internal keluar (Rupiah, tanpa desimal)
      * @minimum 0
      */
-  transfers_in?: number;
+  transfers_out: number;
   /**
-     * Rupiah, tanpa desimal
+     * Pembayaran kulakan dari kas, bukan HPP (Rupiah, tanpa desimal)
      * @minimum 0
      */
-  transfers_out?: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  stock_purchases?: number;
-  cash_difference?: number;
+  stock_purchases: number;
+  /** Selisih kas terpisah dari pengeluaran operasional */
+  cash_difference: number;
 };
 
-export type GetCashBalances200Meta = {
+export type ListCashBalances200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetCashBalances200 = {
-  data: GetCashBalances200DataItem[];
-  meta: GetCashBalances200Meta;
+export type ListCashBalances200 = {
+  data: ListCashBalances200DataItem[];
+  meta: ListCashBalances200Meta;
 };
 
-export type GetCashBalances401ErrorDetails = { [key: string]: unknown };
+export type ListCashBalances401ErrorDetails = { [key: string]: unknown };
 
-export type GetCashBalances401Error = {
+export type ListCashBalances401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashBalances401ErrorDetails;
+  details?: ListCashBalances401ErrorDetails;
 };
 
-export type GetCashBalances401 = {
-  error: GetCashBalances401Error;
+export type ListCashBalances401 = {
+  error: ListCashBalances401Error;
 };
 
-export type GetCashBalances403ErrorDetails = { [key: string]: unknown };
+export type ListCashBalances403ErrorDetails = { [key: string]: unknown };
 
-export type GetCashBalances403Error = {
+export type ListCashBalances403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashBalances403ErrorDetails;
+  details?: ListCashBalances403ErrorDetails;
 };
 
-export type GetCashBalances403 = {
-  error: GetCashBalances403Error;
+export type ListCashBalances403 = {
+  error: ListCashBalances403Error;
 };
 
-export type GetCashBalances423ErrorDetails = { [key: string]: unknown };
+export type ListCashBalances423ErrorDetails = { [key: string]: unknown };
 
-export type GetCashBalances423Error = {
+export type ListCashBalances423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashBalances423ErrorDetails;
+  details?: ListCashBalances423ErrorDetails;
 };
 
-export type GetCashBalances423 = {
-  error: GetCashBalances423Error;
+export type ListCashBalances423 = {
+  error: ListCashBalances423Error;
 };
 
-export type GetCashTransactionsParams = {
+export type ListCashTransactionsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   txn_type?: string;
@@ -5702,185 +5705,204 @@ export type GetCashTransactionsParams = {
   per_page?: number;
 };
 
-export type GetCashTransactions200DataItem = {
-  id?: number;
-  business_unit_id?: number;
-  txn_type?: string;
-  /** + masuk, - keluar */
-  amount?: number;
-  operation_date?: string;
-  occurred_at?: string;
-  created_by?: number;
-  note?: string;
+export type ListCashTransactions200DataItem = {
+  id: number;
+  business_unit_id: string;
+  txn_type: string;
+  /** + masuk, - keluar (Rupiah, tanpa desimal) */
+  amount: number;
+  operation_date: string;
+  occurred_at: string;
+  /** @nullable */
+  source_type?: string | null;
+  /** @nullable */
+  source_id?: number | null;
+  created_by: number;
+  /** @nullable */
+  note?: string | null;
 };
 
-export type GetCashTransactions200Meta = {
+export type ListCashTransactions200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetCashTransactions200 = {
-  data: GetCashTransactions200DataItem[];
-  meta: GetCashTransactions200Meta;
+export type ListCashTransactions200 = {
+  data: ListCashTransactions200DataItem[];
+  meta: ListCashTransactions200Meta;
 };
 
-export type GetCashTransactions401ErrorDetails = { [key: string]: unknown };
+export type ListCashTransactions401ErrorDetails = { [key: string]: unknown };
 
-export type GetCashTransactions401Error = {
+export type ListCashTransactions401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashTransactions401ErrorDetails;
+  details?: ListCashTransactions401ErrorDetails;
 };
 
-export type GetCashTransactions401 = {
-  error: GetCashTransactions401Error;
+export type ListCashTransactions401 = {
+  error: ListCashTransactions401Error;
 };
 
-export type GetCashTransactions403ErrorDetails = { [key: string]: unknown };
+export type ListCashTransactions403ErrorDetails = { [key: string]: unknown };
 
-export type GetCashTransactions403Error = {
+export type ListCashTransactions403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashTransactions403ErrorDetails;
+  details?: ListCashTransactions403ErrorDetails;
 };
 
-export type GetCashTransactions403 = {
-  error: GetCashTransactions403Error;
+export type ListCashTransactions403 = {
+  error: ListCashTransactions403Error;
 };
 
-export type GetCashTransactions423ErrorDetails = { [key: string]: unknown };
+export type ListCashTransactions423ErrorDetails = { [key: string]: unknown };
 
-export type GetCashTransactions423Error = {
+export type ListCashTransactions423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashTransactions423ErrorDetails;
+  details?: ListCashTransactions423ErrorDetails;
 };
 
-export type GetCashTransactions423 = {
-  error: GetCashTransactions423Error;
+export type ListCashTransactions423 = {
+  error: ListCashTransactions423Error;
 };
 
-export type PostExpensesBody = {
+export type CreateExpenseBody = {
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 1
+     */
+  amount: number;
+  expense_date: string;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  description: string;
+};
+
+export type CreateExpense200Data = {
+  id: number;
+  client_uuid: string;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   expense_date: string;
-  /** @minLength 1 */
   description: string;
+  recorded_by: number;
 };
 
-export type PostExpenses200Data = {
+export type CreateExpense200 = {
+  data: CreateExpense200Data;
+};
+
+export type CreateExpense201Data = {
+  id: number;
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   expense_date: string;
-  /** @minLength 1 */
   description: string;
-  id?: number;
-  recorded_by?: number;
+  recorded_by: number;
 };
 
-export type PostExpenses200 = {
-  data?: PostExpenses200Data;
+export type CreateExpense201 = {
+  data: CreateExpense201Data;
 };
 
-export type PostExpenses201Data = {
-  client_uuid: string;
-  business_unit_id: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 1
-     */
-  amount: number;
-  expense_date: string;
-  /** @minLength 1 */
-  description: string;
-  id?: number;
-  recorded_by?: number;
-};
+export type CreateExpense401ErrorDetails = { [key: string]: unknown };
 
-export type PostExpenses201 = {
-  data: PostExpenses201Data;
-};
-
-export type PostExpenses401ErrorDetails = { [key: string]: unknown };
-
-export type PostExpenses401Error = {
+export type CreateExpense401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostExpenses401ErrorDetails;
+  details?: CreateExpense401ErrorDetails;
 };
 
-export type PostExpenses401 = {
-  error: PostExpenses401Error;
+export type CreateExpense401 = {
+  error: CreateExpense401Error;
 };
 
-export type PostExpenses403ErrorDetails = { [key: string]: unknown };
+export type CreateExpense403ErrorDetails = { [key: string]: unknown };
 
-export type PostExpenses403Error = {
+export type CreateExpense403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostExpenses403ErrorDetails;
+  details?: CreateExpense403ErrorDetails;
 };
 
-export type PostExpenses403 = {
-  error: PostExpenses403Error;
+export type CreateExpense403 = {
+  error: CreateExpense403Error;
 };
 
-export type PostExpenses409ErrorDetails = { [key: string]: unknown };
+export type CreateExpense404ErrorDetails = { [key: string]: unknown };
 
-export type PostExpenses409Error = {
+export type CreateExpense404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostExpenses409ErrorDetails;
+  details?: CreateExpense404ErrorDetails;
 };
 
-export type PostExpenses409 = {
-  error: PostExpenses409Error;
+export type CreateExpense404 = {
+  error: CreateExpense404Error;
 };
 
-export type PostExpenses422ErrorDetails = { [key: string]: unknown };
+export type CreateExpense409ErrorDetails = { [key: string]: unknown };
 
-export type PostExpenses422Error = {
+export type CreateExpense409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostExpenses422ErrorDetails;
+  details?: CreateExpense409ErrorDetails;
 };
 
-export type PostExpenses422 = {
-  error: PostExpenses422Error;
+export type CreateExpense409 = {
+  error: CreateExpense409Error;
 };
 
-export type PostExpenses423ErrorDetails = { [key: string]: unknown };
+export type CreateExpense422ErrorDetails = { [key: string]: unknown };
 
-export type PostExpenses423Error = {
+export type CreateExpense422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostExpenses423ErrorDetails;
+  details?: CreateExpense422ErrorDetails;
 };
 
-export type PostExpenses423 = {
-  error: PostExpenses423Error;
+export type CreateExpense422 = {
+  error: CreateExpense422Error;
 };
 
-export type GetExpensesParams = {
+export type CreateExpense423ErrorDetails = { [key: string]: unknown };
+
+export type CreateExpense423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateExpense423ErrorDetails;
+};
+
+export type CreateExpense423 = {
+  error: CreateExpense423Error;
+};
+
+export type ListExpensesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   /** Tanggal awal (WIB) */
@@ -5896,185 +5918,203 @@ export type GetExpensesParams = {
   per_page?: number;
 };
 
-export type GetExpenses200DataItem = {
+export type ListExpenses200DataItem = {
+  id: number;
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   expense_date: string;
-  /** @minLength 1 */
   description: string;
-  id?: number;
-  recorded_by?: number;
+  recorded_by: number;
 };
 
-export type GetExpenses200Meta = {
+export type ListExpenses200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetExpenses200 = {
-  data: GetExpenses200DataItem[];
-  meta: GetExpenses200Meta;
+export type ListExpenses200 = {
+  data: ListExpenses200DataItem[];
+  meta: ListExpenses200Meta;
 };
 
-export type GetExpenses401ErrorDetails = { [key: string]: unknown };
+export type ListExpenses401ErrorDetails = { [key: string]: unknown };
 
-export type GetExpenses401Error = {
+export type ListExpenses401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetExpenses401ErrorDetails;
+  details?: ListExpenses401ErrorDetails;
 };
 
-export type GetExpenses401 = {
-  error: GetExpenses401Error;
+export type ListExpenses401 = {
+  error: ListExpenses401Error;
 };
 
-export type GetExpenses403ErrorDetails = { [key: string]: unknown };
+export type ListExpenses403ErrorDetails = { [key: string]: unknown };
 
-export type GetExpenses403Error = {
+export type ListExpenses403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetExpenses403ErrorDetails;
+  details?: ListExpenses403ErrorDetails;
 };
 
-export type GetExpenses403 = {
-  error: GetExpenses403Error;
+export type ListExpenses403 = {
+  error: ListExpenses403Error;
 };
 
-export type GetExpenses423ErrorDetails = { [key: string]: unknown };
+export type ListExpenses423ErrorDetails = { [key: string]: unknown };
 
-export type GetExpenses423Error = {
+export type ListExpenses423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetExpenses423ErrorDetails;
+  details?: ListExpenses423ErrorDetails;
 };
 
-export type GetExpenses423 = {
-  error: GetExpenses423Error;
+export type ListExpenses423 = {
+  error: ListExpenses423Error;
 };
 
-export type PostOwnerWithdrawalsBody = {
+export type CreateOwnerWithdrawalBody = {
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 1
+     */
+  amount: number;
+  withdrawal_date: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
+};
+
+export type CreateOwnerWithdrawal200Data = {
+  id: number;
+  client_uuid: string;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   withdrawal_date: string;
-  note?: string;
+  /** @nullable */
+  note?: string | null;
+  recorded_by: number;
 };
 
-export type PostOwnerWithdrawals200Data = {
+export type CreateOwnerWithdrawal200 = {
+  data: CreateOwnerWithdrawal200Data;
+};
+
+export type CreateOwnerWithdrawal201Data = {
+  id: number;
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   withdrawal_date: string;
-  note?: string;
-  id?: number;
-  recorded_by?: number;
+  /** @nullable */
+  note?: string | null;
+  recorded_by: number;
 };
 
-export type PostOwnerWithdrawals200 = {
-  data?: PostOwnerWithdrawals200Data;
+export type CreateOwnerWithdrawal201 = {
+  data: CreateOwnerWithdrawal201Data;
 };
 
-export type PostOwnerWithdrawals201Data = {
-  client_uuid: string;
-  business_unit_id: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 1
-     */
-  amount: number;
-  withdrawal_date: string;
-  note?: string;
-  id?: number;
-  recorded_by?: number;
-};
+export type CreateOwnerWithdrawal401ErrorDetails = { [key: string]: unknown };
 
-export type PostOwnerWithdrawals201 = {
-  data: PostOwnerWithdrawals201Data;
-};
-
-export type PostOwnerWithdrawals401ErrorDetails = { [key: string]: unknown };
-
-export type PostOwnerWithdrawals401Error = {
+export type CreateOwnerWithdrawal401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostOwnerWithdrawals401ErrorDetails;
+  details?: CreateOwnerWithdrawal401ErrorDetails;
 };
 
-export type PostOwnerWithdrawals401 = {
-  error: PostOwnerWithdrawals401Error;
+export type CreateOwnerWithdrawal401 = {
+  error: CreateOwnerWithdrawal401Error;
 };
 
-export type PostOwnerWithdrawals403ErrorDetails = { [key: string]: unknown };
+export type CreateOwnerWithdrawal403ErrorDetails = { [key: string]: unknown };
 
-export type PostOwnerWithdrawals403Error = {
+export type CreateOwnerWithdrawal403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostOwnerWithdrawals403ErrorDetails;
+  details?: CreateOwnerWithdrawal403ErrorDetails;
 };
 
-export type PostOwnerWithdrawals403 = {
-  error: PostOwnerWithdrawals403Error;
+export type CreateOwnerWithdrawal403 = {
+  error: CreateOwnerWithdrawal403Error;
 };
 
-export type PostOwnerWithdrawals409ErrorDetails = { [key: string]: unknown };
+export type CreateOwnerWithdrawal404ErrorDetails = { [key: string]: unknown };
 
-export type PostOwnerWithdrawals409Error = {
+export type CreateOwnerWithdrawal404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostOwnerWithdrawals409ErrorDetails;
+  details?: CreateOwnerWithdrawal404ErrorDetails;
 };
 
-export type PostOwnerWithdrawals409 = {
-  error: PostOwnerWithdrawals409Error;
+export type CreateOwnerWithdrawal404 = {
+  error: CreateOwnerWithdrawal404Error;
 };
 
-export type PostOwnerWithdrawals422ErrorDetails = { [key: string]: unknown };
+export type CreateOwnerWithdrawal409ErrorDetails = { [key: string]: unknown };
 
-export type PostOwnerWithdrawals422Error = {
+export type CreateOwnerWithdrawal409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostOwnerWithdrawals422ErrorDetails;
+  details?: CreateOwnerWithdrawal409ErrorDetails;
 };
 
-export type PostOwnerWithdrawals422 = {
-  error: PostOwnerWithdrawals422Error;
+export type CreateOwnerWithdrawal409 = {
+  error: CreateOwnerWithdrawal409Error;
 };
 
-export type PostOwnerWithdrawals423ErrorDetails = { [key: string]: unknown };
+export type CreateOwnerWithdrawal422ErrorDetails = { [key: string]: unknown };
 
-export type PostOwnerWithdrawals423Error = {
+export type CreateOwnerWithdrawal422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostOwnerWithdrawals423ErrorDetails;
+  details?: CreateOwnerWithdrawal422ErrorDetails;
 };
 
-export type PostOwnerWithdrawals423 = {
-  error: PostOwnerWithdrawals423Error;
+export type CreateOwnerWithdrawal422 = {
+  error: CreateOwnerWithdrawal422Error;
 };
 
-export type GetOwnerWithdrawalsParams = {
+export type CreateOwnerWithdrawal423ErrorDetails = { [key: string]: unknown };
+
+export type CreateOwnerWithdrawal423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateOwnerWithdrawal423ErrorDetails;
+};
+
+export type CreateOwnerWithdrawal423 = {
+  error: CreateOwnerWithdrawal423Error;
+};
+
+export type ListOwnerWithdrawalsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   /** Tanggal awal (WIB) */
@@ -6090,166 +6130,213 @@ export type GetOwnerWithdrawalsParams = {
   per_page?: number;
 };
 
-export type GetOwnerWithdrawals200DataItem = {
+export type ListOwnerWithdrawals200DataItem = {
+  id: number;
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   withdrawal_date: string;
-  note?: string;
-  id?: number;
-  recorded_by?: number;
+  /** @nullable */
+  note?: string | null;
+  recorded_by: number;
 };
 
-export type GetOwnerWithdrawals200Meta = {
+export type ListOwnerWithdrawals200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetOwnerWithdrawals200 = {
-  data: GetOwnerWithdrawals200DataItem[];
-  meta: GetOwnerWithdrawals200Meta;
+export type ListOwnerWithdrawals200 = {
+  data: ListOwnerWithdrawals200DataItem[];
+  meta: ListOwnerWithdrawals200Meta;
 };
 
-export type GetOwnerWithdrawals401ErrorDetails = { [key: string]: unknown };
+export type ListOwnerWithdrawals401ErrorDetails = { [key: string]: unknown };
 
-export type GetOwnerWithdrawals401Error = {
+export type ListOwnerWithdrawals401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetOwnerWithdrawals401ErrorDetails;
+  details?: ListOwnerWithdrawals401ErrorDetails;
 };
 
-export type GetOwnerWithdrawals401 = {
-  error: GetOwnerWithdrawals401Error;
+export type ListOwnerWithdrawals401 = {
+  error: ListOwnerWithdrawals401Error;
 };
 
-export type GetOwnerWithdrawals403ErrorDetails = { [key: string]: unknown };
+export type ListOwnerWithdrawals403ErrorDetails = { [key: string]: unknown };
 
-export type GetOwnerWithdrawals403Error = {
+export type ListOwnerWithdrawals403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetOwnerWithdrawals403ErrorDetails;
+  details?: ListOwnerWithdrawals403ErrorDetails;
 };
 
-export type GetOwnerWithdrawals403 = {
-  error: GetOwnerWithdrawals403Error;
+export type ListOwnerWithdrawals403 = {
+  error: ListOwnerWithdrawals403Error;
 };
 
-export type GetOwnerWithdrawals423ErrorDetails = { [key: string]: unknown };
+export type ListOwnerWithdrawals423ErrorDetails = { [key: string]: unknown };
 
-export type GetOwnerWithdrawals423Error = {
+export type ListOwnerWithdrawals423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetOwnerWithdrawals423ErrorDetails;
+  details?: ListOwnerWithdrawals423ErrorDetails;
 };
 
-export type GetOwnerWithdrawals423 = {
-  error: GetOwnerWithdrawals423Error;
+export type ListOwnerWithdrawals423 = {
+  error: ListOwnerWithdrawals423Error;
 };
 
-export type PostCashTransfersBody = {
-  from_business_unit_id: number;
-  to_business_unit_id: number;
+export type CreateCashTransferBody = {
+  /**
+     * Opsional untuk idempotensi retry (CON-08)
+     * @nullable
+     */
+  client_uuid?: string | null;
+  from_business_unit_id: string;
+  to_business_unit_id: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 1
+     */
+  amount: number;
+  transfer_date: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
+};
+
+export type CreateCashTransfer200Data = {
+  id: number;
+  /** @nullable */
+  client_uuid?: string | null;
+  from_business_unit_id: string;
+  to_business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   transfer_date: string;
-  note?: string;
+  /** @nullable */
+  note?: string | null;
+  recorded_by: number;
 };
 
-export type PostCashTransfers201Data = {
-  from_business_unit_id: number;
-  to_business_unit_id: number;
+export type CreateCashTransfer200 = {
+  data: CreateCashTransfer200Data;
+};
+
+export type CreateCashTransfer201Data = {
+  id: number;
+  /** @nullable */
+  client_uuid?: string | null;
+  from_business_unit_id: string;
+  to_business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   transfer_date: string;
-  note?: string;
-  id?: number;
-  recorded_by?: number;
+  /** @nullable */
+  note?: string | null;
+  recorded_by: number;
 };
 
-export type PostCashTransfers201 = {
-  data: PostCashTransfers201Data;
+export type CreateCashTransfer201 = {
+  data: CreateCashTransfer201Data;
 };
 
-export type PostCashTransfers401ErrorDetails = { [key: string]: unknown };
+export type CreateCashTransfer401ErrorDetails = { [key: string]: unknown };
 
-export type PostCashTransfers401Error = {
+export type CreateCashTransfer401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCashTransfers401ErrorDetails;
+  details?: CreateCashTransfer401ErrorDetails;
 };
 
-export type PostCashTransfers401 = {
-  error: PostCashTransfers401Error;
+export type CreateCashTransfer401 = {
+  error: CreateCashTransfer401Error;
 };
 
-export type PostCashTransfers403ErrorDetails = { [key: string]: unknown };
+export type CreateCashTransfer403ErrorDetails = { [key: string]: unknown };
 
-export type PostCashTransfers403Error = {
+export type CreateCashTransfer403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCashTransfers403ErrorDetails;
+  details?: CreateCashTransfer403ErrorDetails;
 };
 
-export type PostCashTransfers403 = {
-  error: PostCashTransfers403Error;
+export type CreateCashTransfer403 = {
+  error: CreateCashTransfer403Error;
 };
 
-export type PostCashTransfers409ErrorDetails = { [key: string]: unknown };
+export type CreateCashTransfer404ErrorDetails = { [key: string]: unknown };
 
-export type PostCashTransfers409Error = {
+export type CreateCashTransfer404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCashTransfers409ErrorDetails;
+  details?: CreateCashTransfer404ErrorDetails;
 };
 
-export type PostCashTransfers409 = {
-  error: PostCashTransfers409Error;
+export type CreateCashTransfer404 = {
+  error: CreateCashTransfer404Error;
 };
 
-export type PostCashTransfers422ErrorDetails = { [key: string]: unknown };
+export type CreateCashTransfer409ErrorDetails = { [key: string]: unknown };
 
-export type PostCashTransfers422Error = {
+export type CreateCashTransfer409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCashTransfers422ErrorDetails;
+  details?: CreateCashTransfer409ErrorDetails;
 };
 
-export type PostCashTransfers422 = {
-  error: PostCashTransfers422Error;
+export type CreateCashTransfer409 = {
+  error: CreateCashTransfer409Error;
 };
 
-export type PostCashTransfers423ErrorDetails = { [key: string]: unknown };
+export type CreateCashTransfer422ErrorDetails = { [key: string]: unknown };
 
-export type PostCashTransfers423Error = {
+export type CreateCashTransfer422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCashTransfers423ErrorDetails;
+  details?: CreateCashTransfer422ErrorDetails;
 };
 
-export type PostCashTransfers423 = {
-  error: PostCashTransfers423Error;
+export type CreateCashTransfer422 = {
+  error: CreateCashTransfer422Error;
 };
 
-export type GetCashTransfersParams = {
+export type CreateCashTransfer423ErrorDetails = { [key: string]: unknown };
+
+export type CreateCashTransfer423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateCashTransfer423ErrorDetails;
+};
+
+export type CreateCashTransfer423 = {
+  error: CreateCashTransfer423Error;
+};
+
+export type ListCashTransfersParams = {
   /** Tanggal awal (WIB) */
   from?: string;
   /** Tanggal akhir (WIB) */
@@ -6263,68 +6350,71 @@ export type GetCashTransfersParams = {
   per_page?: number;
 };
 
-export type GetCashTransfers200DataItem = {
-  from_business_unit_id: number;
-  to_business_unit_id: number;
+export type ListCashTransfers200DataItem = {
+  id: number;
+  /** @nullable */
+  client_uuid?: string | null;
+  from_business_unit_id: string;
+  to_business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 1
      */
   amount: number;
   transfer_date: string;
-  note?: string;
-  id?: number;
-  recorded_by?: number;
+  /** @nullable */
+  note?: string | null;
+  recorded_by: number;
 };
 
-export type GetCashTransfers200Meta = {
+export type ListCashTransfers200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetCashTransfers200 = {
-  data: GetCashTransfers200DataItem[];
-  meta: GetCashTransfers200Meta;
+export type ListCashTransfers200 = {
+  data: ListCashTransfers200DataItem[];
+  meta: ListCashTransfers200Meta;
 };
 
-export type GetCashTransfers401ErrorDetails = { [key: string]: unknown };
+export type ListCashTransfers401ErrorDetails = { [key: string]: unknown };
 
-export type GetCashTransfers401Error = {
+export type ListCashTransfers401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashTransfers401ErrorDetails;
+  details?: ListCashTransfers401ErrorDetails;
 };
 
-export type GetCashTransfers401 = {
-  error: GetCashTransfers401Error;
+export type ListCashTransfers401 = {
+  error: ListCashTransfers401Error;
 };
 
-export type GetCashTransfers403ErrorDetails = { [key: string]: unknown };
+export type ListCashTransfers403ErrorDetails = { [key: string]: unknown };
 
-export type GetCashTransfers403Error = {
+export type ListCashTransfers403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashTransfers403ErrorDetails;
+  details?: ListCashTransfers403ErrorDetails;
 };
 
-export type GetCashTransfers403 = {
-  error: GetCashTransfers403Error;
+export type ListCashTransfers403 = {
+  error: ListCashTransfers403Error;
 };
 
-export type GetCashTransfers423ErrorDetails = { [key: string]: unknown };
+export type ListCashTransfers423ErrorDetails = { [key: string]: unknown };
 
-export type GetCashTransfers423Error = {
+export type ListCashTransfers423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCashTransfers423ErrorDetails;
+  details?: ListCashTransfers423ErrorDetails;
 };
 
-export type GetCashTransfers423 = {
-  error: GetCashTransfers423Error;
+export type ListCashTransfers423 = {
+  error: ListCashTransfers423Error;
 };
 
 export type GetDailyOperationsParams = {
@@ -7954,25 +8044,32 @@ export type PostSyncBatchBodyOperationsItemPayload = {
   note?: string | null;
 } | {
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 1
      */
   amount: number;
   expense_date: string;
-  /** @minLength 1 */
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
   description: string;
 } | {
   client_uuid: string;
-  business_unit_id: number;
+  business_unit_id: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 1
      */
   amount: number;
   withdrawal_date: string;
-  note?: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
 };
 
 export type PostSyncBatchBodyOperationsItem = {
