@@ -276,6 +276,11 @@ class PurchasingServiceTest {
         public List<InventoryBatchSummary> listProductBatches(long productId, boolean onlyRemaining) {
             return List.of();
         }
+
+        @Override
+        public int countLowOrEmptyStock(UUID businessUnitId) {
+            return 0;
+        }
     }
 
     private static final class RecordingAuditApi implements AuditApi {

@@ -825,6 +825,18 @@ public class InventoryService implements InventoryApi {
         return ordered;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public int countLowOrEmptyStock(UUID businessUnitId) {
+        if (businessUnitId == null) {
+            return 0;
+        }
+        masterApi.requireBusinessUnit(businessUnitId);
+        return (int) buildStockLevels(businessUnitId).stream()
+                .filter(level -> level.stockStatus() == StockStatus.RENDAH || level.stockStatus() == StockStatus.HABIS)
+                .count();
+    }
+
     private List<StockLevelView> buildStockLevels(UUID businessUnitId) {
         List<ProductSummary> products = productApi.listProductsByBusinessUnit(businessUnitId);
         if (products.isEmpty()) {

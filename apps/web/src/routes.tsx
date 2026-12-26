@@ -6,6 +6,7 @@ import { CreditPage } from "@/features/credit/components/CreditPage";
 import { FinancePage } from "@/features/finance/components/FinancePage";
 import { InventoryPage } from "@/features/inventory/components/InventoryPage";
 import { MasterPage } from "@/features/master/components/MasterPage";
+import { OperationsPage } from "@/features/operations/components/OperationsPage";
 import { ProductsPage } from "@/features/products/components/ProductsPage";
 import { PurchasingPage } from "@/features/purchasing/components/PurchasingPage";
 import { SalesPage } from "@/features/sales/components/SalesPage";
@@ -78,7 +79,14 @@ export const router = createBrowserRouter([
       </RequireAuth>
     ),
   },
-  { path: "/operations", element: page("Operations") },
+  {
+    path: "/operations",
+    element: (
+      <RequireAuth>
+        <OperationsPage />
+      </RequireAuth>
+    ),
+  },
   { path: "/reporting", element: page("Reporting") },
   { path: "/sync", element: page("Sync") },
   { path: "/audit", element: page("Audit") },

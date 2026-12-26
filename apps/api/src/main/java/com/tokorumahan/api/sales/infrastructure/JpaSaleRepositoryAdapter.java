@@ -1,5 +1,6 @@
 package com.tokorumahan.api.sales.infrastructure;
 
+import com.tokorumahan.api.sales.DailySalesSummary;
 import com.tokorumahan.api.sales.domain.Sale;
 import com.tokorumahan.api.sales.domain.SaleCorrection;
 import com.tokorumahan.api.sales.domain.SaleItem;
@@ -292,6 +293,29 @@ public class JpaSaleRepositoryAdapter implements SaleRepository {
                 .orElseThrow(() -> new SaleNotFoundException(saleId));
         sale.attachReceivableId(receivableId, now);
         saleRepo.saveAndFlush(sale);
+    }
+
+    @Override
+    public DailySalesSummary summarizeDailyCompletedSales(
+            UUID businessUnitId, Instant fromInclusive, Instant toExclusive) {
+        Specification<SaleEntity> spec = (root, cq, cb) -> cb.and(
+                cb.equal(root.get("businessUnitId"), businessUnitId),
+                cb.equal(root.get("status"), "completed"),
+                cb.greaterThanOrEqualTo(root.get("soldAt"), fromInclusive),
+                cb.lessThan(root.get("soldAt"), toExclusive));
+        List<SaleEntity> completedSales = saleRepo.findAll(spec);
+        if (completedSales.isEmpty()) {
+            return DailySalesSummary.empty();
+        }
+        List<Long> ids = completedSales.stream().map(SaleEntity::getId).toList();
+        long totalSales = completedSales.stream().mapToLong(SaleEntity::getTotalAmount).sum();
+        long cashSales = 0L;
+        long bonCreated = 0L;
+        for (SalePaymentEntity payment : paymentRepo.findBySaleIdIn(ids)) {
+            cashSales += payment.getCashAmount();
+            bonCreated += payment.getBonAmount();
+        }
+        return new DailySalesSummary(completedSales.size(), totalSales, cashSales, bonCreated);
     }
 
     private void saveItemsWithAllocations(long saleId, int revision, List<SaleItem> items, Instant now) {

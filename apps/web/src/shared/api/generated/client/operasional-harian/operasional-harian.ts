@@ -25,44 +25,48 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetDailyOperations200,
-  GetDailyOperations401,
-  GetDailyOperations403,
-  GetDailyOperations423,
-  GetDailyOperationsIdClosingSummary200,
-  GetDailyOperationsIdClosingSummary401,
-  GetDailyOperationsIdClosingSummary403,
-  GetDailyOperationsIdClosingSummary404,
-  GetDailyOperationsIdClosingSummary423,
-  GetDailyOperationsParams,
-  PostDailyOperationsIdClose200,
-  PostDailyOperationsIdClose401,
-  PostDailyOperationsIdClose403,
-  PostDailyOperationsIdClose404,
-  PostDailyOperationsIdClose409,
-  PostDailyOperationsIdClose422,
-  PostDailyOperationsIdClose423,
-  PostDailyOperationsIdCloseBody,
-  PostDailyOperationsIdCorrections200,
-  PostDailyOperationsIdCorrections401,
-  PostDailyOperationsIdCorrections403,
-  PostDailyOperationsIdCorrections422,
-  PostDailyOperationsIdCorrections423,
-  PostDailyOperationsIdCorrectionsBody,
-  PostDailyOperationsNonOperational201,
-  PostDailyOperationsNonOperational401,
-  PostDailyOperationsNonOperational403,
-  PostDailyOperationsNonOperational409,
-  PostDailyOperationsNonOperational422,
-  PostDailyOperationsNonOperational423,
-  PostDailyOperationsNonOperationalBody,
-  PostDailyOperationsOpen201,
-  PostDailyOperationsOpen401,
-  PostDailyOperationsOpen403,
-  PostDailyOperationsOpen409,
-  PostDailyOperationsOpen422,
-  PostDailyOperationsOpen423,
-  PostDailyOperationsOpenBody
+  CloseDailyOperation200,
+  CloseDailyOperation401,
+  CloseDailyOperation403,
+  CloseDailyOperation404,
+  CloseDailyOperation409,
+  CloseDailyOperation422,
+  CloseDailyOperation423,
+  CloseDailyOperationBody,
+  CorrectDailyOperation200,
+  CorrectDailyOperation401,
+  CorrectDailyOperation403,
+  CorrectDailyOperation404,
+  CorrectDailyOperation409,
+  CorrectDailyOperation422,
+  CorrectDailyOperation423,
+  CorrectDailyOperationBody,
+  GetClosingSummary200,
+  GetClosingSummary401,
+  GetClosingSummary403,
+  GetClosingSummary404,
+  GetClosingSummary423,
+  ListDailyOperations200,
+  ListDailyOperations401,
+  ListDailyOperations403,
+  ListDailyOperations423,
+  ListDailyOperationsParams,
+  MarkNonOperational201,
+  MarkNonOperational401,
+  MarkNonOperational403,
+  MarkNonOperational404,
+  MarkNonOperational409,
+  MarkNonOperational422,
+  MarkNonOperational423,
+  MarkNonOperationalBody,
+  OpenDailyOperation201,
+  OpenDailyOperation401,
+  OpenDailyOperation403,
+  OpenDailyOperation404,
+  OpenDailyOperation409,
+  OpenDailyOperation422,
+  OpenDailyOperation423,
+  OpenDailyOperationBody
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -104,36 +108,36 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getDailyOperationsResponse200 = {
-  data: GetDailyOperations200
+export type listDailyOperationsResponse200 = {
+  data: ListDailyOperations200
   status: 200
 }
 
-export type getDailyOperationsResponse401 = {
-  data: GetDailyOperations401
+export type listDailyOperationsResponse401 = {
+  data: ListDailyOperations401
   status: 401
 }
 
-export type getDailyOperationsResponse403 = {
-  data: GetDailyOperations403
+export type listDailyOperationsResponse403 = {
+  data: ListDailyOperations403
   status: 403
 }
 
-export type getDailyOperationsResponse423 = {
-  data: GetDailyOperations423
+export type listDailyOperationsResponse423 = {
+  data: ListDailyOperations423
   status: 423
 }
 
-export type getDailyOperationsResponseSuccess = (getDailyOperationsResponse200) & {
+export type listDailyOperationsResponseSuccess = (listDailyOperationsResponse200) & {
   headers: Headers;
 };
-export type getDailyOperationsResponseError = (getDailyOperationsResponse401 | getDailyOperationsResponse403 | getDailyOperationsResponse423) & {
+export type listDailyOperationsResponseError = (listDailyOperationsResponse401 | listDailyOperationsResponse403 | listDailyOperationsResponse423) & {
   headers: Headers;
 };
 
-export type getDailyOperationsResponse = (getDailyOperationsResponseSuccess | getDailyOperationsResponseError)
+export type listDailyOperationsResponse = (listDailyOperationsResponseSuccess | listDailyOperationsResponseError)
 
-export const getGetDailyOperationsUrl = (params?: GetDailyOperationsParams,) => {
+export const getListDailyOperationsUrl = (params?: ListDailyOperationsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -149,11 +153,12 @@ export const getGetDailyOperationsUrl = (params?: GetDailyOperationsParams,) => 
 }
 
 /**
+ * Mengembalikan daftar status dan riwayat operasional harian per unit usaha dan rentang tanggal WIB.
  * @summary Status operasional per unit/tanggal
  */
-export const getDailyOperations = async (params?: GetDailyOperationsParams, options?: RequestInit): Promise<getDailyOperationsResponse> => {
+export const listDailyOperations = async (params?: ListDailyOperationsParams, options?: RequestInit): Promise<listDailyOperationsResponse> => {
 
-  const res = await fetch(getGetDailyOperationsUrl(params),
+  const res = await fetch(getListDailyOperationsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -165,77 +170,89 @@ export const getDailyOperations = async (params?: GetDailyOperationsParams, opti
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getDailyOperationsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getDailyOperationsResponse
+  const data: listDailyOperationsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listDailyOperationsResponse
 }
 
 
 
 
 
-export const getGetDailyOperationsQueryKey = (params?: GetDailyOperationsParams,) => {
+export const getListDailyOperationsQueryKey = (params?: ListDailyOperationsParams,) => {
     return [
     `/api/v1/daily-operations`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetDailyOperationsQueryOptions = <TData = Awaited<ReturnType<typeof getDailyOperations>>, TError = GetDailyOperations401 | GetDailyOperations403 | GetDailyOperations423>(params?: GetDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperations>>, TError, TData>>, fetch?: RequestInit}
+export const getListDailyOperationsQueryOptions = <TData = Awaited<ReturnType<typeof listDailyOperations>>, TError = ListDailyOperations401 | ListDailyOperations403 | ListDailyOperations423>(params?: ListDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listDailyOperations>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDailyOperationsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListDailyOperationsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDailyOperations>>> = ({ signal }) => getDailyOperations(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listDailyOperations>>> = ({ signal }) => listDailyOperations(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDailyOperations>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listDailyOperations>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDailyOperationsQueryResult = NonNullable<Awaited<ReturnType<typeof getDailyOperations>>>
-export type GetDailyOperationsQueryError = GetDailyOperations401 | GetDailyOperations403 | GetDailyOperations423
+export type ListDailyOperationsQueryResult = NonNullable<Awaited<ReturnType<typeof listDailyOperations>>>
+export type ListDailyOperationsQueryError = ListDailyOperations401 | ListDailyOperations403 | ListDailyOperations423
 
 
-/** @summary Status operasional per unit/tanggal */
-export function useGetDailyOperations<TData = Awaited<ReturnType<typeof getDailyOperations>>, TError = GetDailyOperations401 | GetDailyOperations403 | GetDailyOperations423>(
- params: undefined |  GetDailyOperationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperations>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar status dan riwayat operasional harian per unit usaha dan rentang tanggal WIB.
+ * @summary Status operasional per unit/tanggal
+ */
+export function useListDailyOperations<TData = Awaited<ReturnType<typeof listDailyOperations>>, TError = ListDailyOperations401 | ListDailyOperations403 | ListDailyOperations423>(
+ params: undefined |  ListDailyOperationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listDailyOperations>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDailyOperations>>,
+          Awaited<ReturnType<typeof listDailyOperations>>,
           TError,
-          Awaited<ReturnType<typeof getDailyOperations>>
+          Awaited<ReturnType<typeof listDailyOperations>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Status operasional per unit/tanggal */
-export function useGetDailyOperations<TData = Awaited<ReturnType<typeof getDailyOperations>>, TError = GetDailyOperations401 | GetDailyOperations403 | GetDailyOperations423>(
- params?: GetDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperations>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar status dan riwayat operasional harian per unit usaha dan rentang tanggal WIB.
+ * @summary Status operasional per unit/tanggal
+ */
+export function useListDailyOperations<TData = Awaited<ReturnType<typeof listDailyOperations>>, TError = ListDailyOperations401 | ListDailyOperations403 | ListDailyOperations423>(
+ params?: ListDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listDailyOperations>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDailyOperations>>,
+          Awaited<ReturnType<typeof listDailyOperations>>,
           TError,
-          Awaited<ReturnType<typeof getDailyOperations>>
+          Awaited<ReturnType<typeof listDailyOperations>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Status operasional per unit/tanggal */
-export function useGetDailyOperations<TData = Awaited<ReturnType<typeof getDailyOperations>>, TError = GetDailyOperations401 | GetDailyOperations403 | GetDailyOperations423>(
- params?: GetDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperations>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar status dan riwayat operasional harian per unit usaha dan rentang tanggal WIB.
+ * @summary Status operasional per unit/tanggal
+ */
+export function useListDailyOperations<TData = Awaited<ReturnType<typeof listDailyOperations>>, TError = ListDailyOperations401 | ListDailyOperations403 | ListDailyOperations423>(
+ params?: ListDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listDailyOperations>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Status operasional per unit/tanggal */
-export function useGetDailyOperations<TData = Awaited<ReturnType<typeof getDailyOperations>>, TError = GetDailyOperations401 | GetDailyOperations403 | GetDailyOperations423>(
- params?: GetDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperations>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar status dan riwayat operasional harian per unit usaha dan rentang tanggal WIB.
+ * @summary Status operasional per unit/tanggal
+ */
+export function useListDailyOperations<TData = Awaited<ReturnType<typeof listDailyOperations>>, TError = ListDailyOperations401 | ListDailyOperations403 | ListDailyOperations423>(
+ params?: ListDailyOperationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listDailyOperations>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDailyOperationsQueryOptions(params,options)
+  const queryOptions = getListDailyOperationsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -247,46 +264,51 @@ export function useGetDailyOperations<TData = Awaited<ReturnType<typeof getDaily
 
 
 
-export type postDailyOperationsOpenResponse201 = {
-  data: PostDailyOperationsOpen201
+export type openDailyOperationResponse201 = {
+  data: OpenDailyOperation201
   status: 201
 }
 
-export type postDailyOperationsOpenResponse401 = {
-  data: PostDailyOperationsOpen401
+export type openDailyOperationResponse401 = {
+  data: OpenDailyOperation401
   status: 401
 }
 
-export type postDailyOperationsOpenResponse403 = {
-  data: PostDailyOperationsOpen403
+export type openDailyOperationResponse403 = {
+  data: OpenDailyOperation403
   status: 403
 }
 
-export type postDailyOperationsOpenResponse409 = {
-  data: PostDailyOperationsOpen409
+export type openDailyOperationResponse404 = {
+  data: OpenDailyOperation404
+  status: 404
+}
+
+export type openDailyOperationResponse409 = {
+  data: OpenDailyOperation409
   status: 409
 }
 
-export type postDailyOperationsOpenResponse422 = {
-  data: PostDailyOperationsOpen422
+export type openDailyOperationResponse422 = {
+  data: OpenDailyOperation422
   status: 422
 }
 
-export type postDailyOperationsOpenResponse423 = {
-  data: PostDailyOperationsOpen423
+export type openDailyOperationResponse423 = {
+  data: OpenDailyOperation423
   status: 423
 }
 
-export type postDailyOperationsOpenResponseSuccess = (postDailyOperationsOpenResponse201) & {
+export type openDailyOperationResponseSuccess = (openDailyOperationResponse201) & {
   headers: Headers;
 };
-export type postDailyOperationsOpenResponseError = (postDailyOperationsOpenResponse401 | postDailyOperationsOpenResponse403 | postDailyOperationsOpenResponse409 | postDailyOperationsOpenResponse422 | postDailyOperationsOpenResponse423) & {
+export type openDailyOperationResponseError = (openDailyOperationResponse401 | openDailyOperationResponse403 | openDailyOperationResponse404 | openDailyOperationResponse409 | openDailyOperationResponse422 | openDailyOperationResponse423) & {
   headers: Headers;
 };
 
-export type postDailyOperationsOpenResponse = (postDailyOperationsOpenResponseSuccess | postDailyOperationsOpenResponseError)
+export type openDailyOperationResponse = (openDailyOperationResponseSuccess | openDailyOperationResponseError)
 
-export const getPostDailyOperationsOpenUrl = () => {
+export const getOpenDailyOperationUrl = () => {
 
 
 
@@ -295,37 +317,38 @@ export const getPostDailyOperationsOpenUrl = () => {
 }
 
 /**
+ * Khusus Pemilik. Membuka operasional harian satu unit usaha pada tanggal bisnis tertentu beserta saldo awal.
  * @summary Buka operasional harian dan saldo awal
  */
-export const postDailyOperationsOpen = async (postDailyOperationsOpenBody: PostDailyOperationsOpenBody, options?: RequestInit): Promise<postDailyOperationsOpenResponse> => {
+export const openDailyOperation = async (openDailyOperationBody: OpenDailyOperationBody, options?: RequestInit): Promise<openDailyOperationResponse> => {
 
-  const res = await fetch(getPostDailyOperationsOpenUrl(),
+  const res = await fetch(getOpenDailyOperationUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postDailyOperationsOpenBody)
+    body: JSON.stringify(openDailyOperationBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postDailyOperationsOpenResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postDailyOperationsOpenResponse
+  const data: openDailyOperationResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as openDailyOperationResponse
 }
 
 
 
 
 
-export const getPostDailyOperationsOpenMutationKey = () => ['postDailyOperationsOpen'] as const;
+export const getOpenDailyOperationMutationKey = () => ['openDailyOperation'] as const;
 
-export const getPostDailyOperationsOpenMutationOptions = <TError = PostDailyOperationsOpen401 | PostDailyOperationsOpen403 | PostDailyOperationsOpen409 | PostDailyOperationsOpen422 | PostDailyOperationsOpen423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsOpen>>, TError,PostDailyOperationsOpenMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsOpen>>, TError,PostDailyOperationsOpenMutationVariables, TContext> => {
+export const getOpenDailyOperationMutationOptions = <TError = OpenDailyOperation401 | OpenDailyOperation403 | OpenDailyOperation404 | OpenDailyOperation409 | OpenDailyOperation422 | OpenDailyOperation423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof openDailyOperation>>, TError,OpenDailyOperationMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof openDailyOperation>>, TError,OpenDailyOperationMutationVariables, TContext> => {
 
-const mutationKey = getPostDailyOperationsOpenMutationKey();
+const mutationKey = getOpenDailyOperationMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -335,10 +358,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postDailyOperationsOpen>>, PostDailyOperationsOpenMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof openDailyOperation>>, OpenDailyOperationMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postDailyOperationsOpen(data,fetchOptions)
+          return  openDailyOperation(data,fetchOptions)
         }
 
 
@@ -348,62 +371,70 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostDailyOperationsOpenMutationResult = NonNullable<Awaited<ReturnType<typeof postDailyOperationsOpen>>>
-    export type PostDailyOperationsOpenMutationBody = PostDailyOperationsOpenBody
-    export type PostDailyOperationsOpenMutationError = PostDailyOperationsOpen401 | PostDailyOperationsOpen403 | PostDailyOperationsOpen409 | PostDailyOperationsOpen422 | PostDailyOperationsOpen423
-    export type PostDailyOperationsOpenMutationVariables = {data: PostDailyOperationsOpenBody}
+    export type OpenDailyOperationMutationResult = NonNullable<Awaited<ReturnType<typeof openDailyOperation>>>
+    export type OpenDailyOperationMutationBody = OpenDailyOperationBody
+    export type OpenDailyOperationMutationError = OpenDailyOperation401 | OpenDailyOperation403 | OpenDailyOperation404 | OpenDailyOperation409 | OpenDailyOperation422 | OpenDailyOperation423
+    export type OpenDailyOperationMutationVariables = {data: OpenDailyOperationBody}
 
-    /** @summary Buka operasional harian dan saldo awal */
-export const usePostDailyOperationsOpen = <TError = PostDailyOperationsOpen401 | PostDailyOperationsOpen403 | PostDailyOperationsOpen409 | PostDailyOperationsOpen422 | PostDailyOperationsOpen423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsOpen>>, TError,PostDailyOperationsOpenMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Khusus Pemilik. Membuka operasional harian satu unit usaha pada tanggal bisnis tertentu beserta saldo awal.
+ * @summary Buka operasional harian dan saldo awal
+ */
+export const useOpenDailyOperation = <TError = OpenDailyOperation401 | OpenDailyOperation403 | OpenDailyOperation404 | OpenDailyOperation409 | OpenDailyOperation422 | OpenDailyOperation423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof openDailyOperation>>, TError,OpenDailyOperationMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postDailyOperationsOpen>>,
+        Awaited<ReturnType<typeof openDailyOperation>>,
         TError,
-        PostDailyOperationsOpenMutationVariables,
+        OpenDailyOperationMutationVariables,
         TContext
       > => {
-      return useMutation(getPostDailyOperationsOpenMutationOptions(options), queryClient);
+      return useMutation(getOpenDailyOperationMutationOptions(options), queryClient);
     }
-    export type postDailyOperationsNonOperationalResponse201 = {
-  data: PostDailyOperationsNonOperational201
+    export type markNonOperationalResponse201 = {
+  data: MarkNonOperational201
   status: 201
 }
 
-export type postDailyOperationsNonOperationalResponse401 = {
-  data: PostDailyOperationsNonOperational401
+export type markNonOperationalResponse401 = {
+  data: MarkNonOperational401
   status: 401
 }
 
-export type postDailyOperationsNonOperationalResponse403 = {
-  data: PostDailyOperationsNonOperational403
+export type markNonOperationalResponse403 = {
+  data: MarkNonOperational403
   status: 403
 }
 
-export type postDailyOperationsNonOperationalResponse409 = {
-  data: PostDailyOperationsNonOperational409
+export type markNonOperationalResponse404 = {
+  data: MarkNonOperational404
+  status: 404
+}
+
+export type markNonOperationalResponse409 = {
+  data: MarkNonOperational409
   status: 409
 }
 
-export type postDailyOperationsNonOperationalResponse422 = {
-  data: PostDailyOperationsNonOperational422
+export type markNonOperationalResponse422 = {
+  data: MarkNonOperational422
   status: 422
 }
 
-export type postDailyOperationsNonOperationalResponse423 = {
-  data: PostDailyOperationsNonOperational423
+export type markNonOperationalResponse423 = {
+  data: MarkNonOperational423
   status: 423
 }
 
-export type postDailyOperationsNonOperationalResponseSuccess = (postDailyOperationsNonOperationalResponse201) & {
+export type markNonOperationalResponseSuccess = (markNonOperationalResponse201) & {
   headers: Headers;
 };
-export type postDailyOperationsNonOperationalResponseError = (postDailyOperationsNonOperationalResponse401 | postDailyOperationsNonOperationalResponse403 | postDailyOperationsNonOperationalResponse409 | postDailyOperationsNonOperationalResponse422 | postDailyOperationsNonOperationalResponse423) & {
+export type markNonOperationalResponseError = (markNonOperationalResponse401 | markNonOperationalResponse403 | markNonOperationalResponse404 | markNonOperationalResponse409 | markNonOperationalResponse422 | markNonOperationalResponse423) & {
   headers: Headers;
 };
 
-export type postDailyOperationsNonOperationalResponse = (postDailyOperationsNonOperationalResponseSuccess | postDailyOperationsNonOperationalResponseError)
+export type markNonOperationalResponse = (markNonOperationalResponseSuccess | markNonOperationalResponseError)
 
-export const getPostDailyOperationsNonOperationalUrl = () => {
+export const getMarkNonOperationalUrl = () => {
 
 
 
@@ -412,37 +443,38 @@ export const getPostDailyOperationsNonOperationalUrl = () => {
 }
 
 /**
+ * Khusus Pemilik. Menandai satu unit usaha tidak beroperasi pada tanggal tertentu tanpa membuat transaksi penjualan.
  * @summary Tandai hari tidak beroperasi
  */
-export const postDailyOperationsNonOperational = async (postDailyOperationsNonOperationalBody: PostDailyOperationsNonOperationalBody, options?: RequestInit): Promise<postDailyOperationsNonOperationalResponse> => {
+export const markNonOperational = async (markNonOperationalBody: MarkNonOperationalBody, options?: RequestInit): Promise<markNonOperationalResponse> => {
 
-  const res = await fetch(getPostDailyOperationsNonOperationalUrl(),
+  const res = await fetch(getMarkNonOperationalUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postDailyOperationsNonOperationalBody)
+    body: JSON.stringify(markNonOperationalBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postDailyOperationsNonOperationalResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postDailyOperationsNonOperationalResponse
+  const data: markNonOperationalResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as markNonOperationalResponse
 }
 
 
 
 
 
-export const getPostDailyOperationsNonOperationalMutationKey = () => ['postDailyOperationsNonOperational'] as const;
+export const getMarkNonOperationalMutationKey = () => ['markNonOperational'] as const;
 
-export const getPostDailyOperationsNonOperationalMutationOptions = <TError = PostDailyOperationsNonOperational401 | PostDailyOperationsNonOperational403 | PostDailyOperationsNonOperational409 | PostDailyOperationsNonOperational422 | PostDailyOperationsNonOperational423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsNonOperational>>, TError,PostDailyOperationsNonOperationalMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsNonOperational>>, TError,PostDailyOperationsNonOperationalMutationVariables, TContext> => {
+export const getMarkNonOperationalMutationOptions = <TError = MarkNonOperational401 | MarkNonOperational403 | MarkNonOperational404 | MarkNonOperational409 | MarkNonOperational422 | MarkNonOperational423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markNonOperational>>, TError,MarkNonOperationalMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof markNonOperational>>, TError,MarkNonOperationalMutationVariables, TContext> => {
 
-const mutationKey = getPostDailyOperationsNonOperationalMutationKey();
+const mutationKey = getMarkNonOperationalMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -452,10 +484,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postDailyOperationsNonOperational>>, PostDailyOperationsNonOperationalMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markNonOperational>>, MarkNonOperationalMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postDailyOperationsNonOperational(data,fetchOptions)
+          return  markNonOperational(data,fetchOptions)
         }
 
 
@@ -465,57 +497,60 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostDailyOperationsNonOperationalMutationResult = NonNullable<Awaited<ReturnType<typeof postDailyOperationsNonOperational>>>
-    export type PostDailyOperationsNonOperationalMutationBody = PostDailyOperationsNonOperationalBody
-    export type PostDailyOperationsNonOperationalMutationError = PostDailyOperationsNonOperational401 | PostDailyOperationsNonOperational403 | PostDailyOperationsNonOperational409 | PostDailyOperationsNonOperational422 | PostDailyOperationsNonOperational423
-    export type PostDailyOperationsNonOperationalMutationVariables = {data: PostDailyOperationsNonOperationalBody}
+    export type MarkNonOperationalMutationResult = NonNullable<Awaited<ReturnType<typeof markNonOperational>>>
+    export type MarkNonOperationalMutationBody = MarkNonOperationalBody
+    export type MarkNonOperationalMutationError = MarkNonOperational401 | MarkNonOperational403 | MarkNonOperational404 | MarkNonOperational409 | MarkNonOperational422 | MarkNonOperational423
+    export type MarkNonOperationalMutationVariables = {data: MarkNonOperationalBody}
 
-    /** @summary Tandai hari tidak beroperasi */
-export const usePostDailyOperationsNonOperational = <TError = PostDailyOperationsNonOperational401 | PostDailyOperationsNonOperational403 | PostDailyOperationsNonOperational409 | PostDailyOperationsNonOperational422 | PostDailyOperationsNonOperational423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsNonOperational>>, TError,PostDailyOperationsNonOperationalMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Khusus Pemilik. Menandai satu unit usaha tidak beroperasi pada tanggal tertentu tanpa membuat transaksi penjualan.
+ * @summary Tandai hari tidak beroperasi
+ */
+export const useMarkNonOperational = <TError = MarkNonOperational401 | MarkNonOperational403 | MarkNonOperational404 | MarkNonOperational409 | MarkNonOperational422 | MarkNonOperational423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markNonOperational>>, TError,MarkNonOperationalMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postDailyOperationsNonOperational>>,
+        Awaited<ReturnType<typeof markNonOperational>>,
         TError,
-        PostDailyOperationsNonOperationalMutationVariables,
+        MarkNonOperationalMutationVariables,
         TContext
       > => {
-      return useMutation(getPostDailyOperationsNonOperationalMutationOptions(options), queryClient);
+      return useMutation(getMarkNonOperationalMutationOptions(options), queryClient);
     }
-    export type getDailyOperationsIdClosingSummaryResponse200 = {
-  data: GetDailyOperationsIdClosingSummary200
+    export type getClosingSummaryResponse200 = {
+  data: GetClosingSummary200
   status: 200
 }
 
-export type getDailyOperationsIdClosingSummaryResponse401 = {
-  data: GetDailyOperationsIdClosingSummary401
+export type getClosingSummaryResponse401 = {
+  data: GetClosingSummary401
   status: 401
 }
 
-export type getDailyOperationsIdClosingSummaryResponse403 = {
-  data: GetDailyOperationsIdClosingSummary403
+export type getClosingSummaryResponse403 = {
+  data: GetClosingSummary403
   status: 403
 }
 
-export type getDailyOperationsIdClosingSummaryResponse404 = {
-  data: GetDailyOperationsIdClosingSummary404
+export type getClosingSummaryResponse404 = {
+  data: GetClosingSummary404
   status: 404
 }
 
-export type getDailyOperationsIdClosingSummaryResponse423 = {
-  data: GetDailyOperationsIdClosingSummary423
+export type getClosingSummaryResponse423 = {
+  data: GetClosingSummary423
   status: 423
 }
 
-export type getDailyOperationsIdClosingSummaryResponseSuccess = (getDailyOperationsIdClosingSummaryResponse200) & {
+export type getClosingSummaryResponseSuccess = (getClosingSummaryResponse200) & {
   headers: Headers;
 };
-export type getDailyOperationsIdClosingSummaryResponseError = (getDailyOperationsIdClosingSummaryResponse401 | getDailyOperationsIdClosingSummaryResponse403 | getDailyOperationsIdClosingSummaryResponse404 | getDailyOperationsIdClosingSummaryResponse423) & {
+export type getClosingSummaryResponseError = (getClosingSummaryResponse401 | getClosingSummaryResponse403 | getClosingSummaryResponse404 | getClosingSummaryResponse423) & {
   headers: Headers;
 };
 
-export type getDailyOperationsIdClosingSummaryResponse = (getDailyOperationsIdClosingSummaryResponseSuccess | getDailyOperationsIdClosingSummaryResponseError)
+export type getClosingSummaryResponse = (getClosingSummaryResponseSuccess | getClosingSummaryResponseError)
 
-export const getGetDailyOperationsIdClosingSummaryUrl = (id: number,) => {
+export const getGetClosingSummaryUrl = (id: number,) => {
 
 
 
@@ -524,11 +559,12 @@ export const getGetDailyOperationsIdClosingSummaryUrl = (id: number,) => {
 }
 
 /**
+ * Khusus Pemilik. Mengembalikan ringkasan transaksi, kas, bon, pengeluaran, kulakan, transfer, stok menipis/habis, dan transaksi tertunda sebelum penutupan.
  * @summary Ringkasan sebelum penutupan
  */
-export const getDailyOperationsIdClosingSummary = async (id: number, options?: RequestInit): Promise<getDailyOperationsIdClosingSummaryResponse> => {
+export const getClosingSummary = async (id: number, options?: RequestInit): Promise<getClosingSummaryResponse> => {
 
-  const res = await fetch(getGetDailyOperationsIdClosingSummaryUrl(id),
+  const res = await fetch(getGetClosingSummaryUrl(id),
   {
     ...options,
     method: 'GET'
@@ -540,77 +576,89 @@ export const getDailyOperationsIdClosingSummary = async (id: number, options?: R
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getDailyOperationsIdClosingSummaryResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getDailyOperationsIdClosingSummaryResponse
+  const data: getClosingSummaryResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getClosingSummaryResponse
 }
 
 
 
 
 
-export const getGetDailyOperationsIdClosingSummaryQueryKey = (id: number,) => {
+export const getGetClosingSummaryQueryKey = (id: number,) => {
     return [
     `/api/v1/daily-operations/${id}/closing-summary`
     ] as const;
     }
 
 
-export const getGetDailyOperationsIdClosingSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError = GetDailyOperationsIdClosingSummary401 | GetDailyOperationsIdClosingSummary403 | GetDailyOperationsIdClosingSummary404 | GetDailyOperationsIdClosingSummary423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError, TData>>, fetch?: RequestInit}
+export const getGetClosingSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getClosingSummary>>, TError = GetClosingSummary401 | GetClosingSummary403 | GetClosingSummary404 | GetClosingSummary423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClosingSummary>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDailyOperationsIdClosingSummaryQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetClosingSummaryQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>> = ({ signal }) => getDailyOperationsIdClosingSummary(id, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getClosingSummary>>> = ({ signal }) => getClosingSummary(id, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getClosingSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDailyOperationsIdClosingSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>>
-export type GetDailyOperationsIdClosingSummaryQueryError = GetDailyOperationsIdClosingSummary401 | GetDailyOperationsIdClosingSummary403 | GetDailyOperationsIdClosingSummary404 | GetDailyOperationsIdClosingSummary423
+export type GetClosingSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getClosingSummary>>>
+export type GetClosingSummaryQueryError = GetClosingSummary401 | GetClosingSummary403 | GetClosingSummary404 | GetClosingSummary423
 
 
-/** @summary Ringkasan sebelum penutupan */
-export function useGetDailyOperationsIdClosingSummary<TData = Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError = GetDailyOperationsIdClosingSummary401 | GetDailyOperationsIdClosingSummary403 | GetDailyOperationsIdClosingSummary404 | GetDailyOperationsIdClosingSummary423>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError, TData>> & Pick<
+/**
+ * Khusus Pemilik. Mengembalikan ringkasan transaksi, kas, bon, pengeluaran, kulakan, transfer, stok menipis/habis, dan transaksi tertunda sebelum penutupan.
+ * @summary Ringkasan sebelum penutupan
+ */
+export function useGetClosingSummary<TData = Awaited<ReturnType<typeof getClosingSummary>>, TError = GetClosingSummary401 | GetClosingSummary403 | GetClosingSummary404 | GetClosingSummary423>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClosingSummary>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>,
+          Awaited<ReturnType<typeof getClosingSummary>>,
           TError,
-          Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>
+          Awaited<ReturnType<typeof getClosingSummary>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Ringkasan sebelum penutupan */
-export function useGetDailyOperationsIdClosingSummary<TData = Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError = GetDailyOperationsIdClosingSummary401 | GetDailyOperationsIdClosingSummary403 | GetDailyOperationsIdClosingSummary404 | GetDailyOperationsIdClosingSummary423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError, TData>> & Pick<
+/**
+ * Khusus Pemilik. Mengembalikan ringkasan transaksi, kas, bon, pengeluaran, kulakan, transfer, stok menipis/habis, dan transaksi tertunda sebelum penutupan.
+ * @summary Ringkasan sebelum penutupan
+ */
+export function useGetClosingSummary<TData = Awaited<ReturnType<typeof getClosingSummary>>, TError = GetClosingSummary401 | GetClosingSummary403 | GetClosingSummary404 | GetClosingSummary423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClosingSummary>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>,
+          Awaited<ReturnType<typeof getClosingSummary>>,
           TError,
-          Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>
+          Awaited<ReturnType<typeof getClosingSummary>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Ringkasan sebelum penutupan */
-export function useGetDailyOperationsIdClosingSummary<TData = Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError = GetDailyOperationsIdClosingSummary401 | GetDailyOperationsIdClosingSummary403 | GetDailyOperationsIdClosingSummary404 | GetDailyOperationsIdClosingSummary423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Khusus Pemilik. Mengembalikan ringkasan transaksi, kas, bon, pengeluaran, kulakan, transfer, stok menipis/habis, dan transaksi tertunda sebelum penutupan.
+ * @summary Ringkasan sebelum penutupan
+ */
+export function useGetClosingSummary<TData = Awaited<ReturnType<typeof getClosingSummary>>, TError = GetClosingSummary401 | GetClosingSummary403 | GetClosingSummary404 | GetClosingSummary423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClosingSummary>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Ringkasan sebelum penutupan */
-export function useGetDailyOperationsIdClosingSummary<TData = Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError = GetDailyOperationsIdClosingSummary401 | GetDailyOperationsIdClosingSummary403 | GetDailyOperationsIdClosingSummary404 | GetDailyOperationsIdClosingSummary423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDailyOperationsIdClosingSummary>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Khusus Pemilik. Mengembalikan ringkasan transaksi, kas, bon, pengeluaran, kulakan, transfer, stok menipis/habis, dan transaksi tertunda sebelum penutupan.
+ * @summary Ringkasan sebelum penutupan
+ */
+export function useGetClosingSummary<TData = Awaited<ReturnType<typeof getClosingSummary>>, TError = GetClosingSummary401 | GetClosingSummary403 | GetClosingSummary404 | GetClosingSummary423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClosingSummary>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDailyOperationsIdClosingSummaryQueryOptions(id,options)
+  const queryOptions = getGetClosingSummaryQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -622,51 +670,51 @@ export function useGetDailyOperationsIdClosingSummary<TData = Awaited<ReturnType
 
 
 
-export type postDailyOperationsIdCloseResponse200 = {
-  data: PostDailyOperationsIdClose200
+export type closeDailyOperationResponse200 = {
+  data: CloseDailyOperation200
   status: 200
 }
 
-export type postDailyOperationsIdCloseResponse401 = {
-  data: PostDailyOperationsIdClose401
+export type closeDailyOperationResponse401 = {
+  data: CloseDailyOperation401
   status: 401
 }
 
-export type postDailyOperationsIdCloseResponse403 = {
-  data: PostDailyOperationsIdClose403
+export type closeDailyOperationResponse403 = {
+  data: CloseDailyOperation403
   status: 403
 }
 
-export type postDailyOperationsIdCloseResponse404 = {
-  data: PostDailyOperationsIdClose404
+export type closeDailyOperationResponse404 = {
+  data: CloseDailyOperation404
   status: 404
 }
 
-export type postDailyOperationsIdCloseResponse409 = {
-  data: PostDailyOperationsIdClose409
+export type closeDailyOperationResponse409 = {
+  data: CloseDailyOperation409
   status: 409
 }
 
-export type postDailyOperationsIdCloseResponse422 = {
-  data: PostDailyOperationsIdClose422
+export type closeDailyOperationResponse422 = {
+  data: CloseDailyOperation422
   status: 422
 }
 
-export type postDailyOperationsIdCloseResponse423 = {
-  data: PostDailyOperationsIdClose423
+export type closeDailyOperationResponse423 = {
+  data: CloseDailyOperation423
   status: 423
 }
 
-export type postDailyOperationsIdCloseResponseSuccess = (postDailyOperationsIdCloseResponse200) & {
+export type closeDailyOperationResponseSuccess = (closeDailyOperationResponse200) & {
   headers: Headers;
 };
-export type postDailyOperationsIdCloseResponseError = (postDailyOperationsIdCloseResponse401 | postDailyOperationsIdCloseResponse403 | postDailyOperationsIdCloseResponse404 | postDailyOperationsIdCloseResponse409 | postDailyOperationsIdCloseResponse422 | postDailyOperationsIdCloseResponse423) & {
+export type closeDailyOperationResponseError = (closeDailyOperationResponse401 | closeDailyOperationResponse403 | closeDailyOperationResponse404 | closeDailyOperationResponse409 | closeDailyOperationResponse422 | closeDailyOperationResponse423) & {
   headers: Headers;
 };
 
-export type postDailyOperationsIdCloseResponse = (postDailyOperationsIdCloseResponseSuccess | postDailyOperationsIdCloseResponseError)
+export type closeDailyOperationResponse = (closeDailyOperationResponseSuccess | closeDailyOperationResponseError)
 
-export const getPostDailyOperationsIdCloseUrl = (id: number,) => {
+export const getCloseDailyOperationUrl = (id: number,) => {
 
 
 
@@ -675,39 +723,39 @@ export const getPostDailyOperationsIdCloseUrl = (id: number,) => {
 }
 
 /**
- * Selisih tidak nol wajib disertai difference_reason (422). Bila ada transaksi belum tersinkron, server menjawab 409 PENDING_SYNC kecuali confirm_pending_sync=true. Selisih dicatat sebagai cash_difference, bukan pengeluaran (FIN-011).
+ * Khusus Pemilik (Decision Log nomor 6). Selisih tidak nol wajib disertai difference_reason (422). Selisih dicatat sebagai cash_difference, bukan pengeluaran operasional (FIN-011).
  * @summary Tutup hari: input kas fisik, hitung selisih
  */
-export const postDailyOperationsIdClose = async (id: number,
-    postDailyOperationsIdCloseBody: PostDailyOperationsIdCloseBody, options?: RequestInit): Promise<postDailyOperationsIdCloseResponse> => {
+export const closeDailyOperation = async (id: number,
+    closeDailyOperationBody: CloseDailyOperationBody, options?: RequestInit): Promise<closeDailyOperationResponse> => {
 
-  const res = await fetch(getPostDailyOperationsIdCloseUrl(id),
+  const res = await fetch(getCloseDailyOperationUrl(id),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postDailyOperationsIdCloseBody)
+    body: JSON.stringify(closeDailyOperationBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postDailyOperationsIdCloseResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postDailyOperationsIdCloseResponse
+  const data: closeDailyOperationResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as closeDailyOperationResponse
 }
 
 
 
 
 
-export const getPostDailyOperationsIdCloseMutationKey = () => ['postDailyOperationsIdClose'] as const;
+export const getCloseDailyOperationMutationKey = () => ['closeDailyOperation'] as const;
 
-export const getPostDailyOperationsIdCloseMutationOptions = <TError = PostDailyOperationsIdClose401 | PostDailyOperationsIdClose403 | PostDailyOperationsIdClose404 | PostDailyOperationsIdClose409 | PostDailyOperationsIdClose422 | PostDailyOperationsIdClose423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsIdClose>>, TError,PostDailyOperationsIdCloseMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsIdClose>>, TError,PostDailyOperationsIdCloseMutationVariables, TContext> => {
+export const getCloseDailyOperationMutationOptions = <TError = CloseDailyOperation401 | CloseDailyOperation403 | CloseDailyOperation404 | CloseDailyOperation409 | CloseDailyOperation422 | CloseDailyOperation423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeDailyOperation>>, TError,CloseDailyOperationMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof closeDailyOperation>>, TError,CloseDailyOperationMutationVariables, TContext> => {
 
-const mutationKey = getPostDailyOperationsIdCloseMutationKey();
+const mutationKey = getCloseDailyOperationMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -717,10 +765,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postDailyOperationsIdClose>>, PostDailyOperationsIdCloseMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof closeDailyOperation>>, CloseDailyOperationMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  postDailyOperationsIdClose(id,data,fetchOptions)
+          return  closeDailyOperation(id,data,fetchOptions)
         }
 
 
@@ -730,60 +778,70 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostDailyOperationsIdCloseMutationResult = NonNullable<Awaited<ReturnType<typeof postDailyOperationsIdClose>>>
-    export type PostDailyOperationsIdCloseMutationBody = PostDailyOperationsIdCloseBody
-    export type PostDailyOperationsIdCloseMutationError = PostDailyOperationsIdClose401 | PostDailyOperationsIdClose403 | PostDailyOperationsIdClose404 | PostDailyOperationsIdClose409 | PostDailyOperationsIdClose422 | PostDailyOperationsIdClose423
-    export type PostDailyOperationsIdCloseMutationVariables = {id: number;data: PostDailyOperationsIdCloseBody}
+    export type CloseDailyOperationMutationResult = NonNullable<Awaited<ReturnType<typeof closeDailyOperation>>>
+    export type CloseDailyOperationMutationBody = CloseDailyOperationBody
+    export type CloseDailyOperationMutationError = CloseDailyOperation401 | CloseDailyOperation403 | CloseDailyOperation404 | CloseDailyOperation409 | CloseDailyOperation422 | CloseDailyOperation423
+    export type CloseDailyOperationMutationVariables = {id: number;data: CloseDailyOperationBody}
 
     /**
- * Selisih tidak nol wajib disertai difference_reason (422). Bila ada transaksi belum tersinkron, server menjawab 409 PENDING_SYNC kecuali confirm_pending_sync=true. Selisih dicatat sebagai cash_difference, bukan pengeluaran (FIN-011).
+ * Khusus Pemilik (Decision Log nomor 6). Selisih tidak nol wajib disertai difference_reason (422). Selisih dicatat sebagai cash_difference, bukan pengeluaran operasional (FIN-011).
  * @summary Tutup hari: input kas fisik, hitung selisih
  */
-export const usePostDailyOperationsIdClose = <TError = PostDailyOperationsIdClose401 | PostDailyOperationsIdClose403 | PostDailyOperationsIdClose404 | PostDailyOperationsIdClose409 | PostDailyOperationsIdClose422 | PostDailyOperationsIdClose423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsIdClose>>, TError,PostDailyOperationsIdCloseMutationVariables, TContext>, fetch?: RequestInit}
+export const useCloseDailyOperation = <TError = CloseDailyOperation401 | CloseDailyOperation403 | CloseDailyOperation404 | CloseDailyOperation409 | CloseDailyOperation422 | CloseDailyOperation423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeDailyOperation>>, TError,CloseDailyOperationMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postDailyOperationsIdClose>>,
+        Awaited<ReturnType<typeof closeDailyOperation>>,
         TError,
-        PostDailyOperationsIdCloseMutationVariables,
+        CloseDailyOperationMutationVariables,
         TContext
       > => {
-      return useMutation(getPostDailyOperationsIdCloseMutationOptions(options), queryClient);
+      return useMutation(getCloseDailyOperationMutationOptions(options), queryClient);
     }
-    export type postDailyOperationsIdCorrectionsResponse200 = {
-  data: PostDailyOperationsIdCorrections200
+    export type correctDailyOperationResponse200 = {
+  data: CorrectDailyOperation200
   status: 200
 }
 
-export type postDailyOperationsIdCorrectionsResponse401 = {
-  data: PostDailyOperationsIdCorrections401
+export type correctDailyOperationResponse401 = {
+  data: CorrectDailyOperation401
   status: 401
 }
 
-export type postDailyOperationsIdCorrectionsResponse403 = {
-  data: PostDailyOperationsIdCorrections403
+export type correctDailyOperationResponse403 = {
+  data: CorrectDailyOperation403
   status: 403
 }
 
-export type postDailyOperationsIdCorrectionsResponse422 = {
-  data: PostDailyOperationsIdCorrections422
+export type correctDailyOperationResponse404 = {
+  data: CorrectDailyOperation404
+  status: 404
+}
+
+export type correctDailyOperationResponse409 = {
+  data: CorrectDailyOperation409
+  status: 409
+}
+
+export type correctDailyOperationResponse422 = {
+  data: CorrectDailyOperation422
   status: 422
 }
 
-export type postDailyOperationsIdCorrectionsResponse423 = {
-  data: PostDailyOperationsIdCorrections423
+export type correctDailyOperationResponse423 = {
+  data: CorrectDailyOperation423
   status: 423
 }
 
-export type postDailyOperationsIdCorrectionsResponseSuccess = (postDailyOperationsIdCorrectionsResponse200) & {
+export type correctDailyOperationResponseSuccess = (correctDailyOperationResponse200) & {
   headers: Headers;
 };
-export type postDailyOperationsIdCorrectionsResponseError = (postDailyOperationsIdCorrectionsResponse401 | postDailyOperationsIdCorrectionsResponse403 | postDailyOperationsIdCorrectionsResponse422 | postDailyOperationsIdCorrectionsResponse423) & {
+export type correctDailyOperationResponseError = (correctDailyOperationResponse401 | correctDailyOperationResponse403 | correctDailyOperationResponse404 | correctDailyOperationResponse409 | correctDailyOperationResponse422 | correctDailyOperationResponse423) & {
   headers: Headers;
 };
 
-export type postDailyOperationsIdCorrectionsResponse = (postDailyOperationsIdCorrectionsResponseSuccess | postDailyOperationsIdCorrectionsResponseError)
+export type correctDailyOperationResponse = (correctDailyOperationResponseSuccess | correctDailyOperationResponseError)
 
-export const getPostDailyOperationsIdCorrectionsUrl = (id: number,) => {
+export const getCorrectDailyOperationUrl = (id: number,) => {
 
 
 
@@ -792,38 +850,39 @@ export const getPostDailyOperationsIdCorrectionsUrl = (id: number,) => {
 }
 
 /**
+ * Khusus Pemilik (Decision Log nomor 12). Mencatat nilai sebelum/sesudah, aktor, waktu server, alasan, dan referensi asal tanpa menghapus penutupan awal.
  * @summary Koreksi data hari yang sudah ditutup
  */
-export const postDailyOperationsIdCorrections = async (id: number,
-    postDailyOperationsIdCorrectionsBody: PostDailyOperationsIdCorrectionsBody, options?: RequestInit): Promise<postDailyOperationsIdCorrectionsResponse> => {
+export const correctDailyOperation = async (id: number,
+    correctDailyOperationBody: CorrectDailyOperationBody, options?: RequestInit): Promise<correctDailyOperationResponse> => {
 
-  const res = await fetch(getPostDailyOperationsIdCorrectionsUrl(id),
+  const res = await fetch(getCorrectDailyOperationUrl(id),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postDailyOperationsIdCorrectionsBody)
+    body: JSON.stringify(correctDailyOperationBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postDailyOperationsIdCorrectionsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postDailyOperationsIdCorrectionsResponse
+  const data: correctDailyOperationResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as correctDailyOperationResponse
 }
 
 
 
 
 
-export const getPostDailyOperationsIdCorrectionsMutationKey = () => ['postDailyOperationsIdCorrections'] as const;
+export const getCorrectDailyOperationMutationKey = () => ['correctDailyOperation'] as const;
 
-export const getPostDailyOperationsIdCorrectionsMutationOptions = <TError = PostDailyOperationsIdCorrections401 | PostDailyOperationsIdCorrections403 | PostDailyOperationsIdCorrections422 | PostDailyOperationsIdCorrections423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsIdCorrections>>, TError,PostDailyOperationsIdCorrectionsMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsIdCorrections>>, TError,PostDailyOperationsIdCorrectionsMutationVariables, TContext> => {
+export const getCorrectDailyOperationMutationOptions = <TError = CorrectDailyOperation401 | CorrectDailyOperation403 | CorrectDailyOperation404 | CorrectDailyOperation409 | CorrectDailyOperation422 | CorrectDailyOperation423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof correctDailyOperation>>, TError,CorrectDailyOperationMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof correctDailyOperation>>, TError,CorrectDailyOperationMutationVariables, TContext> => {
 
-const mutationKey = getPostDailyOperationsIdCorrectionsMutationKey();
+const mutationKey = getCorrectDailyOperationMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -833,10 +892,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postDailyOperationsIdCorrections>>, PostDailyOperationsIdCorrectionsMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof correctDailyOperation>>, CorrectDailyOperationMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  postDailyOperationsIdCorrections(id,data,fetchOptions)
+          return  correctDailyOperation(id,data,fetchOptions)
         }
 
 
@@ -846,19 +905,22 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostDailyOperationsIdCorrectionsMutationResult = NonNullable<Awaited<ReturnType<typeof postDailyOperationsIdCorrections>>>
-    export type PostDailyOperationsIdCorrectionsMutationBody = PostDailyOperationsIdCorrectionsBody
-    export type PostDailyOperationsIdCorrectionsMutationError = PostDailyOperationsIdCorrections401 | PostDailyOperationsIdCorrections403 | PostDailyOperationsIdCorrections422 | PostDailyOperationsIdCorrections423
-    export type PostDailyOperationsIdCorrectionsMutationVariables = {id: number;data: PostDailyOperationsIdCorrectionsBody}
+    export type CorrectDailyOperationMutationResult = NonNullable<Awaited<ReturnType<typeof correctDailyOperation>>>
+    export type CorrectDailyOperationMutationBody = CorrectDailyOperationBody
+    export type CorrectDailyOperationMutationError = CorrectDailyOperation401 | CorrectDailyOperation403 | CorrectDailyOperation404 | CorrectDailyOperation409 | CorrectDailyOperation422 | CorrectDailyOperation423
+    export type CorrectDailyOperationMutationVariables = {id: number;data: CorrectDailyOperationBody}
 
-    /** @summary Koreksi data hari yang sudah ditutup */
-export const usePostDailyOperationsIdCorrections = <TError = PostDailyOperationsIdCorrections401 | PostDailyOperationsIdCorrections403 | PostDailyOperationsIdCorrections422 | PostDailyOperationsIdCorrections423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDailyOperationsIdCorrections>>, TError,PostDailyOperationsIdCorrectionsMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Khusus Pemilik (Decision Log nomor 12). Mencatat nilai sebelum/sesudah, aktor, waktu server, alasan, dan referensi asal tanpa menghapus penutupan awal.
+ * @summary Koreksi data hari yang sudah ditutup
+ */
+export const useCorrectDailyOperation = <TError = CorrectDailyOperation401 | CorrectDailyOperation403 | CorrectDailyOperation404 | CorrectDailyOperation409 | CorrectDailyOperation422 | CorrectDailyOperation423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof correctDailyOperation>>, TError,CorrectDailyOperationMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postDailyOperationsIdCorrections>>,
+        Awaited<ReturnType<typeof correctDailyOperation>>,
         TError,
-        PostDailyOperationsIdCorrectionsMutationVariables,
+        CorrectDailyOperationMutationVariables,
         TContext
       > => {
-      return useMutation(getPostDailyOperationsIdCorrectionsMutationOptions(options), queryClient);
+      return useMutation(getCorrectDailyOperationMutationOptions(options), queryClient);
     }

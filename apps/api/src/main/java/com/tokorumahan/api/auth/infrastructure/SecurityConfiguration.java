@@ -66,6 +66,11 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/api/v1/cash/balances", "/api/v1/cash/transactions").hasRole("OWNER")
                         .requestMatchers("/api/v1/owner-withdrawals", "/api/v1/owner-withdrawals/**").hasRole("OWNER")
                         .requestMatchers("/api/v1/cash-transfers", "/api/v1/cash-transfers/**").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/daily-operations/open").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/daily-operations/non-operational").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/daily-operations/*/closing-summary").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/daily-operations/*/close").hasRole("OWNER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/daily-operations/*/corrections").hasRole("OWNER")
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {

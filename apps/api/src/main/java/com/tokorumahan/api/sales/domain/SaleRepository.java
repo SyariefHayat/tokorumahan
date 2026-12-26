@@ -1,5 +1,6 @@
 package com.tokorumahan.api.sales.domain;
 
+import com.tokorumahan.api.sales.DailySalesSummary;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -63,4 +64,7 @@ public interface SaleRepository {
 
     /** Mengaitkan ID piutang (CRD) ke penjualan. */
     void attachReceivableId(long saleId, long receivableId, Instant now);
+
+    /** Mengagregasi penjualan selesai pada satu unit dalam rentang waktu [fromInclusive, toExclusive). */
+    DailySalesSummary summarizeDailyCompletedSales(UUID businessUnitId, Instant fromInclusive, Instant toExclusive);
 }
