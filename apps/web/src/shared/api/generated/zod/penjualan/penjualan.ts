@@ -9,120 +9,129 @@ import * as zod from 'zod';
 
 
 /**
- * Server menghitung harga, FIFO batch, total, kembalian, sisa bon, kas, dan stok dalam SATU transaksi database. Pengiriman ulang dengan client_uuid yang sama mengembalikan 200 dengan transaksi semula (tidak menggandakan). Saat online, stok kurang ditolak (409). Lewat /sync/batch, transaksi tetap diterima dan stok minus ditandai untuk ditinjau (OFF-008).
+ * Server menghitung harga dari batch aktual, total, kembalian, sisa bon, dan pengurangan stok dalam SATU transaksi database. Pengiriman ulang dengan client_uuid dan payload sama mengembalikan 200 dengan transaksi semula; client_uuid sama dengan payload berbeda ditolak 409. Saat online, stok kurang ditolak (409).
  * @summary Simpan transaksi penjualan (tunai, bon, atau campuran)
  */
-export const postSalesBodyItemsItemQuantityExclusiveMin = 0;
-export const postSalesBodyItemsItemQuantityMultipleOf = 0.001;
+export const createSaleBodyDeviceIdMax = 120;
 
-export const postSalesBodyItemsMin = 1;
+export const createSaleBodyItemsItemQuantityExclusiveMin = 0;
+export const createSaleBodyItemsItemQuantityMultipleOf = 0.001;
 
-export const postSalesBodyPaymentCashAmountMin = 0;
+export const createSaleBodyItemsMin = 1;
 
-export const postSalesBodyPaymentCashReceivedMin = 0;
+export const createSaleBodyPaymentCashAmountMin = 0;
+
+export const createSaleBodyPaymentCashReceivedMin = 0;
+
+export const createSaleBodyPaymentCustomerNameMax = 120;
+
+export const createSaleBodyNoteMax = 500;
 
 
 
-export const PostSalesBody = zod.object({
-  "client_uuid": zod.uuid().describe('Dibuat di perangkat; kunci idempotensi'),
-  "business_unit_id": zod.int(),
-  "sold_at": zod.iso.datetime({"offset":true}).optional(),
-  "device_id": zod.string().optional(),
+export const CreateSaleBody = zod.object({
+  "client_uuid": zod.uuid().describe('Dibuat di perangkat; kunci idempotensi (CON-08).'),
+  "business_unit_id": zod.uuid(),
+  "sold_at": zod.iso.datetime({"offset":true}).nullish(),
+  "device_id": zod.string().max(createSaleBodyDeviceIdMax).nullish(),
   "items": zod.array(zod.object({
   "product_id": zod.int(),
-  "quantity": zod.number().gt(postSalesBodyItemsItemQuantityExclusiveMin).multipleOf(postSalesBodyItemsItemQuantityMultipleOf)
-})).min(postSalesBodyItemsMin),
+  "quantity": zod.number().gt(createSaleBodyItemsItemQuantityExclusiveMin).multipleOf(createSaleBodyItemsItemQuantityMultipleOf),
+  "preferred_batch_id": zod.int().nullish().describe('Opsional. Batch fisik yang dipilih saat mengambil barang (CON-05).')
+})).min(createSaleBodyItemsMin),
   "payment": zod.object({
-  "cash_amount": zod.int().min(postSalesBodyPaymentCashAmountMin).describe('Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.'),
-  "cash_received": zod.int().min(postSalesBodyPaymentCashReceivedMin).optional().describe('Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).'),
-  "customer_id": zod.int().optional().describe('Wajib bila cash_amount < total (bon).')
+  "cash_amount": zod.int().min(createSaleBodyPaymentCashAmountMin).describe('Bagian total yang dibayar tunai. 0 = bon penuh; sama dengan total = tunai penuh.'),
+  "cash_received": zod.int().min(createSaleBodyPaymentCashReceivedMin).nullish().describe('Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).'),
+  "customer_id": zod.int().nullish().describe('Wajib bila cash_amount < total (bon).'),
+  "customer_name": zod.string().max(createSaleBodyPaymentCustomerNameMax).nullish().describe('Opsional. Nama pelanggan untuk ringkasan transaksi bon.')
 }),
-  "note": zod.string().optional()
-}).describe('Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server dari batch.')
+  "note": zod.string().max(createSaleBodyNoteMax).nullish()
+}).describe('Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server dari batch persediaan aktual.')
 
-export const postSalesResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin = 0;
+export const createSaleResponseDataTotalAmountMin = 0;
 
-export const postSalesResponseDataTotalAmountMin = 0;
+export const createSaleResponseDataItemsItemSubtotalMin = 0;
 
-export const postSalesResponseDataItemsItemSubtotalMin = 0;
+export const createSaleResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
 
-export const postSalesResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
+export const createSaleResponseDataItemsItemAllocationsItemLineTotalMin = 0;
 
-export const postSalesResponseDataItemsItemAllocationsItemLineTotalMin = 0;
+export const createSaleResponseDataPaymentCashAmountMin = 0;
 
-export const postSalesResponseDataPaymentCashAmountMin = 0;
+export const createSaleResponseDataPaymentCashReceivedMin = 0;
 
-export const postSalesResponseDataPaymentCashReceivedMin = 0;
+export const createSaleResponseDataPaymentChangeAmountMin = 0;
 
-export const postSalesResponseDataPaymentChangeAmountMin = 0;
-
-export const postSalesResponseDataPaymentBonAmountMin = 0;
+export const createSaleResponseDataPaymentBonAmountMin = 0;
 
 
 
-export const PostSalesResponse = zod.object({
+export const CreateSaleResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "sale_number": zod.string().optional(),
-  "client_uuid": zod.uuid().optional(),
-  "business_unit_id": zod.int().optional(),
-  "sold_at": zod.iso.datetime({"offset":true}).optional(),
-  "cashier": zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional()
-}).optional(),
-  "customer": zod.union([zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "phone": zod.string().nullish(),
-  "address": zod.string().nullish(),
+  "id": zod.int(),
+  "sale_number": zod.string(),
+  "client_uuid": zod.uuid(),
+  "business_unit_id": zod.uuid(),
+  "sold_at": zod.iso.datetime({"offset":true}),
+  "device_id": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
-  "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(postSalesResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
-}),zod.null()]).optional(),
-  "total_amount": zod.int().min(postSalesResponseDataTotalAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "status": zod.enum(['completed', 'cancelled']).optional(),
+  "cashier": zod.object({
+  "id": zod.int(),
+  "name": zod.string()
+}),
+  "customer_id": zod.int().nullish(),
+  "customer_name": zod.string().nullish(),
+  "total_amount": zod.int().min(createSaleResponseDataTotalAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "status": zod.enum(['completed', 'cancelled']),
   "items": zod.array(zod.object({
-  "product_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "quantity": zod.number().optional(),
-  "subtotal": zod.int().min(postSalesResponseDataItemsItemSubtotalMin).optional().describe('Rupiah, tanpa desimal'),
+  "product_id": zod.int(),
+  "name": zod.string(),
+  "quantity": zod.number(),
+  "subtotal": zod.int().min(createSaleResponseDataItemsItemSubtotalMin).describe('Rupiah, tanpa desimal'),
   "allocations": zod.array(zod.object({
-  "batch_id": zod.int().optional(),
-  "quantity": zod.number().optional(),
-  "unit_price": zod.int().min(postSalesResponseDataItemsItemAllocationsItemUnitPriceMin).optional().describe('Rupiah, tanpa desimal'),
-  "line_total": zod.int().min(postSalesResponseDataItemsItemAllocationsItemLineTotalMin).optional().describe('Rupiah, tanpa desimal'),
-  "unit_cost": zod.number().optional().describe('Hanya untuk Pemilik')
-})).optional()
-})).optional(),
+  "batch_id": zod.int(),
+  "quantity": zod.number(),
+  "unit_price": zod.int().min(createSaleResponseDataItemsItemAllocationsItemUnitPriceMin).describe('Rupiah, tanpa desimal'),
+  "line_total": zod.int().min(createSaleResponseDataItemsItemAllocationsItemLineTotalMin).describe('Rupiah, tanpa desimal'),
+  "unit_cost": zod.number().nullish().describe('Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)')
+}))
+})),
   "payment": zod.object({
-  "cash_amount": zod.int().min(postSalesResponseDataPaymentCashAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "cash_received": zod.int().min(postSalesResponseDataPaymentCashReceivedMin).optional().describe('Rupiah, tanpa desimal'),
-  "change_amount": zod.int().min(postSalesResponseDataPaymentChangeAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "bon_amount": zod.int().min(postSalesResponseDataPaymentBonAmountMin).optional().describe('Rupiah, tanpa desimal')
-}).optional(),
+  "cash_amount": zod.int().min(createSaleResponseDataPaymentCashAmountMin).describe('Rupiah, tanpa desimal'),
+  "cash_received": zod.int().min(createSaleResponseDataPaymentCashReceivedMin).describe('Rupiah, tanpa desimal'),
+  "change_amount": zod.int().min(createSaleResponseDataPaymentChangeAmountMin).describe('Rupiah, tanpa desimal'),
+  "bon_amount": zod.int().min(createSaleResponseDataPaymentBonAmountMin).describe('Rupiah, tanpa desimal')
+}),
   "receivable_id": zod.int().nullish(),
-  "stock_review_flagged": zod.boolean().optional()
-}).optional()
+  "stock_review_flagged": zod.boolean(),
+  "cancellation_reason": zod.string().nullish(),
+  "cancelled_by": zod.int().nullish(),
+  "cancelled_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
+})
 })
 
 /**
  * Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
  * @summary Cari riwayat transaksi
  */
-export const getSalesQueryPageDefault = 1;
-export const getSalesQueryPageMin = 1;
+export const listSalesQueryPageDefault = 1;
+export const listSalesQueryPageMin = 1;
 
-export const getSalesQueryPerPageDefault = 25;
-export const getSalesQueryPerPageMin = 1;
-export const getSalesQueryPerPageMax = 100;
+export const listSalesQueryPerPageDefault = 25;
+export const listSalesQueryPerPageMin = 1;
+export const listSalesQueryPerPageMax = 100;
 
 
 
-export const GetSalesQueryParams = zod.object({
+export const ListSalesQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
@@ -131,24 +140,35 @@ export const GetSalesQueryParams = zod.object({
   "customer_id": zod.int().optional(),
   "cashier_id": zod.int().optional().describe('Diabaikan untuk Kasir'),
   "status": zod.enum(['completed', 'cancelled']).optional(),
-  "page": zod.int().min(getSalesQueryPageMin).default(getSalesQueryPageDefault),
-  "per_page": zod.int().min(getSalesQueryPerPageMin).max(getSalesQueryPerPageMax).default(getSalesQueryPerPageDefault)
+  "page": zod.int().min(listSalesQueryPageMin).default(listSalesQueryPageDefault),
+  "per_page": zod.int().min(listSalesQueryPerPageMin).max(listSalesQueryPerPageMax).default(listSalesQueryPerPageDefault)
 })
 
-export const getSalesResponseDataItemTotalAmountMin = 0;
+export const listSalesResponseDataItemTotalAmountMin = 0;
+
+export const listSalesResponseDataItemCashAmountMin = 0;
+
+export const listSalesResponseDataItemBonAmountMin = 0;
+
+export const listSalesResponseDataItemCorrectionCountMin = 0;
 
 
 
-export const GetSalesResponse = zod.object({
+export const ListSalesResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "sale_number": zod.string().optional(),
-  "business_unit_id": zod.int().optional(),
-  "cashier_name": zod.string().optional(),
+  "id": zod.int(),
+  "sale_number": zod.string(),
+  "business_unit_id": zod.uuid(),
+  "cashier_id": zod.int(),
+  "cashier_name": zod.string(),
+  "customer_id": zod.int().nullish(),
   "customer_name": zod.string().nullish(),
-  "sold_at": zod.iso.datetime({"offset":true}).optional(),
-  "total_amount": zod.int().min(getSalesResponseDataItemTotalAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "status": zod.enum(['completed', 'cancelled']).optional()
+  "sold_at": zod.iso.datetime({"offset":true}),
+  "total_amount": zod.int().min(listSalesResponseDataItemTotalAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "cash_amount": zod.int().min(listSalesResponseDataItemCashAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "bon_amount": zod.int().min(listSalesResponseDataItemBonAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "status": zod.enum(['completed', 'cancelled']),
+  "correction_count": zod.int().min(listSalesResponseDataItemCorrectionCountMin)
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -158,264 +178,276 @@ export const GetSalesResponse = zod.object({
 })
 
 /**
+ * Mengembalikan detail transaksi penjualan. Kasir hanya dapat melihat transaksi miliknya sendiri tanpa harga modal.
  * @summary Detail dan ringkasan transaksi
  */
-export const GetSalesIdParams = zod.object({
+export const GetSaleByIdParams = zod.object({
   "id": zod.int()
 })
 
-export const getSalesIdResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin = 0;
+export const getSaleByIdResponseDataTotalAmountMin = 0;
 
-export const getSalesIdResponseDataTotalAmountMin = 0;
+export const getSaleByIdResponseDataItemsItemSubtotalMin = 0;
 
-export const getSalesIdResponseDataItemsItemSubtotalMin = 0;
+export const getSaleByIdResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
 
-export const getSalesIdResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
+export const getSaleByIdResponseDataItemsItemAllocationsItemLineTotalMin = 0;
 
-export const getSalesIdResponseDataItemsItemAllocationsItemLineTotalMin = 0;
+export const getSaleByIdResponseDataPaymentCashAmountMin = 0;
 
-export const getSalesIdResponseDataPaymentCashAmountMin = 0;
+export const getSaleByIdResponseDataPaymentCashReceivedMin = 0;
 
-export const getSalesIdResponseDataPaymentCashReceivedMin = 0;
+export const getSaleByIdResponseDataPaymentChangeAmountMin = 0;
 
-export const getSalesIdResponseDataPaymentChangeAmountMin = 0;
-
-export const getSalesIdResponseDataPaymentBonAmountMin = 0;
+export const getSaleByIdResponseDataPaymentBonAmountMin = 0;
 
 
 
-export const GetSalesIdResponse = zod.object({
+export const GetSaleByIdResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "sale_number": zod.string().optional(),
-  "client_uuid": zod.uuid().optional(),
-  "business_unit_id": zod.int().optional(),
-  "sold_at": zod.iso.datetime({"offset":true}).optional(),
-  "cashier": zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional()
-}).optional(),
-  "customer": zod.union([zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "phone": zod.string().nullish(),
-  "address": zod.string().nullish(),
+  "id": zod.int(),
+  "sale_number": zod.string(),
+  "client_uuid": zod.uuid(),
+  "business_unit_id": zod.uuid(),
+  "sold_at": zod.iso.datetime({"offset":true}),
+  "device_id": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
-  "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(getSalesIdResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
-}),zod.null()]).optional(),
-  "total_amount": zod.int().min(getSalesIdResponseDataTotalAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "status": zod.enum(['completed', 'cancelled']).optional(),
-  "items": zod.array(zod.object({
-  "product_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "quantity": zod.number().optional(),
-  "subtotal": zod.int().min(getSalesIdResponseDataItemsItemSubtotalMin).optional().describe('Rupiah, tanpa desimal'),
-  "allocations": zod.array(zod.object({
-  "batch_id": zod.int().optional(),
-  "quantity": zod.number().optional(),
-  "unit_price": zod.int().min(getSalesIdResponseDataItemsItemAllocationsItemUnitPriceMin).optional().describe('Rupiah, tanpa desimal'),
-  "line_total": zod.int().min(getSalesIdResponseDataItemsItemAllocationsItemLineTotalMin).optional().describe('Rupiah, tanpa desimal'),
-  "unit_cost": zod.number().optional().describe('Hanya untuk Pemilik')
-})).optional()
-})).optional(),
-  "payment": zod.object({
-  "cash_amount": zod.int().min(getSalesIdResponseDataPaymentCashAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "cash_received": zod.int().min(getSalesIdResponseDataPaymentCashReceivedMin).optional().describe('Rupiah, tanpa desimal'),
-  "change_amount": zod.int().min(getSalesIdResponseDataPaymentChangeAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "bon_amount": zod.int().min(getSalesIdResponseDataPaymentBonAmountMin).optional().describe('Rupiah, tanpa desimal')
-}).optional(),
-  "receivable_id": zod.int().nullish(),
-  "stock_review_flagged": zod.boolean().optional()
-})
-})
-
-/**
- * Stok dikembalikan ke batch asal, kas tunai dibalik (sale_refund), piutang ditandai cancelled. Riwayat tidak dihapus.
- * @summary Batalkan transaksi dengan alasan
- */
-export const PostSalesIdCancelParams = zod.object({
-  "id": zod.int()
-})
-
-export const postSalesIdCancelBodyReasonMin = 1;
-
-
-
-export const PostSalesIdCancelBody = zod.object({
-  "reason": zod.string().min(postSalesIdCancelBodyReasonMin)
-})
-
-export const postSalesIdCancelResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin = 0;
-
-export const postSalesIdCancelResponseDataTotalAmountMin = 0;
-
-export const postSalesIdCancelResponseDataItemsItemSubtotalMin = 0;
-
-export const postSalesIdCancelResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
-
-export const postSalesIdCancelResponseDataItemsItemAllocationsItemLineTotalMin = 0;
-
-export const postSalesIdCancelResponseDataPaymentCashAmountMin = 0;
-
-export const postSalesIdCancelResponseDataPaymentCashReceivedMin = 0;
-
-export const postSalesIdCancelResponseDataPaymentChangeAmountMin = 0;
-
-export const postSalesIdCancelResponseDataPaymentBonAmountMin = 0;
-
-
-
-export const PostSalesIdCancelResponse = zod.object({
-  "data": zod.object({
-  "id": zod.int().optional(),
-  "sale_number": zod.string().optional(),
-  "client_uuid": zod.uuid().optional(),
-  "business_unit_id": zod.int().optional(),
-  "sold_at": zod.iso.datetime({"offset":true}).optional(),
   "cashier": zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional()
-}).optional(),
-  "customer": zod.union([zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "phone": zod.string().nullish(),
-  "address": zod.string().nullish(),
-  "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
-  "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(postSalesIdCancelResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
-}),zod.null()]).optional(),
-  "total_amount": zod.int().min(postSalesIdCancelResponseDataTotalAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "status": zod.enum(['completed', 'cancelled']).optional(),
-  "items": zod.array(zod.object({
-  "product_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "quantity": zod.number().optional(),
-  "subtotal": zod.int().min(postSalesIdCancelResponseDataItemsItemSubtotalMin).optional().describe('Rupiah, tanpa desimal'),
-  "allocations": zod.array(zod.object({
-  "batch_id": zod.int().optional(),
-  "quantity": zod.number().optional(),
-  "unit_price": zod.int().min(postSalesIdCancelResponseDataItemsItemAllocationsItemUnitPriceMin).optional().describe('Rupiah, tanpa desimal'),
-  "line_total": zod.int().min(postSalesIdCancelResponseDataItemsItemAllocationsItemLineTotalMin).optional().describe('Rupiah, tanpa desimal'),
-  "unit_cost": zod.number().optional().describe('Hanya untuk Pemilik')
-})).optional()
-})).optional(),
-  "payment": zod.object({
-  "cash_amount": zod.int().min(postSalesIdCancelResponseDataPaymentCashAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "cash_received": zod.int().min(postSalesIdCancelResponseDataPaymentCashReceivedMin).optional().describe('Rupiah, tanpa desimal'),
-  "change_amount": zod.int().min(postSalesIdCancelResponseDataPaymentChangeAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "bon_amount": zod.int().min(postSalesIdCancelResponseDataPaymentBonAmountMin).optional().describe('Rupiah, tanpa desimal')
-}).optional(),
-  "receivable_id": zod.int().nullish(),
-  "stock_review_flagged": zod.boolean().optional()
-})
-})
-
-/**
- * Server membalik dampak lama lalu menerapkan yang baru secara atomik. Wewenang Kasir bergantung keputusan Pemilik (SRS bagian 9).
- * @summary Koreksi transaksi (nilai sebelum/sesudah tercatat)
- */
-export const PostSalesIdCorrectionsParams = zod.object({
-  "id": zod.int()
-})
-
-export const postSalesIdCorrectionsBodyReasonMin = 1;
-
-export const postSalesIdCorrectionsBodyItemsItemQuantityExclusiveMin = 0;
-export const postSalesIdCorrectionsBodyItemsItemQuantityMultipleOf = 0.001;
-
-export const postSalesIdCorrectionsBodyPaymentCashAmountMin = 0;
-
-export const postSalesIdCorrectionsBodyPaymentCashReceivedMin = 0;
-
-
-
-export const PostSalesIdCorrectionsBody = zod.object({
-  "reason": zod.string().min(postSalesIdCorrectionsBodyReasonMin),
+  "id": zod.int(),
+  "name": zod.string()
+}),
+  "customer_id": zod.int().nullish(),
+  "customer_name": zod.string().nullish(),
+  "total_amount": zod.int().min(getSaleByIdResponseDataTotalAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "status": zod.enum(['completed', 'cancelled']),
   "items": zod.array(zod.object({
   "product_id": zod.int(),
-  "quantity": zod.number().gt(postSalesIdCorrectionsBodyItemsItemQuantityExclusiveMin).multipleOf(postSalesIdCorrectionsBodyItemsItemQuantityMultipleOf)
-})).optional(),
+  "name": zod.string(),
+  "quantity": zod.number(),
+  "subtotal": zod.int().min(getSaleByIdResponseDataItemsItemSubtotalMin).describe('Rupiah, tanpa desimal'),
+  "allocations": zod.array(zod.object({
+  "batch_id": zod.int(),
+  "quantity": zod.number(),
+  "unit_price": zod.int().min(getSaleByIdResponseDataItemsItemAllocationsItemUnitPriceMin).describe('Rupiah, tanpa desimal'),
+  "line_total": zod.int().min(getSaleByIdResponseDataItemsItemAllocationsItemLineTotalMin).describe('Rupiah, tanpa desimal'),
+  "unit_cost": zod.number().nullish().describe('Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)')
+}))
+})),
   "payment": zod.object({
-  "cash_amount": zod.int().min(postSalesIdCorrectionsBodyPaymentCashAmountMin).describe('Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.'),
-  "cash_received": zod.int().min(postSalesIdCorrectionsBodyPaymentCashReceivedMin).optional().describe('Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).'),
-  "customer_id": zod.int().optional().describe('Wajib bila cash_amount < total (bon).')
-}).optional()
+  "cash_amount": zod.int().min(getSaleByIdResponseDataPaymentCashAmountMin).describe('Rupiah, tanpa desimal'),
+  "cash_received": zod.int().min(getSaleByIdResponseDataPaymentCashReceivedMin).describe('Rupiah, tanpa desimal'),
+  "change_amount": zod.int().min(getSaleByIdResponseDataPaymentChangeAmountMin).describe('Rupiah, tanpa desimal'),
+  "bon_amount": zod.int().min(getSaleByIdResponseDataPaymentBonAmountMin).describe('Rupiah, tanpa desimal')
+}),
+  "receivable_id": zod.int().nullish(),
+  "stock_review_flagged": zod.boolean(),
+  "cancellation_reason": zod.string().nullish(),
+  "cancelled_by": zod.int().nullish(),
+  "cancelled_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
+})
 })
 
-export const postSalesIdCorrectionsResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin = 0;
+/**
+ * Khusus Pemilik (Decision Log D-00). Stok dikembalikan ke batch asal, event pembatalan diterbitkan untuk kas dan piutang. Riwayat transaksi asal tidak dihapus.
+ * @summary Batalkan transaksi dengan alasan
+ */
+export const CancelSaleParams = zod.object({
+  "id": zod.int()
+})
 
-export const postSalesIdCorrectionsResponseDataTotalAmountMin = 0;
-
-export const postSalesIdCorrectionsResponseDataItemsItemSubtotalMin = 0;
-
-export const postSalesIdCorrectionsResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
-
-export const postSalesIdCorrectionsResponseDataItemsItemAllocationsItemLineTotalMin = 0;
-
-export const postSalesIdCorrectionsResponseDataPaymentCashAmountMin = 0;
-
-export const postSalesIdCorrectionsResponseDataPaymentCashReceivedMin = 0;
-
-export const postSalesIdCorrectionsResponseDataPaymentChangeAmountMin = 0;
-
-export const postSalesIdCorrectionsResponseDataPaymentBonAmountMin = 0;
+export const cancelSaleBodyReasonMin = 1;
+export const cancelSaleBodyReasonMax = 500;
 
 
 
-export const PostSalesIdCorrectionsResponse = zod.object({
+export const CancelSaleBody = zod.object({
+  "reason": zod.string().min(cancelSaleBodyReasonMin).max(cancelSaleBodyReasonMax)
+})
+
+export const cancelSaleResponseDataTotalAmountMin = 0;
+
+export const cancelSaleResponseDataItemsItemSubtotalMin = 0;
+
+export const cancelSaleResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
+
+export const cancelSaleResponseDataItemsItemAllocationsItemLineTotalMin = 0;
+
+export const cancelSaleResponseDataPaymentCashAmountMin = 0;
+
+export const cancelSaleResponseDataPaymentCashReceivedMin = 0;
+
+export const cancelSaleResponseDataPaymentChangeAmountMin = 0;
+
+export const cancelSaleResponseDataPaymentBonAmountMin = 0;
+
+
+
+export const CancelSaleResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "sale_number": zod.string().optional(),
-  "client_uuid": zod.uuid().optional(),
-  "business_unit_id": zod.int().optional(),
-  "sold_at": zod.iso.datetime({"offset":true}).optional(),
-  "cashier": zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional()
-}).optional(),
-  "customer": zod.union([zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "phone": zod.string().nullish(),
-  "address": zod.string().nullish(),
+  "id": zod.int(),
+  "sale_number": zod.string(),
+  "client_uuid": zod.uuid(),
+  "business_unit_id": zod.uuid(),
+  "sold_at": zod.iso.datetime({"offset":true}),
+  "device_id": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
-  "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(postSalesIdCorrectionsResponseDataCustomerOneTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
-}),zod.null()]).optional(),
-  "total_amount": zod.int().min(postSalesIdCorrectionsResponseDataTotalAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "status": zod.enum(['completed', 'cancelled']).optional(),
+  "cashier": zod.object({
+  "id": zod.int(),
+  "name": zod.string()
+}),
+  "customer_id": zod.int().nullish(),
+  "customer_name": zod.string().nullish(),
+  "total_amount": zod.int().min(cancelSaleResponseDataTotalAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "status": zod.enum(['completed', 'cancelled']),
   "items": zod.array(zod.object({
-  "product_id": zod.int().optional(),
-  "name": zod.string().optional(),
-  "quantity": zod.number().optional(),
-  "subtotal": zod.int().min(postSalesIdCorrectionsResponseDataItemsItemSubtotalMin).optional().describe('Rupiah, tanpa desimal'),
+  "product_id": zod.int(),
+  "name": zod.string(),
+  "quantity": zod.number(),
+  "subtotal": zod.int().min(cancelSaleResponseDataItemsItemSubtotalMin).describe('Rupiah, tanpa desimal'),
   "allocations": zod.array(zod.object({
-  "batch_id": zod.int().optional(),
-  "quantity": zod.number().optional(),
-  "unit_price": zod.int().min(postSalesIdCorrectionsResponseDataItemsItemAllocationsItemUnitPriceMin).optional().describe('Rupiah, tanpa desimal'),
-  "line_total": zod.int().min(postSalesIdCorrectionsResponseDataItemsItemAllocationsItemLineTotalMin).optional().describe('Rupiah, tanpa desimal'),
-  "unit_cost": zod.number().optional().describe('Hanya untuk Pemilik')
-})).optional()
-})).optional(),
+  "batch_id": zod.int(),
+  "quantity": zod.number(),
+  "unit_price": zod.int().min(cancelSaleResponseDataItemsItemAllocationsItemUnitPriceMin).describe('Rupiah, tanpa desimal'),
+  "line_total": zod.int().min(cancelSaleResponseDataItemsItemAllocationsItemLineTotalMin).describe('Rupiah, tanpa desimal'),
+  "unit_cost": zod.number().nullish().describe('Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)')
+}))
+})),
   "payment": zod.object({
-  "cash_amount": zod.int().min(postSalesIdCorrectionsResponseDataPaymentCashAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "cash_received": zod.int().min(postSalesIdCorrectionsResponseDataPaymentCashReceivedMin).optional().describe('Rupiah, tanpa desimal'),
-  "change_amount": zod.int().min(postSalesIdCorrectionsResponseDataPaymentChangeAmountMin).optional().describe('Rupiah, tanpa desimal'),
-  "bon_amount": zod.int().min(postSalesIdCorrectionsResponseDataPaymentBonAmountMin).optional().describe('Rupiah, tanpa desimal')
-}).optional(),
+  "cash_amount": zod.int().min(cancelSaleResponseDataPaymentCashAmountMin).describe('Rupiah, tanpa desimal'),
+  "cash_received": zod.int().min(cancelSaleResponseDataPaymentCashReceivedMin).describe('Rupiah, tanpa desimal'),
+  "change_amount": zod.int().min(cancelSaleResponseDataPaymentChangeAmountMin).describe('Rupiah, tanpa desimal'),
+  "bon_amount": zod.int().min(cancelSaleResponseDataPaymentBonAmountMin).describe('Rupiah, tanpa desimal')
+}),
   "receivable_id": zod.int().nullish(),
-  "stock_review_flagged": zod.boolean().optional()
+  "stock_review_flagged": zod.boolean(),
+  "cancellation_reason": zod.string().nullish(),
+  "cancelled_by": zod.int().nullish(),
+  "cancelled_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
+})
+})
+
+/**
+ * Server membalik dampak stok lama lalu menerapkan item dan pembayaran baru secara atomik serta mencatat nilai sebelum/sesudah. Kasir hanya boleh mengoreksi transaksinya sendiri pada hari operasional yang sama (Decision Log D-00 &
+ * @summary Koreksi transaksi (nilai sebelum/sesudah tercatat)
+ */
+export const CorrectSaleParams = zod.object({
+  "id": zod.int()
+})
+
+export const correctSaleBodyReasonMin = 1;
+export const correctSaleBodyReasonMax = 500;
+
+export const correctSaleBodyItemsItemQuantityExclusiveMin = 0;
+export const correctSaleBodyItemsItemQuantityMultipleOf = 0.001;
+
+export const correctSaleBodyItemsMin = 1;
+
+export const correctSaleBodyPaymentCashAmountMin = 0;
+
+export const correctSaleBodyPaymentCashReceivedMin = 0;
+
+export const correctSaleBodyPaymentCustomerNameMax = 120;
+
+
+
+export const CorrectSaleBody = zod.object({
+  "reason": zod.string().min(correctSaleBodyReasonMin).max(correctSaleBodyReasonMax),
+  "items": zod.array(zod.object({
+  "product_id": zod.int(),
+  "quantity": zod.number().gt(correctSaleBodyItemsItemQuantityExclusiveMin).multipleOf(correctSaleBodyItemsItemQuantityMultipleOf),
+  "preferred_batch_id": zod.int().nullish().describe('Opsional. Batch fisik yang dipilih saat mengambil barang (CON-05).')
+})).min(correctSaleBodyItemsMin),
+  "payment": zod.object({
+  "cash_amount": zod.int().min(correctSaleBodyPaymentCashAmountMin).describe('Bagian total yang dibayar tunai. 0 = bon penuh; sama dengan total = tunai penuh.'),
+  "cash_received": zod.int().min(correctSaleBodyPaymentCashReceivedMin).nullish().describe('Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).'),
+  "customer_id": zod.int().nullish().describe('Wajib bila cash_amount < total (bon).'),
+  "customer_name": zod.string().max(correctSaleBodyPaymentCustomerNameMax).nullish().describe('Opsional. Nama pelanggan untuk ringkasan transaksi bon.')
+})
+})
+
+export const correctSaleResponseDataTotalAmountMin = 0;
+
+export const correctSaleResponseDataItemsItemSubtotalMin = 0;
+
+export const correctSaleResponseDataItemsItemAllocationsItemUnitPriceMin = 0;
+
+export const correctSaleResponseDataItemsItemAllocationsItemLineTotalMin = 0;
+
+export const correctSaleResponseDataPaymentCashAmountMin = 0;
+
+export const correctSaleResponseDataPaymentCashReceivedMin = 0;
+
+export const correctSaleResponseDataPaymentChangeAmountMin = 0;
+
+export const correctSaleResponseDataPaymentBonAmountMin = 0;
+
+
+
+export const CorrectSaleResponse = zod.object({
+  "data": zod.object({
+  "id": zod.int(),
+  "sale_number": zod.string(),
+  "client_uuid": zod.uuid(),
+  "business_unit_id": zod.uuid(),
+  "sold_at": zod.iso.datetime({"offset":true}),
+  "device_id": zod.string().nullish(),
+  "note": zod.string().nullish(),
+  "cashier": zod.object({
+  "id": zod.int(),
+  "name": zod.string()
+}),
+  "customer_id": zod.int().nullish(),
+  "customer_name": zod.string().nullish(),
+  "total_amount": zod.int().min(correctSaleResponseDataTotalAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "status": zod.enum(['completed', 'cancelled']),
+  "items": zod.array(zod.object({
+  "product_id": zod.int(),
+  "name": zod.string(),
+  "quantity": zod.number(),
+  "subtotal": zod.int().min(correctSaleResponseDataItemsItemSubtotalMin).describe('Rupiah, tanpa desimal'),
+  "allocations": zod.array(zod.object({
+  "batch_id": zod.int(),
+  "quantity": zod.number(),
+  "unit_price": zod.int().min(correctSaleResponseDataItemsItemAllocationsItemUnitPriceMin).describe('Rupiah, tanpa desimal'),
+  "line_total": zod.int().min(correctSaleResponseDataItemsItemAllocationsItemLineTotalMin).describe('Rupiah, tanpa desimal'),
+  "unit_cost": zod.number().nullish().describe('Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)')
+}))
+})),
+  "payment": zod.object({
+  "cash_amount": zod.int().min(correctSaleResponseDataPaymentCashAmountMin).describe('Rupiah, tanpa desimal'),
+  "cash_received": zod.int().min(correctSaleResponseDataPaymentCashReceivedMin).describe('Rupiah, tanpa desimal'),
+  "change_amount": zod.int().min(correctSaleResponseDataPaymentChangeAmountMin).describe('Rupiah, tanpa desimal'),
+  "bon_amount": zod.int().min(correctSaleResponseDataPaymentBonAmountMin).describe('Rupiah, tanpa desimal')
+}),
+  "receivable_id": zod.int().nullish(),
+  "stock_review_flagged": zod.boolean(),
+  "cancellation_reason": zod.string().nullish(),
+  "cancelled_by": zod.int().nullish(),
+  "cancelled_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
 })
 })
 

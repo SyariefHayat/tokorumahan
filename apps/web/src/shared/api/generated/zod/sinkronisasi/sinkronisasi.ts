@@ -84,6 +84,8 @@ export const GetSyncBootstrapResponse = zod.object({
  * Tiap operasi diproses dalam transaksi database sendiri; satu kegagalan tidak membatalkan yang lain. Operasi yang sudah pernah diterapkan dijawab status 'duplicate' tanpa efek ganda. Stok kurang tidak menolak penjualan: status 'needs_review' dan stock_review_flags dibuat.
  * @summary Kirim transaksi offline (idempoten per client_uuid)
  */
+export const postSyncBatchBodyOperationsItemPayloadOneDeviceIdMax = 120;
+
 export const postSyncBatchBodyOperationsItemPayloadOneItemsItemQuantityExclusiveMin = 0;
 export const postSyncBatchBodyOperationsItemPayloadOneItemsItemQuantityMultipleOf = 0.001;
 
@@ -92,6 +94,10 @@ export const postSyncBatchBodyOperationsItemPayloadOneItemsMin = 1;
 export const postSyncBatchBodyOperationsItemPayloadOnePaymentCashAmountMin = 0;
 
 export const postSyncBatchBodyOperationsItemPayloadOnePaymentCashReceivedMin = 0;
+
+export const postSyncBatchBodyOperationsItemPayloadOnePaymentCustomerNameMax = 120;
+
+export const postSyncBatchBodyOperationsItemPayloadOneNoteMax = 500;
 
 export const postSyncBatchBodyOperationsItemPayloadTwoAmountMin = 1;
 
@@ -112,21 +118,23 @@ export const PostSyncBatchBody = zod.object({
   "client_uuid": zod.uuid(),
   "client_created_at": zod.iso.datetime({"offset":true}).optional(),
   "payload": zod.union([zod.object({
-  "client_uuid": zod.uuid().describe('Dibuat di perangkat; kunci idempotensi'),
-  "business_unit_id": zod.int(),
-  "sold_at": zod.iso.datetime({"offset":true}).optional(),
-  "device_id": zod.string().optional(),
+  "client_uuid": zod.uuid().describe('Dibuat di perangkat; kunci idempotensi (CON-08).'),
+  "business_unit_id": zod.uuid(),
+  "sold_at": zod.iso.datetime({"offset":true}).nullish(),
+  "device_id": zod.string().max(postSyncBatchBodyOperationsItemPayloadOneDeviceIdMax).nullish(),
   "items": zod.array(zod.object({
   "product_id": zod.int(),
-  "quantity": zod.number().gt(postSyncBatchBodyOperationsItemPayloadOneItemsItemQuantityExclusiveMin).multipleOf(postSyncBatchBodyOperationsItemPayloadOneItemsItemQuantityMultipleOf)
+  "quantity": zod.number().gt(postSyncBatchBodyOperationsItemPayloadOneItemsItemQuantityExclusiveMin).multipleOf(postSyncBatchBodyOperationsItemPayloadOneItemsItemQuantityMultipleOf),
+  "preferred_batch_id": zod.int().nullish().describe('Opsional. Batch fisik yang dipilih saat mengambil barang (CON-05).')
 })).min(postSyncBatchBodyOperationsItemPayloadOneItemsMin),
   "payment": zod.object({
-  "cash_amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadOnePaymentCashAmountMin).describe('Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.'),
-  "cash_received": zod.int().min(postSyncBatchBodyOperationsItemPayloadOnePaymentCashReceivedMin).optional().describe('Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).'),
-  "customer_id": zod.int().optional().describe('Wajib bila cash_amount < total (bon).')
+  "cash_amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadOnePaymentCashAmountMin).describe('Bagian total yang dibayar tunai. 0 = bon penuh; sama dengan total = tunai penuh.'),
+  "cash_received": zod.int().min(postSyncBatchBodyOperationsItemPayloadOnePaymentCashReceivedMin).nullish().describe('Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).'),
+  "customer_id": zod.int().nullish().describe('Wajib bila cash_amount < total (bon).'),
+  "customer_name": zod.string().max(postSyncBatchBodyOperationsItemPayloadOnePaymentCustomerNameMax).nullish().describe('Opsional. Nama pelanggan untuk ringkasan transaksi bon.')
 }),
-  "note": zod.string().optional()
-}).describe('Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server dari batch.'),zod.object({
+  "note": zod.string().max(postSyncBatchBodyOperationsItemPayloadOneNoteMax).nullish()
+}).describe('Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server dari batch persediaan aktual.'),zod.object({
   "client_uuid": zod.uuid(),
   "business_unit_id": zod.int(),
   "customer_id": zod.int(),

@@ -25,40 +25,41 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetSales200,
-  GetSales401,
-  GetSales403,
-  GetSales423,
-  GetSalesId200,
-  GetSalesId401,
-  GetSalesId403,
-  GetSalesId404,
-  GetSalesId423,
-  GetSalesParams,
-  PostSales200,
-  PostSales201,
-  PostSales401,
-  PostSales403,
-  PostSales409,
-  PostSales422,
-  PostSales423,
-  PostSalesBody,
-  PostSalesIdCancel200,
-  PostSalesIdCancel401,
-  PostSalesIdCancel403,
-  PostSalesIdCancel404,
-  PostSalesIdCancel409,
-  PostSalesIdCancel422,
-  PostSalesIdCancel423,
-  PostSalesIdCancelBody,
-  PostSalesIdCorrections200,
-  PostSalesIdCorrections401,
-  PostSalesIdCorrections403,
-  PostSalesIdCorrections404,
-  PostSalesIdCorrections409,
-  PostSalesIdCorrections422,
-  PostSalesIdCorrections423,
-  PostSalesIdCorrectionsBody
+  CancelSale200,
+  CancelSale401,
+  CancelSale403,
+  CancelSale404,
+  CancelSale409,
+  CancelSale422,
+  CancelSale423,
+  CancelSaleBody,
+  CorrectSale200,
+  CorrectSale401,
+  CorrectSale403,
+  CorrectSale404,
+  CorrectSale409,
+  CorrectSale422,
+  CorrectSale423,
+  CorrectSaleBody,
+  CreateSale200,
+  CreateSale201,
+  CreateSale401,
+  CreateSale403,
+  CreateSale404,
+  CreateSale409,
+  CreateSale422,
+  CreateSale423,
+  CreateSaleBody,
+  GetSaleById200,
+  GetSaleById401,
+  GetSaleById403,
+  GetSaleById404,
+  GetSaleById423,
+  ListSales200,
+  ListSales401,
+  ListSales403,
+  ListSales423,
+  ListSalesParams
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -100,51 +101,56 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type postSalesResponse200 = {
-  data: PostSales200
+export type createSaleResponse200 = {
+  data: CreateSale200
   status: 200
 }
 
-export type postSalesResponse201 = {
-  data: PostSales201
+export type createSaleResponse201 = {
+  data: CreateSale201
   status: 201
 }
 
-export type postSalesResponse401 = {
-  data: PostSales401
+export type createSaleResponse401 = {
+  data: CreateSale401
   status: 401
 }
 
-export type postSalesResponse403 = {
-  data: PostSales403
+export type createSaleResponse403 = {
+  data: CreateSale403
   status: 403
 }
 
-export type postSalesResponse409 = {
-  data: PostSales409
+export type createSaleResponse404 = {
+  data: CreateSale404
+  status: 404
+}
+
+export type createSaleResponse409 = {
+  data: CreateSale409
   status: 409
 }
 
-export type postSalesResponse422 = {
-  data: PostSales422
+export type createSaleResponse422 = {
+  data: CreateSale422
   status: 422
 }
 
-export type postSalesResponse423 = {
-  data: PostSales423
+export type createSaleResponse423 = {
+  data: CreateSale423
   status: 423
 }
 
-export type postSalesResponseSuccess = (postSalesResponse200 | postSalesResponse201) & {
+export type createSaleResponseSuccess = (createSaleResponse200 | createSaleResponse201) & {
   headers: Headers;
 };
-export type postSalesResponseError = (postSalesResponse401 | postSalesResponse403 | postSalesResponse409 | postSalesResponse422 | postSalesResponse423) & {
+export type createSaleResponseError = (createSaleResponse401 | createSaleResponse403 | createSaleResponse404 | createSaleResponse409 | createSaleResponse422 | createSaleResponse423) & {
   headers: Headers;
 };
 
-export type postSalesResponse = (postSalesResponseSuccess | postSalesResponseError)
+export type createSaleResponse = (createSaleResponseSuccess | createSaleResponseError)
 
-export const getPostSalesUrl = () => {
+export const getCreateSaleUrl = () => {
 
 
 
@@ -153,38 +159,38 @@ export const getPostSalesUrl = () => {
 }
 
 /**
- * Server menghitung harga, FIFO batch, total, kembalian, sisa bon, kas, dan stok dalam SATU transaksi database. Pengiriman ulang dengan client_uuid yang sama mengembalikan 200 dengan transaksi semula (tidak menggandakan). Saat online, stok kurang ditolak (409). Lewat /sync/batch, transaksi tetap diterima dan stok minus ditandai untuk ditinjau (OFF-008).
+ * Server menghitung harga dari batch aktual, total, kembalian, sisa bon, dan pengurangan stok dalam SATU transaksi database. Pengiriman ulang dengan client_uuid dan payload sama mengembalikan 200 dengan transaksi semula; client_uuid sama dengan payload berbeda ditolak 409. Saat online, stok kurang ditolak (409).
  * @summary Simpan transaksi penjualan (tunai, bon, atau campuran)
  */
-export const postSales = async (postSalesBody: PostSalesBody, options?: RequestInit): Promise<postSalesResponse> => {
+export const createSale = async (createSaleBody: CreateSaleBody, options?: RequestInit): Promise<createSaleResponse> => {
 
-  const res = await fetch(getPostSalesUrl(),
+  const res = await fetch(getCreateSaleUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postSalesBody)
+    body: JSON.stringify(createSaleBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postSalesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postSalesResponse
+  const data: createSaleResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createSaleResponse
 }
 
 
 
 
 
-export const getPostSalesMutationKey = () => ['postSales'] as const;
+export const getCreateSaleMutationKey = () => ['createSale'] as const;
 
-export const getPostSalesMutationOptions = <TError = PostSales401 | PostSales403 | PostSales409 | PostSales422 | PostSales423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSales>>, TError,PostSalesMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postSales>>, TError,PostSalesMutationVariables, TContext> => {
+export const getCreateSaleMutationOptions = <TError = CreateSale401 | CreateSale403 | CreateSale404 | CreateSale409 | CreateSale422 | CreateSale423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,CreateSaleMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,CreateSaleMutationVariables, TContext> => {
 
-const mutationKey = getPostSalesMutationKey();
+const mutationKey = getCreateSaleMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -194,10 +200,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postSales>>, PostSalesMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSale>>, CreateSaleMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postSales(data,fetchOptions)
+          return  createSale(data,fetchOptions)
         }
 
 
@@ -207,55 +213,55 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostSalesMutationResult = NonNullable<Awaited<ReturnType<typeof postSales>>>
-    export type PostSalesMutationBody = PostSalesBody
-    export type PostSalesMutationError = PostSales401 | PostSales403 | PostSales409 | PostSales422 | PostSales423
-    export type PostSalesMutationVariables = {data: PostSalesBody}
+    export type CreateSaleMutationResult = NonNullable<Awaited<ReturnType<typeof createSale>>>
+    export type CreateSaleMutationBody = CreateSaleBody
+    export type CreateSaleMutationError = CreateSale401 | CreateSale403 | CreateSale404 | CreateSale409 | CreateSale422 | CreateSale423
+    export type CreateSaleMutationVariables = {data: CreateSaleBody}
 
     /**
- * Server menghitung harga, FIFO batch, total, kembalian, sisa bon, kas, dan stok dalam SATU transaksi database. Pengiriman ulang dengan client_uuid yang sama mengembalikan 200 dengan transaksi semula (tidak menggandakan). Saat online, stok kurang ditolak (409). Lewat /sync/batch, transaksi tetap diterima dan stok minus ditandai untuk ditinjau (OFF-008).
+ * Server menghitung harga dari batch aktual, total, kembalian, sisa bon, dan pengurangan stok dalam SATU transaksi database. Pengiriman ulang dengan client_uuid dan payload sama mengembalikan 200 dengan transaksi semula; client_uuid sama dengan payload berbeda ditolak 409. Saat online, stok kurang ditolak (409).
  * @summary Simpan transaksi penjualan (tunai, bon, atau campuran)
  */
-export const usePostSales = <TError = PostSales401 | PostSales403 | PostSales409 | PostSales422 | PostSales423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSales>>, TError,PostSalesMutationVariables, TContext>, fetch?: RequestInit}
+export const useCreateSale = <TError = CreateSale401 | CreateSale403 | CreateSale404 | CreateSale409 | CreateSale422 | CreateSale423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,CreateSaleMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postSales>>,
+        Awaited<ReturnType<typeof createSale>>,
         TError,
-        PostSalesMutationVariables,
+        CreateSaleMutationVariables,
         TContext
       > => {
-      return useMutation(getPostSalesMutationOptions(options), queryClient);
+      return useMutation(getCreateSaleMutationOptions(options), queryClient);
     }
-    export type getSalesResponse200 = {
-  data: GetSales200
+    export type listSalesResponse200 = {
+  data: ListSales200
   status: 200
 }
 
-export type getSalesResponse401 = {
-  data: GetSales401
+export type listSalesResponse401 = {
+  data: ListSales401
   status: 401
 }
 
-export type getSalesResponse403 = {
-  data: GetSales403
+export type listSalesResponse403 = {
+  data: ListSales403
   status: 403
 }
 
-export type getSalesResponse423 = {
-  data: GetSales423
+export type listSalesResponse423 = {
+  data: ListSales423
   status: 423
 }
 
-export type getSalesResponseSuccess = (getSalesResponse200) & {
+export type listSalesResponseSuccess = (listSalesResponse200) & {
   headers: Headers;
 };
-export type getSalesResponseError = (getSalesResponse401 | getSalesResponse403 | getSalesResponse423) & {
+export type listSalesResponseError = (listSalesResponse401 | listSalesResponse403 | listSalesResponse423) & {
   headers: Headers;
 };
 
-export type getSalesResponse = (getSalesResponseSuccess | getSalesResponseError)
+export type listSalesResponse = (listSalesResponseSuccess | listSalesResponseError)
 
-export const getGetSalesUrl = (params?: GetSalesParams,) => {
+export const getListSalesUrl = (params?: ListSalesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -274,9 +280,9 @@ export const getGetSalesUrl = (params?: GetSalesParams,) => {
  * Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
  * @summary Cari riwayat transaksi
  */
-export const getSales = async (params?: GetSalesParams, options?: RequestInit): Promise<getSalesResponse> => {
+export const listSales = async (params?: ListSalesParams, options?: RequestInit): Promise<listSalesResponse> => {
 
-  const res = await fetch(getGetSalesUrl(params),
+  const res = await fetch(getListSalesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -288,53 +294,53 @@ export const getSales = async (params?: GetSalesParams, options?: RequestInit): 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getSalesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getSalesResponse
+  const data: listSalesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listSalesResponse
 }
 
 
 
 
 
-export const getGetSalesQueryKey = (params?: GetSalesParams,) => {
+export const getListSalesQueryKey = (params?: ListSalesParams,) => {
     return [
     `/api/v1/sales`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetSalesQueryOptions = <TData = Awaited<ReturnType<typeof getSales>>, TError = GetSales401 | GetSales403 | GetSales423>(params?: GetSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSales>>, TError, TData>>, fetch?: RequestInit}
+export const getListSalesQueryOptions = <TData = Awaited<ReturnType<typeof listSales>>, TError = ListSales401 | ListSales403 | ListSales423>(params?: ListSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSales>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetSalesQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListSalesQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSales>>> = ({ signal }) => getSales(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listSales>>> = ({ signal }) => listSales(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSales>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listSales>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetSalesQueryResult = NonNullable<Awaited<ReturnType<typeof getSales>>>
-export type GetSalesQueryError = GetSales401 | GetSales403 | GetSales423
+export type ListSalesQueryResult = NonNullable<Awaited<ReturnType<typeof listSales>>>
+export type ListSalesQueryError = ListSales401 | ListSales403 | ListSales423
 
 
 /**
  * Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
  * @summary Cari riwayat transaksi
  */
-export function useGetSales<TData = Awaited<ReturnType<typeof getSales>>, TError = GetSales401 | GetSales403 | GetSales423>(
- params: undefined |  GetSalesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSales>>, TError, TData>> & Pick<
+export function useListSales<TData = Awaited<ReturnType<typeof listSales>>, TError = ListSales401 | ListSales403 | ListSales423>(
+ params: undefined |  ListSalesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSales>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSales>>,
+          Awaited<ReturnType<typeof listSales>>,
           TError,
-          Awaited<ReturnType<typeof getSales>>
+          Awaited<ReturnType<typeof listSales>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
@@ -343,12 +349,12 @@ export function useGetSales<TData = Awaited<ReturnType<typeof getSales>>, TError
  * Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
  * @summary Cari riwayat transaksi
  */
-export function useGetSales<TData = Awaited<ReturnType<typeof getSales>>, TError = GetSales401 | GetSales403 | GetSales423>(
- params?: GetSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSales>>, TError, TData>> & Pick<
+export function useListSales<TData = Awaited<ReturnType<typeof listSales>>, TError = ListSales401 | ListSales403 | ListSales423>(
+ params?: ListSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSales>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSales>>,
+          Awaited<ReturnType<typeof listSales>>,
           TError,
-          Awaited<ReturnType<typeof getSales>>
+          Awaited<ReturnType<typeof listSales>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
@@ -357,20 +363,20 @@ export function useGetSales<TData = Awaited<ReturnType<typeof getSales>>, TError
  * Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
  * @summary Cari riwayat transaksi
  */
-export function useGetSales<TData = Awaited<ReturnType<typeof getSales>>, TError = GetSales401 | GetSales403 | GetSales423>(
- params?: GetSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSales>>, TError, TData>>, fetch?: RequestInit}
+export function useListSales<TData = Awaited<ReturnType<typeof listSales>>, TError = ListSales401 | ListSales403 | ListSales423>(
+ params?: ListSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSales>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * Kasir hanya melihat transaksi miliknya sendiri; Pemilik melihat semua.
  * @summary Cari riwayat transaksi
  */
-export function useGetSales<TData = Awaited<ReturnType<typeof getSales>>, TError = GetSales401 | GetSales403 | GetSales423>(
- params?: GetSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSales>>, TError, TData>>, fetch?: RequestInit}
+export function useListSales<TData = Awaited<ReturnType<typeof listSales>>, TError = ListSales401 | ListSales403 | ListSales423>(
+ params?: ListSalesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSales>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetSalesQueryOptions(params,options)
+  const queryOptions = getListSalesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -382,41 +388,41 @@ export function useGetSales<TData = Awaited<ReturnType<typeof getSales>>, TError
 
 
 
-export type getSalesIdResponse200 = {
-  data: GetSalesId200
+export type getSaleByIdResponse200 = {
+  data: GetSaleById200
   status: 200
 }
 
-export type getSalesIdResponse401 = {
-  data: GetSalesId401
+export type getSaleByIdResponse401 = {
+  data: GetSaleById401
   status: 401
 }
 
-export type getSalesIdResponse403 = {
-  data: GetSalesId403
+export type getSaleByIdResponse403 = {
+  data: GetSaleById403
   status: 403
 }
 
-export type getSalesIdResponse404 = {
-  data: GetSalesId404
+export type getSaleByIdResponse404 = {
+  data: GetSaleById404
   status: 404
 }
 
-export type getSalesIdResponse423 = {
-  data: GetSalesId423
+export type getSaleByIdResponse423 = {
+  data: GetSaleById423
   status: 423
 }
 
-export type getSalesIdResponseSuccess = (getSalesIdResponse200) & {
+export type getSaleByIdResponseSuccess = (getSaleByIdResponse200) & {
   headers: Headers;
 };
-export type getSalesIdResponseError = (getSalesIdResponse401 | getSalesIdResponse403 | getSalesIdResponse404 | getSalesIdResponse423) & {
+export type getSaleByIdResponseError = (getSaleByIdResponse401 | getSaleByIdResponse403 | getSaleByIdResponse404 | getSaleByIdResponse423) & {
   headers: Headers;
 };
 
-export type getSalesIdResponse = (getSalesIdResponseSuccess | getSalesIdResponseError)
+export type getSaleByIdResponse = (getSaleByIdResponseSuccess | getSaleByIdResponseError)
 
-export const getGetSalesIdUrl = (id: number,) => {
+export const getGetSaleByIdUrl = (id: number,) => {
 
 
 
@@ -425,11 +431,12 @@ export const getGetSalesIdUrl = (id: number,) => {
 }
 
 /**
+ * Mengembalikan detail transaksi penjualan. Kasir hanya dapat melihat transaksi miliknya sendiri tanpa harga modal.
  * @summary Detail dan ringkasan transaksi
  */
-export const getSalesId = async (id: number, options?: RequestInit): Promise<getSalesIdResponse> => {
+export const getSaleById = async (id: number, options?: RequestInit): Promise<getSaleByIdResponse> => {
 
-  const res = await fetch(getGetSalesIdUrl(id),
+  const res = await fetch(getGetSaleByIdUrl(id),
   {
     ...options,
     method: 'GET'
@@ -441,77 +448,89 @@ export const getSalesId = async (id: number, options?: RequestInit): Promise<get
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getSalesIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getSalesIdResponse
+  const data: getSaleByIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getSaleByIdResponse
 }
 
 
 
 
 
-export const getGetSalesIdQueryKey = (id: number,) => {
+export const getGetSaleByIdQueryKey = (id: number,) => {
     return [
     `/api/v1/sales/${id}`
     ] as const;
     }
 
 
-export const getGetSalesIdQueryOptions = <TData = Awaited<ReturnType<typeof getSalesId>>, TError = GetSalesId401 | GetSalesId403 | GetSalesId404 | GetSalesId423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSalesId>>, TError, TData>>, fetch?: RequestInit}
+export const getGetSaleByIdQueryOptions = <TData = Awaited<ReturnType<typeof getSaleById>>, TError = GetSaleById401 | GetSaleById403 | GetSaleById404 | GetSaleById423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSaleById>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetSalesIdQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetSaleByIdQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSalesId>>> = ({ signal }) => getSalesId(id, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSaleById>>> = ({ signal }) => getSaleById(id, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSalesId>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSaleById>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetSalesIdQueryResult = NonNullable<Awaited<ReturnType<typeof getSalesId>>>
-export type GetSalesIdQueryError = GetSalesId401 | GetSalesId403 | GetSalesId404 | GetSalesId423
+export type GetSaleByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getSaleById>>>
+export type GetSaleByIdQueryError = GetSaleById401 | GetSaleById403 | GetSaleById404 | GetSaleById423
 
 
-/** @summary Detail dan ringkasan transaksi */
-export function useGetSalesId<TData = Awaited<ReturnType<typeof getSalesId>>, TError = GetSalesId401 | GetSalesId403 | GetSalesId404 | GetSalesId423>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSalesId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan detail transaksi penjualan. Kasir hanya dapat melihat transaksi miliknya sendiri tanpa harga modal.
+ * @summary Detail dan ringkasan transaksi
+ */
+export function useGetSaleById<TData = Awaited<ReturnType<typeof getSaleById>>, TError = GetSaleById401 | GetSaleById403 | GetSaleById404 | GetSaleById423>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSaleById>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSalesId>>,
+          Awaited<ReturnType<typeof getSaleById>>,
           TError,
-          Awaited<ReturnType<typeof getSalesId>>
+          Awaited<ReturnType<typeof getSaleById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail dan ringkasan transaksi */
-export function useGetSalesId<TData = Awaited<ReturnType<typeof getSalesId>>, TError = GetSalesId401 | GetSalesId403 | GetSalesId404 | GetSalesId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSalesId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan detail transaksi penjualan. Kasir hanya dapat melihat transaksi miliknya sendiri tanpa harga modal.
+ * @summary Detail dan ringkasan transaksi
+ */
+export function useGetSaleById<TData = Awaited<ReturnType<typeof getSaleById>>, TError = GetSaleById401 | GetSaleById403 | GetSaleById404 | GetSaleById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSaleById>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSalesId>>,
+          Awaited<ReturnType<typeof getSaleById>>,
           TError,
-          Awaited<ReturnType<typeof getSalesId>>
+          Awaited<ReturnType<typeof getSaleById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail dan ringkasan transaksi */
-export function useGetSalesId<TData = Awaited<ReturnType<typeof getSalesId>>, TError = GetSalesId401 | GetSalesId403 | GetSalesId404 | GetSalesId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSalesId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan detail transaksi penjualan. Kasir hanya dapat melihat transaksi miliknya sendiri tanpa harga modal.
+ * @summary Detail dan ringkasan transaksi
+ */
+export function useGetSaleById<TData = Awaited<ReturnType<typeof getSaleById>>, TError = GetSaleById401 | GetSaleById403 | GetSaleById404 | GetSaleById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSaleById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail dan ringkasan transaksi */
-export function useGetSalesId<TData = Awaited<ReturnType<typeof getSalesId>>, TError = GetSalesId401 | GetSalesId403 | GetSalesId404 | GetSalesId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSalesId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan detail transaksi penjualan. Kasir hanya dapat melihat transaksi miliknya sendiri tanpa harga modal.
+ * @summary Detail dan ringkasan transaksi
+ */
+export function useGetSaleById<TData = Awaited<ReturnType<typeof getSaleById>>, TError = GetSaleById401 | GetSaleById403 | GetSaleById404 | GetSaleById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSaleById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetSalesIdQueryOptions(id,options)
+  const queryOptions = getGetSaleByIdQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -523,51 +542,51 @@ export function useGetSalesId<TData = Awaited<ReturnType<typeof getSalesId>>, TE
 
 
 
-export type postSalesIdCancelResponse200 = {
-  data: PostSalesIdCancel200
+export type cancelSaleResponse200 = {
+  data: CancelSale200
   status: 200
 }
 
-export type postSalesIdCancelResponse401 = {
-  data: PostSalesIdCancel401
+export type cancelSaleResponse401 = {
+  data: CancelSale401
   status: 401
 }
 
-export type postSalesIdCancelResponse403 = {
-  data: PostSalesIdCancel403
+export type cancelSaleResponse403 = {
+  data: CancelSale403
   status: 403
 }
 
-export type postSalesIdCancelResponse404 = {
-  data: PostSalesIdCancel404
+export type cancelSaleResponse404 = {
+  data: CancelSale404
   status: 404
 }
 
-export type postSalesIdCancelResponse409 = {
-  data: PostSalesIdCancel409
+export type cancelSaleResponse409 = {
+  data: CancelSale409
   status: 409
 }
 
-export type postSalesIdCancelResponse422 = {
-  data: PostSalesIdCancel422
+export type cancelSaleResponse422 = {
+  data: CancelSale422
   status: 422
 }
 
-export type postSalesIdCancelResponse423 = {
-  data: PostSalesIdCancel423
+export type cancelSaleResponse423 = {
+  data: CancelSale423
   status: 423
 }
 
-export type postSalesIdCancelResponseSuccess = (postSalesIdCancelResponse200) & {
+export type cancelSaleResponseSuccess = (cancelSaleResponse200) & {
   headers: Headers;
 };
-export type postSalesIdCancelResponseError = (postSalesIdCancelResponse401 | postSalesIdCancelResponse403 | postSalesIdCancelResponse404 | postSalesIdCancelResponse409 | postSalesIdCancelResponse422 | postSalesIdCancelResponse423) & {
+export type cancelSaleResponseError = (cancelSaleResponse401 | cancelSaleResponse403 | cancelSaleResponse404 | cancelSaleResponse409 | cancelSaleResponse422 | cancelSaleResponse423) & {
   headers: Headers;
 };
 
-export type postSalesIdCancelResponse = (postSalesIdCancelResponseSuccess | postSalesIdCancelResponseError)
+export type cancelSaleResponse = (cancelSaleResponseSuccess | cancelSaleResponseError)
 
-export const getPostSalesIdCancelUrl = (id: number,) => {
+export const getCancelSaleUrl = (id: number,) => {
 
 
 
@@ -576,39 +595,39 @@ export const getPostSalesIdCancelUrl = (id: number,) => {
 }
 
 /**
- * Stok dikembalikan ke batch asal, kas tunai dibalik (sale_refund), piutang ditandai cancelled. Riwayat tidak dihapus.
+ * Khusus Pemilik (Decision Log D-00). Stok dikembalikan ke batch asal, event pembatalan diterbitkan untuk kas dan piutang. Riwayat transaksi asal tidak dihapus.
  * @summary Batalkan transaksi dengan alasan
  */
-export const postSalesIdCancel = async (id: number,
-    postSalesIdCancelBody: PostSalesIdCancelBody, options?: RequestInit): Promise<postSalesIdCancelResponse> => {
+export const cancelSale = async (id: number,
+    cancelSaleBody: CancelSaleBody, options?: RequestInit): Promise<cancelSaleResponse> => {
 
-  const res = await fetch(getPostSalesIdCancelUrl(id),
+  const res = await fetch(getCancelSaleUrl(id),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postSalesIdCancelBody)
+    body: JSON.stringify(cancelSaleBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postSalesIdCancelResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postSalesIdCancelResponse
+  const data: cancelSaleResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as cancelSaleResponse
 }
 
 
 
 
 
-export const getPostSalesIdCancelMutationKey = () => ['postSalesIdCancel'] as const;
+export const getCancelSaleMutationKey = () => ['cancelSale'] as const;
 
-export const getPostSalesIdCancelMutationOptions = <TError = PostSalesIdCancel401 | PostSalesIdCancel403 | PostSalesIdCancel404 | PostSalesIdCancel409 | PostSalesIdCancel422 | PostSalesIdCancel423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSalesIdCancel>>, TError,PostSalesIdCancelMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postSalesIdCancel>>, TError,PostSalesIdCancelMutationVariables, TContext> => {
+export const getCancelSaleMutationOptions = <TError = CancelSale401 | CancelSale403 | CancelSale404 | CancelSale409 | CancelSale422 | CancelSale423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelSale>>, TError,CancelSaleMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof cancelSale>>, TError,CancelSaleMutationVariables, TContext> => {
 
-const mutationKey = getPostSalesIdCancelMutationKey();
+const mutationKey = getCancelSaleMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -618,10 +637,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postSalesIdCancel>>, PostSalesIdCancelMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancelSale>>, CancelSaleMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  postSalesIdCancel(id,data,fetchOptions)
+          return  cancelSale(id,data,fetchOptions)
         }
 
 
@@ -631,70 +650,70 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostSalesIdCancelMutationResult = NonNullable<Awaited<ReturnType<typeof postSalesIdCancel>>>
-    export type PostSalesIdCancelMutationBody = PostSalesIdCancelBody
-    export type PostSalesIdCancelMutationError = PostSalesIdCancel401 | PostSalesIdCancel403 | PostSalesIdCancel404 | PostSalesIdCancel409 | PostSalesIdCancel422 | PostSalesIdCancel423
-    export type PostSalesIdCancelMutationVariables = {id: number;data: PostSalesIdCancelBody}
+    export type CancelSaleMutationResult = NonNullable<Awaited<ReturnType<typeof cancelSale>>>
+    export type CancelSaleMutationBody = CancelSaleBody
+    export type CancelSaleMutationError = CancelSale401 | CancelSale403 | CancelSale404 | CancelSale409 | CancelSale422 | CancelSale423
+    export type CancelSaleMutationVariables = {id: number;data: CancelSaleBody}
 
     /**
- * Stok dikembalikan ke batch asal, kas tunai dibalik (sale_refund), piutang ditandai cancelled. Riwayat tidak dihapus.
+ * Khusus Pemilik (Decision Log D-00). Stok dikembalikan ke batch asal, event pembatalan diterbitkan untuk kas dan piutang. Riwayat transaksi asal tidak dihapus.
  * @summary Batalkan transaksi dengan alasan
  */
-export const usePostSalesIdCancel = <TError = PostSalesIdCancel401 | PostSalesIdCancel403 | PostSalesIdCancel404 | PostSalesIdCancel409 | PostSalesIdCancel422 | PostSalesIdCancel423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSalesIdCancel>>, TError,PostSalesIdCancelMutationVariables, TContext>, fetch?: RequestInit}
+export const useCancelSale = <TError = CancelSale401 | CancelSale403 | CancelSale404 | CancelSale409 | CancelSale422 | CancelSale423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelSale>>, TError,CancelSaleMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postSalesIdCancel>>,
+        Awaited<ReturnType<typeof cancelSale>>,
         TError,
-        PostSalesIdCancelMutationVariables,
+        CancelSaleMutationVariables,
         TContext
       > => {
-      return useMutation(getPostSalesIdCancelMutationOptions(options), queryClient);
+      return useMutation(getCancelSaleMutationOptions(options), queryClient);
     }
-    export type postSalesIdCorrectionsResponse200 = {
-  data: PostSalesIdCorrections200
+    export type correctSaleResponse200 = {
+  data: CorrectSale200
   status: 200
 }
 
-export type postSalesIdCorrectionsResponse401 = {
-  data: PostSalesIdCorrections401
+export type correctSaleResponse401 = {
+  data: CorrectSale401
   status: 401
 }
 
-export type postSalesIdCorrectionsResponse403 = {
-  data: PostSalesIdCorrections403
+export type correctSaleResponse403 = {
+  data: CorrectSale403
   status: 403
 }
 
-export type postSalesIdCorrectionsResponse404 = {
-  data: PostSalesIdCorrections404
+export type correctSaleResponse404 = {
+  data: CorrectSale404
   status: 404
 }
 
-export type postSalesIdCorrectionsResponse409 = {
-  data: PostSalesIdCorrections409
+export type correctSaleResponse409 = {
+  data: CorrectSale409
   status: 409
 }
 
-export type postSalesIdCorrectionsResponse422 = {
-  data: PostSalesIdCorrections422
+export type correctSaleResponse422 = {
+  data: CorrectSale422
   status: 422
 }
 
-export type postSalesIdCorrectionsResponse423 = {
-  data: PostSalesIdCorrections423
+export type correctSaleResponse423 = {
+  data: CorrectSale423
   status: 423
 }
 
-export type postSalesIdCorrectionsResponseSuccess = (postSalesIdCorrectionsResponse200) & {
+export type correctSaleResponseSuccess = (correctSaleResponse200) & {
   headers: Headers;
 };
-export type postSalesIdCorrectionsResponseError = (postSalesIdCorrectionsResponse401 | postSalesIdCorrectionsResponse403 | postSalesIdCorrectionsResponse404 | postSalesIdCorrectionsResponse409 | postSalesIdCorrectionsResponse422 | postSalesIdCorrectionsResponse423) & {
+export type correctSaleResponseError = (correctSaleResponse401 | correctSaleResponse403 | correctSaleResponse404 | correctSaleResponse409 | correctSaleResponse422 | correctSaleResponse423) & {
   headers: Headers;
 };
 
-export type postSalesIdCorrectionsResponse = (postSalesIdCorrectionsResponseSuccess | postSalesIdCorrectionsResponseError)
+export type correctSaleResponse = (correctSaleResponseSuccess | correctSaleResponseError)
 
-export const getPostSalesIdCorrectionsUrl = (id: number,) => {
+export const getCorrectSaleUrl = (id: number,) => {
 
 
 
@@ -703,39 +722,39 @@ export const getPostSalesIdCorrectionsUrl = (id: number,) => {
 }
 
 /**
- * Server membalik dampak lama lalu menerapkan yang baru secara atomik. Wewenang Kasir bergantung keputusan Pemilik (SRS bagian 9).
+ * Server membalik dampak stok lama lalu menerapkan item dan pembayaran baru secara atomik serta mencatat nilai sebelum/sesudah. Kasir hanya boleh mengoreksi transaksinya sendiri pada hari operasional yang sama (Decision Log D-00 &
  * @summary Koreksi transaksi (nilai sebelum/sesudah tercatat)
  */
-export const postSalesIdCorrections = async (id: number,
-    postSalesIdCorrectionsBody: PostSalesIdCorrectionsBody, options?: RequestInit): Promise<postSalesIdCorrectionsResponse> => {
+export const correctSale = async (id: number,
+    correctSaleBody: CorrectSaleBody, options?: RequestInit): Promise<correctSaleResponse> => {
 
-  const res = await fetch(getPostSalesIdCorrectionsUrl(id),
+  const res = await fetch(getCorrectSaleUrl(id),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postSalesIdCorrectionsBody)
+    body: JSON.stringify(correctSaleBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postSalesIdCorrectionsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postSalesIdCorrectionsResponse
+  const data: correctSaleResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as correctSaleResponse
 }
 
 
 
 
 
-export const getPostSalesIdCorrectionsMutationKey = () => ['postSalesIdCorrections'] as const;
+export const getCorrectSaleMutationKey = () => ['correctSale'] as const;
 
-export const getPostSalesIdCorrectionsMutationOptions = <TError = PostSalesIdCorrections401 | PostSalesIdCorrections403 | PostSalesIdCorrections404 | PostSalesIdCorrections409 | PostSalesIdCorrections422 | PostSalesIdCorrections423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSalesIdCorrections>>, TError,PostSalesIdCorrectionsMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postSalesIdCorrections>>, TError,PostSalesIdCorrectionsMutationVariables, TContext> => {
+export const getCorrectSaleMutationOptions = <TError = CorrectSale401 | CorrectSale403 | CorrectSale404 | CorrectSale409 | CorrectSale422 | CorrectSale423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof correctSale>>, TError,CorrectSaleMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof correctSale>>, TError,CorrectSaleMutationVariables, TContext> => {
 
-const mutationKey = getPostSalesIdCorrectionsMutationKey();
+const mutationKey = getCorrectSaleMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -745,10 +764,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postSalesIdCorrections>>, PostSalesIdCorrectionsMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof correctSale>>, CorrectSaleMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  postSalesIdCorrections(id,data,fetchOptions)
+          return  correctSale(id,data,fetchOptions)
         }
 
 
@@ -758,22 +777,22 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostSalesIdCorrectionsMutationResult = NonNullable<Awaited<ReturnType<typeof postSalesIdCorrections>>>
-    export type PostSalesIdCorrectionsMutationBody = PostSalesIdCorrectionsBody
-    export type PostSalesIdCorrectionsMutationError = PostSalesIdCorrections401 | PostSalesIdCorrections403 | PostSalesIdCorrections404 | PostSalesIdCorrections409 | PostSalesIdCorrections422 | PostSalesIdCorrections423
-    export type PostSalesIdCorrectionsMutationVariables = {id: number;data: PostSalesIdCorrectionsBody}
+    export type CorrectSaleMutationResult = NonNullable<Awaited<ReturnType<typeof correctSale>>>
+    export type CorrectSaleMutationBody = CorrectSaleBody
+    export type CorrectSaleMutationError = CorrectSale401 | CorrectSale403 | CorrectSale404 | CorrectSale409 | CorrectSale422 | CorrectSale423
+    export type CorrectSaleMutationVariables = {id: number;data: CorrectSaleBody}
 
     /**
- * Server membalik dampak lama lalu menerapkan yang baru secara atomik. Wewenang Kasir bergantung keputusan Pemilik (SRS bagian 9).
+ * Server membalik dampak stok lama lalu menerapkan item dan pembayaran baru secara atomik serta mencatat nilai sebelum/sesudah. Kasir hanya boleh mengoreksi transaksinya sendiri pada hari operasional yang sama (Decision Log D-00 &
  * @summary Koreksi transaksi (nilai sebelum/sesudah tercatat)
  */
-export const usePostSalesIdCorrections = <TError = PostSalesIdCorrections401 | PostSalesIdCorrections403 | PostSalesIdCorrections404 | PostSalesIdCorrections409 | PostSalesIdCorrections422 | PostSalesIdCorrections423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSalesIdCorrections>>, TError,PostSalesIdCorrectionsMutationVariables, TContext>, fetch?: RequestInit}
+export const useCorrectSale = <TError = CorrectSale401 | CorrectSale403 | CorrectSale404 | CorrectSale409 | CorrectSale422 | CorrectSale423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof correctSale>>, TError,CorrectSaleMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postSalesIdCorrections>>,
+        Awaited<ReturnType<typeof correctSale>>,
         TError,
-        PostSalesIdCorrectionsMutationVariables,
+        CorrectSaleMutationVariables,
         TContext
       > => {
-      return useMutation(getPostSalesIdCorrectionsMutationOptions(options), queryClient);
+      return useMutation(getCorrectSaleMutationOptions(options), queryClient);
     }
