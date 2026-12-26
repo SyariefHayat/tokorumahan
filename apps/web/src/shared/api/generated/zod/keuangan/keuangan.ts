@@ -9,42 +9,43 @@ import * as zod from 'zod';
 
 
 /**
- * Saldo tiap unit tidak pernah digabung (RPT-016).
+ * Saldo tiap unit usaha selalu ditampilkan terpisah dan tidak pernah digabung (RPT-016, CON-02).
  * @summary Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
  */
-export const GetCashBalancesQueryParams = zod.object({
+export const ListCashBalancesQueryParams = zod.object({
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)')
 })
 
-export const getCashBalancesResponseDataItemCashSalesMin = 0;
+export const listCashBalancesResponseDataItemReceivablePaymentsMin = 0;
 
-export const getCashBalancesResponseDataItemReceivablePaymentsMin = 0;
+export const listCashBalancesResponseDataItemExpensesMin = 0;
 
-export const getCashBalancesResponseDataItemExpensesMin = 0;
+export const listCashBalancesResponseDataItemOwnerWithdrawalsMin = 0;
 
-export const getCashBalancesResponseDataItemOwnerWithdrawalsMin = 0;
+export const listCashBalancesResponseDataItemTransfersInMin = 0;
 
-export const getCashBalancesResponseDataItemTransfersInMin = 0;
+export const listCashBalancesResponseDataItemTransfersOutMin = 0;
 
-export const getCashBalancesResponseDataItemTransfersOutMin = 0;
-
-export const getCashBalancesResponseDataItemStockPurchasesMin = 0;
+export const listCashBalancesResponseDataItemStockPurchasesMin = 0;
 
 
 
-export const GetCashBalancesResponse = zod.object({
+export const ListCashBalancesResponse = zod.object({
   "data": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "balance": zod.int().optional(),
-  "cash_sales": zod.int().min(getCashBalancesResponseDataItemCashSalesMin).optional().describe('Rupiah, tanpa desimal'),
-  "receivable_payments": zod.int().min(getCashBalancesResponseDataItemReceivablePaymentsMin).optional().describe('Rupiah, tanpa desimal'),
-  "expenses": zod.int().min(getCashBalancesResponseDataItemExpensesMin).optional().describe('Rupiah, tanpa desimal'),
-  "owner_withdrawals": zod.int().min(getCashBalancesResponseDataItemOwnerWithdrawalsMin).optional().describe('Rupiah, tanpa desimal'),
-  "transfers_in": zod.int().min(getCashBalancesResponseDataItemTransfersInMin).optional().describe('Rupiah, tanpa desimal'),
-  "transfers_out": zod.int().min(getCashBalancesResponseDataItemTransfersOutMin).optional().describe('Rupiah, tanpa desimal'),
-  "stock_purchases": zod.int().min(getCashBalancesResponseDataItemStockPurchasesMin).optional().describe('Rupiah, tanpa desimal'),
-  "cash_difference": zod.int().optional()
+  "business_unit_id": zod.uuid(),
+  "business_unit_code": zod.string(),
+  "business_unit_name": zod.string(),
+  "opening_balance": zod.int().describe('Rupiah, tanpa desimal (CON-01)'),
+  "balance": zod.int().describe('Saldo kas sistem unit usaha (Rupiah, tanpa desimal)'),
+  "cash_sales": zod.int().describe('Penerimaan bersih penjualan tunai (sale_cash + sale_refund + sale_correction)'),
+  "receivable_payments": zod.int().min(listCashBalancesResponseDataItemReceivablePaymentsMin).describe('Penerimaan pembayaran bon/piutang (Rupiah, tanpa desimal)'),
+  "expenses": zod.int().min(listCashBalancesResponseDataItemExpensesMin).describe('Pengeluaran operasional (Rupiah, tanpa desimal)'),
+  "owner_withdrawals": zod.int().min(listCashBalancesResponseDataItemOwnerWithdrawalsMin).describe('Penarikan rumah tangga Pemilik (Rupiah, tanpa desimal)'),
+  "transfers_in": zod.int().min(listCashBalancesResponseDataItemTransfersInMin).describe('Transfer internal masuk (Rupiah, tanpa desimal)'),
+  "transfers_out": zod.int().min(listCashBalancesResponseDataItemTransfersOutMin).describe('Transfer internal keluar (Rupiah, tanpa desimal)'),
+  "stock_purchases": zod.int().min(listCashBalancesResponseDataItemStockPurchasesMin).describe('Pembayaran kulakan dari kas, bukan HPP (Rupiah, tanpa desimal)'),
+  "cash_difference": zod.int().describe('Selisih kas terpisah dari pengeluaran operasional')
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -54,36 +55,39 @@ export const GetCashBalancesResponse = zod.object({
 })
 
 /**
+ * Mengembalikan catatan ledger kas append-only per unit usaha dengan filter jenis aktivitas dan rentang tanggal WIB (khusus Pemilik).
  * @summary Buku kas
  */
-export const getCashTransactionsQueryPageDefault = 1;
-export const getCashTransactionsQueryPageMin = 1;
+export const listCashTransactionsQueryPageDefault = 1;
+export const listCashTransactionsQueryPageMin = 1;
 
-export const getCashTransactionsQueryPerPageDefault = 25;
-export const getCashTransactionsQueryPerPageMin = 1;
-export const getCashTransactionsQueryPerPageMax = 100;
+export const listCashTransactionsQueryPerPageDefault = 25;
+export const listCashTransactionsQueryPerPageMin = 1;
+export const listCashTransactionsQueryPerPageMax = 100;
 
 
 
-export const GetCashTransactionsQueryParams = zod.object({
+export const ListCashTransactionsQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "txn_type": zod.string().optional(),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
-  "page": zod.int().min(getCashTransactionsQueryPageMin).default(getCashTransactionsQueryPageDefault),
-  "per_page": zod.int().min(getCashTransactionsQueryPerPageMin).max(getCashTransactionsQueryPerPageMax).default(getCashTransactionsQueryPerPageDefault)
+  "page": zod.int().min(listCashTransactionsQueryPageMin).default(listCashTransactionsQueryPageDefault),
+  "per_page": zod.int().min(listCashTransactionsQueryPerPageMin).max(listCashTransactionsQueryPerPageMax).default(listCashTransactionsQueryPerPageDefault)
 })
 
-export const GetCashTransactionsResponse = zod.object({
+export const ListCashTransactionsResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "txn_type": zod.string().optional(),
-  "amount": zod.int().optional().describe('+ masuk, - keluar'),
-  "operation_date": zod.iso.date().optional(),
-  "occurred_at": zod.iso.datetime({"offset":true}).optional(),
-  "created_by": zod.int().optional(),
-  "note": zod.string().optional()
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "txn_type": zod.string(),
+  "amount": zod.int().describe('+ masuk, - keluar (Rupiah, tanpa desimal)'),
+  "operation_date": zod.iso.date(),
+  "occurred_at": zod.iso.datetime({"offset":true}),
+  "source_type": zod.string().nullish(),
+  "source_id": zod.int().nullish(),
+  "created_by": zod.int(),
+  "note": zod.string().nullish()
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -93,77 +97,74 @@ export const GetCashTransactionsResponse = zod.object({
 })
 
 /**
- * Memicu notifikasi ke Pemilik. Wewenang Kasir menunggu konfirmasi (SRS bagian 9).
+ * Mencatat pengeluaran operasional oleh Pemilik atau Kasir (Decision Log D-00), menulis ledger kas keluar, dan menerbitkan notifikasi dalam aplikasi ke Pemilik. Idempoten berdasarkan client_uuid.
  * @summary Catat pengeluaran operasional
  */
-export const postExpensesBodyAmountMin = 1;
+export const createExpenseBodyAmountMin = 1;
 
-export const postExpensesBodyDescriptionMin = 1;
+export const createExpenseBodyDescriptionMin = 1;
+export const createExpenseBodyDescriptionMax = 500;
 
 
 
-export const PostExpensesBody = zod.object({
+export const CreateExpenseBody = zod.object({
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(postExpensesBodyAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createExpenseBodyAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
   "expense_date": zod.iso.date(),
-  "description": zod.string().min(postExpensesBodyDescriptionMin)
+  "description": zod.string().min(createExpenseBodyDescriptionMin).max(createExpenseBodyDescriptionMax)
 })
 
-export const postExpensesResponseDataAmountMin = 1;
-
-export const postExpensesResponseDataDescriptionMin = 1;
+export const createExpenseResponseDataAmountMin = 1;
 
 
 
-export const PostExpensesResponse = zod.object({
+export const CreateExpenseResponse = zod.object({
   "data": zod.object({
+  "id": zod.int(),
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(postExpensesResponseDataAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createExpenseResponseDataAmountMin).describe('Rupiah, tanpa desimal'),
   "expense_date": zod.iso.date(),
-  "description": zod.string().min(postExpensesResponseDataDescriptionMin),
-  "id": zod.int().optional(),
-  "recorded_by": zod.int().optional()
-}).optional()
+  "description": zod.string(),
+  "recorded_by": zod.int()
+})
 })
 
 /**
- * Kasir hanya melihat pengeluaran yang ia catat.
- * @summary Daftar pengeluaran
+ * Kasir hanya melihat pengeluaran operasional yang ia catat; Pemilik melihat semua.
+ * @summary Daftar pengeluaran operasional
  */
-export const getExpensesQueryPageDefault = 1;
-export const getExpensesQueryPageMin = 1;
+export const listExpensesQueryPageDefault = 1;
+export const listExpensesQueryPageMin = 1;
 
-export const getExpensesQueryPerPageDefault = 25;
-export const getExpensesQueryPerPageMin = 1;
-export const getExpensesQueryPerPageMax = 100;
+export const listExpensesQueryPerPageDefault = 25;
+export const listExpensesQueryPerPageMin = 1;
+export const listExpensesQueryPerPageMax = 100;
 
 
 
-export const GetExpensesQueryParams = zod.object({
+export const ListExpensesQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
-  "page": zod.int().min(getExpensesQueryPageMin).default(getExpensesQueryPageDefault),
-  "per_page": zod.int().min(getExpensesQueryPerPageMin).max(getExpensesQueryPerPageMax).default(getExpensesQueryPerPageDefault)
+  "page": zod.int().min(listExpensesQueryPageMin).default(listExpensesQueryPageDefault),
+  "per_page": zod.int().min(listExpensesQueryPerPageMin).max(listExpensesQueryPerPageMax).default(listExpensesQueryPerPageDefault)
 })
 
-export const getExpensesResponseDataItemAmountMin = 1;
-
-export const getExpensesResponseDataItemDescriptionMin = 1;
+export const listExpensesResponseDataItemAmountMin = 1;
 
 
 
-export const GetExpensesResponse = zod.object({
+export const ListExpensesResponse = zod.object({
   "data": zod.array(zod.object({
+  "id": zod.int(),
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(getExpensesResponseDataItemAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(listExpensesResponseDataItemAmountMin).describe('Rupiah, tanpa desimal'),
   "expense_date": zod.iso.date(),
-  "description": zod.string().min(getExpensesResponseDataItemDescriptionMin),
-  "id": zod.int().optional(),
-  "recorded_by": zod.int().optional()
+  "description": zod.string(),
+  "recorded_by": zod.int()
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -173,69 +174,73 @@ export const GetExpensesResponse = zod.object({
 })
 
 /**
+ * Khusus Pemilik (Decision Log D-00). Dicatat terpisah dari pengeluaran operasional dan pembelian persediaan. Idempoten berdasarkan client_uuid.
  * @summary Catat penarikan untuk kebutuhan rumah tangga
  */
-export const postOwnerWithdrawalsBodyAmountMin = 1;
+export const createOwnerWithdrawalBodyAmountMin = 1;
+
+export const createOwnerWithdrawalBodyNoteMax = 500;
 
 
 
-export const PostOwnerWithdrawalsBody = zod.object({
+export const CreateOwnerWithdrawalBody = zod.object({
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(postOwnerWithdrawalsBodyAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createOwnerWithdrawalBodyAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
   "withdrawal_date": zod.iso.date(),
-  "note": zod.string().optional()
+  "note": zod.string().max(createOwnerWithdrawalBodyNoteMax).nullish()
 })
 
-export const postOwnerWithdrawalsResponseDataAmountMin = 1;
+export const createOwnerWithdrawalResponseDataAmountMin = 1;
 
 
 
-export const PostOwnerWithdrawalsResponse = zod.object({
+export const CreateOwnerWithdrawalResponse = zod.object({
   "data": zod.object({
+  "id": zod.int(),
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(postOwnerWithdrawalsResponseDataAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createOwnerWithdrawalResponseDataAmountMin).describe('Rupiah, tanpa desimal'),
   "withdrawal_date": zod.iso.date(),
-  "note": zod.string().optional(),
-  "id": zod.int().optional(),
-  "recorded_by": zod.int().optional()
-}).optional()
+  "note": zod.string().nullish(),
+  "recorded_by": zod.int()
+})
 })
 
 /**
+ * Mengembalikan riwayat penarikan uang untuk kebutuhan rumah tangga per unit usaha (khusus Pemilik).
  * @summary Daftar penarikan rumah tangga
  */
-export const getOwnerWithdrawalsQueryPageDefault = 1;
-export const getOwnerWithdrawalsQueryPageMin = 1;
+export const listOwnerWithdrawalsQueryPageDefault = 1;
+export const listOwnerWithdrawalsQueryPageMin = 1;
 
-export const getOwnerWithdrawalsQueryPerPageDefault = 25;
-export const getOwnerWithdrawalsQueryPerPageMin = 1;
-export const getOwnerWithdrawalsQueryPerPageMax = 100;
+export const listOwnerWithdrawalsQueryPerPageDefault = 25;
+export const listOwnerWithdrawalsQueryPerPageMin = 1;
+export const listOwnerWithdrawalsQueryPerPageMax = 100;
 
 
 
-export const GetOwnerWithdrawalsQueryParams = zod.object({
+export const ListOwnerWithdrawalsQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
-  "page": zod.int().min(getOwnerWithdrawalsQueryPageMin).default(getOwnerWithdrawalsQueryPageDefault),
-  "per_page": zod.int().min(getOwnerWithdrawalsQueryPerPageMin).max(getOwnerWithdrawalsQueryPerPageMax).default(getOwnerWithdrawalsQueryPerPageDefault)
+  "page": zod.int().min(listOwnerWithdrawalsQueryPageMin).default(listOwnerWithdrawalsQueryPageDefault),
+  "per_page": zod.int().min(listOwnerWithdrawalsQueryPerPageMin).max(listOwnerWithdrawalsQueryPerPageMax).default(listOwnerWithdrawalsQueryPerPageDefault)
 })
 
-export const getOwnerWithdrawalsResponseDataItemAmountMin = 1;
+export const listOwnerWithdrawalsResponseDataItemAmountMin = 1;
 
 
 
-export const GetOwnerWithdrawalsResponse = zod.object({
+export const ListOwnerWithdrawalsResponse = zod.object({
   "data": zod.array(zod.object({
+  "id": zod.int(),
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
-  "amount": zod.int().min(getOwnerWithdrawalsResponseDataItemAmountMin).describe('Rupiah, tanpa desimal'),
+  "business_unit_id": zod.uuid(),
+  "amount": zod.int().min(listOwnerWithdrawalsResponseDataItemAmountMin).describe('Rupiah, tanpa desimal'),
   "withdrawal_date": zod.iso.date(),
-  "note": zod.string().optional(),
-  "id": zod.int().optional(),
-  "recorded_by": zod.int().optional()
+  "note": zod.string().nullish(),
+  "recorded_by": zod.int()
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -245,69 +250,75 @@ export const GetOwnerWithdrawalsResponse = zod.object({
 })
 
 /**
- * Membuat dua baris buku kas (keluar dan masuk) dalam satu transaksi database.
+ * Khusus Pemilik. Membuat dua baris buku kas (transfer_out di unit asal dan transfer_in di unit tujuan) secara atomik tanpa mengubah pendapatan/beban.
  * @summary Transfer kas antarunit (bukan pendapatan/pengeluaran)
  */
-export const postCashTransfersBodyAmountMin = 1;
+export const createCashTransferBodyAmountMin = 1;
+
+export const createCashTransferBodyNoteMax = 500;
 
 
 
-export const PostCashTransfersBody = zod.object({
-  "from_business_unit_id": zod.int(),
-  "to_business_unit_id": zod.int(),
-  "amount": zod.int().min(postCashTransfersBodyAmountMin).describe('Rupiah, tanpa desimal'),
+export const CreateCashTransferBody = zod.object({
+  "client_uuid": zod.uuid().nullish().describe('Opsional untuk idempotensi retry (CON-08)'),
+  "from_business_unit_id": zod.uuid(),
+  "to_business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createCashTransferBodyAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
   "transfer_date": zod.iso.date(),
-  "note": zod.string().optional()
+  "note": zod.string().max(createCashTransferBodyNoteMax).nullish()
 })
 
-export const postCashTransfersResponseDataAmountMin = 1;
+export const createCashTransferResponseDataAmountMin = 1;
 
 
 
-export const PostCashTransfersResponse = zod.object({
+export const CreateCashTransferResponse = zod.object({
   "data": zod.object({
-  "from_business_unit_id": zod.int(),
-  "to_business_unit_id": zod.int(),
-  "amount": zod.int().min(postCashTransfersResponseDataAmountMin).describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "client_uuid": zod.uuid().nullish(),
+  "from_business_unit_id": zod.uuid(),
+  "to_business_unit_id": zod.uuid(),
+  "amount": zod.int().min(createCashTransferResponseDataAmountMin).describe('Rupiah, tanpa desimal'),
   "transfer_date": zod.iso.date(),
-  "note": zod.string().optional(),
-  "id": zod.int().optional(),
-  "recorded_by": zod.int().optional()
+  "note": zod.string().nullish(),
+  "recorded_by": zod.int()
 })
 })
 
 /**
- * @summary Daftar transfer
+ * Mengembalikan riwayat transfer kas antarunit usaha (khusus Pemilik).
+ * @summary Daftar transfer kas antarunit
  */
-export const getCashTransfersQueryPageDefault = 1;
-export const getCashTransfersQueryPageMin = 1;
+export const listCashTransfersQueryPageDefault = 1;
+export const listCashTransfersQueryPageMin = 1;
 
-export const getCashTransfersQueryPerPageDefault = 25;
-export const getCashTransfersQueryPerPageMin = 1;
-export const getCashTransfersQueryPerPageMax = 100;
+export const listCashTransfersQueryPerPageDefault = 25;
+export const listCashTransfersQueryPerPageMin = 1;
+export const listCashTransfersQueryPerPageMax = 100;
 
 
 
-export const GetCashTransfersQueryParams = zod.object({
+export const ListCashTransfersQueryParams = zod.object({
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
-  "page": zod.int().min(getCashTransfersQueryPageMin).default(getCashTransfersQueryPageDefault),
-  "per_page": zod.int().min(getCashTransfersQueryPerPageMin).max(getCashTransfersQueryPerPageMax).default(getCashTransfersQueryPerPageDefault)
+  "page": zod.int().min(listCashTransfersQueryPageMin).default(listCashTransfersQueryPageDefault),
+  "per_page": zod.int().min(listCashTransfersQueryPerPageMin).max(listCashTransfersQueryPerPageMax).default(listCashTransfersQueryPerPageDefault)
 })
 
-export const getCashTransfersResponseDataItemAmountMin = 1;
+export const listCashTransfersResponseDataItemAmountMin = 1;
 
 
 
-export const GetCashTransfersResponse = zod.object({
+export const ListCashTransfersResponse = zod.object({
   "data": zod.array(zod.object({
-  "from_business_unit_id": zod.int(),
-  "to_business_unit_id": zod.int(),
-  "amount": zod.int().min(getCashTransfersResponseDataItemAmountMin).describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "client_uuid": zod.uuid().nullish(),
+  "from_business_unit_id": zod.uuid(),
+  "to_business_unit_id": zod.uuid(),
+  "amount": zod.int().min(listCashTransfersResponseDataItemAmountMin).describe('Rupiah, tanpa desimal'),
   "transfer_date": zod.iso.date(),
-  "note": zod.string().optional(),
-  "id": zod.int().optional(),
-  "recorded_by": zod.int().optional()
+  "note": zod.string().nullish(),
+  "recorded_by": zod.int()
 })),
   "meta": zod.object({
   "page": zod.int(),

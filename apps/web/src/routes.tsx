@@ -3,6 +3,7 @@ import { LoginEntryPage } from "@/features/auth/components/LoginEntryPage";
 import { RequireAuth } from "@/features/auth/components/RequireAuth";
 import { UnlockSessionPage } from "@/features/auth/components/UnlockSessionPage";
 import { CreditPage } from "@/features/credit/components/CreditPage";
+import { FinancePage } from "@/features/finance/components/FinancePage";
 import { InventoryPage } from "@/features/inventory/components/InventoryPage";
 import { MasterPage } from "@/features/master/components/MasterPage";
 import { ProductsPage } from "@/features/products/components/ProductsPage";
@@ -69,7 +70,14 @@ export const router = createBrowserRouter([
       </RequireAuth>
     ),
   },
-  { path: "/finance", element: page("Finance") },
+  {
+    path: "/finance",
+    element: (
+      <RequireAuth>
+        <FinancePage />
+      </RequireAuth>
+    ),
+  },
   { path: "/operations", element: page("Operations") },
   { path: "/reporting", element: page("Reporting") },
   { path: "/sync", element: page("Sync") },
