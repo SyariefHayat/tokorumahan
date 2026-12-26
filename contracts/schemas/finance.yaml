@@ -2,40 +2,72 @@ CashBalance:
   type: object
   properties:
     business_unit_id:
+      type: string
+      format: uuid
+    business_unit_code:
+      type: string
+    business_unit_name:
+      type: string
+    opening_balance:
       type: integer
       format: int64
+      description: Rupiah, tanpa desimal (CON-01)
     balance:
       type: integer
+      format: int64
+      description: Saldo kas sistem unit usaha (Rupiah, tanpa desimal)
     cash_sales:
       type: integer
-      minimum: 0
-      description: Rupiah, tanpa desimal
+      format: int64
+      description: Penerimaan bersih penjualan tunai (sale_cash + sale_refund + sale_correction)
     receivable_payments:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Penerimaan pembayaran bon/piutang (Rupiah, tanpa desimal)
     expenses:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Pengeluaran operasional (Rupiah, tanpa desimal)
     owner_withdrawals:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Penarikan rumah tangga Pemilik (Rupiah, tanpa desimal)
     transfers_in:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Transfer internal masuk (Rupiah, tanpa desimal)
     transfers_out:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Transfer internal keluar (Rupiah, tanpa desimal)
     stock_purchases:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Pembayaran kulakan dari kas, bukan HPP (Rupiah, tanpa desimal)
     cash_difference:
       type: integer
+      format: int64
+      description: Selisih kas terpisah dari pengeluaran operasional
+  required:
+  - business_unit_id
+  - business_unit_code
+  - business_unit_name
+  - opening_balance
+  - balance
+  - cash_sales
+  - receivable_payments
+  - expenses
+  - owner_withdrawals
+  - transfers_in
+  - transfers_out
+  - stock_purchases
+  - cash_difference
 CashTransaction:
   type: object
   properties:
@@ -43,41 +75,63 @@ CashTransaction:
       type: integer
       format: int64
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     txn_type:
       type: string
     amount:
       type: integer
-      description: + masuk, - keluar
+      format: int64
+      description: + masuk, - keluar (Rupiah, tanpa desimal)
     operation_date:
       type: string
       format: date
     occurred_at:
       $ref: ../schemas/common.yaml#/Timestamp
+    source_type:
+      type:
+      - string
+      - 'null'
+    source_id:
+      type:
+      - integer
+      - 'null'
+      format: int64
     created_by:
       type: integer
       format: int64
     note:
-      type: string
+      type:
+      - string
+      - 'null'
+  required:
+  - id
+  - business_unit_id
+  - txn_type
+  - amount
+  - operation_date
+  - occurred_at
+  - created_by
 ExpenseCreate:
   type: object
   properties:
     client_uuid:
       $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     amount:
       type: integer
+      format: int64
       minimum: 1
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     expense_date:
       type: string
       format: date
     description:
       type: string
       minLength: 1
+      maxLength: 500
   required:
   - client_uuid
   - business_unit_id
@@ -87,13 +141,17 @@ ExpenseCreate:
 Expense:
   type: object
   properties:
+    id:
+      type: integer
+      format: int64
     client_uuid:
       $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     amount:
       type: integer
+      format: int64
       minimum: 1
       description: Rupiah, tanpa desimal
     expense_date:
@@ -101,36 +159,38 @@ Expense:
       format: date
     description:
       type: string
-      minLength: 1
-    id:
-      type: integer
-      format: int64
     recorded_by:
       type: integer
       format: int64
   required:
+  - id
   - client_uuid
   - business_unit_id
   - amount
   - expense_date
   - description
+  - recorded_by
 WithdrawalCreate:
   type: object
   properties:
     client_uuid:
       $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     amount:
       type: integer
+      format: int64
       minimum: 1
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     withdrawal_date:
       type: string
       format: date
     note:
-      type: string
+      type:
+      - string
+      - 'null'
+      maxLength: 500
   required:
   - client_uuid
   - business_unit_id
@@ -139,49 +199,64 @@ WithdrawalCreate:
 Withdrawal:
   type: object
   properties:
+    id:
+      type: integer
+      format: int64
     client_uuid:
       $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     amount:
       type: integer
+      format: int64
       minimum: 1
       description: Rupiah, tanpa desimal
     withdrawal_date:
       type: string
       format: date
     note:
-      type: string
-    id:
-      type: integer
-      format: int64
+      type:
+      - string
+      - 'null'
     recorded_by:
       type: integer
       format: int64
   required:
+  - id
   - client_uuid
   - business_unit_id
   - amount
   - withdrawal_date
+  - recorded_by
 TransferCreate:
   type: object
   properties:
+    client_uuid:
+      type:
+      - string
+      - 'null'
+      format: uuid
+      description: Opsional untuk idempotensi retry (CON-08)
     from_business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     to_business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     amount:
       type: integer
+      format: int64
       minimum: 1
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     transfer_date:
       type: string
       format: date
     note:
-      type: string
+      type:
+      - string
+      - 'null'
+      maxLength: 500
   required:
   - from_business_unit_id
   - to_business_unit_id
@@ -190,29 +265,39 @@ TransferCreate:
 Transfer:
   type: object
   properties:
+    id:
+      type: integer
+      format: int64
+    client_uuid:
+      type:
+      - string
+      - 'null'
+      format: uuid
     from_business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     to_business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     amount:
       type: integer
+      format: int64
       minimum: 1
       description: Rupiah, tanpa desimal
     transfer_date:
       type: string
       format: date
     note:
-      type: string
-    id:
-      type: integer
-      format: int64
+      type:
+      - string
+      - 'null'
     recorded_by:
       type: integer
       format: int64
   required:
+  - id
   - from_business_unit_id
   - to_business_unit_id
   - amount
   - transfer_date
+  - recorded_by

@@ -1,12 +1,13 @@
 cashBalances:
   get:
+    operationId: listCashBalances
     tags:
     - Keuangan
     summary: Saldo kas, penerimaan, pengeluaran, penarikan, transfer per unit
     x-roles:
     - owner
     x-srs: FIN-001, FIN-012, RPT-008
-    description: Saldo tiap unit tidak pernah digabung (RPT-016).
+    description: Saldo tiap unit usaha selalu ditampilkan terpisah dan tidak pernah digabung (RPT-016, CON-02).
     parameters:
     - $ref: ../schemas/common.yaml#/parameters/From
     - $ref: ../schemas/common.yaml#/parameters/To
@@ -35,9 +36,11 @@ cashBalances:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 cashTransactions:
   get:
+    operationId: listCashTransactions
     tags:
     - Keuangan
     summary: Buku kas
+    description: Mengembalikan catatan ledger kas append-only per unit usaha dengan filter jenis aktivitas dan rentang tanggal WIB (khusus Pemilik).
     x-roles:
     - owner
     x-srs: FIN-012, FIN-013
@@ -77,6 +80,7 @@ cashTransactions:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 expenses:
   post:
+    operationId: createExpense
     tags:
     - Keuangan
     summary: Catat pengeluaran operasional
@@ -84,7 +88,7 @@ expenses:
     - owner
     - cashier
     x-srs: FIN-006, FIN-008, FIN-014
-    description: Memicu notifikasi ke Pemilik. Wewenang Kasir menunggu konfirmasi (SRS bagian 9).
+    description: Mencatat pengeluaran operasional oleh Pemilik atau Kasir (Decision Log D-00), menulis ledger kas keluar, dan menerbitkan notifikasi dalam aplikasi ke Pemilik. Idempoten berdasarkan client_uuid.
     requestBody:
       required: true
       content:
@@ -103,16 +107,8 @@ expenses:
                   $ref: ../schemas/finance.yaml#/Expense
               required:
               - data
-      '401':
-        $ref: ../schemas/common.yaml#/responses/Unauthenticated
-      '423':
-        $ref: ../schemas/common.yaml#/responses/SessionLocked
-      '403':
-        $ref: ../schemas/common.yaml#/responses/Forbidden
-      '422':
-        $ref: ../schemas/common.yaml#/responses/ValidationError
       '200':
-        description: Duplikat
+        description: Idempoten — kiriman ulang client_uuid yang sama dikembalikan
         content:
           application/json:
             schema:
@@ -120,18 +116,31 @@ expenses:
               properties:
                 data:
                   $ref: ../schemas/finance.yaml#/Expense
+              required:
+              - data
+      '401':
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
+      '423':
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
+      '403':
+        $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
+      '422':
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
-        $ref: ../schemas/common.yaml#/responses/DayClosed
+        $ref: ../schemas/common.yaml#/responses/Conflict
     x-idempotent-by: client_uuid
   get:
+    operationId: listExpenses
     tags:
     - Keuangan
-    summary: Daftar pengeluaran
+    summary: Daftar pengeluaran operasional
     x-roles:
     - owner
     - cashier
     x-srs: FIN-006, RPT-015
-    description: Kasir hanya melihat pengeluaran yang ia catat.
+    description: Kasir hanya melihat pengeluaran operasional yang ia catat; Pemilik melihat semua.
     parameters:
     - $ref: ../schemas/common.yaml#/parameters/BusinessUnitQuery
     - $ref: ../schemas/common.yaml#/parameters/From
@@ -163,12 +172,13 @@ expenses:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 ownerWithdrawals:
   post:
+    operationId: createOwnerWithdrawal
     tags:
     - Keuangan
     summary: Catat penarikan untuk kebutuhan rumah tangga
+    description: Khusus Pemilik (Decision Log D-00). Dicatat terpisah dari pengeluaran operasional dan pembelian persediaan. Idempoten berdasarkan client_uuid.
     x-roles:
     - owner
-    - cashier
     x-srs: FIN-007, FIN-008
     requestBody:
       required: true
@@ -188,16 +198,8 @@ ownerWithdrawals:
                   $ref: ../schemas/finance.yaml#/Withdrawal
               required:
               - data
-      '401':
-        $ref: ../schemas/common.yaml#/responses/Unauthenticated
-      '423':
-        $ref: ../schemas/common.yaml#/responses/SessionLocked
-      '403':
-        $ref: ../schemas/common.yaml#/responses/Forbidden
-      '422':
-        $ref: ../schemas/common.yaml#/responses/ValidationError
       '200':
-        description: Duplikat
+        description: Idempoten — kiriman ulang client_uuid yang sama dikembalikan
         content:
           application/json:
             schema:
@@ -205,13 +207,27 @@ ownerWithdrawals:
               properties:
                 data:
                   $ref: ../schemas/finance.yaml#/Withdrawal
+              required:
+              - data
+      '401':
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
+      '423':
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
+      '403':
+        $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
+      '422':
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
-        $ref: ../schemas/common.yaml#/responses/DayClosed
+        $ref: ../schemas/common.yaml#/responses/Conflict
     x-idempotent-by: client_uuid
   get:
+    operationId: listOwnerWithdrawals
     tags:
     - Keuangan
     summary: Daftar penarikan rumah tangga
+    description: Mengembalikan riwayat penarikan uang untuk kebutuhan rumah tangga per unit usaha (khusus Pemilik).
     x-roles:
     - owner
     x-srs: FIN-007
@@ -246,13 +262,14 @@ ownerWithdrawals:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 cashTransfers:
   post:
+    operationId: createCashTransfer
     tags:
     - Keuangan
     summary: Transfer kas antarunit (bukan pendapatan/pengeluaran)
     x-roles:
     - owner
     x-srs: FIN-009, FIN-010, NFR-CON-04
-    description: Membuat dua baris buku kas (keluar dan masuk) dalam satu transaksi database.
+    description: Khusus Pemilik. Membuat dua baris buku kas (transfer_out di unit asal dan transfer_in di unit tujuan) secara atomik tanpa mengubah pendapatan/beban.
     requestBody:
       required: true
       content:
@@ -271,20 +288,35 @@ cashTransfers:
                   $ref: ../schemas/finance.yaml#/Transfer
               required:
               - data
+      '200':
+        description: Idempoten — kiriman ulang client_uuid yang sama dikembalikan
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: ../schemas/finance.yaml#/Transfer
+              required:
+              - data
       '401':
         $ref: ../schemas/common.yaml#/responses/Unauthenticated
       '423':
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
         $ref: ../schemas/common.yaml#/responses/Conflict
   get:
+    operationId: listCashTransfers
     tags:
     - Keuangan
-    summary: Daftar transfer
+    summary: Daftar transfer kas antarunit
+    description: Mengembalikan riwayat transfer kas antarunit usaha (khusus Pemilik).
     x-roles:
     - owner
     x-srs: FIN-009
