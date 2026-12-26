@@ -64,18 +64,28 @@ export const GetSyncBootstrapResponse = zod.object({
   "is_active": zod.boolean()
 })).optional(),
   "open_days": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "operation_date": zod.iso.date().optional(),
-  "status": zod.enum(['open', 'closed', 'non_operational']).optional(),
-  "opening_balance": zod.int().min(getSyncBootstrapResponseDataOpenDaysItemOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "operation_date": zod.iso.date(),
+  "status": zod.enum(['open', 'closed', 'non_operational']),
+  "opening_balance": zod.int().min(getSyncBootstrapResponseDataOpenDaysItemOpeningBalanceMin).describe('Rupiah, tanpa desimal'),
   "expected_cash": zod.int().nullish(),
   "physical_cash": zod.int().nullish(),
   "cash_difference": zod.int().nullish(),
   "difference_reason": zod.string().nullish(),
-  "opened_by": zod.int().optional(),
+  "note": zod.string().nullish(),
+  "opened_by": zod.int(),
+  "opened_at": zod.iso.datetime({"offset":true}),
   "closed_by": zod.int().nullish(),
-  "closed_at": zod.iso.datetime({"offset":true}).nullish()
+  "closed_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
 })).optional()
 })
 })

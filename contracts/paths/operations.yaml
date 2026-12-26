@@ -1,8 +1,10 @@
 dailyOperations:
   get:
+    operationId: listDailyOperations
     tags:
     - Operasional Harian
     summary: Status operasional per unit/tanggal
+    description: Mengembalikan daftar status dan riwayat operasional harian per unit usaha dan rentang tanggal WIB.
     x-roles:
     - owner
     - cashier
@@ -38,9 +40,11 @@ dailyOperations:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 openDailyOperation:
   post:
+    operationId: openDailyOperation
     tags:
     - Operasional Harian
     summary: Buka operasional harian dan saldo awal
+    description: Khusus Pemilik. Membuka operasional harian satu unit usaha pada tanggal bisnis tertentu beserta saldo awal.
     x-roles:
     - owner
     x-srs: OPS-001, OPS-002, FIN-002
@@ -49,22 +53,7 @@ openDailyOperation:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              business_unit_id:
-                type: integer
-                format: int64
-              operation_date:
-                type: string
-                format: date
-              opening_balance:
-                type: integer
-                minimum: 0
-                description: Rupiah, tanpa desimal
-            required:
-            - business_unit_id
-            - operation_date
-            - opening_balance
+            $ref: ../schemas/operations.yaml#/OpenDailyOperationRequest
     responses:
       '201':
         description: Berhasil
@@ -83,15 +72,19 @@ openDailyOperation:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
         $ref: ../schemas/common.yaml#/responses/Conflict
 markNonOperational:
   post:
+    operationId: markNonOperational
     tags:
     - Operasional Harian
     summary: Tandai hari tidak beroperasi
+    description: Khusus Pemilik. Menandai satu unit usaha tidak beroperasi pada tanggal tertentu tanpa membuat transaksi penjualan.
     x-roles:
     - owner
     x-srs: OPS-009
@@ -100,19 +93,7 @@ markNonOperational:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              business_unit_id:
-                type: integer
-                format: int64
-              operation_date:
-                type: string
-                format: date
-              note:
-                type: string
-            required:
-            - business_unit_id
-            - operation_date
+            $ref: ../schemas/operations.yaml#/MarkNonOperationalRequest
     responses:
       '201':
         description: Berhasil
@@ -131,15 +112,19 @@ markNonOperational:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
         $ref: ../schemas/common.yaml#/responses/Conflict
 closingSummary:
   get:
+    operationId: getClosingSummary
     tags:
     - Operasional Harian
     summary: Ringkasan sebelum penutupan
+    description: Khusus Pemilik. Mengembalikan ringkasan transaksi, kas, bon, pengeluaran, kulakan, transfer, stok menipis/habis, dan transaksi tertunda sebelum penutupan.
     x-roles:
     - owner
     x-srs: OPS-005, OPS-008
@@ -167,15 +152,14 @@ closingSummary:
         $ref: ../schemas/common.yaml#/responses/NotFound
 closeDailyOperation:
   post:
+    operationId: closeDailyOperation
     tags:
     - Operasional Harian
     summary: 'Tutup hari: input kas fisik, hitung selisih'
     x-roles:
     - owner
     x-srs: OPS-003..007, OPS-010, UC-OPS-001
-    description: Selisih tidak nol wajib disertai difference_reason (422). Bila ada transaksi belum tersinkron,
-      server menjawab 409 PENDING_SYNC kecuali confirm_pending_sync=true. Selisih dicatat sebagai cash_difference,
-      bukan pengeluaran (FIN-011).
+    description: Khusus Pemilik (Decision Log nomor 6). Selisih tidak nol wajib disertai difference_reason (422). Selisih dicatat sebagai cash_difference, bukan pengeluaran operasional (FIN-011).
     parameters:
     - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
@@ -183,18 +167,7 @@ closeDailyOperation:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              physical_cash:
-                type: integer
-                minimum: 0
-                description: Rupiah, tanpa desimal
-              difference_reason:
-                type: string
-              confirm_pending_sync:
-                type: boolean
-            required:
-            - physical_cash
+            $ref: ../schemas/operations.yaml#/CloseDailyOperationRequest
     responses:
       '200':
         description: Berhasil
@@ -221,9 +194,11 @@ closeDailyOperation:
         $ref: ../schemas/common.yaml#/responses/Conflict
 correctDailyOperation:
   post:
+    operationId: correctDailyOperation
     tags:
     - Operasional Harian
     summary: Koreksi data hari yang sudah ditutup
+    description: Khusus Pemilik (Decision Log nomor 12). Mencatat nilai sebelum/sesudah, aktor, waktu server, alasan, dan referensi asal tanpa menghapus penutupan awal.
     x-roles:
     - owner
     x-srs: OPS-011, AUD-002
@@ -234,23 +209,7 @@ correctDailyOperation:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              reason:
-                type: string
-                minLength: 1
-              opening_balance:
-                type: integer
-                minimum: 0
-                description: Rupiah, tanpa desimal
-              physical_cash:
-                type: integer
-                minimum: 0
-                description: Rupiah, tanpa desimal
-              difference_reason:
-                type: string
-            required:
-            - reason
+            $ref: ../schemas/operations.yaml#/CorrectDailyOperationRequest
     responses:
       '200':
         description: Berhasil
@@ -269,5 +228,9 @@ correctDailyOperation:
         $ref: ../schemas/common.yaml#/responses/SessionLocked
       '403':
         $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
       '422':
         $ref: ../schemas/common.yaml#/responses/ValidationError
+      '409':
+        $ref: ../schemas/common.yaml#/responses/Conflict

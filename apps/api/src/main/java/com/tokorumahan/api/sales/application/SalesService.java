@@ -10,6 +10,7 @@ import com.tokorumahan.api.inventory.ReverseSaleAllocationCommand;
 import com.tokorumahan.api.master.MasterApi;
 import com.tokorumahan.api.products.ProductApi;
 import com.tokorumahan.api.products.ProductSummary;
+import com.tokorumahan.api.sales.DailySalesSummary;
 import com.tokorumahan.api.sales.SaleCancelledEvent;
 import com.tokorumahan.api.sales.SaleCompletedEvent;
 import com.tokorumahan.api.sales.SaleCorrectedEvent;
@@ -105,6 +106,18 @@ public class SalesService implements SalesApi {
     @Transactional
     public void attachReceivableId(long saleId, long receivableId) {
         repository.attachReceivableId(saleId, receivableId, clock.instant());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public DailySalesSummary summarizeDailySales(UUID businessUnitId, LocalDate operationDate) {
+        if (businessUnitId == null || operationDate == null) {
+            return DailySalesSummary.empty();
+        }
+        masterApi.requireBusinessUnit(businessUnitId);
+        Instant fromInclusive = operationDate.atStartOfDay(BUSINESS_ZONE).toInstant();
+        Instant toExclusive = operationDate.plusDays(1).atStartOfDay(BUSINESS_ZONE).toInstant();
+        return repository.summarizeDailyCompletedSales(businessUnitId, fromInclusive, toExclusive);
     }
 
     @Transactional

@@ -6417,7 +6417,7 @@ export type ListCashTransfers423 = {
   error: ListCashTransfers423Error;
 };
 
-export type GetDailyOperationsParams = {
+export type ListDailyOperationsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   /** Tanggal awal (WIB) */
@@ -6433,25 +6433,34 @@ export type GetDailyOperationsParams = {
   per_page?: number;
 };
 
-export type GetDailyOperations200DataItemStatus = typeof GetDailyOperations200DataItemStatus[keyof typeof GetDailyOperations200DataItemStatus];
+export type ListDailyOperations200DataItemStatus = typeof ListDailyOperations200DataItemStatus[keyof typeof ListDailyOperations200DataItemStatus];
 
 
-export const GetDailyOperations200DataItemStatus = {
+export const ListDailyOperations200DataItemStatus = {
   open: 'open',
   closed: 'closed',
   non_operational: 'non_operational',
 } as const;
 
-export type GetDailyOperations200DataItem = {
-  id?: number;
-  business_unit_id?: number;
-  operation_date?: string;
-  status?: GetDailyOperations200DataItemStatus;
+export type ListDailyOperations200DataItemCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type ListDailyOperations200DataItem = {
+  id: number;
+  business_unit_id: string;
+  operation_date: string;
+  status: ListDailyOperations200DataItemStatus;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  opening_balance?: number;
+  opening_balance: number;
   /** @nullable */
   expected_cash?: number | null;
   /** @nullable */
@@ -6460,414 +6469,499 @@ export type GetDailyOperations200DataItem = {
   cash_difference?: number | null;
   /** @nullable */
   difference_reason?: string | null;
-  opened_by?: number;
+  /** @nullable */
+  note?: string | null;
+  opened_by: number;
+  opened_at: string;
   /** @nullable */
   closed_by?: number | null;
   /** @nullable */
   closed_at?: string | null;
+  corrections: ListDailyOperations200DataItemCorrectionsItem[];
 };
 
-export type GetDailyOperations200Meta = {
+export type ListDailyOperations200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetDailyOperations200 = {
-  data: GetDailyOperations200DataItem[];
-  meta: GetDailyOperations200Meta;
+export type ListDailyOperations200 = {
+  data: ListDailyOperations200DataItem[];
+  meta: ListDailyOperations200Meta;
 };
 
-export type GetDailyOperations401ErrorDetails = { [key: string]: unknown };
+export type ListDailyOperations401ErrorDetails = { [key: string]: unknown };
 
-export type GetDailyOperations401Error = {
+export type ListDailyOperations401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetDailyOperations401ErrorDetails;
+  details?: ListDailyOperations401ErrorDetails;
 };
 
-export type GetDailyOperations401 = {
-  error: GetDailyOperations401Error;
+export type ListDailyOperations401 = {
+  error: ListDailyOperations401Error;
 };
 
-export type GetDailyOperations403ErrorDetails = { [key: string]: unknown };
+export type ListDailyOperations403ErrorDetails = { [key: string]: unknown };
 
-export type GetDailyOperations403Error = {
+export type ListDailyOperations403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetDailyOperations403ErrorDetails;
+  details?: ListDailyOperations403ErrorDetails;
 };
 
-export type GetDailyOperations403 = {
-  error: GetDailyOperations403Error;
+export type ListDailyOperations403 = {
+  error: ListDailyOperations403Error;
 };
 
-export type GetDailyOperations423ErrorDetails = { [key: string]: unknown };
+export type ListDailyOperations423ErrorDetails = { [key: string]: unknown };
 
-export type GetDailyOperations423Error = {
+export type ListDailyOperations423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetDailyOperations423ErrorDetails;
+  details?: ListDailyOperations423ErrorDetails;
 };
 
-export type GetDailyOperations423 = {
-  error: GetDailyOperations423Error;
+export type ListDailyOperations423 = {
+  error: ListDailyOperations423Error;
 };
 
-export type PostDailyOperationsOpenBody = {
-  business_unit_id: number;
+export type OpenDailyOperationBody = {
+  business_unit_id: string;
+  operation_date: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  opening_balance: number;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
+};
+
+export type OpenDailyOperation201DataStatus = typeof OpenDailyOperation201DataStatus[keyof typeof OpenDailyOperation201DataStatus];
+
+
+export const OpenDailyOperation201DataStatus = {
+  open: 'open',
+  closed: 'closed',
+  non_operational: 'non_operational',
+} as const;
+
+export type OpenDailyOperation201DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type OpenDailyOperation201Data = {
+  id: number;
+  business_unit_id: string;
+  operation_date: string;
+  status: OpenDailyOperation201DataStatus;
+  /**
+     * Rupiah, tanpa desimal
+     * @minimum 0
+     */
+  opening_balance: number;
+  /** @nullable */
+  expected_cash?: number | null;
+  /** @nullable */
+  physical_cash?: number | null;
+  /** @nullable */
+  cash_difference?: number | null;
+  /** @nullable */
+  difference_reason?: string | null;
+  /** @nullable */
+  note?: string | null;
+  opened_by: number;
+  opened_at: string;
+  /** @nullable */
+  closed_by?: number | null;
+  /** @nullable */
+  closed_at?: string | null;
+  corrections: OpenDailyOperation201DataCorrectionsItem[];
+};
+
+export type OpenDailyOperation201 = {
+  data: OpenDailyOperation201Data;
+};
+
+export type OpenDailyOperation401ErrorDetails = { [key: string]: unknown };
+
+export type OpenDailyOperation401Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: OpenDailyOperation401ErrorDetails;
+};
+
+export type OpenDailyOperation401 = {
+  error: OpenDailyOperation401Error;
+};
+
+export type OpenDailyOperation403ErrorDetails = { [key: string]: unknown };
+
+export type OpenDailyOperation403Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: OpenDailyOperation403ErrorDetails;
+};
+
+export type OpenDailyOperation403 = {
+  error: OpenDailyOperation403Error;
+};
+
+export type OpenDailyOperation404ErrorDetails = { [key: string]: unknown };
+
+export type OpenDailyOperation404Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: OpenDailyOperation404ErrorDetails;
+};
+
+export type OpenDailyOperation404 = {
+  error: OpenDailyOperation404Error;
+};
+
+export type OpenDailyOperation409ErrorDetails = { [key: string]: unknown };
+
+export type OpenDailyOperation409Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: OpenDailyOperation409ErrorDetails;
+};
+
+export type OpenDailyOperation409 = {
+  error: OpenDailyOperation409Error;
+};
+
+export type OpenDailyOperation422ErrorDetails = { [key: string]: unknown };
+
+export type OpenDailyOperation422Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: OpenDailyOperation422ErrorDetails;
+};
+
+export type OpenDailyOperation422 = {
+  error: OpenDailyOperation422Error;
+};
+
+export type OpenDailyOperation423ErrorDetails = { [key: string]: unknown };
+
+export type OpenDailyOperation423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: OpenDailyOperation423ErrorDetails;
+};
+
+export type OpenDailyOperation423 = {
+  error: OpenDailyOperation423Error;
+};
+
+export type MarkNonOperationalBody = {
+  business_unit_id: string;
+  operation_date: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
+};
+
+export type MarkNonOperational201DataStatus = typeof MarkNonOperational201DataStatus[keyof typeof MarkNonOperational201DataStatus];
+
+
+export const MarkNonOperational201DataStatus = {
+  open: 'open',
+  closed: 'closed',
+  non_operational: 'non_operational',
+} as const;
+
+export type MarkNonOperational201DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type MarkNonOperational201Data = {
+  id: number;
+  business_unit_id: string;
+  operation_date: string;
+  status: MarkNonOperational201DataStatus;
+  /**
+     * Rupiah, tanpa desimal
+     * @minimum 0
+     */
+  opening_balance: number;
+  /** @nullable */
+  expected_cash?: number | null;
+  /** @nullable */
+  physical_cash?: number | null;
+  /** @nullable */
+  cash_difference?: number | null;
+  /** @nullable */
+  difference_reason?: string | null;
+  /** @nullable */
+  note?: string | null;
+  opened_by: number;
+  opened_at: string;
+  /** @nullable */
+  closed_by?: number | null;
+  /** @nullable */
+  closed_at?: string | null;
+  corrections: MarkNonOperational201DataCorrectionsItem[];
+};
+
+export type MarkNonOperational201 = {
+  data: MarkNonOperational201Data;
+};
+
+export type MarkNonOperational401ErrorDetails = { [key: string]: unknown };
+
+export type MarkNonOperational401Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: MarkNonOperational401ErrorDetails;
+};
+
+export type MarkNonOperational401 = {
+  error: MarkNonOperational401Error;
+};
+
+export type MarkNonOperational403ErrorDetails = { [key: string]: unknown };
+
+export type MarkNonOperational403Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: MarkNonOperational403ErrorDetails;
+};
+
+export type MarkNonOperational403 = {
+  error: MarkNonOperational403Error;
+};
+
+export type MarkNonOperational404ErrorDetails = { [key: string]: unknown };
+
+export type MarkNonOperational404Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: MarkNonOperational404ErrorDetails;
+};
+
+export type MarkNonOperational404 = {
+  error: MarkNonOperational404Error;
+};
+
+export type MarkNonOperational409ErrorDetails = { [key: string]: unknown };
+
+export type MarkNonOperational409Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: MarkNonOperational409ErrorDetails;
+};
+
+export type MarkNonOperational409 = {
+  error: MarkNonOperational409Error;
+};
+
+export type MarkNonOperational422ErrorDetails = { [key: string]: unknown };
+
+export type MarkNonOperational422Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: MarkNonOperational422ErrorDetails;
+};
+
+export type MarkNonOperational422 = {
+  error: MarkNonOperational422Error;
+};
+
+export type MarkNonOperational423ErrorDetails = { [key: string]: unknown };
+
+export type MarkNonOperational423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: MarkNonOperational423ErrorDetails;
+};
+
+export type MarkNonOperational423 = {
+  error: MarkNonOperational423Error;
+};
+
+export type GetClosingSummary200Data = {
+  daily_operation_id: number;
+  business_unit_id: string;
   operation_date: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
   opening_balance: number;
-};
-
-export type PostDailyOperationsOpen201DataStatus = typeof PostDailyOperationsOpen201DataStatus[keyof typeof PostDailyOperationsOpen201DataStatus];
-
-
-export const PostDailyOperationsOpen201DataStatus = {
-  open: 'open',
-  closed: 'closed',
-  non_operational: 'non_operational',
-} as const;
-
-export type PostDailyOperationsOpen201Data = {
-  id?: number;
-  business_unit_id?: number;
-  operation_date?: string;
-  status?: PostDailyOperationsOpen201DataStatus;
+  /** @minimum 0 */
+  transaction_count: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  opening_balance?: number;
-  /** @nullable */
-  expected_cash?: number | null;
-  /** @nullable */
-  physical_cash?: number | null;
-  /** @nullable */
-  cash_difference?: number | null;
-  /** @nullable */
-  difference_reason?: string | null;
-  opened_by?: number;
-  /** @nullable */
-  closed_by?: number | null;
-  /** @nullable */
-  closed_at?: string | null;
-};
-
-export type PostDailyOperationsOpen201 = {
-  data: PostDailyOperationsOpen201Data;
-};
-
-export type PostDailyOperationsOpen401ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsOpen401Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsOpen401ErrorDetails;
-};
-
-export type PostDailyOperationsOpen401 = {
-  error: PostDailyOperationsOpen401Error;
-};
-
-export type PostDailyOperationsOpen403ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsOpen403Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsOpen403ErrorDetails;
-};
-
-export type PostDailyOperationsOpen403 = {
-  error: PostDailyOperationsOpen403Error;
-};
-
-export type PostDailyOperationsOpen409ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsOpen409Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsOpen409ErrorDetails;
-};
-
-export type PostDailyOperationsOpen409 = {
-  error: PostDailyOperationsOpen409Error;
-};
-
-export type PostDailyOperationsOpen422ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsOpen422Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsOpen422ErrorDetails;
-};
-
-export type PostDailyOperationsOpen422 = {
-  error: PostDailyOperationsOpen422Error;
-};
-
-export type PostDailyOperationsOpen423ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsOpen423Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsOpen423ErrorDetails;
-};
-
-export type PostDailyOperationsOpen423 = {
-  error: PostDailyOperationsOpen423Error;
-};
-
-export type PostDailyOperationsNonOperationalBody = {
-  business_unit_id: number;
-  operation_date: string;
-  note?: string;
-};
-
-export type PostDailyOperationsNonOperational201DataStatus = typeof PostDailyOperationsNonOperational201DataStatus[keyof typeof PostDailyOperationsNonOperational201DataStatus];
-
-
-export const PostDailyOperationsNonOperational201DataStatus = {
-  open: 'open',
-  closed: 'closed',
-  non_operational: 'non_operational',
-} as const;
-
-export type PostDailyOperationsNonOperational201Data = {
-  id?: number;
-  business_unit_id?: number;
-  operation_date?: string;
-  status?: PostDailyOperationsNonOperational201DataStatus;
+  total_sales: number;
+  /** Penerimaan tunai bersih dari penjualan */
+  cash_received: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  opening_balance?: number;
-  /** @nullable */
-  expected_cash?: number | null;
-  /** @nullable */
-  physical_cash?: number | null;
-  /** @nullable */
-  cash_difference?: number | null;
-  /** @nullable */
-  difference_reason?: string | null;
-  opened_by?: number;
-  /** @nullable */
-  closed_by?: number | null;
-  /** @nullable */
-  closed_at?: string | null;
-};
-
-export type PostDailyOperationsNonOperational201 = {
-  data: PostDailyOperationsNonOperational201Data;
-};
-
-export type PostDailyOperationsNonOperational401ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsNonOperational401Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsNonOperational401ErrorDetails;
-};
-
-export type PostDailyOperationsNonOperational401 = {
-  error: PostDailyOperationsNonOperational401Error;
-};
-
-export type PostDailyOperationsNonOperational403ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsNonOperational403Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsNonOperational403ErrorDetails;
-};
-
-export type PostDailyOperationsNonOperational403 = {
-  error: PostDailyOperationsNonOperational403Error;
-};
-
-export type PostDailyOperationsNonOperational409ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsNonOperational409Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsNonOperational409ErrorDetails;
-};
-
-export type PostDailyOperationsNonOperational409 = {
-  error: PostDailyOperationsNonOperational409Error;
-};
-
-export type PostDailyOperationsNonOperational422ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsNonOperational422Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsNonOperational422ErrorDetails;
-};
-
-export type PostDailyOperationsNonOperational422 = {
-  error: PostDailyOperationsNonOperational422Error;
-};
-
-export type PostDailyOperationsNonOperational423ErrorDetails = { [key: string]: unknown };
-
-export type PostDailyOperationsNonOperational423Error = {
-  code: string;
-  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
-  message: string;
-  details?: PostDailyOperationsNonOperational423ErrorDetails;
-};
-
-export type PostDailyOperationsNonOperational423 = {
-  error: PostDailyOperationsNonOperational423Error;
-};
-
-export type GetDailyOperationsIdClosingSummary200Data = {
-  business_unit_id?: number;
-  operation_date?: string;
+  receivable_payments: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  opening_balance?: number;
+  bon_created: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  total_sales?: number;
+  expenses: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_received?: number;
+  owner_withdrawals: number;
   /**
-     * Rupiah, tanpa desimal
+     * Pembayaran kulakan dari kas
      * @minimum 0
      */
-  receivable_payments?: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  bon_created?: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  expenses?: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  owner_withdrawals?: number;
-  transfers_net?: number;
-  expected_cash?: number;
-  low_or_empty_stock_count?: number;
-  pending_sync_count?: number;
+  stock_purchases: number;
+  transfers_net: number;
+  expected_cash: number;
+  /** @minimum 0 */
+  low_or_empty_stock_count: number;
+  /** @minimum 0 */
+  pending_sync_count: number;
 };
 
-export type GetDailyOperationsIdClosingSummary200 = {
-  data: GetDailyOperationsIdClosingSummary200Data;
+export type GetClosingSummary200 = {
+  data: GetClosingSummary200Data;
 };
 
-export type GetDailyOperationsIdClosingSummary401ErrorDetails = { [key: string]: unknown };
+export type GetClosingSummary401ErrorDetails = { [key: string]: unknown };
 
-export type GetDailyOperationsIdClosingSummary401Error = {
+export type GetClosingSummary401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetDailyOperationsIdClosingSummary401ErrorDetails;
+  details?: GetClosingSummary401ErrorDetails;
 };
 
-export type GetDailyOperationsIdClosingSummary401 = {
-  error: GetDailyOperationsIdClosingSummary401Error;
+export type GetClosingSummary401 = {
+  error: GetClosingSummary401Error;
 };
 
-export type GetDailyOperationsIdClosingSummary403ErrorDetails = { [key: string]: unknown };
+export type GetClosingSummary403ErrorDetails = { [key: string]: unknown };
 
-export type GetDailyOperationsIdClosingSummary403Error = {
+export type GetClosingSummary403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetDailyOperationsIdClosingSummary403ErrorDetails;
+  details?: GetClosingSummary403ErrorDetails;
 };
 
-export type GetDailyOperationsIdClosingSummary403 = {
-  error: GetDailyOperationsIdClosingSummary403Error;
+export type GetClosingSummary403 = {
+  error: GetClosingSummary403Error;
 };
 
-export type GetDailyOperationsIdClosingSummary404ErrorDetails = { [key: string]: unknown };
+export type GetClosingSummary404ErrorDetails = { [key: string]: unknown };
 
-export type GetDailyOperationsIdClosingSummary404Error = {
+export type GetClosingSummary404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetDailyOperationsIdClosingSummary404ErrorDetails;
+  details?: GetClosingSummary404ErrorDetails;
 };
 
-export type GetDailyOperationsIdClosingSummary404 = {
-  error: GetDailyOperationsIdClosingSummary404Error;
+export type GetClosingSummary404 = {
+  error: GetClosingSummary404Error;
 };
 
-export type GetDailyOperationsIdClosingSummary423ErrorDetails = { [key: string]: unknown };
+export type GetClosingSummary423ErrorDetails = { [key: string]: unknown };
 
-export type GetDailyOperationsIdClosingSummary423Error = {
+export type GetClosingSummary423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetDailyOperationsIdClosingSummary423ErrorDetails;
+  details?: GetClosingSummary423ErrorDetails;
 };
 
-export type GetDailyOperationsIdClosingSummary423 = {
-  error: GetDailyOperationsIdClosingSummary423Error;
+export type GetClosingSummary423 = {
+  error: GetClosingSummary423Error;
 };
 
-export type PostDailyOperationsIdCloseBody = {
+export type CloseDailyOperationBody = {
   /**
-     * Rupiah, tanpa desimal
+     * Kas fisik unit usaha (Rupiah, tanpa desimal)
      * @minimum 0
      */
   physical_cash: number;
-  difference_reason?: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  difference_reason?: string | null;
   confirm_pending_sync?: boolean;
 };
 
-export type PostDailyOperationsIdClose200DataStatus = typeof PostDailyOperationsIdClose200DataStatus[keyof typeof PostDailyOperationsIdClose200DataStatus];
+export type CloseDailyOperation200DataStatus = typeof CloseDailyOperation200DataStatus[keyof typeof CloseDailyOperation200DataStatus];
 
 
-export const PostDailyOperationsIdClose200DataStatus = {
+export const CloseDailyOperation200DataStatus = {
   open: 'open',
   closed: 'closed',
   non_operational: 'non_operational',
 } as const;
 
-export type PostDailyOperationsIdClose200Data = {
-  id?: number;
-  business_unit_id?: number;
-  operation_date?: string;
-  status?: PostDailyOperationsIdClose200DataStatus;
+export type CloseDailyOperation200DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type CloseDailyOperation200Data = {
+  id: number;
+  business_unit_id: string;
+  operation_date: string;
+  status: CloseDailyOperation200DataStatus;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  opening_balance?: number;
+  opening_balance: number;
   /** @nullable */
   expected_cash?: number | null;
   /** @nullable */
@@ -6876,130 +6970,152 @@ export type PostDailyOperationsIdClose200Data = {
   cash_difference?: number | null;
   /** @nullable */
   difference_reason?: string | null;
-  opened_by?: number;
+  /** @nullable */
+  note?: string | null;
+  opened_by: number;
+  opened_at: string;
   /** @nullable */
   closed_by?: number | null;
   /** @nullable */
   closed_at?: string | null;
+  corrections: CloseDailyOperation200DataCorrectionsItem[];
 };
 
-export type PostDailyOperationsIdClose200 = {
-  data: PostDailyOperationsIdClose200Data;
+export type CloseDailyOperation200 = {
+  data: CloseDailyOperation200Data;
 };
 
-export type PostDailyOperationsIdClose401ErrorDetails = { [key: string]: unknown };
+export type CloseDailyOperation401ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdClose401Error = {
+export type CloseDailyOperation401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdClose401ErrorDetails;
+  details?: CloseDailyOperation401ErrorDetails;
 };
 
-export type PostDailyOperationsIdClose401 = {
-  error: PostDailyOperationsIdClose401Error;
+export type CloseDailyOperation401 = {
+  error: CloseDailyOperation401Error;
 };
 
-export type PostDailyOperationsIdClose403ErrorDetails = { [key: string]: unknown };
+export type CloseDailyOperation403ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdClose403Error = {
+export type CloseDailyOperation403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdClose403ErrorDetails;
+  details?: CloseDailyOperation403ErrorDetails;
 };
 
-export type PostDailyOperationsIdClose403 = {
-  error: PostDailyOperationsIdClose403Error;
+export type CloseDailyOperation403 = {
+  error: CloseDailyOperation403Error;
 };
 
-export type PostDailyOperationsIdClose404ErrorDetails = { [key: string]: unknown };
+export type CloseDailyOperation404ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdClose404Error = {
+export type CloseDailyOperation404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdClose404ErrorDetails;
+  details?: CloseDailyOperation404ErrorDetails;
 };
 
-export type PostDailyOperationsIdClose404 = {
-  error: PostDailyOperationsIdClose404Error;
+export type CloseDailyOperation404 = {
+  error: CloseDailyOperation404Error;
 };
 
-export type PostDailyOperationsIdClose409ErrorDetails = { [key: string]: unknown };
+export type CloseDailyOperation409ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdClose409Error = {
+export type CloseDailyOperation409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdClose409ErrorDetails;
+  details?: CloseDailyOperation409ErrorDetails;
 };
 
-export type PostDailyOperationsIdClose409 = {
-  error: PostDailyOperationsIdClose409Error;
+export type CloseDailyOperation409 = {
+  error: CloseDailyOperation409Error;
 };
 
-export type PostDailyOperationsIdClose422ErrorDetails = { [key: string]: unknown };
+export type CloseDailyOperation422ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdClose422Error = {
+export type CloseDailyOperation422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdClose422ErrorDetails;
+  details?: CloseDailyOperation422ErrorDetails;
 };
 
-export type PostDailyOperationsIdClose422 = {
-  error: PostDailyOperationsIdClose422Error;
+export type CloseDailyOperation422 = {
+  error: CloseDailyOperation422Error;
 };
 
-export type PostDailyOperationsIdClose423ErrorDetails = { [key: string]: unknown };
+export type CloseDailyOperation423ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdClose423Error = {
+export type CloseDailyOperation423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdClose423ErrorDetails;
+  details?: CloseDailyOperation423ErrorDetails;
 };
 
-export type PostDailyOperationsIdClose423 = {
-  error: PostDailyOperationsIdClose423Error;
+export type CloseDailyOperation423 = {
+  error: CloseDailyOperation423Error;
 };
 
-export type PostDailyOperationsIdCorrectionsBody = {
-  /** @minLength 1 */
+export type CorrectDailyOperationBody = {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
   reason: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
+     * @nullable
      */
-  opening_balance?: number;
+  opening_balance?: number | null;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
+     * @nullable
      */
-  physical_cash?: number;
-  difference_reason?: string;
+  physical_cash?: number | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  difference_reason?: string | null;
 };
 
-export type PostDailyOperationsIdCorrections200DataStatus = typeof PostDailyOperationsIdCorrections200DataStatus[keyof typeof PostDailyOperationsIdCorrections200DataStatus];
+export type CorrectDailyOperation200DataStatus = typeof CorrectDailyOperation200DataStatus[keyof typeof CorrectDailyOperation200DataStatus];
 
 
-export const PostDailyOperationsIdCorrections200DataStatus = {
+export const CorrectDailyOperation200DataStatus = {
   open: 'open',
   closed: 'closed',
   non_operational: 'non_operational',
 } as const;
 
-export type PostDailyOperationsIdCorrections200Data = {
-  id?: number;
-  business_unit_id?: number;
-  operation_date?: string;
-  status?: PostDailyOperationsIdCorrections200DataStatus;
+export type CorrectDailyOperation200DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type CorrectDailyOperation200Data = {
+  id: number;
+  business_unit_id: string;
+  operation_date: string;
+  status: CorrectDailyOperation200DataStatus;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  opening_balance?: number;
+  opening_balance: number;
   /** @nullable */
   expected_cash?: number | null;
   /** @nullable */
@@ -7008,67 +7124,97 @@ export type PostDailyOperationsIdCorrections200Data = {
   cash_difference?: number | null;
   /** @nullable */
   difference_reason?: string | null;
-  opened_by?: number;
+  /** @nullable */
+  note?: string | null;
+  opened_by: number;
+  opened_at: string;
   /** @nullable */
   closed_by?: number | null;
   /** @nullable */
   closed_at?: string | null;
+  corrections: CorrectDailyOperation200DataCorrectionsItem[];
 };
 
-export type PostDailyOperationsIdCorrections200 = {
-  data: PostDailyOperationsIdCorrections200Data;
+export type CorrectDailyOperation200 = {
+  data: CorrectDailyOperation200Data;
 };
 
-export type PostDailyOperationsIdCorrections401ErrorDetails = { [key: string]: unknown };
+export type CorrectDailyOperation401ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdCorrections401Error = {
+export type CorrectDailyOperation401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdCorrections401ErrorDetails;
+  details?: CorrectDailyOperation401ErrorDetails;
 };
 
-export type PostDailyOperationsIdCorrections401 = {
-  error: PostDailyOperationsIdCorrections401Error;
+export type CorrectDailyOperation401 = {
+  error: CorrectDailyOperation401Error;
 };
 
-export type PostDailyOperationsIdCorrections403ErrorDetails = { [key: string]: unknown };
+export type CorrectDailyOperation403ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdCorrections403Error = {
+export type CorrectDailyOperation403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdCorrections403ErrorDetails;
+  details?: CorrectDailyOperation403ErrorDetails;
 };
 
-export type PostDailyOperationsIdCorrections403 = {
-  error: PostDailyOperationsIdCorrections403Error;
+export type CorrectDailyOperation403 = {
+  error: CorrectDailyOperation403Error;
 };
 
-export type PostDailyOperationsIdCorrections422ErrorDetails = { [key: string]: unknown };
+export type CorrectDailyOperation404ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdCorrections422Error = {
+export type CorrectDailyOperation404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdCorrections422ErrorDetails;
+  details?: CorrectDailyOperation404ErrorDetails;
 };
 
-export type PostDailyOperationsIdCorrections422 = {
-  error: PostDailyOperationsIdCorrections422Error;
+export type CorrectDailyOperation404 = {
+  error: CorrectDailyOperation404Error;
 };
 
-export type PostDailyOperationsIdCorrections423ErrorDetails = { [key: string]: unknown };
+export type CorrectDailyOperation409ErrorDetails = { [key: string]: unknown };
 
-export type PostDailyOperationsIdCorrections423Error = {
+export type CorrectDailyOperation409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostDailyOperationsIdCorrections423ErrorDetails;
+  details?: CorrectDailyOperation409ErrorDetails;
 };
 
-export type PostDailyOperationsIdCorrections423 = {
-  error: PostDailyOperationsIdCorrections423Error;
+export type CorrectDailyOperation409 = {
+  error: CorrectDailyOperation409Error;
+};
+
+export type CorrectDailyOperation422ErrorDetails = { [key: string]: unknown };
+
+export type CorrectDailyOperation422Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CorrectDailyOperation422ErrorDetails;
+};
+
+export type CorrectDailyOperation422 = {
+  error: CorrectDailyOperation422Error;
+};
+
+export type CorrectDailyOperation423ErrorDetails = { [key: string]: unknown };
+
+export type CorrectDailyOperation423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CorrectDailyOperation423ErrorDetails;
+};
+
+export type CorrectDailyOperation423 = {
+  error: CorrectDailyOperation423Error;
 };
 
 export type GetDashboardParams = {
@@ -7871,16 +8017,25 @@ export const GetSyncBootstrap200DataOpenDaysItemStatus = {
   non_operational: 'non_operational',
 } as const;
 
+export type GetSyncBootstrap200DataOpenDaysItemCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
 export type GetSyncBootstrap200DataOpenDaysItem = {
-  id?: number;
-  business_unit_id?: number;
-  operation_date?: string;
-  status?: GetSyncBootstrap200DataOpenDaysItemStatus;
+  id: number;
+  business_unit_id: string;
+  operation_date: string;
+  status: GetSyncBootstrap200DataOpenDaysItemStatus;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  opening_balance?: number;
+  opening_balance: number;
   /** @nullable */
   expected_cash?: number | null;
   /** @nullable */
@@ -7889,11 +8044,15 @@ export type GetSyncBootstrap200DataOpenDaysItem = {
   cash_difference?: number | null;
   /** @nullable */
   difference_reason?: string | null;
-  opened_by?: number;
+  /** @nullable */
+  note?: string | null;
+  opened_by: number;
+  opened_at: string;
   /** @nullable */
   closed_by?: number | null;
   /** @nullable */
   closed_at?: string | null;
+  corrections: GetSyncBootstrap200DataOpenDaysItemCorrectionsItem[];
 };
 
 export type GetSyncBootstrap200Data = {

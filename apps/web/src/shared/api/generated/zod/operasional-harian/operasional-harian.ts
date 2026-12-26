@@ -9,43 +9,54 @@ import * as zod from 'zod';
 
 
 /**
+ * Mengembalikan daftar status dan riwayat operasional harian per unit usaha dan rentang tanggal WIB.
  * @summary Status operasional per unit/tanggal
  */
-export const getDailyOperationsQueryPageDefault = 1;
-export const getDailyOperationsQueryPageMin = 1;
+export const listDailyOperationsQueryPageDefault = 1;
+export const listDailyOperationsQueryPageMin = 1;
 
-export const getDailyOperationsQueryPerPageDefault = 25;
-export const getDailyOperationsQueryPerPageMin = 1;
-export const getDailyOperationsQueryPerPageMax = 100;
+export const listDailyOperationsQueryPerPageDefault = 25;
+export const listDailyOperationsQueryPerPageMin = 1;
+export const listDailyOperationsQueryPerPageMax = 100;
 
 
 
-export const GetDailyOperationsQueryParams = zod.object({
+export const ListDailyOperationsQueryParams = zod.object({
   "business_unit_id": zod.uuid().optional().describe('Kosong = semua unit (untuk laporan; data tetap dipisah per unit)'),
   "from": zod.iso.date().optional().describe('Tanggal awal (WIB)'),
   "to": zod.iso.date().optional().describe('Tanggal akhir (WIB)'),
-  "page": zod.int().min(getDailyOperationsQueryPageMin).default(getDailyOperationsQueryPageDefault),
-  "per_page": zod.int().min(getDailyOperationsQueryPerPageMin).max(getDailyOperationsQueryPerPageMax).default(getDailyOperationsQueryPerPageDefault)
+  "page": zod.int().min(listDailyOperationsQueryPageMin).default(listDailyOperationsQueryPageDefault),
+  "per_page": zod.int().min(listDailyOperationsQueryPerPageMin).max(listDailyOperationsQueryPerPageMax).default(listDailyOperationsQueryPerPageDefault)
 })
 
-export const getDailyOperationsResponseDataItemOpeningBalanceMin = 0;
+export const listDailyOperationsResponseDataItemOpeningBalanceMin = 0;
 
 
 
-export const GetDailyOperationsResponse = zod.object({
+export const ListDailyOperationsResponse = zod.object({
   "data": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "operation_date": zod.iso.date().optional(),
-  "status": zod.enum(['open', 'closed', 'non_operational']).optional(),
-  "opening_balance": zod.int().min(getDailyOperationsResponseDataItemOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "operation_date": zod.iso.date(),
+  "status": zod.enum(['open', 'closed', 'non_operational']),
+  "opening_balance": zod.int().min(listDailyOperationsResponseDataItemOpeningBalanceMin).describe('Rupiah, tanpa desimal'),
   "expected_cash": zod.int().nullish(),
   "physical_cash": zod.int().nullish(),
   "cash_difference": zod.int().nullish(),
   "difference_reason": zod.string().nullish(),
-  "opened_by": zod.int().optional(),
+  "note": zod.string().nullish(),
+  "opened_by": zod.int(),
+  "opened_at": zod.iso.datetime({"offset":true}),
   "closed_by": zod.int().nullish(),
-  "closed_at": zod.iso.datetime({"offset":true}).nullish()
+  "closed_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
 })),
   "meta": zod.object({
   "page": zod.int(),
@@ -55,189 +66,254 @@ export const GetDailyOperationsResponse = zod.object({
 })
 
 /**
+ * Khusus Pemilik. Membuka operasional harian satu unit usaha pada tanggal bisnis tertentu beserta saldo awal.
  * @summary Buka operasional harian dan saldo awal
  */
-export const postDailyOperationsOpenBodyOpeningBalanceMin = 0;
+export const openDailyOperationBodyOpeningBalanceMin = 0;
+
+export const openDailyOperationBodyNoteMax = 500;
 
 
 
-export const PostDailyOperationsOpenBody = zod.object({
-  "business_unit_id": zod.int(),
+export const OpenDailyOperationBody = zod.object({
+  "business_unit_id": zod.uuid(),
   "operation_date": zod.iso.date(),
-  "opening_balance": zod.int().min(postDailyOperationsOpenBodyOpeningBalanceMin).describe('Rupiah, tanpa desimal')
+  "opening_balance": zod.int().min(openDailyOperationBodyOpeningBalanceMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "note": zod.string().max(openDailyOperationBodyNoteMax).nullish()
 })
 
-export const postDailyOperationsOpenResponseDataOpeningBalanceMin = 0;
+export const openDailyOperationResponseDataOpeningBalanceMin = 0;
 
 
 
-export const PostDailyOperationsOpenResponse = zod.object({
+export const OpenDailyOperationResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "operation_date": zod.iso.date().optional(),
-  "status": zod.enum(['open', 'closed', 'non_operational']).optional(),
-  "opening_balance": zod.int().min(postDailyOperationsOpenResponseDataOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "operation_date": zod.iso.date(),
+  "status": zod.enum(['open', 'closed', 'non_operational']),
+  "opening_balance": zod.int().min(openDailyOperationResponseDataOpeningBalanceMin).describe('Rupiah, tanpa desimal'),
   "expected_cash": zod.int().nullish(),
   "physical_cash": zod.int().nullish(),
   "cash_difference": zod.int().nullish(),
   "difference_reason": zod.string().nullish(),
-  "opened_by": zod.int().optional(),
+  "note": zod.string().nullish(),
+  "opened_by": zod.int(),
+  "opened_at": zod.iso.datetime({"offset":true}),
   "closed_by": zod.int().nullish(),
-  "closed_at": zod.iso.datetime({"offset":true}).nullish()
+  "closed_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
 })
 })
 
 /**
+ * Khusus Pemilik. Menandai satu unit usaha tidak beroperasi pada tanggal tertentu tanpa membuat transaksi penjualan.
  * @summary Tandai hari tidak beroperasi
  */
-export const PostDailyOperationsNonOperationalBody = zod.object({
-  "business_unit_id": zod.int(),
+export const markNonOperationalBodyNoteMax = 500;
+
+
+
+export const MarkNonOperationalBody = zod.object({
+  "business_unit_id": zod.uuid(),
   "operation_date": zod.iso.date(),
-  "note": zod.string().optional()
+  "note": zod.string().max(markNonOperationalBodyNoteMax).nullish()
 })
 
-export const postDailyOperationsNonOperationalResponseDataOpeningBalanceMin = 0;
+export const markNonOperationalResponseDataOpeningBalanceMin = 0;
 
 
 
-export const PostDailyOperationsNonOperationalResponse = zod.object({
+export const MarkNonOperationalResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "operation_date": zod.iso.date().optional(),
-  "status": zod.enum(['open', 'closed', 'non_operational']).optional(),
-  "opening_balance": zod.int().min(postDailyOperationsNonOperationalResponseDataOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "operation_date": zod.iso.date(),
+  "status": zod.enum(['open', 'closed', 'non_operational']),
+  "opening_balance": zod.int().min(markNonOperationalResponseDataOpeningBalanceMin).describe('Rupiah, tanpa desimal'),
   "expected_cash": zod.int().nullish(),
   "physical_cash": zod.int().nullish(),
   "cash_difference": zod.int().nullish(),
   "difference_reason": zod.string().nullish(),
-  "opened_by": zod.int().optional(),
+  "note": zod.string().nullish(),
+  "opened_by": zod.int(),
+  "opened_at": zod.iso.datetime({"offset":true}),
   "closed_by": zod.int().nullish(),
-  "closed_at": zod.iso.datetime({"offset":true}).nullish()
+  "closed_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
 })
 })
 
 /**
+ * Khusus Pemilik. Mengembalikan ringkasan transaksi, kas, bon, pengeluaran, kulakan, transfer, stok menipis/habis, dan transaksi tertunda sebelum penutupan.
  * @summary Ringkasan sebelum penutupan
  */
-export const GetDailyOperationsIdClosingSummaryParams = zod.object({
+export const GetClosingSummaryParams = zod.object({
   "id": zod.int()
 })
 
-export const getDailyOperationsIdClosingSummaryResponseDataOpeningBalanceMin = 0;
+export const getClosingSummaryResponseDataOpeningBalanceMin = 0;
 
-export const getDailyOperationsIdClosingSummaryResponseDataTotalSalesMin = 0;
+export const getClosingSummaryResponseDataTransactionCountMin = 0;
 
-export const getDailyOperationsIdClosingSummaryResponseDataCashReceivedMin = 0;
+export const getClosingSummaryResponseDataTotalSalesMin = 0;
 
-export const getDailyOperationsIdClosingSummaryResponseDataReceivablePaymentsMin = 0;
+export const getClosingSummaryResponseDataReceivablePaymentsMin = 0;
 
-export const getDailyOperationsIdClosingSummaryResponseDataBonCreatedMin = 0;
+export const getClosingSummaryResponseDataBonCreatedMin = 0;
 
-export const getDailyOperationsIdClosingSummaryResponseDataExpensesMin = 0;
+export const getClosingSummaryResponseDataExpensesMin = 0;
 
-export const getDailyOperationsIdClosingSummaryResponseDataOwnerWithdrawalsMin = 0;
+export const getClosingSummaryResponseDataOwnerWithdrawalsMin = 0;
+
+export const getClosingSummaryResponseDataStockPurchasesMin = 0;
+
+export const getClosingSummaryResponseDataLowOrEmptyStockCountMin = 0;
+
+export const getClosingSummaryResponseDataPendingSyncCountMin = 0;
 
 
 
-export const GetDailyOperationsIdClosingSummaryResponse = zod.object({
+export const GetClosingSummaryResponse = zod.object({
   "data": zod.object({
-  "business_unit_id": zod.int().optional(),
-  "operation_date": zod.iso.date().optional(),
-  "opening_balance": zod.int().min(getDailyOperationsIdClosingSummaryResponseDataOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
-  "total_sales": zod.int().min(getDailyOperationsIdClosingSummaryResponseDataTotalSalesMin).optional().describe('Rupiah, tanpa desimal'),
-  "cash_received": zod.int().min(getDailyOperationsIdClosingSummaryResponseDataCashReceivedMin).optional().describe('Rupiah, tanpa desimal'),
-  "receivable_payments": zod.int().min(getDailyOperationsIdClosingSummaryResponseDataReceivablePaymentsMin).optional().describe('Rupiah, tanpa desimal'),
-  "bon_created": zod.int().min(getDailyOperationsIdClosingSummaryResponseDataBonCreatedMin).optional().describe('Rupiah, tanpa desimal'),
-  "expenses": zod.int().min(getDailyOperationsIdClosingSummaryResponseDataExpensesMin).optional().describe('Rupiah, tanpa desimal'),
-  "owner_withdrawals": zod.int().min(getDailyOperationsIdClosingSummaryResponseDataOwnerWithdrawalsMin).optional().describe('Rupiah, tanpa desimal'),
-  "transfers_net": zod.int().optional(),
-  "expected_cash": zod.int().optional(),
-  "low_or_empty_stock_count": zod.int().optional(),
-  "pending_sync_count": zod.int().optional()
+  "daily_operation_id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "operation_date": zod.iso.date(),
+  "opening_balance": zod.int().min(getClosingSummaryResponseDataOpeningBalanceMin).describe('Rupiah, tanpa desimal'),
+  "transaction_count": zod.int().min(getClosingSummaryResponseDataTransactionCountMin),
+  "total_sales": zod.int().min(getClosingSummaryResponseDataTotalSalesMin).describe('Rupiah, tanpa desimal'),
+  "cash_received": zod.int().describe('Penerimaan tunai bersih dari penjualan'),
+  "receivable_payments": zod.int().min(getClosingSummaryResponseDataReceivablePaymentsMin).describe('Rupiah, tanpa desimal'),
+  "bon_created": zod.int().min(getClosingSummaryResponseDataBonCreatedMin).describe('Rupiah, tanpa desimal'),
+  "expenses": zod.int().min(getClosingSummaryResponseDataExpensesMin).describe('Rupiah, tanpa desimal'),
+  "owner_withdrawals": zod.int().min(getClosingSummaryResponseDataOwnerWithdrawalsMin).describe('Rupiah, tanpa desimal'),
+  "stock_purchases": zod.int().min(getClosingSummaryResponseDataStockPurchasesMin).describe('Pembayaran kulakan dari kas'),
+  "transfers_net": zod.int(),
+  "expected_cash": zod.int(),
+  "low_or_empty_stock_count": zod.int().min(getClosingSummaryResponseDataLowOrEmptyStockCountMin),
+  "pending_sync_count": zod.int().min(getClosingSummaryResponseDataPendingSyncCountMin)
 })
 })
 
 /**
- * Selisih tidak nol wajib disertai difference_reason (422). Bila ada transaksi belum tersinkron, server menjawab 409 PENDING_SYNC kecuali confirm_pending_sync=true. Selisih dicatat sebagai cash_difference, bukan pengeluaran (FIN-011).
+ * Khusus Pemilik (Decision Log nomor 6). Selisih tidak nol wajib disertai difference_reason (422). Selisih dicatat sebagai cash_difference, bukan pengeluaran operasional (FIN-011).
  * @summary Tutup hari: input kas fisik, hitung selisih
  */
-export const PostDailyOperationsIdCloseParams = zod.object({
+export const CloseDailyOperationParams = zod.object({
   "id": zod.int()
 })
 
-export const postDailyOperationsIdCloseBodyPhysicalCashMin = 0;
+export const closeDailyOperationBodyPhysicalCashMin = 0;
+
+export const closeDailyOperationBodyDifferenceReasonMax = 500;
 
 
 
-export const PostDailyOperationsIdCloseBody = zod.object({
-  "physical_cash": zod.int().min(postDailyOperationsIdCloseBodyPhysicalCashMin).describe('Rupiah, tanpa desimal'),
-  "difference_reason": zod.string().optional(),
+export const CloseDailyOperationBody = zod.object({
+  "physical_cash": zod.int().min(closeDailyOperationBodyPhysicalCashMin).describe('Kas fisik unit usaha (Rupiah, tanpa desimal)'),
+  "difference_reason": zod.string().max(closeDailyOperationBodyDifferenceReasonMax).nullish(),
   "confirm_pending_sync": zod.boolean().optional()
 })
 
-export const postDailyOperationsIdCloseResponseDataOpeningBalanceMin = 0;
+export const closeDailyOperationResponseDataOpeningBalanceMin = 0;
 
 
 
-export const PostDailyOperationsIdCloseResponse = zod.object({
+export const CloseDailyOperationResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "operation_date": zod.iso.date().optional(),
-  "status": zod.enum(['open', 'closed', 'non_operational']).optional(),
-  "opening_balance": zod.int().min(postDailyOperationsIdCloseResponseDataOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "operation_date": zod.iso.date(),
+  "status": zod.enum(['open', 'closed', 'non_operational']),
+  "opening_balance": zod.int().min(closeDailyOperationResponseDataOpeningBalanceMin).describe('Rupiah, tanpa desimal'),
   "expected_cash": zod.int().nullish(),
   "physical_cash": zod.int().nullish(),
   "cash_difference": zod.int().nullish(),
   "difference_reason": zod.string().nullish(),
-  "opened_by": zod.int().optional(),
+  "note": zod.string().nullish(),
+  "opened_by": zod.int(),
+  "opened_at": zod.iso.datetime({"offset":true}),
   "closed_by": zod.int().nullish(),
-  "closed_at": zod.iso.datetime({"offset":true}).nullish()
+  "closed_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
 })
 })
 
 /**
+ * Khusus Pemilik (Decision Log nomor 12). Mencatat nilai sebelum/sesudah, aktor, waktu server, alasan, dan referensi asal tanpa menghapus penutupan awal.
  * @summary Koreksi data hari yang sudah ditutup
  */
-export const PostDailyOperationsIdCorrectionsParams = zod.object({
+export const CorrectDailyOperationParams = zod.object({
   "id": zod.int()
 })
 
-export const postDailyOperationsIdCorrectionsBodyReasonMin = 1;
+export const correctDailyOperationBodyReasonMin = 1;
+export const correctDailyOperationBodyReasonMax = 500;
 
-export const postDailyOperationsIdCorrectionsBodyOpeningBalanceMin = 0;
+export const correctDailyOperationBodyOpeningBalanceMin = 0;
 
-export const postDailyOperationsIdCorrectionsBodyPhysicalCashMin = 0;
+export const correctDailyOperationBodyPhysicalCashMin = 0;
+
+export const correctDailyOperationBodyDifferenceReasonMax = 500;
 
 
 
-export const PostDailyOperationsIdCorrectionsBody = zod.object({
-  "reason": zod.string().min(postDailyOperationsIdCorrectionsBodyReasonMin),
-  "opening_balance": zod.int().min(postDailyOperationsIdCorrectionsBodyOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
-  "physical_cash": zod.int().min(postDailyOperationsIdCorrectionsBodyPhysicalCashMin).optional().describe('Rupiah, tanpa desimal'),
-  "difference_reason": zod.string().optional()
+export const CorrectDailyOperationBody = zod.object({
+  "reason": zod.string().min(correctDailyOperationBodyReasonMin).max(correctDailyOperationBodyReasonMax),
+  "opening_balance": zod.int().min(correctDailyOperationBodyOpeningBalanceMin).nullish().describe('Rupiah, tanpa desimal'),
+  "physical_cash": zod.int().min(correctDailyOperationBodyPhysicalCashMin).nullish().describe('Rupiah, tanpa desimal'),
+  "difference_reason": zod.string().max(correctDailyOperationBodyDifferenceReasonMax).nullish()
 })
 
-export const postDailyOperationsIdCorrectionsResponseDataOpeningBalanceMin = 0;
+export const correctDailyOperationResponseDataOpeningBalanceMin = 0;
 
 
 
-export const PostDailyOperationsIdCorrectionsResponse = zod.object({
+export const CorrectDailyOperationResponse = zod.object({
   "data": zod.object({
-  "id": zod.int().optional(),
-  "business_unit_id": zod.int().optional(),
-  "operation_date": zod.iso.date().optional(),
-  "status": zod.enum(['open', 'closed', 'non_operational']).optional(),
-  "opening_balance": zod.int().min(postDailyOperationsIdCorrectionsResponseDataOpeningBalanceMin).optional().describe('Rupiah, tanpa desimal'),
+  "id": zod.int(),
+  "business_unit_id": zod.uuid(),
+  "operation_date": zod.iso.date(),
+  "status": zod.enum(['open', 'closed', 'non_operational']),
+  "opening_balance": zod.int().min(correctDailyOperationResponseDataOpeningBalanceMin).describe('Rupiah, tanpa desimal'),
   "expected_cash": zod.int().nullish(),
   "physical_cash": zod.int().nullish(),
   "cash_difference": zod.int().nullish(),
   "difference_reason": zod.string().nullish(),
-  "opened_by": zod.int().optional(),
+  "note": zod.string().nullish(),
+  "opened_by": zod.int(),
+  "opened_at": zod.iso.datetime({"offset":true}),
   "closed_by": zod.int().nullish(),
-  "closed_at": zod.iso.datetime({"offset":true}).nullish()
+  "closed_at": zod.iso.datetime({"offset":true}).nullish(),
+  "corrections": zod.array(zod.object({
+  "id": zod.int(),
+  "reason": zod.string(),
+  "before_state": zod.string(),
+  "after_state": zod.string(),
+  "corrected_by": zod.int(),
+  "corrected_at": zod.iso.datetime({"offset":true})
+}))
 })
 })
 

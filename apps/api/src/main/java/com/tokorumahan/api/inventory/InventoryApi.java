@@ -1,10 +1,11 @@
 package com.tokorumahan.api.inventory;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * API publik modul Inventory (INV) sebagai sumber kebenaran saldo stok per unit dan batch.
- * Digunakan lintas modul oleh PUR (penerimaan kulakan), SAL (alokasi/pembatalan penjualan), dan SYNC.
+ * Digunakan lintas modul oleh PUR (penerimaan kulakan), SAL (alokasi/pembatalan penjualan), OPS, dan SYNC.
  */
 public interface InventoryApi {
 
@@ -28,4 +29,7 @@ public interface InventoryApi {
 
     /** Mengembalikan daftar batch milik produk tertentu. */
     List<InventoryBatchSummary> listProductBatches(long productId, boolean onlyRemaining);
+
+    /** Menghitung jumlah produk pada satu unit usaha yang berstatus stok menipis atau habis (OPS-005). */
+    int countLowOrEmptyStock(UUID businessUnitId);
 }
