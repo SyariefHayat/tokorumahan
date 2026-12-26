@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.tokorumahan.api.TestDatabaseCleaner;
 import com.tokorumahan.api.TestcontainersConfiguration;
 import com.tokorumahan.api.users.domain.PinHasher;
 import java.math.BigDecimal;
@@ -50,8 +51,7 @@ class ProductFlowIT {
 
     @BeforeEach
     void setUp() throws Exception {
-        jdbc.execute(
-                "TRUNCATE TABLE audit_logs, product_price_history, product_units, products, categories, user_sessions, owner_bootstrap_state, users RESTART IDENTITY CASCADE");
+        TestDatabaseCleaner.reset(jdbc);
 
         mockMvc.perform(post("/api/v1/users/bootstrap")
                         .contentType(MediaType.APPLICATION_JSON)
