@@ -234,9 +234,8 @@ class OperationsFlowIT {
                 .andExpect(status().isOk())
                 .andReturn();
         String body = result.getResponse().getContentAsString();
-        int idx = body.indexOf("\"access_token\":\"");
-        int start = idx + "\"access_token\":\"".length();
-        int end = body.indexOf('"', start);
-        return body.substring(start, end);
+        String marker = "\"token\":\"";
+        int start = body.indexOf(marker) + marker.length();
+        return body.substring(start, body.indexOf('"', start));
     }
 }
