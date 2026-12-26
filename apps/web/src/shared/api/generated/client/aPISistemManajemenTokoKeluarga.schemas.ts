@@ -2378,332 +2378,377 @@ export type PatchCustomersId423 = {
   error: PatchCustomersId423Error;
 };
 
-export type PostSalesBodyItemsItem = {
+export type CreateSaleBodyItemsItem = {
   product_id: number;
   /** @exclusiveMinimum 0 */
   quantity: number;
+  /**
+     * Opsional. Batch fisik yang dipilih saat mengambil barang (CON-05).
+     * @nullable
+     */
+  preferred_batch_id?: number | null;
 };
 
-export type PostSalesBodyPayment = {
+export type CreateSaleBodyPayment = {
   /**
-     * Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.
+     * Bagian total yang dibayar tunai. 0 = bon penuh; sama dengan total = tunai penuh.
      * @minimum 0
      */
   cash_amount: number;
   /**
      * Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).
      * @minimum 0
+     * @nullable
      */
-  cash_received?: number;
-  /** Wajib bila cash_amount < total (bon). */
-  customer_id?: number;
+  cash_received?: number | null;
+  /**
+     * Wajib bila cash_amount < total (bon).
+     * @nullable
+     */
+  customer_id?: number | null;
+  /**
+     * Opsional. Nama pelanggan untuk ringkasan transaksi bon.
+     * @maxLength 120
+     * @nullable
+     */
+  customer_name?: string | null;
 };
 
 /**
- * Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server dari batch.
+ * Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server dari batch persediaan aktual.
  */
-export type PostSalesBody = {
-  /** Dibuat di perangkat; kunci idempotensi */
+export type CreateSaleBody = {
+  /** Dibuat di perangkat; kunci idempotensi (CON-08). */
   client_uuid: string;
-  business_unit_id: number;
-  sold_at?: string;
-  device_id?: string;
+  business_unit_id: string;
+  /** @nullable */
+  sold_at?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  device_id?: string | null;
   /** @minItems 1 */
-  items: PostSalesBodyItemsItem[];
-  payment: PostSalesBodyPayment;
-  note?: string;
-};
-
-export type PostSales200DataCashier = {
-  id?: number;
-  name?: string;
-};
-
-export type PostSales200DataCustomerTotalReceivableByUnitItem = {
-  business_unit_id?: number;
+  items: CreateSaleBodyItemsItem[];
+  payment: CreateSaleBodyPayment;
   /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
+     * @maxLength 500
+     * @nullable
      */
-  remaining?: number;
+  note?: string | null;
 };
 
-export type PostSales200DataCustomer = {
-  id?: number;
-  name?: string;
-  /** @nullable */
-  phone?: string | null;
-  /** @nullable */
-  address?: string | null;
-  /** @nullable */
-  note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: PostSales200DataCustomerTotalReceivableByUnitItem[];
-} | null;
+export type CreateSale200DataCashier = {
+  id: number;
+  name: string;
+};
 
-export type PostSales200DataStatus = typeof PostSales200DataStatus[keyof typeof PostSales200DataStatus];
+export type CreateSale200DataStatus = typeof CreateSale200DataStatus[keyof typeof CreateSale200DataStatus];
 
 
-export const PostSales200DataStatus = {
+export const CreateSale200DataStatus = {
   completed: 'completed',
   cancelled: 'cancelled',
 } as const;
 
-export type PostSales200DataItemsItemAllocationsItem = {
-  batch_id?: number;
-  quantity?: number;
+export type CreateSale200DataItemsItemAllocationsItem = {
+  batch_id: number;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  unit_price?: number;
+  unit_price: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  line_total?: number;
-  /** Hanya untuk Pemilik */
-  unit_cost?: number;
+  line_total: number;
+  /**
+     * Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)
+     * @nullable
+     */
+  unit_cost?: number | null;
 };
 
-export type PostSales200DataItemsItem = {
-  product_id?: number;
-  name?: string;
-  quantity?: number;
+export type CreateSale200DataItemsItem = {
+  product_id: number;
+  name: string;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  subtotal?: number;
-  allocations?: PostSales200DataItemsItemAllocationsItem[];
+  subtotal: number;
+  allocations: CreateSale200DataItemsItemAllocationsItem[];
 };
 
-export type PostSales200DataPayment = {
+export type CreateSale200DataPayment = {
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_amount?: number;
+  cash_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_received?: number;
+  cash_received: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  change_amount?: number;
+  change_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  bon_amount?: number;
+  bon_amount: number;
 };
 
-export type PostSales200Data = {
-  id?: number;
-  sale_number?: string;
-  client_uuid?: string;
-  business_unit_id?: number;
-  sold_at?: string;
-  cashier?: PostSales200DataCashier;
-  customer?: PostSales200DataCustomer;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  total_amount?: number;
-  status?: PostSales200DataStatus;
-  items?: PostSales200DataItemsItem[];
-  payment?: PostSales200DataPayment;
+export type CreateSale200DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type CreateSale200Data = {
+  id: number;
+  sale_number: string;
+  client_uuid: string;
+  business_unit_id: string;
+  sold_at: string;
   /** @nullable */
-  receivable_id?: number | null;
-  stock_review_flagged?: boolean;
-};
-
-export type PostSales200 = {
-  data?: PostSales200Data;
-};
-
-export type PostSales201DataCashier = {
-  id?: number;
-  name?: string;
-};
-
-export type PostSales201DataCustomerTotalReceivableByUnitItem = {
-  business_unit_id?: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  remaining?: number;
-};
-
-export type PostSales201DataCustomer = {
-  id?: number;
-  name?: string;
-  /** @nullable */
-  phone?: string | null;
-  /** @nullable */
-  address?: string | null;
+  device_id?: string | null;
   /** @nullable */
   note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: PostSales201DataCustomerTotalReceivableByUnitItem[];
-} | null;
+  cashier: CreateSale200DataCashier;
+  /** @nullable */
+  customer_id?: number | null;
+  /** @nullable */
+  customer_name?: string | null;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  total_amount: number;
+  status: CreateSale200DataStatus;
+  items: CreateSale200DataItemsItem[];
+  payment: CreateSale200DataPayment;
+  /** @nullable */
+  receivable_id?: number | null;
+  stock_review_flagged: boolean;
+  /** @nullable */
+  cancellation_reason?: string | null;
+  /** @nullable */
+  cancelled_by?: number | null;
+  /** @nullable */
+  cancelled_at?: string | null;
+  corrections: CreateSale200DataCorrectionsItem[];
+};
 
-export type PostSales201DataStatus = typeof PostSales201DataStatus[keyof typeof PostSales201DataStatus];
+export type CreateSale200 = {
+  data: CreateSale200Data;
+};
+
+export type CreateSale201DataCashier = {
+  id: number;
+  name: string;
+};
+
+export type CreateSale201DataStatus = typeof CreateSale201DataStatus[keyof typeof CreateSale201DataStatus];
 
 
-export const PostSales201DataStatus = {
+export const CreateSale201DataStatus = {
   completed: 'completed',
   cancelled: 'cancelled',
 } as const;
 
-export type PostSales201DataItemsItemAllocationsItem = {
-  batch_id?: number;
-  quantity?: number;
+export type CreateSale201DataItemsItemAllocationsItem = {
+  batch_id: number;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  unit_price?: number;
+  unit_price: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  line_total?: number;
-  /** Hanya untuk Pemilik */
-  unit_cost?: number;
+  line_total: number;
+  /**
+     * Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)
+     * @nullable
+     */
+  unit_cost?: number | null;
 };
 
-export type PostSales201DataItemsItem = {
-  product_id?: number;
-  name?: string;
-  quantity?: number;
+export type CreateSale201DataItemsItem = {
+  product_id: number;
+  name: string;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  subtotal?: number;
-  allocations?: PostSales201DataItemsItemAllocationsItem[];
+  subtotal: number;
+  allocations: CreateSale201DataItemsItemAllocationsItem[];
 };
 
-export type PostSales201DataPayment = {
+export type CreateSale201DataPayment = {
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_amount?: number;
+  cash_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_received?: number;
+  cash_received: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  change_amount?: number;
+  change_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  bon_amount?: number;
+  bon_amount: number;
 };
 
-export type PostSales201Data = {
-  id?: number;
-  sale_number?: string;
-  client_uuid?: string;
-  business_unit_id?: number;
-  sold_at?: string;
-  cashier?: PostSales201DataCashier;
-  customer?: PostSales201DataCustomer;
+export type CreateSale201DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type CreateSale201Data = {
+  id: number;
+  sale_number: string;
+  client_uuid: string;
+  business_unit_id: string;
+  sold_at: string;
+  /** @nullable */
+  device_id?: string | null;
+  /** @nullable */
+  note?: string | null;
+  cashier: CreateSale201DataCashier;
+  /** @nullable */
+  customer_id?: number | null;
+  /** @nullable */
+  customer_name?: string | null;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  total_amount?: number;
-  status?: PostSales201DataStatus;
-  items?: PostSales201DataItemsItem[];
-  payment?: PostSales201DataPayment;
+  total_amount: number;
+  status: CreateSale201DataStatus;
+  items: CreateSale201DataItemsItem[];
+  payment: CreateSale201DataPayment;
   /** @nullable */
   receivable_id?: number | null;
-  stock_review_flagged?: boolean;
+  stock_review_flagged: boolean;
+  /** @nullable */
+  cancellation_reason?: string | null;
+  /** @nullable */
+  cancelled_by?: number | null;
+  /** @nullable */
+  cancelled_at?: string | null;
+  corrections: CreateSale201DataCorrectionsItem[];
 };
 
-export type PostSales201 = {
-  data: PostSales201Data;
+export type CreateSale201 = {
+  data: CreateSale201Data;
 };
 
-export type PostSales401ErrorDetails = { [key: string]: unknown };
+export type CreateSale401ErrorDetails = { [key: string]: unknown };
 
-export type PostSales401Error = {
+export type CreateSale401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSales401ErrorDetails;
+  details?: CreateSale401ErrorDetails;
 };
 
-export type PostSales401 = {
-  error: PostSales401Error;
+export type CreateSale401 = {
+  error: CreateSale401Error;
 };
 
-export type PostSales403ErrorDetails = { [key: string]: unknown };
+export type CreateSale403ErrorDetails = { [key: string]: unknown };
 
-export type PostSales403Error = {
+export type CreateSale403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSales403ErrorDetails;
+  details?: CreateSale403ErrorDetails;
 };
 
-export type PostSales403 = {
-  error: PostSales403Error;
+export type CreateSale403 = {
+  error: CreateSale403Error;
 };
 
-export type PostSales409ErrorDetails = { [key: string]: unknown };
+export type CreateSale404ErrorDetails = { [key: string]: unknown };
 
-export type PostSales409Error = {
+export type CreateSale404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSales409ErrorDetails;
+  details?: CreateSale404ErrorDetails;
 };
 
-export type PostSales409 = {
-  error: PostSales409Error;
+export type CreateSale404 = {
+  error: CreateSale404Error;
 };
 
-export type PostSales422ErrorDetails = { [key: string]: unknown };
+export type CreateSale409ErrorDetails = { [key: string]: unknown };
 
-export type PostSales422Error = {
+export type CreateSale409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSales422ErrorDetails;
+  details?: CreateSale409ErrorDetails;
 };
 
-export type PostSales422 = {
-  error: PostSales422Error;
+export type CreateSale409 = {
+  error: CreateSale409Error;
 };
 
-export type PostSales423ErrorDetails = { [key: string]: unknown };
+export type CreateSale422ErrorDetails = { [key: string]: unknown };
 
-export type PostSales423Error = {
+export type CreateSale422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSales423ErrorDetails;
+  details?: CreateSale422ErrorDetails;
 };
 
-export type PostSales423 = {
-  error: PostSales423Error;
+export type CreateSale422 = {
+  error: CreateSale422Error;
 };
 
-export type GetSalesParams = {
+export type CreateSale423ErrorDetails = { [key: string]: unknown };
+
+export type CreateSale423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateSale423ErrorDetails;
+};
+
+export type CreateSale423 = {
+  error: CreateSale423Error;
+};
+
+export type ListSalesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   /** Tanggal awal (WIB) */
@@ -2715,7 +2760,7 @@ export type GetSalesParams = {
   customer_id?: number;
   /** Diabaikan untuk Kasir */
   cashier_id?: number;
-  status?: GetSalesStatus;
+  status?: ListSalesStatus;
   /** @minimum 1 */
   page?: number;
   /**
@@ -2725,663 +2770,712 @@ export type GetSalesParams = {
   per_page?: number;
 };
 
-export type GetSalesStatus = typeof GetSalesStatus[keyof typeof GetSalesStatus];
+export type ListSalesStatus = typeof ListSalesStatus[keyof typeof ListSalesStatus];
 
 
-export const GetSalesStatus = {
+export const ListSalesStatus = {
   completed: 'completed',
   cancelled: 'cancelled',
 } as const;
 
-export type GetSales200DataItemStatus = typeof GetSales200DataItemStatus[keyof typeof GetSales200DataItemStatus];
+export type ListSales200DataItemStatus = typeof ListSales200DataItemStatus[keyof typeof ListSales200DataItemStatus];
 
 
-export const GetSales200DataItemStatus = {
+export const ListSales200DataItemStatus = {
   completed: 'completed',
   cancelled: 'cancelled',
 } as const;
 
-export type GetSales200DataItem = {
-  id?: number;
-  sale_number?: string;
-  business_unit_id?: number;
-  cashier_name?: string;
+export type ListSales200DataItem = {
+  id: number;
+  sale_number: string;
+  business_unit_id: string;
+  cashier_id: number;
+  cashier_name: string;
+  /** @nullable */
+  customer_id?: number | null;
   /** @nullable */
   customer_name?: string | null;
-  sold_at?: string;
+  sold_at: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  total_amount?: number;
-  status?: GetSales200DataItemStatus;
+  total_amount: number;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  cash_amount: number;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  bon_amount: number;
+  status: ListSales200DataItemStatus;
+  /** @minimum 0 */
+  correction_count: number;
 };
 
-export type GetSales200Meta = {
+export type ListSales200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetSales200 = {
-  data: GetSales200DataItem[];
-  meta: GetSales200Meta;
+export type ListSales200 = {
+  data: ListSales200DataItem[];
+  meta: ListSales200Meta;
 };
 
-export type GetSales401ErrorDetails = { [key: string]: unknown };
+export type ListSales401ErrorDetails = { [key: string]: unknown };
 
-export type GetSales401Error = {
+export type ListSales401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetSales401ErrorDetails;
+  details?: ListSales401ErrorDetails;
 };
 
-export type GetSales401 = {
-  error: GetSales401Error;
+export type ListSales401 = {
+  error: ListSales401Error;
 };
 
-export type GetSales403ErrorDetails = { [key: string]: unknown };
+export type ListSales403ErrorDetails = { [key: string]: unknown };
 
-export type GetSales403Error = {
+export type ListSales403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetSales403ErrorDetails;
+  details?: ListSales403ErrorDetails;
 };
 
-export type GetSales403 = {
-  error: GetSales403Error;
+export type ListSales403 = {
+  error: ListSales403Error;
 };
 
-export type GetSales423ErrorDetails = { [key: string]: unknown };
+export type ListSales423ErrorDetails = { [key: string]: unknown };
 
-export type GetSales423Error = {
+export type ListSales423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetSales423ErrorDetails;
+  details?: ListSales423ErrorDetails;
 };
 
-export type GetSales423 = {
-  error: GetSales423Error;
+export type ListSales423 = {
+  error: ListSales423Error;
 };
 
-export type GetSalesId200DataCashier = {
-  id?: number;
-  name?: string;
+export type GetSaleById200DataCashier = {
+  id: number;
+  name: string;
 };
 
-export type GetSalesId200DataCustomerTotalReceivableByUnitItem = {
-  business_unit_id?: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  remaining?: number;
-};
-
-export type GetSalesId200DataCustomer = {
-  id?: number;
-  name?: string;
-  /** @nullable */
-  phone?: string | null;
-  /** @nullable */
-  address?: string | null;
-  /** @nullable */
-  note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: GetSalesId200DataCustomerTotalReceivableByUnitItem[];
-} | null;
-
-export type GetSalesId200DataStatus = typeof GetSalesId200DataStatus[keyof typeof GetSalesId200DataStatus];
+export type GetSaleById200DataStatus = typeof GetSaleById200DataStatus[keyof typeof GetSaleById200DataStatus];
 
 
-export const GetSalesId200DataStatus = {
+export const GetSaleById200DataStatus = {
   completed: 'completed',
   cancelled: 'cancelled',
 } as const;
 
-export type GetSalesId200DataItemsItemAllocationsItem = {
-  batch_id?: number;
-  quantity?: number;
+export type GetSaleById200DataItemsItemAllocationsItem = {
+  batch_id: number;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  unit_price?: number;
+  unit_price: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  line_total?: number;
-  /** Hanya untuk Pemilik */
-  unit_cost?: number;
+  line_total: number;
+  /**
+     * Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)
+     * @nullable
+     */
+  unit_cost?: number | null;
 };
 
-export type GetSalesId200DataItemsItem = {
-  product_id?: number;
-  name?: string;
-  quantity?: number;
+export type GetSaleById200DataItemsItem = {
+  product_id: number;
+  name: string;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  subtotal?: number;
-  allocations?: GetSalesId200DataItemsItemAllocationsItem[];
+  subtotal: number;
+  allocations: GetSaleById200DataItemsItemAllocationsItem[];
 };
 
-export type GetSalesId200DataPayment = {
+export type GetSaleById200DataPayment = {
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_amount?: number;
+  cash_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_received?: number;
+  cash_received: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  change_amount?: number;
+  change_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  bon_amount?: number;
+  bon_amount: number;
 };
 
-export type GetSalesId200Data = {
-  id?: number;
-  sale_number?: string;
-  client_uuid?: string;
-  business_unit_id?: number;
-  sold_at?: string;
-  cashier?: GetSalesId200DataCashier;
-  customer?: GetSalesId200DataCustomer;
+export type GetSaleById200DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type GetSaleById200Data = {
+  id: number;
+  sale_number: string;
+  client_uuid: string;
+  business_unit_id: string;
+  sold_at: string;
+  /** @nullable */
+  device_id?: string | null;
+  /** @nullable */
+  note?: string | null;
+  cashier: GetSaleById200DataCashier;
+  /** @nullable */
+  customer_id?: number | null;
+  /** @nullable */
+  customer_name?: string | null;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  total_amount?: number;
-  status?: GetSalesId200DataStatus;
-  items?: GetSalesId200DataItemsItem[];
-  payment?: GetSalesId200DataPayment;
+  total_amount: number;
+  status: GetSaleById200DataStatus;
+  items: GetSaleById200DataItemsItem[];
+  payment: GetSaleById200DataPayment;
   /** @nullable */
   receivable_id?: number | null;
-  stock_review_flagged?: boolean;
+  stock_review_flagged: boolean;
+  /** @nullable */
+  cancellation_reason?: string | null;
+  /** @nullable */
+  cancelled_by?: number | null;
+  /** @nullable */
+  cancelled_at?: string | null;
+  corrections: GetSaleById200DataCorrectionsItem[];
 };
 
-export type GetSalesId200 = {
-  data: GetSalesId200Data;
+export type GetSaleById200 = {
+  data: GetSaleById200Data;
 };
 
-export type GetSalesId401ErrorDetails = { [key: string]: unknown };
+export type GetSaleById401ErrorDetails = { [key: string]: unknown };
 
-export type GetSalesId401Error = {
+export type GetSaleById401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetSalesId401ErrorDetails;
+  details?: GetSaleById401ErrorDetails;
 };
 
-export type GetSalesId401 = {
-  error: GetSalesId401Error;
+export type GetSaleById401 = {
+  error: GetSaleById401Error;
 };
 
-export type GetSalesId403ErrorDetails = { [key: string]: unknown };
+export type GetSaleById403ErrorDetails = { [key: string]: unknown };
 
-export type GetSalesId403Error = {
+export type GetSaleById403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetSalesId403ErrorDetails;
+  details?: GetSaleById403ErrorDetails;
 };
 
-export type GetSalesId403 = {
-  error: GetSalesId403Error;
+export type GetSaleById403 = {
+  error: GetSaleById403Error;
 };
 
-export type GetSalesId404ErrorDetails = { [key: string]: unknown };
+export type GetSaleById404ErrorDetails = { [key: string]: unknown };
 
-export type GetSalesId404Error = {
+export type GetSaleById404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetSalesId404ErrorDetails;
+  details?: GetSaleById404ErrorDetails;
 };
 
-export type GetSalesId404 = {
-  error: GetSalesId404Error;
+export type GetSaleById404 = {
+  error: GetSaleById404Error;
 };
 
-export type GetSalesId423ErrorDetails = { [key: string]: unknown };
+export type GetSaleById423ErrorDetails = { [key: string]: unknown };
 
-export type GetSalesId423Error = {
+export type GetSaleById423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetSalesId423ErrorDetails;
+  details?: GetSaleById423ErrorDetails;
 };
 
-export type GetSalesId423 = {
-  error: GetSalesId423Error;
+export type GetSaleById423 = {
+  error: GetSaleById423Error;
 };
 
-export type PostSalesIdCancelBody = {
-  /** @minLength 1 */
+export type CancelSaleBody = {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
   reason: string;
 };
 
-export type PostSalesIdCancel200DataCashier = {
-  id?: number;
-  name?: string;
+export type CancelSale200DataCashier = {
+  id: number;
+  name: string;
 };
 
-export type PostSalesIdCancel200DataCustomerTotalReceivableByUnitItem = {
-  business_unit_id?: number;
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  remaining?: number;
-};
-
-export type PostSalesIdCancel200DataCustomer = {
-  id?: number;
-  name?: string;
-  /** @nullable */
-  phone?: string | null;
-  /** @nullable */
-  address?: string | null;
-  /** @nullable */
-  note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: PostSalesIdCancel200DataCustomerTotalReceivableByUnitItem[];
-} | null;
-
-export type PostSalesIdCancel200DataStatus = typeof PostSalesIdCancel200DataStatus[keyof typeof PostSalesIdCancel200DataStatus];
+export type CancelSale200DataStatus = typeof CancelSale200DataStatus[keyof typeof CancelSale200DataStatus];
 
 
-export const PostSalesIdCancel200DataStatus = {
+export const CancelSale200DataStatus = {
   completed: 'completed',
   cancelled: 'cancelled',
 } as const;
 
-export type PostSalesIdCancel200DataItemsItemAllocationsItem = {
-  batch_id?: number;
-  quantity?: number;
+export type CancelSale200DataItemsItemAllocationsItem = {
+  batch_id: number;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  unit_price?: number;
+  unit_price: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  line_total?: number;
-  /** Hanya untuk Pemilik */
-  unit_cost?: number;
+  line_total: number;
+  /**
+     * Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)
+     * @nullable
+     */
+  unit_cost?: number | null;
 };
 
-export type PostSalesIdCancel200DataItemsItem = {
-  product_id?: number;
-  name?: string;
-  quantity?: number;
+export type CancelSale200DataItemsItem = {
+  product_id: number;
+  name: string;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  subtotal?: number;
-  allocations?: PostSalesIdCancel200DataItemsItemAllocationsItem[];
+  subtotal: number;
+  allocations: CancelSale200DataItemsItemAllocationsItem[];
 };
 
-export type PostSalesIdCancel200DataPayment = {
+export type CancelSale200DataPayment = {
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_amount?: number;
+  cash_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_received?: number;
+  cash_received: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  change_amount?: number;
+  change_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  bon_amount?: number;
+  bon_amount: number;
 };
 
-export type PostSalesIdCancel200Data = {
-  id?: number;
-  sale_number?: string;
-  client_uuid?: string;
-  business_unit_id?: number;
-  sold_at?: string;
-  cashier?: PostSalesIdCancel200DataCashier;
-  customer?: PostSalesIdCancel200DataCustomer;
+export type CancelSale200DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type CancelSale200Data = {
+  id: number;
+  sale_number: string;
+  client_uuid: string;
+  business_unit_id: string;
+  sold_at: string;
+  /** @nullable */
+  device_id?: string | null;
+  /** @nullable */
+  note?: string | null;
+  cashier: CancelSale200DataCashier;
+  /** @nullable */
+  customer_id?: number | null;
+  /** @nullable */
+  customer_name?: string | null;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  total_amount?: number;
-  status?: PostSalesIdCancel200DataStatus;
-  items?: PostSalesIdCancel200DataItemsItem[];
-  payment?: PostSalesIdCancel200DataPayment;
+  total_amount: number;
+  status: CancelSale200DataStatus;
+  items: CancelSale200DataItemsItem[];
+  payment: CancelSale200DataPayment;
   /** @nullable */
   receivable_id?: number | null;
-  stock_review_flagged?: boolean;
+  stock_review_flagged: boolean;
+  /** @nullable */
+  cancellation_reason?: string | null;
+  /** @nullable */
+  cancelled_by?: number | null;
+  /** @nullable */
+  cancelled_at?: string | null;
+  corrections: CancelSale200DataCorrectionsItem[];
 };
 
-export type PostSalesIdCancel200 = {
-  data: PostSalesIdCancel200Data;
+export type CancelSale200 = {
+  data: CancelSale200Data;
 };
 
-export type PostSalesIdCancel401ErrorDetails = { [key: string]: unknown };
+export type CancelSale401ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCancel401Error = {
+export type CancelSale401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCancel401ErrorDetails;
+  details?: CancelSale401ErrorDetails;
 };
 
-export type PostSalesIdCancel401 = {
-  error: PostSalesIdCancel401Error;
+export type CancelSale401 = {
+  error: CancelSale401Error;
 };
 
-export type PostSalesIdCancel403ErrorDetails = { [key: string]: unknown };
+export type CancelSale403ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCancel403Error = {
+export type CancelSale403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCancel403ErrorDetails;
+  details?: CancelSale403ErrorDetails;
 };
 
-export type PostSalesIdCancel403 = {
-  error: PostSalesIdCancel403Error;
+export type CancelSale403 = {
+  error: CancelSale403Error;
 };
 
-export type PostSalesIdCancel404ErrorDetails = { [key: string]: unknown };
+export type CancelSale404ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCancel404Error = {
+export type CancelSale404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCancel404ErrorDetails;
+  details?: CancelSale404ErrorDetails;
 };
 
-export type PostSalesIdCancel404 = {
-  error: PostSalesIdCancel404Error;
+export type CancelSale404 = {
+  error: CancelSale404Error;
 };
 
-export type PostSalesIdCancel409ErrorDetails = { [key: string]: unknown };
+export type CancelSale409ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCancel409Error = {
+export type CancelSale409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCancel409ErrorDetails;
+  details?: CancelSale409ErrorDetails;
 };
 
-export type PostSalesIdCancel409 = {
-  error: PostSalesIdCancel409Error;
+export type CancelSale409 = {
+  error: CancelSale409Error;
 };
 
-export type PostSalesIdCancel422ErrorDetails = { [key: string]: unknown };
+export type CancelSale422ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCancel422Error = {
+export type CancelSale422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCancel422ErrorDetails;
+  details?: CancelSale422ErrorDetails;
 };
 
-export type PostSalesIdCancel422 = {
-  error: PostSalesIdCancel422Error;
+export type CancelSale422 = {
+  error: CancelSale422Error;
 };
 
-export type PostSalesIdCancel423ErrorDetails = { [key: string]: unknown };
+export type CancelSale423ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCancel423Error = {
+export type CancelSale423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCancel423ErrorDetails;
+  details?: CancelSale423ErrorDetails;
 };
 
-export type PostSalesIdCancel423 = {
-  error: PostSalesIdCancel423Error;
+export type CancelSale423 = {
+  error: CancelSale423Error;
 };
 
-export type PostSalesIdCorrectionsBodyItemsItem = {
+export type CorrectSaleBodyItemsItem = {
   product_id: number;
   /** @exclusiveMinimum 0 */
   quantity: number;
+  /**
+     * Opsional. Batch fisik yang dipilih saat mengambil barang (CON-05).
+     * @nullable
+     */
+  preferred_batch_id?: number | null;
 };
 
-export type PostSalesIdCorrectionsBodyPayment = {
+export type CorrectSaleBodyPayment = {
   /**
-     * Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.
+     * Bagian total yang dibayar tunai. 0 = bon penuh; sama dengan total = tunai penuh.
      * @minimum 0
      */
   cash_amount: number;
   /**
      * Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).
      * @minimum 0
+     * @nullable
      */
-  cash_received?: number;
-  /** Wajib bila cash_amount < total (bon). */
-  customer_id?: number;
-};
-
-export type PostSalesIdCorrectionsBody = {
-  /** @minLength 1 */
-  reason: string;
-  items?: PostSalesIdCorrectionsBodyItemsItem[];
-  payment?: PostSalesIdCorrectionsBodyPayment;
-};
-
-export type PostSalesIdCorrections200DataCashier = {
-  id?: number;
-  name?: string;
-};
-
-export type PostSalesIdCorrections200DataCustomerTotalReceivableByUnitItem = {
-  business_unit_id?: number;
+  cash_received?: number | null;
   /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
+     * Wajib bila cash_amount < total (bon).
+     * @nullable
      */
-  remaining?: number;
+  customer_id?: number | null;
+  /**
+     * Opsional. Nama pelanggan untuk ringkasan transaksi bon.
+     * @maxLength 120
+     * @nullable
+     */
+  customer_name?: string | null;
 };
 
-export type PostSalesIdCorrections200DataCustomer = {
-  id?: number;
-  name?: string;
-  /** @nullable */
-  phone?: string | null;
-  /** @nullable */
-  address?: string | null;
-  /** @nullable */
-  note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: PostSalesIdCorrections200DataCustomerTotalReceivableByUnitItem[];
-} | null;
+export type CorrectSaleBody = {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
+  /** @minItems 1 */
+  items: CorrectSaleBodyItemsItem[];
+  payment: CorrectSaleBodyPayment;
+};
 
-export type PostSalesIdCorrections200DataStatus = typeof PostSalesIdCorrections200DataStatus[keyof typeof PostSalesIdCorrections200DataStatus];
+export type CorrectSale200DataCashier = {
+  id: number;
+  name: string;
+};
+
+export type CorrectSale200DataStatus = typeof CorrectSale200DataStatus[keyof typeof CorrectSale200DataStatus];
 
 
-export const PostSalesIdCorrections200DataStatus = {
+export const CorrectSale200DataStatus = {
   completed: 'completed',
   cancelled: 'cancelled',
 } as const;
 
-export type PostSalesIdCorrections200DataItemsItemAllocationsItem = {
-  batch_id?: number;
-  quantity?: number;
+export type CorrectSale200DataItemsItemAllocationsItem = {
+  batch_id: number;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  unit_price?: number;
+  unit_price: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  line_total?: number;
-  /** Hanya untuk Pemilik */
-  unit_cost?: number;
+  line_total: number;
+  /**
+     * Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)
+     * @nullable
+     */
+  unit_cost?: number | null;
 };
 
-export type PostSalesIdCorrections200DataItemsItem = {
-  product_id?: number;
-  name?: string;
-  quantity?: number;
+export type CorrectSale200DataItemsItem = {
+  product_id: number;
+  name: string;
+  quantity: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  subtotal?: number;
-  allocations?: PostSalesIdCorrections200DataItemsItemAllocationsItem[];
+  subtotal: number;
+  allocations: CorrectSale200DataItemsItemAllocationsItem[];
 };
 
-export type PostSalesIdCorrections200DataPayment = {
+export type CorrectSale200DataPayment = {
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_amount?: number;
+  cash_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  cash_received?: number;
+  cash_received: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  change_amount?: number;
+  change_amount: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  bon_amount?: number;
+  bon_amount: number;
 };
 
-export type PostSalesIdCorrections200Data = {
-  id?: number;
-  sale_number?: string;
-  client_uuid?: string;
-  business_unit_id?: number;
-  sold_at?: string;
-  cashier?: PostSalesIdCorrections200DataCashier;
-  customer?: PostSalesIdCorrections200DataCustomer;
+export type CorrectSale200DataCorrectionsItem = {
+  id: number;
+  reason: string;
+  before_state: string;
+  after_state: string;
+  corrected_by: number;
+  corrected_at: string;
+};
+
+export type CorrectSale200Data = {
+  id: number;
+  sale_number: string;
+  client_uuid: string;
+  business_unit_id: string;
+  sold_at: string;
+  /** @nullable */
+  device_id?: string | null;
+  /** @nullable */
+  note?: string | null;
+  cashier: CorrectSale200DataCashier;
+  /** @nullable */
+  customer_id?: number | null;
+  /** @nullable */
+  customer_name?: string | null;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  total_amount?: number;
-  status?: PostSalesIdCorrections200DataStatus;
-  items?: PostSalesIdCorrections200DataItemsItem[];
-  payment?: PostSalesIdCorrections200DataPayment;
+  total_amount: number;
+  status: CorrectSale200DataStatus;
+  items: CorrectSale200DataItemsItem[];
+  payment: CorrectSale200DataPayment;
   /** @nullable */
   receivable_id?: number | null;
-  stock_review_flagged?: boolean;
+  stock_review_flagged: boolean;
+  /** @nullable */
+  cancellation_reason?: string | null;
+  /** @nullable */
+  cancelled_by?: number | null;
+  /** @nullable */
+  cancelled_at?: string | null;
+  corrections: CorrectSale200DataCorrectionsItem[];
 };
 
-export type PostSalesIdCorrections200 = {
-  data: PostSalesIdCorrections200Data;
+export type CorrectSale200 = {
+  data: CorrectSale200Data;
 };
 
-export type PostSalesIdCorrections401ErrorDetails = { [key: string]: unknown };
+export type CorrectSale401ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCorrections401Error = {
+export type CorrectSale401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCorrections401ErrorDetails;
+  details?: CorrectSale401ErrorDetails;
 };
 
-export type PostSalesIdCorrections401 = {
-  error: PostSalesIdCorrections401Error;
+export type CorrectSale401 = {
+  error: CorrectSale401Error;
 };
 
-export type PostSalesIdCorrections403ErrorDetails = { [key: string]: unknown };
+export type CorrectSale403ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCorrections403Error = {
+export type CorrectSale403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCorrections403ErrorDetails;
+  details?: CorrectSale403ErrorDetails;
 };
 
-export type PostSalesIdCorrections403 = {
-  error: PostSalesIdCorrections403Error;
+export type CorrectSale403 = {
+  error: CorrectSale403Error;
 };
 
-export type PostSalesIdCorrections404ErrorDetails = { [key: string]: unknown };
+export type CorrectSale404ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCorrections404Error = {
+export type CorrectSale404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCorrections404ErrorDetails;
+  details?: CorrectSale404ErrorDetails;
 };
 
-export type PostSalesIdCorrections404 = {
-  error: PostSalesIdCorrections404Error;
+export type CorrectSale404 = {
+  error: CorrectSale404Error;
 };
 
-export type PostSalesIdCorrections409ErrorDetails = { [key: string]: unknown };
+export type CorrectSale409ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCorrections409Error = {
+export type CorrectSale409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCorrections409ErrorDetails;
+  details?: CorrectSale409ErrorDetails;
 };
 
-export type PostSalesIdCorrections409 = {
-  error: PostSalesIdCorrections409Error;
+export type CorrectSale409 = {
+  error: CorrectSale409Error;
 };
 
-export type PostSalesIdCorrections422ErrorDetails = { [key: string]: unknown };
+export type CorrectSale422ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCorrections422Error = {
+export type CorrectSale422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCorrections422ErrorDetails;
+  details?: CorrectSale422ErrorDetails;
 };
 
-export type PostSalesIdCorrections422 = {
-  error: PostSalesIdCorrections422Error;
+export type CorrectSale422 = {
+  error: CorrectSale422Error;
 };
 
-export type PostSalesIdCorrections423ErrorDetails = { [key: string]: unknown };
+export type CorrectSale423ErrorDetails = { [key: string]: unknown };
 
-export type PostSalesIdCorrections423Error = {
+export type CorrectSale423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostSalesIdCorrections423ErrorDetails;
+  details?: CorrectSale423ErrorDetails;
 };
 
-export type PostSalesIdCorrections423 = {
-  error: PostSalesIdCorrections423Error;
+export type CorrectSale423 = {
+  error: CorrectSale423Error;
 };
 
 export type GetReceivablesParams = {
@@ -7648,32 +7742,56 @@ export const PostSyncBatchBodyOperationsItemType = {
 } as const;
 
 export type PostSyncBatchBodyOperationsItemPayload = {
-  /** Dibuat di perangkat; kunci idempotensi */
+  /** Dibuat di perangkat; kunci idempotensi (CON-08). */
   client_uuid: string;
-  business_unit_id: number;
-  sold_at?: string;
-  device_id?: string;
+  business_unit_id: string;
+  /** @nullable */
+  sold_at?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  device_id?: string | null;
   /** @minItems 1 */
-  items: {
+  items: ({
   product_id: number;
   /** @exclusiveMinimum 0 */
   quantity: number;
-}[];
+  /**
+     * Opsional. Batch fisik yang dipilih saat mengambil barang (CON-05).
+     * @nullable
+     */
+  preferred_batch_id?: number | null;
+})[];
   payment: {
   /**
-     * Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.
+     * Bagian total yang dibayar tunai. 0 = bon penuh; sama dengan total = tunai penuh.
      * @minimum 0
      */
   cash_amount: number;
   /**
      * Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).
      * @minimum 0
+     * @nullable
      */
-  cash_received?: number;
-  /** Wajib bila cash_amount < total (bon). */
-  customer_id?: number;
+  cash_received?: number | null;
+  /**
+     * Wajib bila cash_amount < total (bon).
+     * @nullable
+     */
+  customer_id?: number | null;
+  /**
+     * Opsional. Nama pelanggan untuk ringkasan transaksi bon.
+     * @maxLength 120
+     * @nullable
+     */
+  customer_name?: string | null;
 };
-  note?: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
 } | {
   client_uuid: string;
   business_unit_id: number;
