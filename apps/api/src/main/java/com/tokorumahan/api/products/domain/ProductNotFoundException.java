@@ -1,8 +1,8 @@
 package com.tokorumahan.api.products.domain;
 
-public class ProductNotFoundException extends RuntimeException {
+public class ProductNotFoundException extends com.tokorumahan.api.products.ProductNotFoundException {
 
     public ProductNotFoundException(long productId) {
-        super("Produk tidak ditemukan: " + productId);
+        super(productId);
     }
 }
