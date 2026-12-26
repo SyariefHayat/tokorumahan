@@ -7,14 +7,19 @@ import com.tokorumahan.api.products.domain.Product;
 import com.tokorumahan.api.products.domain.ProductNotFoundException;
 import com.tokorumahan.api.products.domain.ProductRepository;
 import com.tokorumahan.api.products.domain.ProductSearchFilter;
+import jakarta.persistence.criteria.Predicate;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,13 +42,38 @@ public class JpaProductRepositoryAdapter implements ProductRepository {
     @Override
     @Transactional(readOnly = true)
     public PageResult<Product> search(ProductSearchFilter filter) {
-        Page<ProductEntity> page = productRepo.search(
-                filter.businessUnitId(),
-                filter.query(),
-                filter.categoryId(),
-                filter.barcode(),
-                filter.active(),
-                PageRequest.of(filter.page() - 1, filter.perPage()));
+        Specification<ProductEntity> spec = (root, cq, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (filter.businessUnitId() != null) {
+                predicates.add(cb.equal(root.get("businessUnitId"), filter.businessUnitId()));
+            }
+            if (filter.categoryId() != null) {
+                predicates.add(cb.equal(root.get("categoryId"), filter.categoryId()));
+            }
+            if (filter.active() != null) {
+                predicates.add(cb.equal(root.get("active"), filter.active()));
+            }
+            if (filter.barcode() != null && !filter.barcode().isBlank()) {
+                predicates.add(cb.equal(
+                        cb.lower(root.get("barcode")),
+                        filter.barcode().trim().toLowerCase(Locale.ROOT)));
+            }
+            if (filter.query() != null && !filter.query().isBlank()) {
+                String pattern = "%" + filter.query().trim().toLowerCase(Locale.ROOT) + "%";
+                predicates.add(cb.or(
+                        cb.like(cb.lower(root.get("name")), pattern),
+                        cb.like(cb.lower(cb.coalesce(root.<String>get("code"), "")), pattern),
+                        cb.like(cb.lower(cb.coalesce(root.<String>get("barcode"), "")), pattern)));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        Page<ProductEntity> page = productRepo.findAll(
+                spec,
+                PageRequest.of(
+                        filter.page() - 1,
+                        filter.perPage(),
+                        Sort.by(Sort.Order.asc("businessUnitId"), Sort.Order.asc("name"))));
 
         List<Long> ids = page.getContent().stream().map(ProductEntity::getId).toList();
         Map<Long, List<ProductUnitDefinition>> unitsByProduct = ids.isEmpty()
