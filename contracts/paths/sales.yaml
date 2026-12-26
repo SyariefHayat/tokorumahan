@@ -1,16 +1,17 @@
 sales:
   post:
+    operationId: createSale
     tags:
     - Penjualan
     summary: Simpan transaksi penjualan (tunai, bon, atau campuran)
     x-roles:
     - owner
     - cashier
-    x-srs: SAL-004..015, SAL-018, SAL-019, CRD-011, OFF-007
-    description: Server menghitung harga, FIFO batch, total, kembalian, sisa bon, kas, dan stok dalam
-      SATU transaksi database. Pengiriman ulang dengan client_uuid yang sama mengembalikan 200 dengan
-      transaksi semula (tidak menggandakan). Saat online, stok kurang ditolak (409). Lewat /sync/batch,
-      transaksi tetap diterima dan stok minus ditandai untuk ditinjau (OFF-008).
+    x-srs: SAL-001..015, SAL-018, SAL-019, CRD-011, OFF-007
+    description: Server menghitung harga dari batch aktual, total, kembalian, sisa bon, dan pengurangan stok
+      dalam SATU transaksi database. Pengiriman ulang dengan client_uuid dan payload sama mengembalikan 200
+      dengan transaksi semula; client_uuid sama dengan payload berbeda ditolak 409. Saat online, stok kurang
+      ditolak (409).
     requestBody:
       required: true
       content:
@@ -29,16 +30,8 @@ sales:
                   $ref: ../schemas/sales.yaml#/Sale
               required:
               - data
-      '401':
-        $ref: ../schemas/common.yaml#/responses/Unauthenticated
-      '423':
-        $ref: ../schemas/common.yaml#/responses/SessionLocked
-      '403':
-        $ref: ../schemas/common.yaml#/responses/Forbidden
-      '422':
-        $ref: ../schemas/common.yaml#/responses/ValidationError
       '200':
-        description: 'Duplikat: transaksi yang sudah tersimpan dikembalikan'
+        description: 'Idempoten: transaksi yang sudah tersimpan dikembalikan'
         content:
           application/json:
             schema:
@@ -46,10 +39,23 @@ sales:
               properties:
                 data:
                   $ref: ../schemas/sales.yaml#/Sale
+              required:
+              - data
+      '401':
+        $ref: ../schemas/common.yaml#/responses/Unauthenticated
+      '423':
+        $ref: ../schemas/common.yaml#/responses/SessionLocked
+      '403':
+        $ref: ../schemas/common.yaml#/responses/Forbidden
+      '404':
+        $ref: ../schemas/common.yaml#/responses/NotFound
+      '422':
+        $ref: ../schemas/common.yaml#/responses/ValidationError
       '409':
         $ref: ../schemas/common.yaml#/responses/Conflict
     x-idempotent-by: client_uuid
   get:
+    operationId: listSales
     tags:
     - Penjualan
     summary: Cari riwayat transaksi
@@ -120,6 +126,7 @@ sales:
         $ref: ../schemas/common.yaml#/responses/Forbidden
 saleById:
   get:
+    operationId: getSaleById
     tags:
     - Penjualan
     summary: Detail dan ringkasan transaksi
@@ -127,6 +134,7 @@ saleById:
     - owner
     - cashier
     x-srs: SAL-015, RPT-013
+    description: Mengembalikan detail transaksi penjualan. Kasir hanya dapat melihat transaksi miliknya sendiri tanpa harga modal.
     parameters:
     - $ref: ../schemas/common.yaml#/parameters/Id
     responses:
@@ -151,15 +159,15 @@ saleById:
         $ref: ../schemas/common.yaml#/responses/NotFound
 cancelSale:
   post:
+    operationId: cancelSale
     tags:
     - Penjualan
     summary: Batalkan transaksi dengan alasan
     x-roles:
     - owner
-    - cashier
     x-srs: SAL-016, SAL-017, FIN-013
-    description: Stok dikembalikan ke batch asal, kas tunai dibalik (sale_refund), piutang ditandai cancelled.
-      Riwayat tidak dihapus.
+    description: Khusus Pemilik (Decision Log D-00). Stok dikembalikan ke batch asal, event pembatalan
+      diterbitkan untuk kas dan piutang. Riwayat transaksi asal tidak dihapus.
     parameters:
     - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
@@ -167,13 +175,7 @@ cancelSale:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              reason:
-                type: string
-                minLength: 1
-            required:
-            - reason
+            $ref: ../schemas/sales.yaml#/SaleCancelRequest
     responses:
       '200':
         description: Berhasil
@@ -200,6 +202,7 @@ cancelSale:
         $ref: ../schemas/common.yaml#/responses/Conflict
 correctSale:
   post:
+    operationId: correctSale
     tags:
     - Penjualan
     summary: Koreksi transaksi (nilai sebelum/sesudah tercatat)
@@ -207,8 +210,9 @@ correctSale:
     - owner
     - cashier
     x-srs: SAL-020, OPS-011, AUD-002
-    description: Server membalik dampak lama lalu menerapkan yang baru secara atomik. Wewenang Kasir bergantung
-      keputusan Pemilik (SRS bagian 9).
+    description: Server membalik dampak stok lama lalu menerapkan item dan pembayaran baru secara atomik
+      serta mencatat nilai sebelum/sesudah. Kasir hanya boleh mengoreksi transaksinya sendiri pada hari
+      operasional yang sama (Decision Log D-00 & #12).
     parameters:
     - $ref: ../schemas/common.yaml#/parameters/Id
     requestBody:
@@ -216,19 +220,7 @@ correctSale:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              reason:
-                type: string
-                minLength: 1
-              items:
-                type: array
-                items:
-                  $ref: ../schemas/sales.yaml#/CartItem
-              payment:
-                $ref: ../schemas/sales.yaml#/SalePaymentInput
-            required:
-            - reason
+            $ref: ../schemas/sales.yaml#/SaleCorrectRequest
     responses:
       '200':
         description: Berhasil

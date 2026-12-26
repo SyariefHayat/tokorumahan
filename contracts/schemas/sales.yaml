@@ -8,6 +8,12 @@ CartItem:
       type: number
       multipleOf: 0.001
       exclusiveMinimum: 0
+    preferred_batch_id:
+      type:
+      - integer
+      - 'null'
+      format: int64
+      description: Opsional. Batch fisik yang dipilih saat mengambil barang (CON-05).
   required:
   - product_id
   - quantity
@@ -16,16 +22,28 @@ SalePaymentInput:
   properties:
     cash_amount:
       type: integer
+      format: int64
       minimum: 0
-      description: Bagian total yang dibayar tunai. 0 = bon penuh; = total = tunai penuh.
+      description: Bagian total yang dibayar tunai. 0 = bon penuh; sama dengan total = tunai penuh.
     cash_received:
-      type: integer
+      type:
+      - integer
+      - 'null'
+      format: int64
       minimum: 0
       description: Uang diterima; wajib >= cash_amount bila cash_amount > 0 (SAL-011).
     customer_id:
-      type: integer
+      type:
+      - integer
+      - 'null'
       format: int64
       description: Wajib bila cash_amount < total (bon).
+    customer_name:
+      type:
+      - string
+      - 'null'
+      maxLength: 120
+      description: Opsional. Nama pelanggan untuk ringkasan transaksi bon.
   required:
   - cash_amount
 SaleCreate:
@@ -34,15 +52,18 @@ SaleCreate:
     client_uuid:
       type: string
       format: uuid
-      description: Dibuat di perangkat; kunci idempotensi
+      description: Dibuat di perangkat; kunci idempotensi (CON-08).
     business_unit_id:
-      type: integer
-      format: int64
-    sold_at:
-      $ref: ../schemas/common.yaml#/Timestamp
-      description: Waktu di perangkat
-    device_id:
       type: string
+      format: uuid
+    sold_at:
+      $ref: ../schemas/common.yaml#/TimestampNullable
+      description: Waktu transaksi di perangkat (opsional; server tetap memvalidasi waktu operasional WIB).
+    device_id:
+      type:
+      - string
+      - 'null'
+      maxLength: 120
     items:
       type: array
       items:
@@ -51,14 +72,44 @@ SaleCreate:
     payment:
       $ref: '#/SalePaymentInput'
     note:
-      type: string
+      type:
+      - string
+      - 'null'
+      maxLength: 500
   required:
   - client_uuid
   - business_unit_id
   - items
   - payment
   description: 'Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server
-    dari batch.'
+    dari batch persediaan aktual.'
+SaleCancelRequest:
+  type: object
+  properties:
+    reason:
+      type: string
+      minLength: 1
+      maxLength: 500
+  required:
+  - reason
+SaleCorrectRequest:
+  type: object
+  properties:
+    reason:
+      type: string
+      minLength: 1
+      maxLength: 500
+    items:
+      type: array
+      items:
+        $ref: '#/CartItem'
+      minItems: 1
+    payment:
+      $ref: '#/SalePaymentInput'
+  required:
+  - reason
+  - items
+  - payment
 SaleSummary:
   type: object
   properties:
@@ -68,10 +119,18 @@ SaleSummary:
     sale_number:
       type: string
     business_unit_id:
+      type: string
+      format: uuid
+    cashier_id:
       type: integer
       format: int64
     cashier_name:
       type: string
+    customer_id:
+      type:
+      - integer
+      - 'null'
+      format: int64
     customer_name:
       type:
       - string
@@ -80,12 +139,62 @@ SaleSummary:
       $ref: ../schemas/common.yaml#/Timestamp
     total_amount:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
+    cash_amount:
+      type: integer
+      format: int64
+      minimum: 0
+      description: Rupiah, tanpa desimal (CON-01)
+    bon_amount:
+      type: integer
+      format: int64
+      minimum: 0
+      description: Rupiah, tanpa desimal (CON-01)
     status:
       enum:
       - completed
       - cancelled
+    correction_count:
+      type: integer
+      minimum: 0
+  required:
+  - id
+  - sale_number
+  - business_unit_id
+  - cashier_id
+  - cashier_name
+  - sold_at
+  - total_amount
+  - cash_amount
+  - bon_amount
+  - status
+  - correction_count
+SaleCorrectionView:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    reason:
+      type: string
+    before_state:
+      type: string
+    after_state:
+      type: string
+    corrected_by:
+      type: integer
+      format: int64
+    corrected_at:
+      $ref: ../schemas/common.yaml#/Timestamp
+  required:
+  - id
+  - reason
+  - before_state
+  - after_state
+  - corrected_by
+  - corrected_at
 Sale:
   type: object
   properties:
@@ -97,10 +206,18 @@ Sale:
     client_uuid:
       $ref: ../schemas/common.yaml#/ClientUuid
     business_unit_id:
-      type: integer
-      format: int64
+      type: string
+      format: uuid
     sold_at:
       $ref: ../schemas/common.yaml#/Timestamp
+    device_id:
+      type:
+      - string
+      - 'null'
+    note:
+      type:
+      - string
+      - 'null'
     cashier:
       type: object
       properties:
@@ -109,14 +226,23 @@ Sale:
           format: int64
         name:
           type: string
-    customer:
-      oneOf:
-      - $ref: ../schemas/credit.yaml#/Customer
-      - type: 'null'
+      required:
+      - id
+      - name
+    customer_id:
+      type:
+      - integer
+      - 'null'
+      format: int64
+    customer_name:
+      type:
+      - string
+      - 'null'
     total_amount:
       type: integer
+      format: int64
       minimum: 0
-      description: Rupiah, tanpa desimal
+      description: Rupiah, tanpa desimal (CON-01)
     status:
       enum:
       - completed
@@ -135,6 +261,7 @@ Sale:
             type: number
           subtotal:
             type: integer
+            format: int64
             minimum: 0
             description: Rupiah, tanpa desimal
           allocations:
@@ -149,37 +276,90 @@ Sale:
                   type: number
                 unit_price:
                   type: integer
+                  format: int64
                   minimum: 0
                   description: Rupiah, tanpa desimal
                 line_total:
                   type: integer
+                  format: int64
                   minimum: 0
                   description: Rupiah, tanpa desimal
                 unit_cost:
-                  type: number
-                  description: Hanya untuk Pemilik
+                  type:
+                  - number
+                  - 'null'
+                  description: Hanya untuk Pemilik; selalu null untuk Kasir (CON-10)
+              required:
+              - batch_id
+              - quantity
+              - unit_price
+              - line_total
+        required:
+        - product_id
+        - name
+        - quantity
+        - subtotal
+        - allocations
     payment:
       type: object
       properties:
         cash_amount:
           type: integer
+          format: int64
           minimum: 0
           description: Rupiah, tanpa desimal
         cash_received:
           type: integer
+          format: int64
           minimum: 0
           description: Rupiah, tanpa desimal
         change_amount:
           type: integer
+          format: int64
           minimum: 0
           description: Rupiah, tanpa desimal
         bon_amount:
           type: integer
+          format: int64
           minimum: 0
           description: Rupiah, tanpa desimal
+      required:
+      - cash_amount
+      - cash_received
+      - change_amount
+      - bon_amount
     receivable_id:
       type:
       - integer
       - 'null'
+      format: int64
     stock_review_flagged:
       type: boolean
+    cancellation_reason:
+      type:
+      - string
+      - 'null'
+    cancelled_by:
+      type:
+      - integer
+      - 'null'
+      format: int64
+    cancelled_at:
+      $ref: ../schemas/common.yaml#/TimestampNullable
+    corrections:
+      type: array
+      items:
+        $ref: '#/SaleCorrectionView'
+  required:
+  - id
+  - sale_number
+  - client_uuid
+  - business_unit_id
+  - sold_at
+  - cashier
+  - total_amount
+  - status
+  - items
+  - payment
+  - stock_review_flagged
+  - corrections
