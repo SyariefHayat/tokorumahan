@@ -40,16 +40,16 @@ export const GetSyncBootstrapResponse = zod.object({
   "is_active": zod.boolean().optional()
 }).describe('Tanpa harga modal (kasir tidak boleh melihat modal/laba).')).optional(),
   "customers": zod.array(zod.object({
-  "id": zod.int().optional(),
-  "name": zod.string().optional(),
+  "id": zod.int(),
+  "name": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
   "note": zod.string().nullish(),
-  "is_active": zod.boolean().optional(),
+  "is_active": zod.boolean(),
   "total_receivable_by_unit": zod.array(zod.object({
-  "business_unit_id": zod.int().optional(),
-  "remaining": zod.int().min(getSyncBootstrapResponseDataCustomersItemTotalReceivableByUnitItemRemainingMin).optional().describe('Rupiah, tanpa desimal')
-})).optional()
+  "business_unit_id": zod.uuid(),
+  "remaining": zod.int().min(getSyncBootstrapResponseDataCustomersItemTotalReceivableByUnitItemRemainingMin).describe('Rupiah, tanpa desimal (CON-01)')
+}))
 })).optional(),
   "categories": zod.array(zod.object({
   "id": zod.int(),
@@ -103,6 +103,8 @@ export const postSyncBatchBodyOperationsItemPayloadTwoAmountMin = 1;
 
 export const postSyncBatchBodyOperationsItemPayloadTwoAllocationsItemAmountMin = 1;
 
+export const postSyncBatchBodyOperationsItemPayloadTwoNoteMax = 500;
+
 export const postSyncBatchBodyOperationsItemPayloadThreeAmountMin = 1;
 
 export const postSyncBatchBodyOperationsItemPayloadThreeDescriptionMin = 1;
@@ -136,15 +138,16 @@ export const PostSyncBatchBody = zod.object({
   "note": zod.string().max(postSyncBatchBodyOperationsItemPayloadOneNoteMax).nullish()
 }).describe('Tidak ada field diskon (SAL-018) dan tidak ada harga dari klien: harga ditentukan server dari batch persediaan aktual.'),zod.object({
   "client_uuid": zod.uuid(),
-  "business_unit_id": zod.int(),
+  "business_unit_id": zod.uuid().nullish().describe('Opsional. Unit usaha konteks pembayaran; alokasi lintas unit tetap dipecah per unit asal bon (AC-CRD-011).'),
   "customer_id": zod.int(),
-  "amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadTwoAmountMin).describe('Rupiah, tanpa desimal'),
-  "paid_at": zod.iso.datetime({"offset":true}).optional(),
+  "amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadTwoAmountMin).describe('Rupiah, tanpa desimal (CON-01)'),
+  "preferred_receivable_id": zod.int().nullish().describe('Bon pilihan yang dibayar lebih dulu; kelebihan dialokasikan ke bon terbuka paling lama (Decision Log'),
+  "paid_at": zod.iso.datetime({"offset":true}).nullish(),
   "allocations": zod.array(zod.object({
   "receivable_id": zod.int(),
   "amount": zod.int().min(postSyncBatchBodyOperationsItemPayloadTwoAllocationsItemAmountMin).describe('Rupiah, tanpa desimal')
 })).optional(),
-  "note": zod.string().optional()
+  "note": zod.string().max(postSyncBatchBodyOperationsItemPayloadTwoNoteMax).nullish()
 }),zod.object({
   "client_uuid": zod.uuid(),
   "business_unit_id": zod.int(),

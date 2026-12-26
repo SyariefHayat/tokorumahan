@@ -25,28 +25,29 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetCustomers200,
-  GetCustomers401,
-  GetCustomers403,
-  GetCustomers423,
-  GetCustomersId200,
-  GetCustomersId401,
-  GetCustomersId403,
-  GetCustomersId404,
-  GetCustomersId423,
-  GetCustomersParams,
-  PatchCustomersId200,
-  PatchCustomersId401,
-  PatchCustomersId403,
-  PatchCustomersId422,
-  PatchCustomersId423,
-  PatchCustomersIdBody,
-  PostCustomers201,
-  PostCustomers401,
-  PostCustomers403,
-  PostCustomers422,
-  PostCustomers423,
-  PostCustomersBody
+  CreateCustomer201,
+  CreateCustomer401,
+  CreateCustomer403,
+  CreateCustomer422,
+  CreateCustomer423,
+  CreateCustomerBody,
+  GetCustomerById200,
+  GetCustomerById401,
+  GetCustomerById403,
+  GetCustomerById404,
+  GetCustomerById423,
+  ListCustomers200,
+  ListCustomers401,
+  ListCustomers403,
+  ListCustomers423,
+  ListCustomersParams,
+  UpdateCustomer200,
+  UpdateCustomer401,
+  UpdateCustomer403,
+  UpdateCustomer404,
+  UpdateCustomer422,
+  UpdateCustomer423,
+  UpdateCustomerBody
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -88,36 +89,36 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getCustomersResponse200 = {
-  data: GetCustomers200
+export type listCustomersResponse200 = {
+  data: ListCustomers200
   status: 200
 }
 
-export type getCustomersResponse401 = {
-  data: GetCustomers401
+export type listCustomersResponse401 = {
+  data: ListCustomers401
   status: 401
 }
 
-export type getCustomersResponse403 = {
-  data: GetCustomers403
+export type listCustomersResponse403 = {
+  data: ListCustomers403
   status: 403
 }
 
-export type getCustomersResponse423 = {
-  data: GetCustomers423
+export type listCustomersResponse423 = {
+  data: ListCustomers423
   status: 423
 }
 
-export type getCustomersResponseSuccess = (getCustomersResponse200) & {
+export type listCustomersResponseSuccess = (listCustomersResponse200) & {
   headers: Headers;
 };
-export type getCustomersResponseError = (getCustomersResponse401 | getCustomersResponse403 | getCustomersResponse423) & {
+export type listCustomersResponseError = (listCustomersResponse401 | listCustomersResponse403 | listCustomersResponse423) & {
   headers: Headers;
 };
 
-export type getCustomersResponse = (getCustomersResponseSuccess | getCustomersResponseError)
+export type listCustomersResponse = (listCustomersResponseSuccess | listCustomersResponseError)
 
-export const getGetCustomersUrl = (params?: GetCustomersParams,) => {
+export const getListCustomersUrl = (params?: ListCustomersParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -133,11 +134,12 @@ export const getGetCustomersUrl = (params?: GetCustomersParams,) => {
 }
 
 /**
+ * Mengembalikan daftar pelanggan global lintas unit usaha beserta total sisa piutang per unit.
  * @summary Cari pelanggan bon
  */
-export const getCustomers = async (params?: GetCustomersParams, options?: RequestInit): Promise<getCustomersResponse> => {
+export const listCustomers = async (params?: ListCustomersParams, options?: RequestInit): Promise<listCustomersResponse> => {
 
-  const res = await fetch(getGetCustomersUrl(params),
+  const res = await fetch(getListCustomersUrl(params),
   {
     ...options,
     method: 'GET'
@@ -149,77 +151,89 @@ export const getCustomers = async (params?: GetCustomersParams, options?: Reques
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getCustomersResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getCustomersResponse
+  const data: listCustomersResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listCustomersResponse
 }
 
 
 
 
 
-export const getGetCustomersQueryKey = (params?: GetCustomersParams,) => {
+export const getListCustomersQueryKey = (params?: ListCustomersParams,) => {
     return [
     `/api/v1/customers`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetCustomersQueryOptions = <TData = Awaited<ReturnType<typeof getCustomers>>, TError = GetCustomers401 | GetCustomers403 | GetCustomers423>(params?: GetCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomers>>, TError, TData>>, fetch?: RequestInit}
+export const getListCustomersQueryOptions = <TData = Awaited<ReturnType<typeof listCustomers>>, TError = ListCustomers401 | ListCustomers403 | ListCustomers423>(params?: ListCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCustomers>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCustomersQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListCustomersQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCustomers>>> = ({ signal }) => getCustomers(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCustomers>>> = ({ signal }) => listCustomers(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCustomers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCustomers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetCustomersQueryResult = NonNullable<Awaited<ReturnType<typeof getCustomers>>>
-export type GetCustomersQueryError = GetCustomers401 | GetCustomers403 | GetCustomers423
+export type ListCustomersQueryResult = NonNullable<Awaited<ReturnType<typeof listCustomers>>>
+export type ListCustomersQueryError = ListCustomers401 | ListCustomers403 | ListCustomers423
 
 
-/** @summary Cari pelanggan bon */
-export function useGetCustomers<TData = Awaited<ReturnType<typeof getCustomers>>, TError = GetCustomers401 | GetCustomers403 | GetCustomers423>(
- params: undefined |  GetCustomersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomers>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar pelanggan global lintas unit usaha beserta total sisa piutang per unit.
+ * @summary Cari pelanggan bon
+ */
+export function useListCustomers<TData = Awaited<ReturnType<typeof listCustomers>>, TError = ListCustomers401 | ListCustomers403 | ListCustomers423>(
+ params: undefined |  ListCustomersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCustomers>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCustomers>>,
+          Awaited<ReturnType<typeof listCustomers>>,
           TError,
-          Awaited<ReturnType<typeof getCustomers>>
+          Awaited<ReturnType<typeof listCustomers>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Cari pelanggan bon */
-export function useGetCustomers<TData = Awaited<ReturnType<typeof getCustomers>>, TError = GetCustomers401 | GetCustomers403 | GetCustomers423>(
- params?: GetCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomers>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar pelanggan global lintas unit usaha beserta total sisa piutang per unit.
+ * @summary Cari pelanggan bon
+ */
+export function useListCustomers<TData = Awaited<ReturnType<typeof listCustomers>>, TError = ListCustomers401 | ListCustomers403 | ListCustomers423>(
+ params?: ListCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCustomers>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCustomers>>,
+          Awaited<ReturnType<typeof listCustomers>>,
           TError,
-          Awaited<ReturnType<typeof getCustomers>>
+          Awaited<ReturnType<typeof listCustomers>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Cari pelanggan bon */
-export function useGetCustomers<TData = Awaited<ReturnType<typeof getCustomers>>, TError = GetCustomers401 | GetCustomers403 | GetCustomers423>(
- params?: GetCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomers>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar pelanggan global lintas unit usaha beserta total sisa piutang per unit.
+ * @summary Cari pelanggan bon
+ */
+export function useListCustomers<TData = Awaited<ReturnType<typeof listCustomers>>, TError = ListCustomers401 | ListCustomers403 | ListCustomers423>(
+ params?: ListCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCustomers>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Cari pelanggan bon */
-export function useGetCustomers<TData = Awaited<ReturnType<typeof getCustomers>>, TError = GetCustomers401 | GetCustomers403 | GetCustomers423>(
- params?: GetCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomers>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar pelanggan global lintas unit usaha beserta total sisa piutang per unit.
+ * @summary Cari pelanggan bon
+ */
+export function useListCustomers<TData = Awaited<ReturnType<typeof listCustomers>>, TError = ListCustomers401 | ListCustomers403 | ListCustomers423>(
+ params?: ListCustomersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCustomers>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCustomersQueryOptions(params,options)
+  const queryOptions = getListCustomersQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -231,41 +245,41 @@ export function useGetCustomers<TData = Awaited<ReturnType<typeof getCustomers>>
 
 
 
-export type postCustomersResponse201 = {
-  data: PostCustomers201
+export type createCustomerResponse201 = {
+  data: CreateCustomer201
   status: 201
 }
 
-export type postCustomersResponse401 = {
-  data: PostCustomers401
+export type createCustomerResponse401 = {
+  data: CreateCustomer401
   status: 401
 }
 
-export type postCustomersResponse403 = {
-  data: PostCustomers403
+export type createCustomerResponse403 = {
+  data: CreateCustomer403
   status: 403
 }
 
-export type postCustomersResponse422 = {
-  data: PostCustomers422
+export type createCustomerResponse422 = {
+  data: CreateCustomer422
   status: 422
 }
 
-export type postCustomersResponse423 = {
-  data: PostCustomers423
+export type createCustomerResponse423 = {
+  data: CreateCustomer423
   status: 423
 }
 
-export type postCustomersResponseSuccess = (postCustomersResponse201) & {
+export type createCustomerResponseSuccess = (createCustomerResponse201) & {
   headers: Headers;
 };
-export type postCustomersResponseError = (postCustomersResponse401 | postCustomersResponse403 | postCustomersResponse422 | postCustomersResponse423) & {
+export type createCustomerResponseError = (createCustomerResponse401 | createCustomerResponse403 | createCustomerResponse422 | createCustomerResponse423) & {
   headers: Headers;
 };
 
-export type postCustomersResponse = (postCustomersResponseSuccess | postCustomersResponseError)
+export type createCustomerResponse = (createCustomerResponseSuccess | createCustomerResponseError)
 
-export const getPostCustomersUrl = () => {
+export const getCreateCustomerUrl = () => {
 
 
 
@@ -274,37 +288,38 @@ export const getPostCustomersUrl = () => {
 }
 
 /**
+ * Menambahkan pelanggan baru pada direktori pelanggan global lintas unit usaha.
  * @summary Tambah pelanggan bon
  */
-export const postCustomers = async (postCustomersBody: PostCustomersBody, options?: RequestInit): Promise<postCustomersResponse> => {
+export const createCustomer = async (createCustomerBody: CreateCustomerBody, options?: RequestInit): Promise<createCustomerResponse> => {
 
-  const res = await fetch(getPostCustomersUrl(),
+  const res = await fetch(getCreateCustomerUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postCustomersBody)
+    body: JSON.stringify(createCustomerBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postCustomersResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postCustomersResponse
+  const data: createCustomerResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createCustomerResponse
 }
 
 
 
 
 
-export const getPostCustomersMutationKey = () => ['postCustomers'] as const;
+export const getCreateCustomerMutationKey = () => ['createCustomer'] as const;
 
-export const getPostCustomersMutationOptions = <TError = PostCustomers401 | PostCustomers403 | PostCustomers422 | PostCustomers423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCustomers>>, TError,PostCustomersMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postCustomers>>, TError,PostCustomersMutationVariables, TContext> => {
+export const getCreateCustomerMutationOptions = <TError = CreateCustomer401 | CreateCustomer403 | CreateCustomer422 | CreateCustomer423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCustomer>>, TError,CreateCustomerMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createCustomer>>, TError,CreateCustomerMutationVariables, TContext> => {
 
-const mutationKey = getPostCustomersMutationKey();
+const mutationKey = getCreateCustomerMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -314,10 +329,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCustomers>>, PostCustomersMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCustomer>>, CreateCustomerMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postCustomers(data,fetchOptions)
+          return  createCustomer(data,fetchOptions)
         }
 
 
@@ -327,57 +342,60 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostCustomersMutationResult = NonNullable<Awaited<ReturnType<typeof postCustomers>>>
-    export type PostCustomersMutationBody = PostCustomersBody
-    export type PostCustomersMutationError = PostCustomers401 | PostCustomers403 | PostCustomers422 | PostCustomers423
-    export type PostCustomersMutationVariables = {data: PostCustomersBody}
+    export type CreateCustomerMutationResult = NonNullable<Awaited<ReturnType<typeof createCustomer>>>
+    export type CreateCustomerMutationBody = CreateCustomerBody
+    export type CreateCustomerMutationError = CreateCustomer401 | CreateCustomer403 | CreateCustomer422 | CreateCustomer423
+    export type CreateCustomerMutationVariables = {data: CreateCustomerBody}
 
-    /** @summary Tambah pelanggan bon */
-export const usePostCustomers = <TError = PostCustomers401 | PostCustomers403 | PostCustomers422 | PostCustomers423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCustomers>>, TError,PostCustomersMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Menambahkan pelanggan baru pada direktori pelanggan global lintas unit usaha.
+ * @summary Tambah pelanggan bon
+ */
+export const useCreateCustomer = <TError = CreateCustomer401 | CreateCustomer403 | CreateCustomer422 | CreateCustomer423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCustomer>>, TError,CreateCustomerMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postCustomers>>,
+        Awaited<ReturnType<typeof createCustomer>>,
         TError,
-        PostCustomersMutationVariables,
+        CreateCustomerMutationVariables,
         TContext
       > => {
-      return useMutation(getPostCustomersMutationOptions(options), queryClient);
+      return useMutation(getCreateCustomerMutationOptions(options), queryClient);
     }
-    export type getCustomersIdResponse200 = {
-  data: GetCustomersId200
+    export type getCustomerByIdResponse200 = {
+  data: GetCustomerById200
   status: 200
 }
 
-export type getCustomersIdResponse401 = {
-  data: GetCustomersId401
+export type getCustomerByIdResponse401 = {
+  data: GetCustomerById401
   status: 401
 }
 
-export type getCustomersIdResponse403 = {
-  data: GetCustomersId403
+export type getCustomerByIdResponse403 = {
+  data: GetCustomerById403
   status: 403
 }
 
-export type getCustomersIdResponse404 = {
-  data: GetCustomersId404
+export type getCustomerByIdResponse404 = {
+  data: GetCustomerById404
   status: 404
 }
 
-export type getCustomersIdResponse423 = {
-  data: GetCustomersId423
+export type getCustomerByIdResponse423 = {
+  data: GetCustomerById423
   status: 423
 }
 
-export type getCustomersIdResponseSuccess = (getCustomersIdResponse200) & {
+export type getCustomerByIdResponseSuccess = (getCustomerByIdResponse200) & {
   headers: Headers;
 };
-export type getCustomersIdResponseError = (getCustomersIdResponse401 | getCustomersIdResponse403 | getCustomersIdResponse404 | getCustomersIdResponse423) & {
+export type getCustomerByIdResponseError = (getCustomerByIdResponse401 | getCustomerByIdResponse403 | getCustomerByIdResponse404 | getCustomerByIdResponse423) & {
   headers: Headers;
 };
 
-export type getCustomersIdResponse = (getCustomersIdResponseSuccess | getCustomersIdResponseError)
+export type getCustomerByIdResponse = (getCustomerByIdResponseSuccess | getCustomerByIdResponseError)
 
-export const getGetCustomersIdUrl = (id: number,) => {
+export const getGetCustomerByIdUrl = (id: number,) => {
 
 
 
@@ -386,11 +404,12 @@ export const getGetCustomersIdUrl = (id: number,) => {
 }
 
 /**
+ * Mengembalikan profil pelanggan beserta ringkasan total sisa piutang untuk tiap unit usaha.
  * @summary Detail pelanggan dengan total piutang per unit
  */
-export const getCustomersId = async (id: number, options?: RequestInit): Promise<getCustomersIdResponse> => {
+export const getCustomerById = async (id: number, options?: RequestInit): Promise<getCustomerByIdResponse> => {
 
-  const res = await fetch(getGetCustomersIdUrl(id),
+  const res = await fetch(getGetCustomerByIdUrl(id),
   {
     ...options,
     method: 'GET'
@@ -402,77 +421,89 @@ export const getCustomersId = async (id: number, options?: RequestInit): Promise
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getCustomersIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getCustomersIdResponse
+  const data: getCustomerByIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getCustomerByIdResponse
 }
 
 
 
 
 
-export const getGetCustomersIdQueryKey = (id: number,) => {
+export const getGetCustomerByIdQueryKey = (id: number,) => {
     return [
     `/api/v1/customers/${id}`
     ] as const;
     }
 
 
-export const getGetCustomersIdQueryOptions = <TData = Awaited<ReturnType<typeof getCustomersId>>, TError = GetCustomersId401 | GetCustomersId403 | GetCustomersId404 | GetCustomersId423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomersId>>, TError, TData>>, fetch?: RequestInit}
+export const getGetCustomerByIdQueryOptions = <TData = Awaited<ReturnType<typeof getCustomerById>>, TError = GetCustomerById401 | GetCustomerById403 | GetCustomerById404 | GetCustomerById423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomerById>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCustomersIdQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetCustomerByIdQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCustomersId>>> = ({ signal }) => getCustomersId(id, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCustomerById>>> = ({ signal }) => getCustomerById(id, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCustomersId>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCustomerById>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetCustomersIdQueryResult = NonNullable<Awaited<ReturnType<typeof getCustomersId>>>
-export type GetCustomersIdQueryError = GetCustomersId401 | GetCustomersId403 | GetCustomersId404 | GetCustomersId423
+export type GetCustomerByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getCustomerById>>>
+export type GetCustomerByIdQueryError = GetCustomerById401 | GetCustomerById403 | GetCustomerById404 | GetCustomerById423
 
 
-/** @summary Detail pelanggan dengan total piutang per unit */
-export function useGetCustomersId<TData = Awaited<ReturnType<typeof getCustomersId>>, TError = GetCustomersId401 | GetCustomersId403 | GetCustomersId404 | GetCustomersId423>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomersId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan profil pelanggan beserta ringkasan total sisa piutang untuk tiap unit usaha.
+ * @summary Detail pelanggan dengan total piutang per unit
+ */
+export function useGetCustomerById<TData = Awaited<ReturnType<typeof getCustomerById>>, TError = GetCustomerById401 | GetCustomerById403 | GetCustomerById404 | GetCustomerById423>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomerById>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCustomersId>>,
+          Awaited<ReturnType<typeof getCustomerById>>,
           TError,
-          Awaited<ReturnType<typeof getCustomersId>>
+          Awaited<ReturnType<typeof getCustomerById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail pelanggan dengan total piutang per unit */
-export function useGetCustomersId<TData = Awaited<ReturnType<typeof getCustomersId>>, TError = GetCustomersId401 | GetCustomersId403 | GetCustomersId404 | GetCustomersId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomersId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan profil pelanggan beserta ringkasan total sisa piutang untuk tiap unit usaha.
+ * @summary Detail pelanggan dengan total piutang per unit
+ */
+export function useGetCustomerById<TData = Awaited<ReturnType<typeof getCustomerById>>, TError = GetCustomerById401 | GetCustomerById403 | GetCustomerById404 | GetCustomerById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomerById>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCustomersId>>,
+          Awaited<ReturnType<typeof getCustomerById>>,
           TError,
-          Awaited<ReturnType<typeof getCustomersId>>
+          Awaited<ReturnType<typeof getCustomerById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail pelanggan dengan total piutang per unit */
-export function useGetCustomersId<TData = Awaited<ReturnType<typeof getCustomersId>>, TError = GetCustomersId401 | GetCustomersId403 | GetCustomersId404 | GetCustomersId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomersId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan profil pelanggan beserta ringkasan total sisa piutang untuk tiap unit usaha.
+ * @summary Detail pelanggan dengan total piutang per unit
+ */
+export function useGetCustomerById<TData = Awaited<ReturnType<typeof getCustomerById>>, TError = GetCustomerById401 | GetCustomerById403 | GetCustomerById404 | GetCustomerById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomerById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail pelanggan dengan total piutang per unit */
-export function useGetCustomersId<TData = Awaited<ReturnType<typeof getCustomersId>>, TError = GetCustomersId401 | GetCustomersId403 | GetCustomersId404 | GetCustomersId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomersId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan profil pelanggan beserta ringkasan total sisa piutang untuk tiap unit usaha.
+ * @summary Detail pelanggan dengan total piutang per unit
+ */
+export function useGetCustomerById<TData = Awaited<ReturnType<typeof getCustomerById>>, TError = GetCustomerById401 | GetCustomerById403 | GetCustomerById404 | GetCustomerById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCustomerById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCustomersIdQueryOptions(id,options)
+  const queryOptions = getGetCustomerByIdQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -484,41 +515,46 @@ export function useGetCustomersId<TData = Awaited<ReturnType<typeof getCustomers
 
 
 
-export type patchCustomersIdResponse200 = {
-  data: PatchCustomersId200
+export type updateCustomerResponse200 = {
+  data: UpdateCustomer200
   status: 200
 }
 
-export type patchCustomersIdResponse401 = {
-  data: PatchCustomersId401
+export type updateCustomerResponse401 = {
+  data: UpdateCustomer401
   status: 401
 }
 
-export type patchCustomersIdResponse403 = {
-  data: PatchCustomersId403
+export type updateCustomerResponse403 = {
+  data: UpdateCustomer403
   status: 403
 }
 
-export type patchCustomersIdResponse422 = {
-  data: PatchCustomersId422
+export type updateCustomerResponse404 = {
+  data: UpdateCustomer404
+  status: 404
+}
+
+export type updateCustomerResponse422 = {
+  data: UpdateCustomer422
   status: 422
 }
 
-export type patchCustomersIdResponse423 = {
-  data: PatchCustomersId423
+export type updateCustomerResponse423 = {
+  data: UpdateCustomer423
   status: 423
 }
 
-export type patchCustomersIdResponseSuccess = (patchCustomersIdResponse200) & {
+export type updateCustomerResponseSuccess = (updateCustomerResponse200) & {
   headers: Headers;
 };
-export type patchCustomersIdResponseError = (patchCustomersIdResponse401 | patchCustomersIdResponse403 | patchCustomersIdResponse422 | patchCustomersIdResponse423) & {
+export type updateCustomerResponseError = (updateCustomerResponse401 | updateCustomerResponse403 | updateCustomerResponse404 | updateCustomerResponse422 | updateCustomerResponse423) & {
   headers: Headers;
 };
 
-export type patchCustomersIdResponse = (patchCustomersIdResponseSuccess | patchCustomersIdResponseError)
+export type updateCustomerResponse = (updateCustomerResponseSuccess | updateCustomerResponseError)
 
-export const getPatchCustomersIdUrl = (id: number,) => {
+export const getUpdateCustomerUrl = (id: number,) => {
 
 
 
@@ -527,38 +563,39 @@ export const getPatchCustomersIdUrl = (id: number,) => {
 }
 
 /**
+ * Memperbarui data atau status aktif pelanggan pada direktori global (khusus Pemilik).
  * @summary Ubah data pelanggan
  */
-export const patchCustomersId = async (id: number,
-    patchCustomersIdBody: PatchCustomersIdBody, options?: RequestInit): Promise<patchCustomersIdResponse> => {
+export const updateCustomer = async (id: number,
+    updateCustomerBody: UpdateCustomerBody, options?: RequestInit): Promise<updateCustomerResponse> => {
 
-  const res = await fetch(getPatchCustomersIdUrl(id),
+  const res = await fetch(getUpdateCustomerUrl(id),
   {
     ...options,
     method: 'PATCH',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(patchCustomersIdBody)
+    body: JSON.stringify(updateCustomerBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: patchCustomersIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as patchCustomersIdResponse
+  const data: updateCustomerResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateCustomerResponse
 }
 
 
 
 
 
-export const getPatchCustomersIdMutationKey = () => ['patchCustomersId'] as const;
+export const getUpdateCustomerMutationKey = () => ['updateCustomer'] as const;
 
-export const getPatchCustomersIdMutationOptions = <TError = PatchCustomersId401 | PatchCustomersId403 | PatchCustomersId422 | PatchCustomersId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCustomersId>>, TError,PatchCustomersIdMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof patchCustomersId>>, TError,PatchCustomersIdMutationVariables, TContext> => {
+export const getUpdateCustomerMutationOptions = <TError = UpdateCustomer401 | UpdateCustomer403 | UpdateCustomer404 | UpdateCustomer422 | UpdateCustomer423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCustomer>>, TError,UpdateCustomerMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof updateCustomer>>, TError,UpdateCustomerMutationVariables, TContext> => {
 
-const mutationKey = getPatchCustomersIdMutationKey();
+const mutationKey = getUpdateCustomerMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -568,10 +605,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchCustomersId>>, PatchCustomersIdMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateCustomer>>, UpdateCustomerMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  patchCustomersId(id,data,fetchOptions)
+          return  updateCustomer(id,data,fetchOptions)
         }
 
 
@@ -581,19 +618,22 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PatchCustomersIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchCustomersId>>>
-    export type PatchCustomersIdMutationBody = PatchCustomersIdBody
-    export type PatchCustomersIdMutationError = PatchCustomersId401 | PatchCustomersId403 | PatchCustomersId422 | PatchCustomersId423
-    export type PatchCustomersIdMutationVariables = {id: number;data: PatchCustomersIdBody}
+    export type UpdateCustomerMutationResult = NonNullable<Awaited<ReturnType<typeof updateCustomer>>>
+    export type UpdateCustomerMutationBody = UpdateCustomerBody
+    export type UpdateCustomerMutationError = UpdateCustomer401 | UpdateCustomer403 | UpdateCustomer404 | UpdateCustomer422 | UpdateCustomer423
+    export type UpdateCustomerMutationVariables = {id: number;data: UpdateCustomerBody}
 
-    /** @summary Ubah data pelanggan */
-export const usePatchCustomersId = <TError = PatchCustomersId401 | PatchCustomersId403 | PatchCustomersId422 | PatchCustomersId423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCustomersId>>, TError,PatchCustomersIdMutationVariables, TContext>, fetch?: RequestInit}
+    /**
+ * Memperbarui data atau status aktif pelanggan pada direktori global (khusus Pemilik).
+ * @summary Ubah data pelanggan
+ */
+export const useUpdateCustomer = <TError = UpdateCustomer401 | UpdateCustomer403 | UpdateCustomer404 | UpdateCustomer422 | UpdateCustomer423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCustomer>>, TError,UpdateCustomerMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof patchCustomersId>>,
+        Awaited<ReturnType<typeof updateCustomer>>,
         TError,
-        PatchCustomersIdMutationVariables,
+        UpdateCustomerMutationVariables,
         TContext
       > => {
-      return useMutation(getPatchCustomersIdMutationOptions(options), queryClient);
+      return useMutation(getUpdateCustomerMutationOptions(options), queryClient);
     }

@@ -2046,8 +2046,9 @@ export type ListProductPurchaseHistory423 = {
   error: ListProductPurchaseHistory423Error;
 };
 
-export type GetCustomersParams = {
+export type ListCustomersParams = {
   q?: string;
+  is_active?: boolean;
   /** @minimum 1 */
   page?: number;
   /**
@@ -2057,325 +2058,371 @@ export type GetCustomersParams = {
   per_page?: number;
 };
 
-export type GetCustomers200DataItemTotalReceivableByUnitItem = {
-  business_unit_id?: number;
+export type ListCustomers200DataItemTotalReceivableByUnitItem = {
+  business_unit_id: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  remaining?: number;
+  remaining: number;
 };
 
-export type GetCustomers200DataItem = {
-  id?: number;
-  name?: string;
+export type ListCustomers200DataItem = {
+  id: number;
+  name: string;
   /** @nullable */
   phone?: string | null;
   /** @nullable */
   address?: string | null;
   /** @nullable */
   note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: GetCustomers200DataItemTotalReceivableByUnitItem[];
+  is_active: boolean;
+  total_receivable_by_unit: ListCustomers200DataItemTotalReceivableByUnitItem[];
 };
 
-export type GetCustomers200Meta = {
+export type ListCustomers200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetCustomers200 = {
-  data: GetCustomers200DataItem[];
-  meta: GetCustomers200Meta;
+export type ListCustomers200 = {
+  data: ListCustomers200DataItem[];
+  meta: ListCustomers200Meta;
 };
 
-export type GetCustomers401ErrorDetails = { [key: string]: unknown };
+export type ListCustomers401ErrorDetails = { [key: string]: unknown };
 
-export type GetCustomers401Error = {
+export type ListCustomers401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCustomers401ErrorDetails;
+  details?: ListCustomers401ErrorDetails;
 };
 
-export type GetCustomers401 = {
-  error: GetCustomers401Error;
+export type ListCustomers401 = {
+  error: ListCustomers401Error;
 };
 
-export type GetCustomers403ErrorDetails = { [key: string]: unknown };
+export type ListCustomers403ErrorDetails = { [key: string]: unknown };
 
-export type GetCustomers403Error = {
+export type ListCustomers403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCustomers403ErrorDetails;
+  details?: ListCustomers403ErrorDetails;
 };
 
-export type GetCustomers403 = {
-  error: GetCustomers403Error;
+export type ListCustomers403 = {
+  error: ListCustomers403Error;
 };
 
-export type GetCustomers423ErrorDetails = { [key: string]: unknown };
+export type ListCustomers423ErrorDetails = { [key: string]: unknown };
 
-export type GetCustomers423Error = {
+export type ListCustomers423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCustomers423ErrorDetails;
+  details?: ListCustomers423ErrorDetails;
 };
 
-export type GetCustomers423 = {
-  error: GetCustomers423Error;
+export type ListCustomers423 = {
+  error: ListCustomers423Error;
 };
 
-export type PostCustomersBody = {
+export type CreateCustomerBody = {
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
   name: string;
-  phone?: string;
-  address?: string;
-  note?: string;
+  /**
+     * @maxLength 40
+     * @nullable
+     */
+  phone?: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  address?: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
 };
 
-export type PostCustomers201DataTotalReceivableByUnitItem = {
-  business_unit_id?: number;
+export type CreateCustomer201DataTotalReceivableByUnitItem = {
+  business_unit_id: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  remaining?: number;
+  remaining: number;
 };
 
-export type PostCustomers201Data = {
-  id?: number;
-  name?: string;
+export type CreateCustomer201Data = {
+  id: number;
+  name: string;
   /** @nullable */
   phone?: string | null;
   /** @nullable */
   address?: string | null;
   /** @nullable */
   note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: PostCustomers201DataTotalReceivableByUnitItem[];
+  is_active: boolean;
+  total_receivable_by_unit: CreateCustomer201DataTotalReceivableByUnitItem[];
 };
 
-export type PostCustomers201 = {
-  data: PostCustomers201Data;
+export type CreateCustomer201 = {
+  data: CreateCustomer201Data;
 };
 
-export type PostCustomers401ErrorDetails = { [key: string]: unknown };
+export type CreateCustomer401ErrorDetails = { [key: string]: unknown };
 
-export type PostCustomers401Error = {
+export type CreateCustomer401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCustomers401ErrorDetails;
+  details?: CreateCustomer401ErrorDetails;
 };
 
-export type PostCustomers401 = {
-  error: PostCustomers401Error;
+export type CreateCustomer401 = {
+  error: CreateCustomer401Error;
 };
 
-export type PostCustomers403ErrorDetails = { [key: string]: unknown };
+export type CreateCustomer403ErrorDetails = { [key: string]: unknown };
 
-export type PostCustomers403Error = {
+export type CreateCustomer403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCustomers403ErrorDetails;
+  details?: CreateCustomer403ErrorDetails;
 };
 
-export type PostCustomers403 = {
-  error: PostCustomers403Error;
+export type CreateCustomer403 = {
+  error: CreateCustomer403Error;
 };
 
-export type PostCustomers422ErrorDetails = { [key: string]: unknown };
+export type CreateCustomer422ErrorDetails = { [key: string]: unknown };
 
-export type PostCustomers422Error = {
+export type CreateCustomer422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCustomers422ErrorDetails;
+  details?: CreateCustomer422ErrorDetails;
 };
 
-export type PostCustomers422 = {
-  error: PostCustomers422Error;
+export type CreateCustomer422 = {
+  error: CreateCustomer422Error;
 };
 
-export type PostCustomers423ErrorDetails = { [key: string]: unknown };
+export type CreateCustomer423ErrorDetails = { [key: string]: unknown };
 
-export type PostCustomers423Error = {
+export type CreateCustomer423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostCustomers423ErrorDetails;
+  details?: CreateCustomer423ErrorDetails;
 };
 
-export type PostCustomers423 = {
-  error: PostCustomers423Error;
+export type CreateCustomer423 = {
+  error: CreateCustomer423Error;
 };
 
-export type GetCustomersId200DataTotalReceivableByUnitItem = {
-  business_unit_id?: number;
+export type GetCustomerById200DataTotalReceivableByUnitItem = {
+  business_unit_id: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  remaining?: number;
+  remaining: number;
 };
 
-export type GetCustomersId200Data = {
-  id?: number;
-  name?: string;
+export type GetCustomerById200Data = {
+  id: number;
+  name: string;
   /** @nullable */
   phone?: string | null;
   /** @nullable */
   address?: string | null;
   /** @nullable */
   note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: GetCustomersId200DataTotalReceivableByUnitItem[];
+  is_active: boolean;
+  total_receivable_by_unit: GetCustomerById200DataTotalReceivableByUnitItem[];
 };
 
-export type GetCustomersId200 = {
-  data: GetCustomersId200Data;
+export type GetCustomerById200 = {
+  data: GetCustomerById200Data;
 };
 
-export type GetCustomersId401ErrorDetails = { [key: string]: unknown };
+export type GetCustomerById401ErrorDetails = { [key: string]: unknown };
 
-export type GetCustomersId401Error = {
+export type GetCustomerById401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCustomersId401ErrorDetails;
+  details?: GetCustomerById401ErrorDetails;
 };
 
-export type GetCustomersId401 = {
-  error: GetCustomersId401Error;
+export type GetCustomerById401 = {
+  error: GetCustomerById401Error;
 };
 
-export type GetCustomersId403ErrorDetails = { [key: string]: unknown };
+export type GetCustomerById403ErrorDetails = { [key: string]: unknown };
 
-export type GetCustomersId403Error = {
+export type GetCustomerById403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCustomersId403ErrorDetails;
+  details?: GetCustomerById403ErrorDetails;
 };
 
-export type GetCustomersId403 = {
-  error: GetCustomersId403Error;
+export type GetCustomerById403 = {
+  error: GetCustomerById403Error;
 };
 
-export type GetCustomersId404ErrorDetails = { [key: string]: unknown };
+export type GetCustomerById404ErrorDetails = { [key: string]: unknown };
 
-export type GetCustomersId404Error = {
+export type GetCustomerById404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCustomersId404ErrorDetails;
+  details?: GetCustomerById404ErrorDetails;
 };
 
-export type GetCustomersId404 = {
-  error: GetCustomersId404Error;
+export type GetCustomerById404 = {
+  error: GetCustomerById404Error;
 };
 
-export type GetCustomersId423ErrorDetails = { [key: string]: unknown };
+export type GetCustomerById423ErrorDetails = { [key: string]: unknown };
 
-export type GetCustomersId423Error = {
+export type GetCustomerById423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetCustomersId423ErrorDetails;
+  details?: GetCustomerById423ErrorDetails;
 };
 
-export type GetCustomersId423 = {
-  error: GetCustomersId423Error;
+export type GetCustomerById423 = {
+  error: GetCustomerById423Error;
 };
 
-export type PatchCustomersIdBody = {
-  name?: string;
-  phone?: string;
-  address?: string;
-  note?: string;
-  is_active?: boolean;
-};
-
-export type PatchCustomersId200DataTotalReceivableByUnitItem = {
-  business_unit_id?: number;
+export type UpdateCustomerBody = {
   /**
-     * Rupiah, tanpa desimal
+     * @maxLength 120
+     * @nullable
+     */
+  name?: string | null;
+  /**
+     * @maxLength 40
+     * @nullable
+     */
+  phone?: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  address?: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
+  /** @nullable */
+  is_active?: boolean | null;
+};
+
+export type UpdateCustomer200DataTotalReceivableByUnitItem = {
+  business_unit_id: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  remaining?: number;
+  remaining: number;
 };
 
-export type PatchCustomersId200Data = {
-  id?: number;
-  name?: string;
+export type UpdateCustomer200Data = {
+  id: number;
+  name: string;
   /** @nullable */
   phone?: string | null;
   /** @nullable */
   address?: string | null;
   /** @nullable */
   note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: PatchCustomersId200DataTotalReceivableByUnitItem[];
+  is_active: boolean;
+  total_receivable_by_unit: UpdateCustomer200DataTotalReceivableByUnitItem[];
 };
 
-export type PatchCustomersId200 = {
-  data: PatchCustomersId200Data;
+export type UpdateCustomer200 = {
+  data: UpdateCustomer200Data;
 };
 
-export type PatchCustomersId401ErrorDetails = { [key: string]: unknown };
+export type UpdateCustomer401ErrorDetails = { [key: string]: unknown };
 
-export type PatchCustomersId401Error = {
+export type UpdateCustomer401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchCustomersId401ErrorDetails;
+  details?: UpdateCustomer401ErrorDetails;
 };
 
-export type PatchCustomersId401 = {
-  error: PatchCustomersId401Error;
+export type UpdateCustomer401 = {
+  error: UpdateCustomer401Error;
 };
 
-export type PatchCustomersId403ErrorDetails = { [key: string]: unknown };
+export type UpdateCustomer403ErrorDetails = { [key: string]: unknown };
 
-export type PatchCustomersId403Error = {
+export type UpdateCustomer403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchCustomersId403ErrorDetails;
+  details?: UpdateCustomer403ErrorDetails;
 };
 
-export type PatchCustomersId403 = {
-  error: PatchCustomersId403Error;
+export type UpdateCustomer403 = {
+  error: UpdateCustomer403Error;
 };
 
-export type PatchCustomersId422ErrorDetails = { [key: string]: unknown };
+export type UpdateCustomer404ErrorDetails = { [key: string]: unknown };
 
-export type PatchCustomersId422Error = {
+export type UpdateCustomer404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchCustomersId422ErrorDetails;
+  details?: UpdateCustomer404ErrorDetails;
 };
 
-export type PatchCustomersId422 = {
-  error: PatchCustomersId422Error;
+export type UpdateCustomer404 = {
+  error: UpdateCustomer404Error;
 };
 
-export type PatchCustomersId423ErrorDetails = { [key: string]: unknown };
+export type UpdateCustomer422ErrorDetails = { [key: string]: unknown };
 
-export type PatchCustomersId423Error = {
+export type UpdateCustomer422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PatchCustomersId423ErrorDetails;
+  details?: UpdateCustomer422ErrorDetails;
 };
 
-export type PatchCustomersId423 = {
-  error: PatchCustomersId423Error;
+export type UpdateCustomer422 = {
+  error: UpdateCustomer422Error;
+};
+
+export type UpdateCustomer423ErrorDetails = { [key: string]: unknown };
+
+export type UpdateCustomer423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: UpdateCustomer423ErrorDetails;
+};
+
+export type UpdateCustomer423 = {
+  error: UpdateCustomer423Error;
 };
 
 export type CreateSaleBodyItemsItem = {
@@ -3478,11 +3525,11 @@ export type CorrectSale423 = {
   error: CorrectSale423Error;
 };
 
-export type GetReceivablesParams = {
+export type ListReceivablesParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   customer_id?: number;
-  status?: GetReceivablesStatus;
+  status?: ListReceivablesStatus;
   /** @minimum 1 */
   page?: number;
   /**
@@ -3492,284 +3539,292 @@ export type GetReceivablesParams = {
   per_page?: number;
 };
 
-export type GetReceivablesStatus = typeof GetReceivablesStatus[keyof typeof GetReceivablesStatus];
+export type ListReceivablesStatus = typeof ListReceivablesStatus[keyof typeof ListReceivablesStatus];
 
 
-export const GetReceivablesStatus = {
+export const ListReceivablesStatus = {
   open: 'open',
   partial: 'partial',
   paid: 'paid',
   cancelled: 'cancelled',
 } as const;
 
-export type GetReceivables200DataItemStatus = typeof GetReceivables200DataItemStatus[keyof typeof GetReceivables200DataItemStatus];
+export type ListReceivables200DataItemStatus = typeof ListReceivables200DataItemStatus[keyof typeof ListReceivables200DataItemStatus];
 
 
-export const GetReceivables200DataItemStatus = {
+export const ListReceivables200DataItemStatus = {
   open: 'open',
   partial: 'partial',
   paid: 'paid',
   cancelled: 'cancelled',
 } as const;
 
-export type GetReceivables200DataItemPaymentsItem = {
-  payment_id?: number;
+export type ListReceivables200DataItemPaymentsItem = {
+  payment_id: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
-  paid_at?: string;
+  amount: number;
+  paid_at: string;
 };
 
-export type GetReceivables200DataItem = {
-  id?: number;
-  business_unit_id?: number;
-  customer_id?: number;
-  customer_name?: string;
-  sale_id?: number;
-  sale_number?: string;
+export type ListReceivables200DataItem = {
+  id: number;
+  business_unit_id: string;
+  customer_id: number;
+  customer_name: string;
+  sale_id: number;
+  sale_number: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  original_amount?: number;
+  original_amount: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  paid_amount?: number;
+  paid_amount: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  remaining_amount?: number;
-  status?: GetReceivables200DataItemStatus;
-  created_at?: string;
-  payments?: GetReceivables200DataItemPaymentsItem[];
+  remaining_amount: number;
+  status: ListReceivables200DataItemStatus;
+  created_at: string;
+  payments: ListReceivables200DataItemPaymentsItem[];
 };
 
-export type GetReceivables200Meta = {
+export type ListReceivables200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetReceivables200 = {
-  data: GetReceivables200DataItem[];
-  meta: GetReceivables200Meta;
+export type ListReceivables200 = {
+  data: ListReceivables200DataItem[];
+  meta: ListReceivables200Meta;
 };
 
-export type GetReceivables401ErrorDetails = { [key: string]: unknown };
+export type ListReceivables401ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivables401Error = {
+export type ListReceivables401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivables401ErrorDetails;
+  details?: ListReceivables401ErrorDetails;
 };
 
-export type GetReceivables401 = {
-  error: GetReceivables401Error;
+export type ListReceivables401 = {
+  error: ListReceivables401Error;
 };
 
-export type GetReceivables403ErrorDetails = { [key: string]: unknown };
+export type ListReceivables403ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivables403Error = {
+export type ListReceivables403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivables403ErrorDetails;
+  details?: ListReceivables403ErrorDetails;
 };
 
-export type GetReceivables403 = {
-  error: GetReceivables403Error;
+export type ListReceivables403 = {
+  error: ListReceivables403Error;
 };
 
-export type GetReceivables423ErrorDetails = { [key: string]: unknown };
+export type ListReceivables423ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivables423Error = {
+export type ListReceivables423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivables423ErrorDetails;
+  details?: ListReceivables423ErrorDetails;
 };
 
-export type GetReceivables423 = {
-  error: GetReceivables423Error;
+export type ListReceivables423 = {
+  error: ListReceivables423Error;
 };
 
-export type GetReceivablesSummaryParams = {
+export type ListReceivableSummaryParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
+  /** @minimum 1 */
+  page?: number;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  per_page?: number;
 };
 
-export type GetReceivablesSummary200DataItem = {
-  business_unit_id?: number;
-  customer_id?: number;
-  customer_name?: string;
-  open_receivables?: number;
+export type ListReceivableSummary200DataItem = {
+  business_unit_id: string;
+  customer_id: number;
+  customer_name: string;
+  /** @minimum 0 */
+  open_receivables: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  total_remaining?: number;
+  total_remaining: number;
 };
 
-export type GetReceivablesSummary200Meta = {
+export type ListReceivableSummary200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetReceivablesSummary200 = {
-  data: GetReceivablesSummary200DataItem[];
-  meta: GetReceivablesSummary200Meta;
+export type ListReceivableSummary200 = {
+  data: ListReceivableSummary200DataItem[];
+  meta: ListReceivableSummary200Meta;
 };
 
-export type GetReceivablesSummary401ErrorDetails = { [key: string]: unknown };
+export type ListReceivableSummary401ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablesSummary401Error = {
+export type ListReceivableSummary401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablesSummary401ErrorDetails;
+  details?: ListReceivableSummary401ErrorDetails;
 };
 
-export type GetReceivablesSummary401 = {
-  error: GetReceivablesSummary401Error;
+export type ListReceivableSummary401 = {
+  error: ListReceivableSummary401Error;
 };
 
-export type GetReceivablesSummary403ErrorDetails = { [key: string]: unknown };
+export type ListReceivableSummary403ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablesSummary403Error = {
+export type ListReceivableSummary403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablesSummary403ErrorDetails;
+  details?: ListReceivableSummary403ErrorDetails;
 };
 
-export type GetReceivablesSummary403 = {
-  error: GetReceivablesSummary403Error;
+export type ListReceivableSummary403 = {
+  error: ListReceivableSummary403Error;
 };
 
-export type GetReceivablesSummary423ErrorDetails = { [key: string]: unknown };
+export type ListReceivableSummary423ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablesSummary423Error = {
+export type ListReceivableSummary423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablesSummary423ErrorDetails;
+  details?: ListReceivableSummary423ErrorDetails;
 };
 
-export type GetReceivablesSummary423 = {
-  error: GetReceivablesSummary423Error;
+export type ListReceivableSummary423 = {
+  error: ListReceivableSummary423Error;
 };
 
-export type GetReceivablesId200DataStatus = typeof GetReceivablesId200DataStatus[keyof typeof GetReceivablesId200DataStatus];
+export type GetReceivableById200DataStatus = typeof GetReceivableById200DataStatus[keyof typeof GetReceivableById200DataStatus];
 
 
-export const GetReceivablesId200DataStatus = {
+export const GetReceivableById200DataStatus = {
   open: 'open',
   partial: 'partial',
   paid: 'paid',
   cancelled: 'cancelled',
 } as const;
 
-export type GetReceivablesId200DataPaymentsItem = {
-  payment_id?: number;
+export type GetReceivableById200DataPaymentsItem = {
+  payment_id: number;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
-  paid_at?: string;
+  amount: number;
+  paid_at: string;
 };
 
-export type GetReceivablesId200Data = {
-  id?: number;
-  business_unit_id?: number;
-  customer_id?: number;
-  customer_name?: string;
-  sale_id?: number;
-  sale_number?: string;
+export type GetReceivableById200Data = {
+  id: number;
+  business_unit_id: string;
+  customer_id: number;
+  customer_name: string;
+  sale_id: number;
+  sale_number: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  original_amount?: number;
+  original_amount: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  paid_amount?: number;
+  paid_amount: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  remaining_amount?: number;
-  status?: GetReceivablesId200DataStatus;
-  created_at?: string;
-  payments?: GetReceivablesId200DataPaymentsItem[];
+  remaining_amount: number;
+  status: GetReceivableById200DataStatus;
+  created_at: string;
+  payments: GetReceivableById200DataPaymentsItem[];
 };
 
-export type GetReceivablesId200 = {
-  data: GetReceivablesId200Data;
+export type GetReceivableById200 = {
+  data: GetReceivableById200Data;
 };
 
-export type GetReceivablesId401ErrorDetails = { [key: string]: unknown };
+export type GetReceivableById401ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablesId401Error = {
+export type GetReceivableById401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablesId401ErrorDetails;
+  details?: GetReceivableById401ErrorDetails;
 };
 
-export type GetReceivablesId401 = {
-  error: GetReceivablesId401Error;
+export type GetReceivableById401 = {
+  error: GetReceivableById401Error;
 };
 
-export type GetReceivablesId403ErrorDetails = { [key: string]: unknown };
+export type GetReceivableById403ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablesId403Error = {
+export type GetReceivableById403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablesId403ErrorDetails;
+  details?: GetReceivableById403ErrorDetails;
 };
 
-export type GetReceivablesId403 = {
-  error: GetReceivablesId403Error;
+export type GetReceivableById403 = {
+  error: GetReceivableById403Error;
 };
 
-export type GetReceivablesId404ErrorDetails = { [key: string]: unknown };
+export type GetReceivableById404ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablesId404Error = {
+export type GetReceivableById404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablesId404ErrorDetails;
+  details?: GetReceivableById404ErrorDetails;
 };
 
-export type GetReceivablesId404 = {
-  error: GetReceivablesId404Error;
+export type GetReceivableById404 = {
+  error: GetReceivableById404Error;
 };
 
-export type GetReceivablesId423ErrorDetails = { [key: string]: unknown };
+export type GetReceivableById423ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablesId423Error = {
+export type GetReceivableById423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablesId423ErrorDetails;
+  details?: GetReceivableById423ErrorDetails;
 };
 
-export type GetReceivablesId423 = {
-  error: GetReceivablesId423Error;
+export type GetReceivableById423 = {
+  error: GetReceivableById423Error;
 };
 
-export type PostReceivablePaymentsBodyAllocationsItem = {
+export type CreateReceivablePaymentBodyAllocationsItem = {
   receivable_id: number;
   /**
      * Rupiah, tanpa desimal
@@ -3778,150 +3833,207 @@ export type PostReceivablePaymentsBodyAllocationsItem = {
   amount: number;
 };
 
-export type PostReceivablePaymentsBody = {
+export type CreateReceivablePaymentBody = {
   client_uuid: string;
-  business_unit_id: number;
+  /**
+     * Opsional. Unit usaha konteks pembayaran; alokasi lintas unit tetap dipecah per unit asal bon (AC-CRD-011).
+     * @nullable
+     */
+  business_unit_id?: string | null;
   customer_id: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 1
      */
   amount: number;
-  paid_at?: string;
-  allocations?: PostReceivablePaymentsBodyAllocationsItem[];
-  note?: string;
+  /**
+     * Bon pilihan yang dibayar lebih dulu; kelebihan dialokasikan ke bon terbuka paling lama (Decision Log
+     * @nullable
+     */
+  preferred_receivable_id?: number | null;
+  /** @nullable */
+  paid_at?: string | null;
+  allocations?: CreateReceivablePaymentBodyAllocationsItem[];
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
 };
 
-export type PostReceivablePayments200DataAllocationsItem = {
-  receivable_id?: number;
+export type CreateReceivablePayment200DataAllocationsItem = {
+  receivable_id: number;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
+  amount: number;
 };
 
-export type PostReceivablePayments200Data = {
-  id?: number;
-  business_unit_id?: number;
-  customer_id?: number;
+export type CreateReceivablePayment200DataUnitBreakdownItem = {
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
-  paid_at?: string;
-  received_by?: number;
-  allocations?: PostReceivablePayments200DataAllocationsItem[];
+  amount: number;
+};
+
+export type CreateReceivablePayment200Data = {
+  id: number;
+  client_uuid: string;
+  business_unit_id: string;
+  customer_id: number;
+  customer_name: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  amount: number;
+  paid_at: string;
+  received_by: number;
+  /** @nullable */
+  note?: string | null;
+  allocations: CreateReceivablePayment200DataAllocationsItem[];
+  unit_breakdown: CreateReceivablePayment200DataUnitBreakdownItem[];
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  remaining_customer_total?: number;
+  remaining_customer_total: number;
 };
 
-export type PostReceivablePayments200 = {
-  data?: PostReceivablePayments200Data;
+export type CreateReceivablePayment200 = {
+  data: CreateReceivablePayment200Data;
 };
 
-export type PostReceivablePayments201DataAllocationsItem = {
-  receivable_id?: number;
+export type CreateReceivablePayment201DataAllocationsItem = {
+  receivable_id: number;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
+  amount: number;
 };
 
-export type PostReceivablePayments201Data = {
-  id?: number;
-  business_unit_id?: number;
-  customer_id?: number;
+export type CreateReceivablePayment201DataUnitBreakdownItem = {
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
-  paid_at?: string;
-  received_by?: number;
-  allocations?: PostReceivablePayments201DataAllocationsItem[];
+  amount: number;
+};
+
+export type CreateReceivablePayment201Data = {
+  id: number;
+  client_uuid: string;
+  business_unit_id: string;
+  customer_id: number;
+  customer_name: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  amount: number;
+  paid_at: string;
+  received_by: number;
+  /** @nullable */
+  note?: string | null;
+  allocations: CreateReceivablePayment201DataAllocationsItem[];
+  unit_breakdown: CreateReceivablePayment201DataUnitBreakdownItem[];
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  remaining_customer_total?: number;
+  remaining_customer_total: number;
 };
 
-export type PostReceivablePayments201 = {
-  data: PostReceivablePayments201Data;
+export type CreateReceivablePayment201 = {
+  data: CreateReceivablePayment201Data;
 };
 
-export type PostReceivablePayments401ErrorDetails = { [key: string]: unknown };
+export type CreateReceivablePayment401ErrorDetails = { [key: string]: unknown };
 
-export type PostReceivablePayments401Error = {
+export type CreateReceivablePayment401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostReceivablePayments401ErrorDetails;
+  details?: CreateReceivablePayment401ErrorDetails;
 };
 
-export type PostReceivablePayments401 = {
-  error: PostReceivablePayments401Error;
+export type CreateReceivablePayment401 = {
+  error: CreateReceivablePayment401Error;
 };
 
-export type PostReceivablePayments403ErrorDetails = { [key: string]: unknown };
+export type CreateReceivablePayment403ErrorDetails = { [key: string]: unknown };
 
-export type PostReceivablePayments403Error = {
+export type CreateReceivablePayment403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostReceivablePayments403ErrorDetails;
+  details?: CreateReceivablePayment403ErrorDetails;
 };
 
-export type PostReceivablePayments403 = {
-  error: PostReceivablePayments403Error;
+export type CreateReceivablePayment403 = {
+  error: CreateReceivablePayment403Error;
 };
 
-export type PostReceivablePayments409ErrorDetails = { [key: string]: unknown };
+export type CreateReceivablePayment404ErrorDetails = { [key: string]: unknown };
 
-export type PostReceivablePayments409Error = {
+export type CreateReceivablePayment404Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostReceivablePayments409ErrorDetails;
+  details?: CreateReceivablePayment404ErrorDetails;
 };
 
-export type PostReceivablePayments409 = {
-  error: PostReceivablePayments409Error;
+export type CreateReceivablePayment404 = {
+  error: CreateReceivablePayment404Error;
 };
 
-export type PostReceivablePayments422ErrorDetails = { [key: string]: unknown };
+export type CreateReceivablePayment409ErrorDetails = { [key: string]: unknown };
 
-export type PostReceivablePayments422Error = {
+export type CreateReceivablePayment409Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostReceivablePayments422ErrorDetails;
+  details?: CreateReceivablePayment409ErrorDetails;
 };
 
-export type PostReceivablePayments422 = {
-  error: PostReceivablePayments422Error;
+export type CreateReceivablePayment409 = {
+  error: CreateReceivablePayment409Error;
 };
 
-export type PostReceivablePayments423ErrorDetails = { [key: string]: unknown };
+export type CreateReceivablePayment422ErrorDetails = { [key: string]: unknown };
 
-export type PostReceivablePayments423Error = {
+export type CreateReceivablePayment422Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: PostReceivablePayments423ErrorDetails;
+  details?: CreateReceivablePayment422ErrorDetails;
 };
 
-export type PostReceivablePayments423 = {
-  error: PostReceivablePayments423Error;
+export type CreateReceivablePayment422 = {
+  error: CreateReceivablePayment422Error;
 };
 
-export type GetReceivablePaymentsParams = {
+export type CreateReceivablePayment423ErrorDetails = { [key: string]: unknown };
+
+export type CreateReceivablePayment423Error = {
+  code: string;
+  /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
+  message: string;
+  details?: CreateReceivablePayment423ErrorDetails;
+};
+
+export type CreateReceivablePayment423 = {
+  error: CreateReceivablePayment423Error;
+};
+
+export type ListReceivablePaymentsParams = {
   /** Kosong = semua unit (untuk laporan; data tetap dipisah per unit) */
   business_unit_id?: string;
   customer_id?: number;
@@ -3938,82 +4050,97 @@ export type GetReceivablePaymentsParams = {
   per_page?: number;
 };
 
-export type GetReceivablePayments200DataItemAllocationsItem = {
-  receivable_id?: number;
+export type ListReceivablePayments200DataItemAllocationsItem = {
+  receivable_id: number;
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
+  amount: number;
 };
 
-export type GetReceivablePayments200DataItem = {
-  id?: number;
-  business_unit_id?: number;
-  customer_id?: number;
+export type ListReceivablePayments200DataItemUnitBreakdownItem = {
+  business_unit_id: string;
   /**
      * Rupiah, tanpa desimal
      * @minimum 0
      */
-  amount?: number;
-  paid_at?: string;
-  received_by?: number;
-  allocations?: GetReceivablePayments200DataItemAllocationsItem[];
-  /**
-     * Rupiah, tanpa desimal
-     * @minimum 0
-     */
-  remaining_customer_total?: number;
+  amount: number;
 };
 
-export type GetReceivablePayments200Meta = {
+export type ListReceivablePayments200DataItem = {
+  id: number;
+  client_uuid: string;
+  business_unit_id: string;
+  customer_id: number;
+  customer_name: string;
+  /**
+     * Rupiah, tanpa desimal (CON-01)
+     * @minimum 0
+     */
+  amount: number;
+  paid_at: string;
+  received_by: number;
+  /** @nullable */
+  note?: string | null;
+  allocations: ListReceivablePayments200DataItemAllocationsItem[];
+  unit_breakdown: ListReceivablePayments200DataItemUnitBreakdownItem[];
+  /**
+     * Rupiah, tanpa desimal
+     * @minimum 0
+     */
+  remaining_customer_total: number;
+};
+
+export type ListReceivablePayments200Meta = {
   page: number;
   per_page: number;
   total: number;
 };
 
-export type GetReceivablePayments200 = {
-  data: GetReceivablePayments200DataItem[];
-  meta: GetReceivablePayments200Meta;
+export type ListReceivablePayments200 = {
+  data: ListReceivablePayments200DataItem[];
+  meta: ListReceivablePayments200Meta;
 };
 
-export type GetReceivablePayments401ErrorDetails = { [key: string]: unknown };
+export type ListReceivablePayments401ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablePayments401Error = {
+export type ListReceivablePayments401Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablePayments401ErrorDetails;
+  details?: ListReceivablePayments401ErrorDetails;
 };
 
-export type GetReceivablePayments401 = {
-  error: GetReceivablePayments401Error;
+export type ListReceivablePayments401 = {
+  error: ListReceivablePayments401Error;
 };
 
-export type GetReceivablePayments403ErrorDetails = { [key: string]: unknown };
+export type ListReceivablePayments403ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablePayments403Error = {
+export type ListReceivablePayments403Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablePayments403ErrorDetails;
+  details?: ListReceivablePayments403ErrorDetails;
 };
 
-export type GetReceivablePayments403 = {
-  error: GetReceivablePayments403Error;
+export type ListReceivablePayments403 = {
+  error: ListReceivablePayments403Error;
 };
 
-export type GetReceivablePayments423ErrorDetails = { [key: string]: unknown };
+export type ListReceivablePayments423ErrorDetails = { [key: string]: unknown };
 
-export type GetReceivablePayments423Error = {
+export type ListReceivablePayments423Error = {
   code: string;
   /** Bahasa Indonesia, menyebut penyebab dan tindakan (NFR-USA-05) */
   message: string;
-  details?: GetReceivablePayments423ErrorDetails;
+  details?: ListReceivablePayments423ErrorDetails;
 };
 
-export type GetReceivablePayments423 = {
-  error: GetReceivablePayments423Error;
+export type ListReceivablePayments423 = {
+  error: ListReceivablePayments423Error;
 };
 
 export type ListInventoryStockParams = {
@@ -7601,25 +7728,25 @@ export type GetSyncBootstrap200DataProductsItem = {
 };
 
 export type GetSyncBootstrap200DataCustomersItemTotalReceivableByUnitItem = {
-  business_unit_id?: number;
+  business_unit_id: string;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 0
      */
-  remaining?: number;
+  remaining: number;
 };
 
 export type GetSyncBootstrap200DataCustomersItem = {
-  id?: number;
-  name?: string;
+  id: number;
+  name: string;
   /** @nullable */
   phone?: string | null;
   /** @nullable */
   address?: string | null;
   /** @nullable */
   note?: string | null;
-  is_active?: boolean;
-  total_receivable_by_unit?: GetSyncBootstrap200DataCustomersItemTotalReceivableByUnitItem[];
+  is_active: boolean;
+  total_receivable_by_unit: GetSyncBootstrap200DataCustomersItemTotalReceivableByUnitItem[];
 };
 
 export type GetSyncBootstrap200DataCategoriesItem = {
@@ -7794,14 +7921,24 @@ export type PostSyncBatchBodyOperationsItemPayload = {
   note?: string | null;
 } | {
   client_uuid: string;
-  business_unit_id: number;
+  /**
+     * Opsional. Unit usaha konteks pembayaran; alokasi lintas unit tetap dipecah per unit asal bon (AC-CRD-011).
+     * @nullable
+     */
+  business_unit_id?: string | null;
   customer_id: number;
   /**
-     * Rupiah, tanpa desimal
+     * Rupiah, tanpa desimal (CON-01)
      * @minimum 1
      */
   amount: number;
-  paid_at?: string;
+  /**
+     * Bon pilihan yang dibayar lebih dulu; kelebihan dialokasikan ke bon terbuka paling lama (Decision Log
+     * @nullable
+     */
+  preferred_receivable_id?: number | null;
+  /** @nullable */
+  paid_at?: string | null;
   allocations?: {
   receivable_id: number;
   /**
@@ -7810,7 +7947,11 @@ export type PostSyncBatchBodyOperationsItemPayload = {
      */
   amount: number;
 }[];
-  note?: string;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note?: string | null;
 } | {
   client_uuid: string;
   business_unit_id: number;

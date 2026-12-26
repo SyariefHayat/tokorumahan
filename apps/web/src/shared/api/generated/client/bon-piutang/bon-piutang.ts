@@ -25,34 +25,35 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  GetReceivablePayments200,
-  GetReceivablePayments401,
-  GetReceivablePayments403,
-  GetReceivablePayments423,
-  GetReceivablePaymentsParams,
-  GetReceivables200,
-  GetReceivables401,
-  GetReceivables403,
-  GetReceivables423,
-  GetReceivablesId200,
-  GetReceivablesId401,
-  GetReceivablesId403,
-  GetReceivablesId404,
-  GetReceivablesId423,
-  GetReceivablesParams,
-  GetReceivablesSummary200,
-  GetReceivablesSummary401,
-  GetReceivablesSummary403,
-  GetReceivablesSummary423,
-  GetReceivablesSummaryParams,
-  PostReceivablePayments200,
-  PostReceivablePayments201,
-  PostReceivablePayments401,
-  PostReceivablePayments403,
-  PostReceivablePayments409,
-  PostReceivablePayments422,
-  PostReceivablePayments423,
-  PostReceivablePaymentsBody
+  CreateReceivablePayment200,
+  CreateReceivablePayment201,
+  CreateReceivablePayment401,
+  CreateReceivablePayment403,
+  CreateReceivablePayment404,
+  CreateReceivablePayment409,
+  CreateReceivablePayment422,
+  CreateReceivablePayment423,
+  CreateReceivablePaymentBody,
+  GetReceivableById200,
+  GetReceivableById401,
+  GetReceivableById403,
+  GetReceivableById404,
+  GetReceivableById423,
+  ListReceivablePayments200,
+  ListReceivablePayments401,
+  ListReceivablePayments403,
+  ListReceivablePayments423,
+  ListReceivablePaymentsParams,
+  ListReceivableSummary200,
+  ListReceivableSummary401,
+  ListReceivableSummary403,
+  ListReceivableSummary423,
+  ListReceivableSummaryParams,
+  ListReceivables200,
+  ListReceivables401,
+  ListReceivables403,
+  ListReceivables423,
+  ListReceivablesParams
 } from '../aPISistemManajemenTokoKeluarga.schemas';
 
 
@@ -94,36 +95,36 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getReceivablesResponse200 = {
-  data: GetReceivables200
+export type listReceivablesResponse200 = {
+  data: ListReceivables200
   status: 200
 }
 
-export type getReceivablesResponse401 = {
-  data: GetReceivables401
+export type listReceivablesResponse401 = {
+  data: ListReceivables401
   status: 401
 }
 
-export type getReceivablesResponse403 = {
-  data: GetReceivables403
+export type listReceivablesResponse403 = {
+  data: ListReceivables403
   status: 403
 }
 
-export type getReceivablesResponse423 = {
-  data: GetReceivables423
+export type listReceivablesResponse423 = {
+  data: ListReceivables423
   status: 423
 }
 
-export type getReceivablesResponseSuccess = (getReceivablesResponse200) & {
+export type listReceivablesResponseSuccess = (listReceivablesResponse200) & {
   headers: Headers;
 };
-export type getReceivablesResponseError = (getReceivablesResponse401 | getReceivablesResponse403 | getReceivablesResponse423) & {
+export type listReceivablesResponseError = (listReceivablesResponse401 | listReceivablesResponse403 | listReceivablesResponse423) & {
   headers: Headers;
 };
 
-export type getReceivablesResponse = (getReceivablesResponseSuccess | getReceivablesResponseError)
+export type listReceivablesResponse = (listReceivablesResponseSuccess | listReceivablesResponseError)
 
-export const getGetReceivablesUrl = (params?: GetReceivablesParams,) => {
+export const getListReceivablesUrl = (params?: ListReceivablesParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -139,11 +140,12 @@ export const getGetReceivablesUrl = (params?: GetReceivablesParams,) => {
 }
 
 /**
+ * Mengembalikan daftar piutang bon yang terikat pada unit usaha asal beserta riwayat alokasi pembayarannya.
  * @summary Daftar piutang (semua atau per pelanggan)
  */
-export const getReceivables = async (params?: GetReceivablesParams, options?: RequestInit): Promise<getReceivablesResponse> => {
+export const listReceivables = async (params?: ListReceivablesParams, options?: RequestInit): Promise<listReceivablesResponse> => {
 
-  const res = await fetch(getGetReceivablesUrl(params),
+  const res = await fetch(getListReceivablesUrl(params),
   {
     ...options,
     method: 'GET'
@@ -155,77 +157,89 @@ export const getReceivables = async (params?: GetReceivablesParams, options?: Re
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getReceivablesResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getReceivablesResponse
+  const data: listReceivablesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listReceivablesResponse
 }
 
 
 
 
 
-export const getGetReceivablesQueryKey = (params?: GetReceivablesParams,) => {
+export const getListReceivablesQueryKey = (params?: ListReceivablesParams,) => {
     return [
     `/api/v1/receivables`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetReceivablesQueryOptions = <TData = Awaited<ReturnType<typeof getReceivables>>, TError = GetReceivables401 | GetReceivables403 | GetReceivables423>(params?: GetReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivables>>, TError, TData>>, fetch?: RequestInit}
+export const getListReceivablesQueryOptions = <TData = Awaited<ReturnType<typeof listReceivables>>, TError = ListReceivables401 | ListReceivables403 | ListReceivables423>(params?: ListReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivables>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetReceivablesQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListReceivablesQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReceivables>>> = ({ signal }) => getReceivables(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listReceivables>>> = ({ signal }) => listReceivables(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReceivables>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listReceivables>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetReceivablesQueryResult = NonNullable<Awaited<ReturnType<typeof getReceivables>>>
-export type GetReceivablesQueryError = GetReceivables401 | GetReceivables403 | GetReceivables423
+export type ListReceivablesQueryResult = NonNullable<Awaited<ReturnType<typeof listReceivables>>>
+export type ListReceivablesQueryError = ListReceivables401 | ListReceivables403 | ListReceivables423
 
 
-/** @summary Daftar piutang (semua atau per pelanggan) */
-export function useGetReceivables<TData = Awaited<ReturnType<typeof getReceivables>>, TError = GetReceivables401 | GetReceivables403 | GetReceivables423>(
- params: undefined |  GetReceivablesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivables>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar piutang bon yang terikat pada unit usaha asal beserta riwayat alokasi pembayarannya.
+ * @summary Daftar piutang (semua atau per pelanggan)
+ */
+export function useListReceivables<TData = Awaited<ReturnType<typeof listReceivables>>, TError = ListReceivables401 | ListReceivables403 | ListReceivables423>(
+ params: undefined |  ListReceivablesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivables>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivables>>,
+          Awaited<ReturnType<typeof listReceivables>>,
           TError,
-          Awaited<ReturnType<typeof getReceivables>>
+          Awaited<ReturnType<typeof listReceivables>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar piutang (semua atau per pelanggan) */
-export function useGetReceivables<TData = Awaited<ReturnType<typeof getReceivables>>, TError = GetReceivables401 | GetReceivables403 | GetReceivables423>(
- params?: GetReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivables>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan daftar piutang bon yang terikat pada unit usaha asal beserta riwayat alokasi pembayarannya.
+ * @summary Daftar piutang (semua atau per pelanggan)
+ */
+export function useListReceivables<TData = Awaited<ReturnType<typeof listReceivables>>, TError = ListReceivables401 | ListReceivables403 | ListReceivables423>(
+ params?: ListReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivables>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivables>>,
+          Awaited<ReturnType<typeof listReceivables>>,
           TError,
-          Awaited<ReturnType<typeof getReceivables>>
+          Awaited<ReturnType<typeof listReceivables>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar piutang (semua atau per pelanggan) */
-export function useGetReceivables<TData = Awaited<ReturnType<typeof getReceivables>>, TError = GetReceivables401 | GetReceivables403 | GetReceivables423>(
- params?: GetReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivables>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar piutang bon yang terikat pada unit usaha asal beserta riwayat alokasi pembayarannya.
+ * @summary Daftar piutang (semua atau per pelanggan)
+ */
+export function useListReceivables<TData = Awaited<ReturnType<typeof listReceivables>>, TError = ListReceivables401 | ListReceivables403 | ListReceivables423>(
+ params?: ListReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivables>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Daftar piutang (semua atau per pelanggan) */
-export function useGetReceivables<TData = Awaited<ReturnType<typeof getReceivables>>, TError = GetReceivables401 | GetReceivables403 | GetReceivables423>(
- params?: GetReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivables>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan daftar piutang bon yang terikat pada unit usaha asal beserta riwayat alokasi pembayarannya.
+ * @summary Daftar piutang (semua atau per pelanggan)
+ */
+export function useListReceivables<TData = Awaited<ReturnType<typeof listReceivables>>, TError = ListReceivables401 | ListReceivables403 | ListReceivables423>(
+ params?: ListReceivablesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivables>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetReceivablesQueryOptions(params,options)
+  const queryOptions = getListReceivablesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -237,36 +251,36 @@ export function useGetReceivables<TData = Awaited<ReturnType<typeof getReceivabl
 
 
 
-export type getReceivablesSummaryResponse200 = {
-  data: GetReceivablesSummary200
+export type listReceivableSummaryResponse200 = {
+  data: ListReceivableSummary200
   status: 200
 }
 
-export type getReceivablesSummaryResponse401 = {
-  data: GetReceivablesSummary401
+export type listReceivableSummaryResponse401 = {
+  data: ListReceivableSummary401
   status: 401
 }
 
-export type getReceivablesSummaryResponse403 = {
-  data: GetReceivablesSummary403
+export type listReceivableSummaryResponse403 = {
+  data: ListReceivableSummary403
   status: 403
 }
 
-export type getReceivablesSummaryResponse423 = {
-  data: GetReceivablesSummary423
+export type listReceivableSummaryResponse423 = {
+  data: ListReceivableSummary423
   status: 423
 }
 
-export type getReceivablesSummaryResponseSuccess = (getReceivablesSummaryResponse200) & {
+export type listReceivableSummaryResponseSuccess = (listReceivableSummaryResponse200) & {
   headers: Headers;
 };
-export type getReceivablesSummaryResponseError = (getReceivablesSummaryResponse401 | getReceivablesSummaryResponse403 | getReceivablesSummaryResponse423) & {
+export type listReceivableSummaryResponseError = (listReceivableSummaryResponse401 | listReceivableSummaryResponse403 | listReceivableSummaryResponse423) & {
   headers: Headers;
 };
 
-export type getReceivablesSummaryResponse = (getReceivablesSummaryResponseSuccess | getReceivablesSummaryResponseError)
+export type listReceivableSummaryResponse = (listReceivableSummaryResponseSuccess | listReceivableSummaryResponseError)
 
-export const getGetReceivablesSummaryUrl = (params?: GetReceivablesSummaryParams,) => {
+export const getListReceivableSummaryUrl = (params?: ListReceivableSummaryParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -282,11 +296,12 @@ export const getGetReceivablesSummaryUrl = (params?: GetReceivablesSummaryParams
 }
 
 /**
+ * Mengembalikan ringkasan jumlah bon terbuka dan total sisa piutang per pelanggan pada tiap unit usaha.
  * @summary Total piutang per pelanggan
  */
-export const getReceivablesSummary = async (params?: GetReceivablesSummaryParams, options?: RequestInit): Promise<getReceivablesSummaryResponse> => {
+export const listReceivableSummary = async (params?: ListReceivableSummaryParams, options?: RequestInit): Promise<listReceivableSummaryResponse> => {
 
-  const res = await fetch(getGetReceivablesSummaryUrl(params),
+  const res = await fetch(getListReceivableSummaryUrl(params),
   {
     ...options,
     method: 'GET'
@@ -298,77 +313,89 @@ export const getReceivablesSummary = async (params?: GetReceivablesSummaryParams
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getReceivablesSummaryResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getReceivablesSummaryResponse
+  const data: listReceivableSummaryResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listReceivableSummaryResponse
 }
 
 
 
 
 
-export const getGetReceivablesSummaryQueryKey = (params?: GetReceivablesSummaryParams,) => {
+export const getListReceivableSummaryQueryKey = (params?: ListReceivableSummaryParams,) => {
     return [
     `/api/v1/receivables/summary`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetReceivablesSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getReceivablesSummary>>, TError = GetReceivablesSummary401 | GetReceivablesSummary403 | GetReceivablesSummary423>(params?: GetReceivablesSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesSummary>>, TError, TData>>, fetch?: RequestInit}
+export const getListReceivableSummaryQueryOptions = <TData = Awaited<ReturnType<typeof listReceivableSummary>>, TError = ListReceivableSummary401 | ListReceivableSummary403 | ListReceivableSummary423>(params?: ListReceivableSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivableSummary>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetReceivablesSummaryQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListReceivableSummaryQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReceivablesSummary>>> = ({ signal }) => getReceivablesSummary(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listReceivableSummary>>> = ({ signal }) => listReceivableSummary(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReceivablesSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listReceivableSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetReceivablesSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getReceivablesSummary>>>
-export type GetReceivablesSummaryQueryError = GetReceivablesSummary401 | GetReceivablesSummary403 | GetReceivablesSummary423
+export type ListReceivableSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof listReceivableSummary>>>
+export type ListReceivableSummaryQueryError = ListReceivableSummary401 | ListReceivableSummary403 | ListReceivableSummary423
 
 
-/** @summary Total piutang per pelanggan */
-export function useGetReceivablesSummary<TData = Awaited<ReturnType<typeof getReceivablesSummary>>, TError = GetReceivablesSummary401 | GetReceivablesSummary403 | GetReceivablesSummary423>(
- params: undefined |  GetReceivablesSummaryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesSummary>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan ringkasan jumlah bon terbuka dan total sisa piutang per pelanggan pada tiap unit usaha.
+ * @summary Total piutang per pelanggan
+ */
+export function useListReceivableSummary<TData = Awaited<ReturnType<typeof listReceivableSummary>>, TError = ListReceivableSummary401 | ListReceivableSummary403 | ListReceivableSummary423>(
+ params: undefined |  ListReceivableSummaryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivableSummary>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivablesSummary>>,
+          Awaited<ReturnType<typeof listReceivableSummary>>,
           TError,
-          Awaited<ReturnType<typeof getReceivablesSummary>>
+          Awaited<ReturnType<typeof listReceivableSummary>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Total piutang per pelanggan */
-export function useGetReceivablesSummary<TData = Awaited<ReturnType<typeof getReceivablesSummary>>, TError = GetReceivablesSummary401 | GetReceivablesSummary403 | GetReceivablesSummary423>(
- params?: GetReceivablesSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesSummary>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan ringkasan jumlah bon terbuka dan total sisa piutang per pelanggan pada tiap unit usaha.
+ * @summary Total piutang per pelanggan
+ */
+export function useListReceivableSummary<TData = Awaited<ReturnType<typeof listReceivableSummary>>, TError = ListReceivableSummary401 | ListReceivableSummary403 | ListReceivableSummary423>(
+ params?: ListReceivableSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivableSummary>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivablesSummary>>,
+          Awaited<ReturnType<typeof listReceivableSummary>>,
           TError,
-          Awaited<ReturnType<typeof getReceivablesSummary>>
+          Awaited<ReturnType<typeof listReceivableSummary>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Total piutang per pelanggan */
-export function useGetReceivablesSummary<TData = Awaited<ReturnType<typeof getReceivablesSummary>>, TError = GetReceivablesSummary401 | GetReceivablesSummary403 | GetReceivablesSummary423>(
- params?: GetReceivablesSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesSummary>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan ringkasan jumlah bon terbuka dan total sisa piutang per pelanggan pada tiap unit usaha.
+ * @summary Total piutang per pelanggan
+ */
+export function useListReceivableSummary<TData = Awaited<ReturnType<typeof listReceivableSummary>>, TError = ListReceivableSummary401 | ListReceivableSummary403 | ListReceivableSummary423>(
+ params?: ListReceivableSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivableSummary>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Total piutang per pelanggan */
-export function useGetReceivablesSummary<TData = Awaited<ReturnType<typeof getReceivablesSummary>>, TError = GetReceivablesSummary401 | GetReceivablesSummary403 | GetReceivablesSummary423>(
- params?: GetReceivablesSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesSummary>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan ringkasan jumlah bon terbuka dan total sisa piutang per pelanggan pada tiap unit usaha.
+ * @summary Total piutang per pelanggan
+ */
+export function useListReceivableSummary<TData = Awaited<ReturnType<typeof listReceivableSummary>>, TError = ListReceivableSummary401 | ListReceivableSummary403 | ListReceivableSummary423>(
+ params?: ListReceivableSummaryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivableSummary>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetReceivablesSummaryQueryOptions(params,options)
+  const queryOptions = getListReceivableSummaryQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -380,41 +407,41 @@ export function useGetReceivablesSummary<TData = Awaited<ReturnType<typeof getRe
 
 
 
-export type getReceivablesIdResponse200 = {
-  data: GetReceivablesId200
+export type getReceivableByIdResponse200 = {
+  data: GetReceivableById200
   status: 200
 }
 
-export type getReceivablesIdResponse401 = {
-  data: GetReceivablesId401
+export type getReceivableByIdResponse401 = {
+  data: GetReceivableById401
   status: 401
 }
 
-export type getReceivablesIdResponse403 = {
-  data: GetReceivablesId403
+export type getReceivableByIdResponse403 = {
+  data: GetReceivableById403
   status: 403
 }
 
-export type getReceivablesIdResponse404 = {
-  data: GetReceivablesId404
+export type getReceivableByIdResponse404 = {
+  data: GetReceivableById404
   status: 404
 }
 
-export type getReceivablesIdResponse423 = {
-  data: GetReceivablesId423
+export type getReceivableByIdResponse423 = {
+  data: GetReceivableById423
   status: 423
 }
 
-export type getReceivablesIdResponseSuccess = (getReceivablesIdResponse200) & {
+export type getReceivableByIdResponseSuccess = (getReceivableByIdResponse200) & {
   headers: Headers;
 };
-export type getReceivablesIdResponseError = (getReceivablesIdResponse401 | getReceivablesIdResponse403 | getReceivablesIdResponse404 | getReceivablesIdResponse423) & {
+export type getReceivableByIdResponseError = (getReceivableByIdResponse401 | getReceivableByIdResponse403 | getReceivableByIdResponse404 | getReceivableByIdResponse423) & {
   headers: Headers;
 };
 
-export type getReceivablesIdResponse = (getReceivablesIdResponseSuccess | getReceivablesIdResponseError)
+export type getReceivableByIdResponse = (getReceivableByIdResponseSuccess | getReceivableByIdResponseError)
 
-export const getGetReceivablesIdUrl = (id: number,) => {
+export const getGetReceivableByIdUrl = (id: number,) => {
 
 
 
@@ -423,11 +450,12 @@ export const getGetReceivablesIdUrl = (id: number,) => {
 }
 
 /**
+ * Mengembalikan detail satu piutang bon beserta seluruh riwayat alokasi pembayarannya.
  * @summary Detail piutang dan riwayat pembayarannya
  */
-export const getReceivablesId = async (id: number, options?: RequestInit): Promise<getReceivablesIdResponse> => {
+export const getReceivableById = async (id: number, options?: RequestInit): Promise<getReceivableByIdResponse> => {
 
-  const res = await fetch(getGetReceivablesIdUrl(id),
+  const res = await fetch(getGetReceivableByIdUrl(id),
   {
     ...options,
     method: 'GET'
@@ -439,77 +467,89 @@ export const getReceivablesId = async (id: number, options?: RequestInit): Promi
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getReceivablesIdResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getReceivablesIdResponse
+  const data: getReceivableByIdResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getReceivableByIdResponse
 }
 
 
 
 
 
-export const getGetReceivablesIdQueryKey = (id: number,) => {
+export const getGetReceivableByIdQueryKey = (id: number,) => {
     return [
     `/api/v1/receivables/${id}`
     ] as const;
     }
 
 
-export const getGetReceivablesIdQueryOptions = <TData = Awaited<ReturnType<typeof getReceivablesId>>, TError = GetReceivablesId401 | GetReceivablesId403 | GetReceivablesId404 | GetReceivablesId423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesId>>, TError, TData>>, fetch?: RequestInit}
+export const getGetReceivableByIdQueryOptions = <TData = Awaited<ReturnType<typeof getReceivableById>>, TError = GetReceivableById401 | GetReceivableById403 | GetReceivableById404 | GetReceivableById423>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivableById>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetReceivablesIdQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetReceivableByIdQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReceivablesId>>> = ({ signal }) => getReceivablesId(id, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReceivableById>>> = ({ signal }) => getReceivableById(id, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReceivablesId>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReceivableById>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetReceivablesIdQueryResult = NonNullable<Awaited<ReturnType<typeof getReceivablesId>>>
-export type GetReceivablesIdQueryError = GetReceivablesId401 | GetReceivablesId403 | GetReceivablesId404 | GetReceivablesId423
+export type GetReceivableByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getReceivableById>>>
+export type GetReceivableByIdQueryError = GetReceivableById401 | GetReceivableById403 | GetReceivableById404 | GetReceivableById423
 
 
-/** @summary Detail piutang dan riwayat pembayarannya */
-export function useGetReceivablesId<TData = Awaited<ReturnType<typeof getReceivablesId>>, TError = GetReceivablesId401 | GetReceivablesId403 | GetReceivablesId404 | GetReceivablesId423>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan detail satu piutang bon beserta seluruh riwayat alokasi pembayarannya.
+ * @summary Detail piutang dan riwayat pembayarannya
+ */
+export function useGetReceivableById<TData = Awaited<ReturnType<typeof getReceivableById>>, TError = GetReceivableById401 | GetReceivableById403 | GetReceivableById404 | GetReceivableById423>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivableById>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivablesId>>,
+          Awaited<ReturnType<typeof getReceivableById>>,
           TError,
-          Awaited<ReturnType<typeof getReceivablesId>>
+          Awaited<ReturnType<typeof getReceivableById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail piutang dan riwayat pembayarannya */
-export function useGetReceivablesId<TData = Awaited<ReturnType<typeof getReceivablesId>>, TError = GetReceivablesId401 | GetReceivablesId403 | GetReceivablesId404 | GetReceivablesId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesId>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan detail satu piutang bon beserta seluruh riwayat alokasi pembayarannya.
+ * @summary Detail piutang dan riwayat pembayarannya
+ */
+export function useGetReceivableById<TData = Awaited<ReturnType<typeof getReceivableById>>, TError = GetReceivableById401 | GetReceivableById403 | GetReceivableById404 | GetReceivableById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivableById>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivablesId>>,
+          Awaited<ReturnType<typeof getReceivableById>>,
           TError,
-          Awaited<ReturnType<typeof getReceivablesId>>
+          Awaited<ReturnType<typeof getReceivableById>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail piutang dan riwayat pembayarannya */
-export function useGetReceivablesId<TData = Awaited<ReturnType<typeof getReceivablesId>>, TError = GetReceivablesId401 | GetReceivablesId403 | GetReceivablesId404 | GetReceivablesId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan detail satu piutang bon beserta seluruh riwayat alokasi pembayarannya.
+ * @summary Detail piutang dan riwayat pembayarannya
+ */
+export function useGetReceivableById<TData = Awaited<ReturnType<typeof getReceivableById>>, TError = GetReceivableById401 | GetReceivableById403 | GetReceivableById404 | GetReceivableById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivableById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Detail piutang dan riwayat pembayarannya */
-export function useGetReceivablesId<TData = Awaited<ReturnType<typeof getReceivablesId>>, TError = GetReceivablesId401 | GetReceivablesId403 | GetReceivablesId404 | GetReceivablesId423>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablesId>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan detail satu piutang bon beserta seluruh riwayat alokasi pembayarannya.
+ * @summary Detail piutang dan riwayat pembayarannya
+ */
+export function useGetReceivableById<TData = Awaited<ReturnType<typeof getReceivableById>>, TError = GetReceivableById401 | GetReceivableById403 | GetReceivableById404 | GetReceivableById423>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivableById>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetReceivablesIdQueryOptions(id,options)
+  const queryOptions = getGetReceivableByIdQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -521,51 +561,56 @@ export function useGetReceivablesId<TData = Awaited<ReturnType<typeof getReceiva
 
 
 
-export type postReceivablePaymentsResponse200 = {
-  data: PostReceivablePayments200
+export type createReceivablePaymentResponse200 = {
+  data: CreateReceivablePayment200
   status: 200
 }
 
-export type postReceivablePaymentsResponse201 = {
-  data: PostReceivablePayments201
+export type createReceivablePaymentResponse201 = {
+  data: CreateReceivablePayment201
   status: 201
 }
 
-export type postReceivablePaymentsResponse401 = {
-  data: PostReceivablePayments401
+export type createReceivablePaymentResponse401 = {
+  data: CreateReceivablePayment401
   status: 401
 }
 
-export type postReceivablePaymentsResponse403 = {
-  data: PostReceivablePayments403
+export type createReceivablePaymentResponse403 = {
+  data: CreateReceivablePayment403
   status: 403
 }
 
-export type postReceivablePaymentsResponse409 = {
-  data: PostReceivablePayments409
+export type createReceivablePaymentResponse404 = {
+  data: CreateReceivablePayment404
+  status: 404
+}
+
+export type createReceivablePaymentResponse409 = {
+  data: CreateReceivablePayment409
   status: 409
 }
 
-export type postReceivablePaymentsResponse422 = {
-  data: PostReceivablePayments422
+export type createReceivablePaymentResponse422 = {
+  data: CreateReceivablePayment422
   status: 422
 }
 
-export type postReceivablePaymentsResponse423 = {
-  data: PostReceivablePayments423
+export type createReceivablePaymentResponse423 = {
+  data: CreateReceivablePayment423
   status: 423
 }
 
-export type postReceivablePaymentsResponseSuccess = (postReceivablePaymentsResponse200 | postReceivablePaymentsResponse201) & {
+export type createReceivablePaymentResponseSuccess = (createReceivablePaymentResponse200 | createReceivablePaymentResponse201) & {
   headers: Headers;
 };
-export type postReceivablePaymentsResponseError = (postReceivablePaymentsResponse401 | postReceivablePaymentsResponse403 | postReceivablePaymentsResponse409 | postReceivablePaymentsResponse422 | postReceivablePaymentsResponse423) & {
+export type createReceivablePaymentResponseError = (createReceivablePaymentResponse401 | createReceivablePaymentResponse403 | createReceivablePaymentResponse404 | createReceivablePaymentResponse409 | createReceivablePaymentResponse422 | createReceivablePaymentResponse423) & {
   headers: Headers;
 };
 
-export type postReceivablePaymentsResponse = (postReceivablePaymentsResponseSuccess | postReceivablePaymentsResponseError)
+export type createReceivablePaymentResponse = (createReceivablePaymentResponseSuccess | createReceivablePaymentResponseError)
 
-export const getPostReceivablePaymentsUrl = () => {
+export const getCreateReceivablePaymentUrl = () => {
 
 
 
@@ -574,38 +619,38 @@ export const getPostReceivablePaymentsUrl = () => {
 }
 
 /**
- * Jika allocations dikosongkan, server melunasi bon tertua lebih dulu. Kebijakan final menunggu keputusan Pemilik (SRS bagian 9). Kelebihan bayar ditolak.
+ * Pembayaran dialokasikan ke bon yang dipilih (preferred_receivable_id) lebih dulu; kelebihannya dialokasikan ke bon terbuka paling lama milik pelanggan (termasuk lintas unit) sesuai Decision Log nomor 1. Kelebihan di atas total sisa bon ditolak 409 OVER_PAYMENT. Pengiriman ulang dengan client_uuid sama mengembalikan 200 tanpa menggandakan.
  * @summary Catat pembayaran bon (bukan penjualan baru)
  */
-export const postReceivablePayments = async (postReceivablePaymentsBody: PostReceivablePaymentsBody, options?: RequestInit): Promise<postReceivablePaymentsResponse> => {
+export const createReceivablePayment = async (createReceivablePaymentBody: CreateReceivablePaymentBody, options?: RequestInit): Promise<createReceivablePaymentResponse> => {
 
-  const res = await fetch(getPostReceivablePaymentsUrl(),
+  const res = await fetch(getCreateReceivablePaymentUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(postReceivablePaymentsBody)
+    body: JSON.stringify(createReceivablePaymentBody)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postReceivablePaymentsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as postReceivablePaymentsResponse
+  const data: createReceivablePaymentResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createReceivablePaymentResponse
 }
 
 
 
 
 
-export const getPostReceivablePaymentsMutationKey = () => ['postReceivablePayments'] as const;
+export const getCreateReceivablePaymentMutationKey = () => ['createReceivablePayment'] as const;
 
-export const getPostReceivablePaymentsMutationOptions = <TError = PostReceivablePayments401 | PostReceivablePayments403 | PostReceivablePayments409 | PostReceivablePayments422 | PostReceivablePayments423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postReceivablePayments>>, TError,PostReceivablePaymentsMutationVariables, TContext>, fetch?: RequestInit}
-): UseMutationOptions<Awaited<ReturnType<typeof postReceivablePayments>>, TError,PostReceivablePaymentsMutationVariables, TContext> => {
+export const getCreateReceivablePaymentMutationOptions = <TError = CreateReceivablePayment401 | CreateReceivablePayment403 | CreateReceivablePayment404 | CreateReceivablePayment409 | CreateReceivablePayment422 | CreateReceivablePayment423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createReceivablePayment>>, TError,CreateReceivablePaymentMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createReceivablePayment>>, TError,CreateReceivablePaymentMutationVariables, TContext> => {
 
-const mutationKey = getPostReceivablePaymentsMutationKey();
+const mutationKey = getCreateReceivablePaymentMutationKey();
 const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -615,10 +660,10 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postReceivablePayments>>, PostReceivablePaymentsMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createReceivablePayment>>, CreateReceivablePaymentMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postReceivablePayments(data,fetchOptions)
+          return  createReceivablePayment(data,fetchOptions)
         }
 
 
@@ -628,55 +673,55 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type PostReceivablePaymentsMutationResult = NonNullable<Awaited<ReturnType<typeof postReceivablePayments>>>
-    export type PostReceivablePaymentsMutationBody = PostReceivablePaymentsBody
-    export type PostReceivablePaymentsMutationError = PostReceivablePayments401 | PostReceivablePayments403 | PostReceivablePayments409 | PostReceivablePayments422 | PostReceivablePayments423
-    export type PostReceivablePaymentsMutationVariables = {data: PostReceivablePaymentsBody}
+    export type CreateReceivablePaymentMutationResult = NonNullable<Awaited<ReturnType<typeof createReceivablePayment>>>
+    export type CreateReceivablePaymentMutationBody = CreateReceivablePaymentBody
+    export type CreateReceivablePaymentMutationError = CreateReceivablePayment401 | CreateReceivablePayment403 | CreateReceivablePayment404 | CreateReceivablePayment409 | CreateReceivablePayment422 | CreateReceivablePayment423
+    export type CreateReceivablePaymentMutationVariables = {data: CreateReceivablePaymentBody}
 
     /**
- * Jika allocations dikosongkan, server melunasi bon tertua lebih dulu. Kebijakan final menunggu keputusan Pemilik (SRS bagian 9). Kelebihan bayar ditolak.
+ * Pembayaran dialokasikan ke bon yang dipilih (preferred_receivable_id) lebih dulu; kelebihannya dialokasikan ke bon terbuka paling lama milik pelanggan (termasuk lintas unit) sesuai Decision Log nomor 1. Kelebihan di atas total sisa bon ditolak 409 OVER_PAYMENT. Pengiriman ulang dengan client_uuid sama mengembalikan 200 tanpa menggandakan.
  * @summary Catat pembayaran bon (bukan penjualan baru)
  */
-export const usePostReceivablePayments = <TError = PostReceivablePayments401 | PostReceivablePayments403 | PostReceivablePayments409 | PostReceivablePayments422 | PostReceivablePayments423,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postReceivablePayments>>, TError,PostReceivablePaymentsMutationVariables, TContext>, fetch?: RequestInit}
+export const useCreateReceivablePayment = <TError = CreateReceivablePayment401 | CreateReceivablePayment403 | CreateReceivablePayment404 | CreateReceivablePayment409 | CreateReceivablePayment422 | CreateReceivablePayment423,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createReceivablePayment>>, TError,CreateReceivablePaymentMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof postReceivablePayments>>,
+        Awaited<ReturnType<typeof createReceivablePayment>>,
         TError,
-        PostReceivablePaymentsMutationVariables,
+        CreateReceivablePaymentMutationVariables,
         TContext
       > => {
-      return useMutation(getPostReceivablePaymentsMutationOptions(options), queryClient);
+      return useMutation(getCreateReceivablePaymentMutationOptions(options), queryClient);
     }
-    export type getReceivablePaymentsResponse200 = {
-  data: GetReceivablePayments200
+    export type listReceivablePaymentsResponse200 = {
+  data: ListReceivablePayments200
   status: 200
 }
 
-export type getReceivablePaymentsResponse401 = {
-  data: GetReceivablePayments401
+export type listReceivablePaymentsResponse401 = {
+  data: ListReceivablePayments401
   status: 401
 }
 
-export type getReceivablePaymentsResponse403 = {
-  data: GetReceivablePayments403
+export type listReceivablePaymentsResponse403 = {
+  data: ListReceivablePayments403
   status: 403
 }
 
-export type getReceivablePaymentsResponse423 = {
-  data: GetReceivablePayments423
+export type listReceivablePaymentsResponse423 = {
+  data: ListReceivablePayments423
   status: 423
 }
 
-export type getReceivablePaymentsResponseSuccess = (getReceivablePaymentsResponse200) & {
+export type listReceivablePaymentsResponseSuccess = (listReceivablePaymentsResponse200) & {
   headers: Headers;
 };
-export type getReceivablePaymentsResponseError = (getReceivablePaymentsResponse401 | getReceivablePaymentsResponse403 | getReceivablePaymentsResponse423) & {
+export type listReceivablePaymentsResponseError = (listReceivablePaymentsResponse401 | listReceivablePaymentsResponse403 | listReceivablePaymentsResponse423) & {
   headers: Headers;
 };
 
-export type getReceivablePaymentsResponse = (getReceivablePaymentsResponseSuccess | getReceivablePaymentsResponseError)
+export type listReceivablePaymentsResponse = (listReceivablePaymentsResponseSuccess | listReceivablePaymentsResponseError)
 
-export const getGetReceivablePaymentsUrl = (params?: GetReceivablePaymentsParams,) => {
+export const getListReceivablePaymentsUrl = (params?: ListReceivablePaymentsParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -692,11 +737,12 @@ export const getGetReceivablePaymentsUrl = (params?: GetReceivablePaymentsParams
 }
 
 /**
+ * Mengembalikan riwayat penerimaan pembayaran bon per unit usaha dan rentang tanggal.
  * @summary Riwayat pembayaran bon
  */
-export const getReceivablePayments = async (params?: GetReceivablePaymentsParams, options?: RequestInit): Promise<getReceivablePaymentsResponse> => {
+export const listReceivablePayments = async (params?: ListReceivablePaymentsParams, options?: RequestInit): Promise<listReceivablePaymentsResponse> => {
 
-  const res = await fetch(getGetReceivablePaymentsUrl(params),
+  const res = await fetch(getListReceivablePaymentsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -708,77 +754,89 @@ export const getReceivablePayments = async (params?: GetReceivablePaymentsParams
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getReceivablePaymentsResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getReceivablePaymentsResponse
+  const data: listReceivablePaymentsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listReceivablePaymentsResponse
 }
 
 
 
 
 
-export const getGetReceivablePaymentsQueryKey = (params?: GetReceivablePaymentsParams,) => {
+export const getListReceivablePaymentsQueryKey = (params?: ListReceivablePaymentsParams,) => {
     return [
     `/api/v1/receivable-payments`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetReceivablePaymentsQueryOptions = <TData = Awaited<ReturnType<typeof getReceivablePayments>>, TError = GetReceivablePayments401 | GetReceivablePayments403 | GetReceivablePayments423>(params?: GetReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablePayments>>, TError, TData>>, fetch?: RequestInit}
+export const getListReceivablePaymentsQueryOptions = <TData = Awaited<ReturnType<typeof listReceivablePayments>>, TError = ListReceivablePayments401 | ListReceivablePayments403 | ListReceivablePayments423>(params?: ListReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivablePayments>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetReceivablePaymentsQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getListReceivablePaymentsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReceivablePayments>>> = ({ signal }) => getReceivablePayments(params, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listReceivablePayments>>> = ({ signal }) => listReceivablePayments(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReceivablePayments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listReceivablePayments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetReceivablePaymentsQueryResult = NonNullable<Awaited<ReturnType<typeof getReceivablePayments>>>
-export type GetReceivablePaymentsQueryError = GetReceivablePayments401 | GetReceivablePayments403 | GetReceivablePayments423
+export type ListReceivablePaymentsQueryResult = NonNullable<Awaited<ReturnType<typeof listReceivablePayments>>>
+export type ListReceivablePaymentsQueryError = ListReceivablePayments401 | ListReceivablePayments403 | ListReceivablePayments423
 
 
-/** @summary Riwayat pembayaran bon */
-export function useGetReceivablePayments<TData = Awaited<ReturnType<typeof getReceivablePayments>>, TError = GetReceivablePayments401 | GetReceivablePayments403 | GetReceivablePayments423>(
- params: undefined |  GetReceivablePaymentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablePayments>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat penerimaan pembayaran bon per unit usaha dan rentang tanggal.
+ * @summary Riwayat pembayaran bon
+ */
+export function useListReceivablePayments<TData = Awaited<ReturnType<typeof listReceivablePayments>>, TError = ListReceivablePayments401 | ListReceivablePayments403 | ListReceivablePayments423>(
+ params: undefined |  ListReceivablePaymentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivablePayments>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivablePayments>>,
+          Awaited<ReturnType<typeof listReceivablePayments>>,
           TError,
-          Awaited<ReturnType<typeof getReceivablePayments>>
+          Awaited<ReturnType<typeof listReceivablePayments>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat pembayaran bon */
-export function useGetReceivablePayments<TData = Awaited<ReturnType<typeof getReceivablePayments>>, TError = GetReceivablePayments401 | GetReceivablePayments403 | GetReceivablePayments423>(
- params?: GetReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablePayments>>, TError, TData>> & Pick<
+/**
+ * Mengembalikan riwayat penerimaan pembayaran bon per unit usaha dan rentang tanggal.
+ * @summary Riwayat pembayaran bon
+ */
+export function useListReceivablePayments<TData = Awaited<ReturnType<typeof listReceivablePayments>>, TError = ListReceivablePayments401 | ListReceivablePayments403 | ListReceivablePayments423>(
+ params?: ListReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivablePayments>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReceivablePayments>>,
+          Awaited<ReturnType<typeof listReceivablePayments>>,
           TError,
-          Awaited<ReturnType<typeof getReceivablePayments>>
+          Awaited<ReturnType<typeof listReceivablePayments>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat pembayaran bon */
-export function useGetReceivablePayments<TData = Awaited<ReturnType<typeof getReceivablePayments>>, TError = GetReceivablePayments401 | GetReceivablePayments403 | GetReceivablePayments423>(
- params?: GetReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablePayments>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat penerimaan pembayaran bon per unit usaha dan rentang tanggal.
+ * @summary Riwayat pembayaran bon
+ */
+export function useListReceivablePayments<TData = Awaited<ReturnType<typeof listReceivablePayments>>, TError = ListReceivablePayments401 | ListReceivablePayments403 | ListReceivablePayments423>(
+ params?: ListReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivablePayments>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Riwayat pembayaran bon */
-export function useGetReceivablePayments<TData = Awaited<ReturnType<typeof getReceivablePayments>>, TError = GetReceivablePayments401 | GetReceivablePayments403 | GetReceivablePayments423>(
- params?: GetReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReceivablePayments>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Mengembalikan riwayat penerimaan pembayaran bon per unit usaha dan rentang tanggal.
+ * @summary Riwayat pembayaran bon
+ */
+export function useListReceivablePayments<TData = Awaited<ReturnType<typeof listReceivablePayments>>, TError = ListReceivablePayments401 | ListReceivablePayments403 | ListReceivablePayments423>(
+ params?: ListReceivablePaymentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReceivablePayments>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetReceivablePaymentsQueryOptions(params,options)
+  const queryOptions = getListReceivablePaymentsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
